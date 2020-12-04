@@ -1,0 +1,15 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+$route['page/(:any)'] 							= 'main/index/$1/page';
+$route['adminpage/(:any)'] 					= 'main/index/$1/adminpage';
+$route['networktree'] 							= 'main/networktree';
+$route['networktree/(:any)']				= 'main/networktree/$1';
+$route['userdata/(:any)']				 		= 'user/getmodel/usermodel/$1';
+$route['admindata/(:any)']				 	= 'admin/postdata/adminmodel/$1';
+$route['paymentdata/(:any)'] 				= 'payment/apis/paymentsmodel/$1';
+$route['adminedit/(:any)'] 					= 'admin/modal/$1';
+
+$route['default_controller'] = 'main';
+$route['404_override'] = 'main/empatkosongempat';
+$route['translate_uri_dashes'] = FALSE;

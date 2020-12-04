@@ -1,0 +1,342 @@
+<?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+
+class Usermodel extends CI_Model {
+
+	public $variable;
+
+	public function __construct()
+	{
+		parent::__construct();
+		
+	}
+
+	public function do_login()
+	{
+		$username = post('username');
+		$password = post('password');
+
+		$return['status']		= TRUE;
+		$return['csrf_data'] 	=	$this->security->get_csrf_hash();
+		$return['heading'] 		= 'Authentication';
+		$return['message'] 		= 'Login Berhasil';
+		$return['type'] 			= 'error';
+		$data['type_user']		= 'member';
+
+		$explode 	= explode('IWS', strtoupper($username)) ;
+		if (count( $explode ) == 2 ) {
+			$user_id 	= $explode['1'];
+		} else {
+			$user_id 	= null;
+		}
+
+		$encrypt_pass = md5($password);
+		
+		$cek_karyawan = $this->db->get_where('master_karyawan', array('karyawan_username' => $username, 'karyawan_password' => $encrypt_pass));
+		if ( $cek_karyawan->num_rows() != 0 ) {
+			$return['status']			= TRUE;
+			$karyawan = $cek_karyawan->row();
+			$data['type_user']		= 'admin';
+			$data['member_id']   	= $karyawan->karyawan_setmember;
+			$data['member_pass']  = $karyawan->karyawan_password;
+			$data['access_id'] 		= $karyawan->karyawan_accessid;
+			
+			$session['admin_userid'] 	= $karyawan->karyawan_id;
+		}else{
+			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+			$this->db->where('secure_username', $username);
+			$this->db->where('secure_password', $encrypt_pass);
+			$cek_user = $this->db->get('master_secure');
+			$jumlah = 0;
+			if ( $cek_user->num_rows() == 0 ) {
+				$kesempatan = option('login_attemp');
+				$jumlah = $this->db->get_where('master_secure_attemp', ['login_userid' => $username])->num_rows();
+				$return['status']		= FALSE;
+				if ($kesempatan == $jumlah){
+					$message = 'User Terblokir, silahkan aktivasi ulang';
+					$return['button']		= 'AKTIVASI';
+					$this->db->where('secure_username', $username);					
+					$this->db->update('master_secure', ['secure_status' => 'N']);
+					add_message('0', 'User IWS'.$user_id.' Terblokir','Member IWS'.$user_id.' terblokir <a href="'.base_url('administrator/page/userlist?pin=IWS'.$user_id.'').'">cek disini</a>', $user_id, 'notif');
+				}else{
+					$message = 'Username atau password salah!';
+					$message .= '<br>Kesempatan : '.($kesempatan-$jumlah);
+					$this->db->insert('master_secure_attemp', ['login_userid' => $username]);
+				}
+				$return['message'] 		= $message;
+
+			}
+			
+			if ( $cek_user->num_rows() == 1 ) {
+				$user = $cek_user->row();
+
+				if (($user->member_last_login != '0000-00-00 00:00:00') && ( date('Y-m-d', strtotime($user->member_last_login)) <= date('Y-m-d', strtotime('-1 year')) )){
+					$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 1th';
+					$return['status']		= FALSE;
+					$return['button']		= 'AKTIVASI';
+				}else{
+					$this->db->where('login_userid', $user_id);
+					$this->db->delete('master_secure_attemp');
+
+					$data['member_id']   	= $user->member_id;
+					$data['member_pass']  = $user->member_password;
+					$data['access_id'] 		= $user->member_access;
+
+					if ($data['type_user'] == 'member'){
+						$update_lastlogin['member_last_login'] = date('Y-m-d H:i:s');
+						$this->db->where('member_id', $user->member_id);
+						$this->db->update('master_member', $update_lastlogin);
+					}
+				}
+			}
+		}
+		if ( $return['status'] == TRUE ) {
+			$session = array(
+				'logged_in' 	=> TRUE,
+				'member_id'		=> $data['member_id'],
+				'member_pass'	=> $data['member_pass'],
+				'type'				=> $data['type_user'],
+				'hak_access'	=> $data['access_id']
+			);
+			
+			$data['session'] 	= $this->session->set_userdata($session);
+
+			$return['message'] 		= 'Login Berhasil';
+			$return['type'] 			= 'success';
+			$return['status'] 		= true;
+		}
+
+		return $return;	
+	}
+
+	public function do_reset(){
+		$return['status'] = true;
+		$return['heading'] 		= 'Authentication';
+		$return['type'] = 'error';
+		$return['message'] = true;
+		$return['csrf_data'] 	=	$this->security->get_csrf_hash();
+
+		$user_id = '';
+		$explode 	= explode('IWS', $this->input->post('username')) ;
+		if (count( $explode ) == 2 ) {
+			$user_id 	= $explode['1'];
+		} else {
+			$return['status'] = false;
+			$return['message'] = 'Maaf PIN salah';
+		}
+
+		$get_user = $this->db->get_where('tb_anggota', ['pin' => $user_id]);
+		if ($get_user->num_rows() == 0){
+			$return['status'] = false;
+			$return['message'] = 'Maaf PIN tidak ditemukan';
+		}else{
+
+			$userdata = $get_user->row();
+			$cek_email = $this->db->get_where('tb_verif', ['verif_userid' => $userdata->id, 'verif_done' => 'N', 'verif_for' => 'forget', 'verif_pin' => $this->input->post('kodepin')]);
+			if ($cek_email->num_rows() == 0){
+				$return['status'] = false;
+				$return['message'] = 'Maaf KODE PIN salah';
+			}
+
+			if ($this->input->post('password') != $this->input->post('repassword')){
+				$return['status'] = false;
+				$return['message'] = 'Maaf password tidak sama';
+			}
+
+			if ($return['status']){
+				$object_data['verif_done'] = 'Y';
+				$this->db->where('verif_userid' , $userdata->id);
+				$this->db->where('verif_pin' ,  $this->input->post('kodepin'));
+				$this->db->where('verif_email' , $userdata->email);
+				$this->db->where('verif_for' , 'forget');
+				$this->db->update('tb_verif', $object_data);
+
+
+				$this->db->where('id', $userdata->id);
+				$this->db->update('tb_anggota', ['password' => md5($this->input->post('password')), 'last_update_password' => date('Y-m-d H:i:s'), 'active_login' => 'Y']);
+
+				iwslog('success', 'User ID '.$userdata->id.' sukses melakukan reset password', $userdata->id, '4');
+
+				$data_email['content'] = 'accountupdate';
+				$data_email['additional']['subject'] = 'Password';
+				
+				$this->mainmodel->kirimEmail($userdata->email, 'Perubahan Data', $this->load->view('app_email', $data_email, TRUE));
+				
+				$return['message'] = 'Sukses melakukan reset password, silahkan Login';
+				$return['type'] = 'success';
+			}
+		}
+		return $return;
+	}
+
+	public function do_reactivasi()
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		$this->form_validation->set_rules('pin', 'PIN', 'trim|required|min_length[10]');
+		$this->form_validation->set_rules('serial', 'SERIAL', 'trim|required|min_length[13]');
+		$this->form_validation->set_rules('tanggal', 'Tanggal Lahir', 'trim|required');
+		$this->form_validation->set_rules('ibu_kandung', 'Nama Ibu Kandung', 'trim|required');
+
+		if ($this->form_validation->run() == false) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}
+		
+		$this->db->where('pin', explode('IWS', strtoupper(post('pin')))[1] );
+		$this->db->where('actifasi_user', post('serial') );
+		$this->db->where('tgllahir', date('Y-m-d', strtotime(post('tanggal'))) );
+		$this->db->where('UPPER(waris_nama_ibu)', strtoupper(post('ibu_kandung')) );
+		$get_anggota = $this->db->get('tb_anggota');
+
+		if ($get_anggota->num_rows() == 0){
+			$return['status'] = false;
+			$return['message'] = 'Maaf data tidak Sesuai ';
+		}
+
+		if ($return['status']){
+			$return['type'] = 'success';
+			$userid = $get_anggota->row();
+			$this->db->where('id', $userid->id);
+			$this->db->update('tb_anggota', ['last_login' => date('Y-m-d H:i:s'), 'active_login' => 'Y']);
+
+			$this->db->where('login_userid', $userid->pin);
+			$this->db->delete('tb_login_attemp');
+			$return['message'] = 'Data member sudah active kembali, silahkan login ke virtual office Anda';
+		}
+	
+		return $return;
+	}
+
+	public function do_forget(){
+		$return['status'] = true;
+		$return['heading'] 		= 'Authentication';
+		$return['type'] = 'error';
+		$return['message'] = true;
+		$return['csrf_data'] 	=	$this->security->get_csrf_hash();
+
+		$this->form_validation->set_rules('username', 'PIN', 'trim|required|min_length[10]');
+
+		if ($this->form_validation->run() == false) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}else{
+
+			$pin = random_int(100000, 999999);
+			$user_id = '';
+			$explode 	= explode('IWS', $this->input->post('username')) ;
+			if (count( $explode ) == 2 ) {
+				$user_id 	= $explode['1'];
+			} else {
+				$return['status'] = false;
+				$return['message'] = 'Maaf PIN salah';
+			}
+
+			$get_user = $this->db->get_where('tb_anggota', ['pin' => $user_id]);
+			if ($get_user->num_rows() == 0){
+				$return['status'] = false;
+				$return['message'] = 'Maaf PIN tidak ditemukan';
+			}
+			
+
+			$userdata = $get_user->row();
+			$cek_email = $this->db->get_where('tb_verif', ['verif_userid' => $userdata->id, 'verif_done' => 'N', 'verif_for' => 'forget']);
+			if ($cek_email->num_rows() > 0){
+				$return['status'] = false;
+				$return['message'] = 'Mohon menunggu, kami telah mengirimkan E-Mail kepada Anda, apabila tidak menerima, Anda dapat melakukan konfirmasi ke Admin dalam 1x24 Jam';
+			}
+		}
+
+		if ($return['status']){
+			$object_data['verif_userid'] = $userdata->id;
+			$object_data['verif_pin'] = $pin;
+			$object_data['verif_email'] = $userdata->email;
+			$object_data['verif_done'] = 'N';
+			$object_data['verif_for'] = 'forget';
+			$this->db->insert('tb_verif', $object_data);
+			iwslog('warning', 'User ID '.$userdata->id.', PIN User = "'.$this->input->post('username').'" ingin melakukan reset password, dengan kode = "'.$pin.'"', $userdata->id, '4');
+
+			$data_email['content'] = 'forgot';
+			$data_email['additional']['pin_forget'] = $pin;
+			
+			$this->mainmodel->kirimEmail($userdata->email, 'Forget Password', $this->load->view('app_email', $data_email, TRUE));
+
+			$return['message'] = 'Mohon menunggu, kami telah mengirimkan E-Mail kepada Anda, silahkan cek inbox E-Mail Anda, Terima Kasih';
+			$return['type'] = 'success';
+
+		}
+		return $return;
+	}
+
+	public function do_belipin(){
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = 'error';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		$this->form_validation->set_rules('nama', 'NAMA', 'trim|required|min_length[5]');
+		$this->form_validation->set_rules('email', 'EMAIL', 'trim|required|valid_email');
+		$this->form_validation->set_rules('tlf', 'No Telf', 'trim|required');
+
+		if ($this->form_validation->run() == false) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}
+
+		if ($return['status']){
+			require_once('Midtrans.php');
+			\Midtrans\Config::$serverKey = MIDTRANS_SERVER_KEY;
+
+			\Midtrans\Config::$isSanitized = true;
+			\Midtrans\Config::$is3ds = true;
+			
+			$jumlah = 1;
+			$harga  = option('harga_daftar');
+			$nomer_order = 'register-'.strtotime("now");
+			$object = [
+				'orderpin_order' 	=> $nomer_order,
+				'orderpin_userid' => 0,
+				'orderpin_jumlah' => 1,
+				'orderpin_paket'  => 0,
+				'orderpin_harga' 	=> $harga, 
+				'orderpin_status' => '-', 
+				'orderpin_email'  => post('email'),
+				'orderpin_tlf'		=> '+62'.post('tlf'),
+			];
+			$this->db->insert('tb_orderpin', $object);
+			$transaction = array(
+		    'transaction_details' => array(
+	        'order_id' 			=> $nomer_order,
+	        'gross_amount' 	=> $harga,
+	        'email' 				=> post('email'),
+	      ),
+		    'customer_details' => array(
+			    'first_name' 		=> post('nama'),
+			    'last_name' 		=> "IWS UNITED",
+			    'email' 				=> post('email'), 
+			    'phone' 				=> '+62'.post('tlf'),
+			    'billing_address' => array(
+			      'first_name' 		=> post('nama'),
+			      'last_name' 		=> "IWS UNITED",
+			      'email' 				=> post('email'),
+			      'phone' 				=> '+62'.post('tlf'),
+			      'country_code' 	=> "IDN"
+			    ),
+			    'shipping_address' 	=> array(
+			      'first_name' 			=> post('nama'),
+			      'last_name' 			=> "IWS UNITED",
+			      'email' 					=> post('email'),
+			      'phone' 					=> '+62'.post('tlf'),
+			      'country_code' 		=> "IDN"
+			    )
+			  ),
+	    );
+			$return['snap'] = \Midtrans\Snap::getSnapToken($transaction);
+			$return['csrf_data'] = $this->security->get_csrf_hash();
+			$return['status'] = true;
+		}
+		return $return;
+	}
+}

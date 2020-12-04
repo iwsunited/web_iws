@@ -1,0 +1,201 @@
+<?php  if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+
+	function set_title($title) {
+	    $ci =& get_instance();
+	    $ci->header_title = $title;
+	}
+
+	function set_active($title = 'index') {
+	    $ci =& get_instance();
+	    $ci->active_link = $title;
+	}
+
+	function get_active() {
+	    $ci =& get_instance();
+	    return $ci->active_link;
+	}
+
+	function set_before($title) {
+	    $ci =& get_instance();
+	    $ci->before_title = $title;
+	}
+
+	function get_before() {
+	    $ci =& get_instance();
+	    $ret = '';
+	    if (isset($ci->before_title)){
+	    	$ret = $ci->before_title;
+	    }
+	    return $ret;
+	}
+
+	function get_title() {
+	    $ci =& get_instance();
+	    return $ci->header_title;
+	}
+
+
+	function userid()
+	{
+		$CI =& get_instance();
+		return $CI->session->userdata('member_id');
+	}
+
+	function userdata( $where_data = null )
+	{
+		$CI =& get_instance();
+
+		if ( $where_data != null ):
+			foreach ($where_data as $key => $value) :
+
+				$CI->db->where( $key , $value);
+
+			endforeach;
+		else:
+
+			$CI->db->where('member_id', userid() );
+
+		endif;
+		$CI->db->join('master_secure', 'secure_member_id = member_id', 'left');
+		$get 	= $CI->db->get('master_member');
+		if ( $get->num_rows() == 1 ) {
+			
+			return $get->row();
+			
+		} else if ( $get->num_rows() > 1 ) {
+
+			return $get->result();
+
+		}
+	}
+
+	if ( ! function_exists('option'))
+	{
+
+		function option($option_name ='null')
+		{
+			$CI 	=& get_instance();
+			$get 	= $CI->db->get_where('master_options', array('option_name' => $option_name) );
+			if ( $get->num_rows() == 1 ) {
+				return $get->row()->option_value;
+			}
+		}
+	}
+
+	if ( ! function_exists('option_update'))
+	{
+
+		function option_update($option_name ='null', $update = '')
+		{
+			$CI 	=& get_instance();
+			$get 	= $CI->db->get_where('master_options', array('option_name' => $option_name) );
+			if ( $get->num_rows() == 1 ) {
+				$CI->db->where('option_name', $option_name);
+				$CI->db->update('tb_options', ['option_value' => $update]);
+			}
+		}
+
+	}
+
+	if ( ! function_exists( 'post' ) ) {
+
+		function post( $key = null )
+		{
+			$return     = null;
+			if( $key != null ){
+
+				$CI =& get_instance();
+				$return     = $CI->input->post( $key );
+
+			}
+
+			return $return;
+
+		}
+	}
+
+	if ( ! function_exists( 'get' ) ) {
+
+		function get( $key = null )
+		{
+			$return     = null;
+			if( $key != null ){
+
+				$CI =& get_instance();
+				$return     = $CI->input->get( $key );
+
+			}
+
+			return $return;
+
+		}
+	}
+
+	if ( ! function_exists( 'uang' ) ) {
+
+		function uang( $uang = null, $delimeter = '' )
+		{
+			$delimeter = ($delimeter == '')? 'Rp. ' : '';
+			return $delimeter.number_format($uang,0,',','.');
+
+		}
+	}
+
+	if ( ! function_exists( 'angka' ) ) {
+
+		function angka( $nominal = null )
+		{
+			return number_format($nominal,0,',','.');
+
+		}
+	}
+
+	if ( ! function_exists( 'makeNotif' ) ) {
+		function makeNotif($text='',$to = '0', $from = '')
+	  {
+	  	$froms = ($from == '')? userid() : $from;
+	  	$CI =& get_instance();
+	  	$obje['notif_content'] = $text;
+	  	$obje['notif_to'] = $to;
+	  	$obje['notif_from'] = $froms;
+	  	$CI->db->insert('tb_notif', $obje);
+	  }
+	}
+
+	if ( ! function_exists( 'alert' ) ) {
+		function alert($task, $message)
+	  {
+	    if ($task == 'error') {
+	      $alert = '<div class="alert alert-danger msg"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><i class="fa fa-exclamation-circle"></i> ' . $message . ' </div>';
+	    } elseif ($task == 'success') {
+	      $alert = '<div class="alert alert-success msg"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><i class="fa fa-check-circle"></i> ' . $message . ' </div>';
+	    } elseif ($task == 'warning') {
+	      $alert = '<div class="alert alert-warning msg"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><i class="fa fa-exclamation-triangle"></i> ' . $message . ' </div>';
+	    } else {
+	      $alert = '<div class="alert alert-info msg"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><i class="fa fa-info"></i> ' . $message . ' </div>';
+	    }
+	    return $alert;
+	  }
+	}
+	
+	if ( ! function_exists( 'newID' ) ) {
+		function newID($pin_number = '')
+	  {
+	    return 'IWS' . $pin_number;
+	  }
+	}
+
+	if ( ! function_exists( 'add_message' ) ) {
+		function sendNotifMessage($to='', $title='' , $message = '', $pin='', $mode='')
+		{
+			$CI 	=& get_instance();
+			$object = array(
+				'message_from'      => 1,
+				'message_to'        => $to,
+				'message_pin'       => $pin,
+				'message_judul'     => $title,
+				'message_text'      => $message,
+				'message_mode'      => $mode);
+			$CI->db->insert('master_message', $object);
+		}
+	}
