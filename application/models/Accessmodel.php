@@ -1,7 +1,7 @@
 <?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
 
 class Accessmodel extends CI_Model {
-
+ 
 	public $variable;
 
 	public function __construct()
