@@ -11,7 +11,7 @@
                  <!--breaking news-->
                  <div class="carousel-inner">
                     <?php 
-  			      		$get_breaking = $this->db->get_where('tb_breaking', ['breaking_show' => 'Y']);
+  			      		$get_breaking = $this->db->get_where('master_breaking', ['breaking_show' => 'Y']);
   			      		$no = 1;
   			      		foreach ($get_breaking->result_array() as $data_breaking) {
   			      			$active = ($no == 1)? 'active' : '';
@@ -70,7 +70,7 @@
 						<div id="slider" class="carousel slide" data-ride="carousel">
               <ol class="carousel-indicators">
                 <?php 
-                  $count_slide = $this->db->get_where('tb_slide', ['slide_show' => 'Y', 'slide_position' => 'home'])->num_rows();
+                  $count_slide = $this->db->get_where('master_slide', ['slide_show' => 'Y', 'slide_position' => 'home'])->num_rows();
                   for ($i=0; $i < $count_slide; $i++) { 
                     $active = ($i == 0)? 'active' : '';
                     echo '<li data-target="#slider" data-slide-to="'.$i.'" class="'.$active.'"></li>';
@@ -79,7 +79,7 @@
               </ol>
               <div class="carousel-inner" role="listbox">
               <?php 
-                $get_slide = $this->db->get_where('tb_slide', ['slide_show' => 'Y', 'slide_position' => 'home']);
+                $get_slide = $this->db->get_where('master_slide', ['slide_show' => 'Y', 'slide_position' => 'home']);
                 $no = 1;
                 foreach ($get_slide->result_array() as $data_slide) {
                   $active = ($no == 1)? 'active' : '';
@@ -155,7 +155,7 @@
                 <tbody>
                   <?php 
                     $this->db->order_by('message_id', 'desc');
-                    $get_message = $this->db->get_where('tb_message', ['message_to' => userid(), 'message_status !=' => '2']); 
+                    $get_message = $this->db->get_where('master_message', ['message_to' => userid(), 'message_status !=' => '2']); 
                     $no = 1;
                     foreach ($get_message->result() as $data_message) {
                       $warna = ($data_message->message_status == 1)? option('notif_read') : option('notif_unread');
@@ -188,12 +188,12 @@
                   <?php 
                   $this->db->where('tgl >=', date('Y-m-d'));
                     $this->db->order_by('no', 'desc');
-                    $get_bonus = $this->db->get_where('tb_bonus', ['id' => userid()]); 
-                    foreach ($get_bonus->result() as $data_bonus) {
+                    $get_saldo = $this->db->get_where('master_saldo', ['saldo_userid' => userid()]); 
+                    foreach ($get_saldo->result() as $data_saldo) {
                       echo '
                         <tr>
-                          <td style="font-size:12px">'.$data_bonus->nama.'</td>
-                          <td style="font-size:12px">'.uang($data_bonus->cash).'</td>
+                          <td style="font-size:12px">'.$data_saldo->saldo_bonus.'</td>
+                          <td style="font-size:12px">'.uang($data_saldo->saldo_cash).'</td>
                         </tr>
                       ';
                     }
@@ -203,7 +203,7 @@
                   <tr>
                     <?php 
                     $this->db->select('SUM(cash) as total');
-                    $getTotalBonus = $this->db->get_where('tb_bonus', ['id' => userid()])->row(); ?>
+                    $getTotalBonus = $this->db->get_where('master_saldo', ['saldo_userid' => userid()])->row(); ?>
                     <th colspan="2">Total Bonus : <?=uang($getTotalBonus->total)?></th>
                   </tr>
                 </tfoot>
