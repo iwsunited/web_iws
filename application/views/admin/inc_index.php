@@ -121,7 +121,7 @@
                 $this->db->order_by('message_id', 'desc');
                 $this->db->where('message_to', '0');
                 $this->db->where('message_mode', 'notif_stockis');
-                $get_message = $this->db->get('tb_message'); 
+                $get_message = $this->db->get('master_message'); 
                 $no = 1;
                 foreach ($get_message->result() as $data_message) {
                   $warna = ($data_message->message_status == 1)? option('notif_read') : option('notif_unread');
@@ -174,7 +174,7 @@
                 $this->db->order_by('message_status', 'asc');
                 $this->db->where('message_to', '0');
                 $this->db->where('message_mode', 'notif_pembelian');
-                $get_message = $this->db->get('tb_message'); 
+                $get_message = $this->db->get('master_message'); 
                 $no = 1;
                 foreach ($get_message->result() as $data_message) {
                   $warna = ($data_message->message_status == 1)? option('notif_read') : option('notif_unread');
@@ -229,7 +229,7 @@
                 $this->db->order_by('message_id', 'desc');
                 $this->db->where('message_to', '0');
                 $this->db->where('message_mode', 'notif');
-                $get_message = $this->db->get('tb_message'); 
+                $get_message = $this->db->get('master_message'); 
                 $no = 1;
                 foreach ($get_message->result() as $data_message) {
                   $warna = ($data_message->message_status == 1)? option('notif_read') : option('notif_unread');
