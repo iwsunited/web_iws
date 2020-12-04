@@ -12,5 +12,5 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php?/$1 [QSA,L]
 
-RewriteCond %{HTTPS} on
+RewriteCond %{HTTPS} off
 RewriteRule ^.*$ http://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
