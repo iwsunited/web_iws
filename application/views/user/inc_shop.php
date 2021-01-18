@@ -11,11 +11,8 @@
   .product-grid2{font-family:'Open Sans',sans-serif;position:relative}
   .product-grid2 .product-image2{overflow:hidden;position:relative}
   .product-grid2 .product-image2 a{display:block}
-  .product-grid2 .product-image2 img{width:100%;height:300px}
-  .product-image2 .pic-1{opacity:1;transition:all .5s}
-  .product-grid2:hover .product-image2 .pic-1{opacity:1}
-  .product-image2 .pic-2{width:100%;height:300px;opacity:0;position:absolute;top:0;left:0;transition:all .5s}
-  .product-grid2:hover .product-image2 .pic-2{opacity:1;width:100%;height:300px}
+  .product-grid2 .product-image2 img{width:100%;height:240px}
+  
   .product-grid2 .social{padding:0;margin:0;position:absolute;bottom:50px;right:25px;z-index:1}
   .product-grid2 .social li{margin:0 0 10px;display:block;transform:translateX(100px);transition:all .5s}
   .product-grid2:hover .social li{transform:translateX(0)}
@@ -54,21 +51,21 @@
     width: 100%;
     margin: 10px;
   }
-  .list h5{
+  .lists h5{
      background: #f4f4f470;
   }
-  .list {
+  .lists {
     color: #999 !important;
     list-style: none;
     padding-left: 0px;
   }
-  .list::first-line {
+  .lists::first-line {
       color: #465157 !important;
   }
-  .list> li, h5 {
+  .lists> li, .lists> h5 {
       padding: 10px;
   }
-  .list>li:hover {
+  .lists>li:hover {
     background-color: rgba(255, 255, 255, 0.2);
     border-left: 5px solid #ebebeb;
     color: #000 !important;
@@ -87,7 +84,7 @@
   }
 </style>
 
-<div class="row pt-3 mb-3" style="background: #ebebeb">
+<!-- <div class="row pt-3 mb-3" style="background: #ebebeb">
   <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
   <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
     <div class="row">
@@ -113,7 +110,7 @@
           <div class="col-xs-10 col-sm-10 col-md-10 col-lg-10">
             <div class="info-box-content">
               <h4>ORIGINAL PRODUCT</h4>
-              <p>Produk Akan Di kirim Sesuai dengan Produk yang Anda Beli.</p>
+              <p>Produk 100% Original IWS.</p>
             </div>
           </div>
         </div>
@@ -135,6 +132,18 @@
      </div>
    </div> 
   <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
+</div> -->
+
+<div class="row pt-1 ">
+  <!-- SLIDE -->
+    <div class="col-12 mb-3 owl-carousel owl-carousel-lazy owl-theme owl-theme-light">
+      <?php 
+        $get_slide = $this->db->get_where('master_slide', ['slide_position' => 'produk', 'slide_show' => 'Y']);
+        foreach ($get_slide->result() as $slide) {
+          echo '<div><img src="'.base_url('assets/uploads/slide/'.$slide->slide_image).'"></div>';  
+        }
+      ?>
+    </div>
 </div>
 
 <div class="row">
@@ -159,34 +168,31 @@
             <hr>
           <h3>Kategori</h3>
             <?php 
-              $get_cat = $this->db->get_where('tb_produkcat', ['produkcat_sub' => 0]);
+              $get_cat = $this->db->get('master_produkcategory');
               foreach ($get_cat->result() as $category) {
                 $url = '?cat=';
-                if ($category->produkcat_id != '1'){
-                  $url .= $category->produkcat_id.'';
+                if ($category->produkcategory_id != '1'){
+                  $url .= $category->produkcategory_id.'';
                 }
+
+                $this->db->like('produk_cat', $category->produkcategory_id, 'right');
+                $this->db->where('produk_stock >', '0');
+                $this->db->where('produk_status', 'aktif');
+                if ($category->produkcategory_id == '2'){
+                  $this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
+                  $this->db->where('DATE(promo_end) >= ', date('Y-m-d'));
+                }
+                $getDB = $this->db->get('master_produk');
+                $total_produk = $getDB->num_rows();
             ?>
-                <ul class="list">
-                  <h5><strong><a style="color: #465157" href="<?=$url?>"><?=$category->produkcat_nama?></a></strong>
-                  </h5>
-                  <?php 
-                    $get_sub_cat = $this->db->get_where('tb_produkcat', ['produkcat_sub' => $category->produkcat_id]);
-                    foreach ($get_sub_cat->result() as $subcategory) {
-                  ?>
-                      <li><a style="color: #333" href="?cat=<?=$subcategory->produkcat_id?>"><?=$subcategory->produkcat_nama?><label class="float-right">
-                      <?php echo '(';
-                      $this->db->join('tb_promo', 'promo_produkid = produk_id', 'left');
-                      $this->db->join('tb_produkcategory', 'produkcategory_produk = produk_id', 'left');
-                      $this->db->where('produk_sell', 'Y');
-                      if ($subcategory->produkcat_nama == 'PROMO'){
-                        $this->db->where('DATE(promo_end) >= ', date('Y-m-d'));
-                      }
-                      $this->db->where('produkcategory_category', $subcategory->produkcat_id);
-                      echo $this->db->get('tb_produk')->num_rows().')'; ?>
-                    </label></a></li>
-                  <?php } ?>
-                </ul>
-              <?php } ?>
+              <ul class="lists" style="margin-bottom: -6px;">
+                <h5>
+                  <a style="color: #465157" href="<?=$url?>"><?=$category->produkcategory_name?> 
+                  <label class="float-right" style="font-size: 12px">[<?=$total_produk?>]</label>
+                  </a>
+                </h5>
+              </ul>
+            <?php } ?>
           </div>
         </div>
       </div>
@@ -195,37 +201,34 @@
   <div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
     <div class="card">
       <div class="card-body">
-        <!-- SLIDE -->
-        <div class="mb-3 owl-carousel owl-carousel-lazy owl-theme owl-theme-light hidden-phone">
-          <?php 
-            $get_slide = $this->db->get_where('tb_slide', ['slide_position' => 'produk', 'slide_show' => 'Y']);
-            foreach ($get_slide->result() as $slide) {
-              echo '<div><img src="'.base_url('assets/uploads/slide/'.$slide->slide_image).'"></div>';  
-            }
-          ?>
-        </div>
 
-        <?php 
-          $this->db->where('produk_sell', 'Y');
-          $total_semua_produk = $this->db->get('tb_produk')->num_rows();
+        <?php  
+          $this->db->where('produk_stock >', '0');
+          $this->db->where('produk_status', 'aktif');
+          $total_semua_produk = $this->db->get('master_produk')->num_rows();
 
-          $this->db->join('tb_promo', 'promo_produkid = produk_id', 'left');
+          
           if (get('cat')){
-            $this->db->join('tb_produkcategory', 'produkcategory_produk = produk_id', 'left');
-            $this->db->where('produkcategory_category', get('cat'));
-            if (get('cat') == '8'){
+            $this->db->join('master_produkcategory', 'FIND_IN_SET(produkcategory_id,produk_cat) != 0', 'left');
+            $this->db->where('produkcategory_id', get('cat'));
+            if (get('cat') == '2'){
+              $this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
               $this->db->where('DATE(promo_end) >= ', date('Y-m-d'));
             }
           }
           if (get('q')){
-            $this->db->like('produk_nama', get('q'), 'BOTH');
+            $this->db->like('produk_name', get('q'), 'BOTH');
           }
-          $this->db->where('produk_sell', 'Y');
-          $getDB = $this->db->get('tb_produk');
+          $this->db->where('produk_stock >', '0');
+          $this->db->where('produk_status', 'aktif');
+          $getDB = $this->db->get('master_produk');
           $total_produk = $getDB->num_rows();
         ?>
-        <div class="row p-2 text-right" style="background: #dbe0ef; margin: -12px 1px 10px 1px">
-          <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+        <div class="row p-2 " style="background: #dbe0ef; margin: -12px 1px 10px 1px">
+          <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-left">
+            <a href="<?=base_url('page/shopcart')?>" ><i class="fa fa-shopping-cart"></i> Checkout</a>
+          </div>
+          <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-right">
             Total <b class="text-danger"><?=$total_produk?></b> dari <b><?=$total_semua_produk?></b> produk kami
           </div>
         </div>
@@ -234,19 +237,7 @@
             foreach ($getDB->result() as $produk) {
             $title = ''; 
             $banner = false;
-
-            $jumlah = $produk->produk_stok;
-            $cek_taken = $this->db->get_where('tb_take', ['take_produk' => $produk->produk_id]);
-            if ($cek_taken->num_rows() > 0){
-              $jumlah -= $cek_taken->num_rows();
-            }
-            // if ($produk->promo_promo == 'BUY1GET1'){ 
-            //   $get_pin = $this->db->get_where('tb_pin', ['generate_produkid' => '1']);
-            //   if ($get_pin->num_rows() < $produk->promo_limit){
-            //     $banner = true;
-            //     $title = 'Promo Mulai '.date('d-F-Y', strtotime($produk->promo_start)).' hingga '.date('d-F-Y', strtotime($produk->promo_end));
-            //   }
-            // }
+            $jumlah = $produk->produk_stock;
           ?>
           <div class="col-md-4 col-sm-6">
             <div class="product-grid2">
@@ -256,14 +247,14 @@
                     <img class="promo_banner" alt="Trending" src="<?=base_url('assets/img/buy1get1.png')?>">
                   <?php } ?>
                   <img class="pic-1" src="<?=base_url('assets/uploads/produk/'.$produk->produk_image)?>">
-                  <?php 
+                   <!-- <?php 
                     $subimage = 'img-default.png';
                     if ($produk->produk_subimage != ''){
                       $sub = explode(',', $produk->produk_subimage);
                       $subimage = (isset($sub[0]))? $sub[0] : $produk->produk_subimage; 
                     }
                   ?>
-                  <img class="pic-2" src="<?=base_url('assets/uploads/produk/'.$subimage)?>">
+                  <img class="pic-2" src="<?=base_url('assets/uploads/produk/'.$subimage)?>"> --> 
                 </a>
                 <ul class="social">
                   <!-- <li><button type="button" data-tip="Lihat Detail"><i class="fa fa-eye"></i></button></li> -->
@@ -274,14 +265,14 @@
                   <?php // } ?> -->
                 </ul>
                 <?php if ($jumlah > 1){ ?>
-                  <button type="button" style="cursor: pointer;" class="add-to-cart" onclick="buyItem('<?=$produk->produk_id?>')">Masukkan Keranjang</button>
+                  <button type="button" style="cursor: pointer;" class="add-to-cart btn" onclick="buyItem('<?=$produk->produk_id?>')">Masukkan Keranjang</button>
                 <?php }else{ ?>
                   <button type="button" class="add-to-cart" style="cursor: not-allowed;" >Stok Kosong</button>
                 <?php } ?>
               </div>
               <div class="product-content">
-                <h3 class="title"><a href="#"><?=$produk->produk_nama?></a></h3>
-                <span class="price"><?=uang($produk->produk_harga)?></span>
+                <h3 class="title"><a href="#"><?=$produk->produk_name?></a></h3>
+                <span class="price"><?=uang($produk->produk_price)?></span>
               </div>
             </div>
           </div>
@@ -296,7 +287,7 @@
   function buyItem(produkId) {
     $('body').loading();
     $.ajax({
-      url: '<?=base_url('user/apis/usermodel/buyItem')?>',
+      url: '<?=base_url('userdata/buyItem')?>',
       type: 'get',
       dataType: 'json',
       data: {produkId},

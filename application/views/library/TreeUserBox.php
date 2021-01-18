@@ -16,8 +16,8 @@
     <a href="<?php echo site_url('networktree/'.$userid.'') ?>" style="border: 1px solid #ebebeb;">
       <p title="<?=$fullname?>"><span class="label" style="background-color: <?=$packet_color?>"><?php echo strtoupper(substr($fullname, 0 , 10).''.$a = (strlen($fullname) > 10)? '...' : ''); ?></span></p>
       <img class="img-thumbnail img-circle" src="<?php echo $user_picture ?>" width="70px" style="height: 70px !important;"><br><br>
-      <?php echo 'IWS'.$pin; ?><br>
-      <span style="font-size:9px; margin-top:0px;"><?php echo $leftoffset; ?></span> | <span style="font-size:9px;"><?php echo $rightoffset; ?></span>
+      <?php echo $pin; ?><br>
+      <span style="font-size:9px; margin-top:0px;"><?php echo number_format($leftoffset,0,',','.'). ' BV'; ?></span> | <span style="font-size:9px;"><?php echo number_format($rightoffset,0,',','.'). ' BV'; ?></span>
     </a>
 
     <?php else: ?>
@@ -28,11 +28,52 @@
             <img class="img-thumbnail img-circle" src="<?=base_url('assets/img/user_lock.png')?>" width="70"><br>
         </a>
         <?php else: ?>
-        <a href="<?php echo site_url('apps/register/'.$upline.'/'.$posisi.'/'.$token.'') ?>">
-            <!-- <span class="label label-danger">NOT REGISTERED</span><br> -->
-            <p><span class="label label-warning">DAFTAR BARU</span></p>
-            <img class="img-thumbnail img-circle" src="<?=base_url('assets/img/user_plus.png')?>" width="70"><br>
-        </a>
+          <?php 
+            $this->db->where([
+              'register_upline' => $upline,
+              'register_posisi' => $posisi]
+            );
+            $cek = $this->db->get('master_register');
+            $claimable = false;
+            if ($cek->num_rows() > 0){
+              $data = $cek->row();
+              if ($data->register_secureid == $this->session->userdata('secure_id')){
+                if ($data->register_statuspembayaran == 'success'){
+                  $claimable = true;
+                  $url = site_url('register/'.$data->register_upline.'/'.$data->register_posisi.'?default=true');
+                  $text = 'LANJUT DAFTAR';
+                  $warna = 'danger';
+                  $daftar = true;
+                }else{
+                  $claimable = true;
+                  $text = 'LANJUT DAFTAR';
+                  $warna = 'danger';
+                  $daftar = true;
+                  $url = site_url('register/'.$data->register_upline.'/'.$data->register_posisi.'');
+                }
+              }else{
+                $claimable = false;
+              }
+            }else{
+              $claimable = true;
+              $text = 'DAFTAR BARU';
+              $daftar = false;
+              $warna = 'warning';
+              $url = site_url('register/'.$upline.'/'.$posisi.'');
+            }
+
+          ?>
+          <?php if ($claimable == false){ ?>
+            <a href="javascript:" style="cursor: not-allowed;">
+              <p><span class="label blink_me" >PENDING</span></p>
+              <img class="img-thumbnail img-circle" src="<?=base_url('assets/img/user_lock.png')?>" width="70"><br>
+            </a>
+          <?php }else{ ?>
+            <a href="<?=$url?>">
+              <p><span class="label label-<?=$warna?> <?=($daftar)? 'blink_me2' : '' ?>"><?=$text?></span></p>
+              <img class="img-thumbnail img-circle" src="<?=base_url('assets/img/user_plus.png')?>" width="70"><br>
+            </a>
+          <?php } ?>
         <?php endif; ?>
     
     <?php endif; ?>

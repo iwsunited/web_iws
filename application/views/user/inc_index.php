@@ -19,12 +19,12 @@
   			      			$target = ($data_breaking['breaking_url'] != '')? '_blank' : '';
   			      			echo '
                       <div class="carousel-item '.$active.'">
-                         <a style="cursor:pointer" data-toggle="modal" data-title="Breaking news IWS" data-href="'.site_url('user/modal/breaking_modal?id='.$data_breaking['breaking_id']).'" data-target="#ajax-modal">
+                         <a style="cursor:pointer" data-toggle="modal" data-title="Breaking news IWS" data-href="'.site_url('user/modal/modal_breaking?id='.$data_breaking['breaking_id']).'" data-target="#ajax-modal">
                             <span class="position-relative mx-2 badge badge-primary rounded-0" style="padding: 6px; margin-right: 10px">
                                '.$data_breaking['breaking_badge'].'
                             </span>
                          </a>
-                         <a class="text-white" data-toggle="modal" data-title="Breaking news IWS" style="cursor:pointer"data-href="'.site_url('user/modal/breaking_modal?id='.$data_breaking['breaking_id']).'" data-target="#ajax-modal">
+                         <a class="text-white" data-toggle="modal" data-title="Breaking news IWS" style="cursor:pointer"data-href="'.site_url('user/modal/modal_breaking?id='.$data_breaking['breaking_id']).'" data-target="#ajax-modal">
                                '.$data_breaking['breaking_news'].'
                          </a>
                       </div>
@@ -103,33 +103,35 @@
               $col = ($userdata->member_stockis == 'Y')? 'col-xs-12 col-sm-4 col-md-2 col-lg-2' : 'col-xs-12 col-sm-3 col-md-3 col-lg-3';
             ?>
             <div class="row">
-              <div class="<?=$col?> mb-1">
-                <a href="" class="btn btn-success btn-block btn-md">Berita</a>
+              <div class="col mb-1">
+                <a href=""><img width="100%"  onmouseover="this.src='<?=base_url('assets/button/i-learn.png')?>';" onmouseout="this.src='<?=base_url('assets/button/i-learn2.png')?>';" src="<?=base_url('assets/button/i-learn2.png')?>"></a>
               </div>
-              <div class="<?=$col?> mb-1">
-                <a href="<?=base_url('shop')?>  " class="btn btn-primary btn-block btn-md">Belanja</a>
+              <div class="col mb-1">
+                <a href="<?=base_url('page/shop')?>"><img width="100%"  onmouseover="this.src='<?=base_url('assets/button/i-shop.png')?>';" onmouseout="this.src='<?=base_url('assets/button/i-shop2.png')?>';" src="<?=base_url('assets/button/i-shop2.png')?>"></a>
               </div>
-              <div class="<?=$col?> mb-1">
-                <a href="<?=base_url('shop_history')?>" class="btn btn-warning btn-block btn-md">Shop History</a>
+              <div class="col mb-1">
+                <a href="<?=base_url('shop_history')?>"><img width="100%"  onmouseover="this.src='<?=base_url('assets/button/shophistory.png')?>';" onmouseout="this.src='<?=base_url('assets/button/shophistory2.png')?>';" src="<?=base_url('assets/button/shophistory2.png')?>"></a>
               </div>
               <?php 
-                if ($userdata->member_stockis == 'Y'){
-              ?>
-                <div class="<?=$col?> mb-1">
-                  <button title="Close Selama Pandemi" disabled="" style="cursor: not-allowed;" class="btn btn-default btn-block btn-md">Order PIN</button>
-                  <?php /* <button data-toggle="modal" data-title="Order PIN" data-href="<?=site_url('user/modal/order_pin')?>" data-target="#ajax-modal" class="btn btn-default btn-block btn-md">Order PIN</button>  */
-                  ?>
-                </div>
-                <div class="<?=$col?> mb-1">
-                  <a href="<?=base_url('transaksi_stockis')?>" class="btn btn-info btn-block btn-md">Transaksi</a>
-                </div>
-                <div class="<?=$col?> mb-1">
-                  <a href="<?=base_url('manajemen_pin')?>" class="btn btn-danger btn-block btn-md">Manajemen PIN</a>
-                </div>
-              <?php }else{ ?>
-                <div class="<?=$col?> mb-1">
-                  <button data-toggle="modal" data-title="Daftar Menjadi Stockis IWS" data-href="<?=site_url('user/modal/daftar_stockis')?>" data-target="#ajax-modal" class="btn btn-info btn-block btn-md">Stockis</button>
-                </div>
+                if (option('pembelian_stokis') == 'enabled'){
+                  if ($userdata->member_stockis == 'Y'){
+                ?>
+                  <div class="col mb-1">
+                    <button title="Close Selama Pandemi" disabled="" style="cursor: not-allowed;" class="btn btn-default btn-block btn-md">Order PIN</button>
+                    <?php /* <button data-toggle="modal" data-title="Order PIN" data-href="<?=site_url('user/modal/order_pin')?>" data-target="#ajax-modal" class="btn btn-default btn-block btn-md">Order PIN</button>  */
+                    ?>
+                  </div>
+                  <div class="col mb-1">
+                    <a href="<?=base_url('transaksi_stockis')?>" class="btn btn-info btn-block btn-md">Transaksi</a>
+                  </div>
+                  <div class="col mb-1">
+                    <a href="<?=base_url('manajemen_pin')?>" class="btn btn-danger btn-block btn-md">Manajemen PIN</a>
+                  </div>
+                <?php }else{ ?>
+                  <div class="col mb-1">
+                    <button data-toggle="modal" data-title="Daftar Menjadi Stockis IWS" data-href="<?=site_url('user/modal/daftar_stockis')?>" data-target="#ajax-modal" class="btn btn-info btn-block btn-md">Stockis</button>
+                  </div>
+                <?php } ?>
               <?php } ?>
             </div>
 					</div>	
@@ -186,8 +188,8 @@
                 </thead>
                 <tbody>
                   <?php 
-                  $this->db->where('tgl >=', date('Y-m-d'));
-                    $this->db->order_by('no', 'desc');
+                  $this->db->where('saldo_created >=', date('Y-m-d'));
+                    $this->db->order_by('saldo_id', 'desc');
                     $get_saldo = $this->db->get_where('master_saldo', ['saldo_userid' => userid()]); 
                     foreach ($get_saldo->result() as $data_saldo) {
                       echo '
@@ -202,7 +204,7 @@
                 <tfoot>
                   <tr>
                     <?php 
-                    $this->db->select('SUM(cash) as total');
+                    $this->db->select('SUM(saldo_cash) as total');
                     $getTotalBonus = $this->db->get_where('master_saldo', ['saldo_userid' => userid()])->row(); ?>
                     <th colspan="2">Total Bonus : <?=uang($getTotalBonus->total)?></th>
                   </tr>

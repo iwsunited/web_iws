@@ -132,32 +132,27 @@
     
     $search_message     = null;
 
-    if( $this->input->get('q') ){
-        $getQ = 'IWS'.$this->input->get('q');
-        $explode_username   = explode('IWS', $getQ);
+    if( get('q') ){
+        $explode_username   = get('q');
 
-        if( ! isset( $explode_username[1] ) ){
-            $search_message     = alert('error', 'Format pencarian tidak valid !');
+        $this->db->where('secure_username', 'IWS'.$explode_username);
+        $this->db->join('master_member', 'secure_member_id = member_id', 'left');
+        $get_search         = $this->db->get('master_secure');
+        if( $get_search->num_rows() == 0 ){
+            $search_message     = alert('error', 'Member tidak ditemukan !');
         }else{
+            
+            $search_data         = $get_search->row();
 
-            $this->db->where('pin', $explode_username[1]);
-            $get_search         = $this->db->get('tb_anggota');
-            if( $get_search->num_rows() == 0 ){
+            if( $search_data->secure_id < $this->session->userdata('secure_id')  ){
                 $search_message     = alert('error', 'Member tidak ditemukan !');
             }else{
-                
-                $search_data         = $get_search->row();
-
-                if( $search_data->id < $this->session->userdata('member_id')  ){
-                    $search_message     = alert('error', 'Member tidak ditemukan !');
-                }else{
-                    redirect('networktree/' . $search_data->id, 'refresh');
-                }
-
-
+                redirect('networktree/' . $search_data->secure_id, 'refresh');
             }
 
         }
+
+        
 
     }
     
@@ -165,17 +160,19 @@
         
 
 
-    $this->db->where('id', $main_user['userid']);
-    $get_upline         = $this->db->get('tb_anggota')->row();
-    if ( $get_upline->idreferensi != 0 ) {
+    $this->db->where('secure_id', $main_user['userid']);
+    $this->db->join('master_member', 'secure_member_id = member_id', 'left');
+    $get_upline         = $this->db->get('master_secure')->row();
+    if ( $get_upline->secure_upline != 0 ) {
         $upline_status  = TRUE;
-        $upline_data    = $this->db->get_where('tb_anggota', array('id' => $get_upline->idreferensi) )->row();
+        $this->db->join('master_member', 'secure_member_id = member_id', 'left');
+        $upline_data    = $this->db->get_where('master_secure', array('secure_id' => $get_upline->secure_upline) )->row();
 
-        $upline_nama    = $upline_data->nama;
-        $upline_id      = newID( $upline_data->pin );
-        $upline_userid  = $upline_data->id;
+        $upline_nama    = $upline_data->member_nama;
+        $upline_id      = $upline_data->secure_username;
+        $upline_userid  = $upline_data->secure_id;
 
-        if ( $main_user['userid'] == $this->session->userdata('member_id') ) {
+        if ( $main_user['userid'] == $this->session->userdata('secure_id') ) {
             $link_status= FALSE;
         } else{
             $link_status= TRUE;

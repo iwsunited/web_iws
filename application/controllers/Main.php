@@ -7,6 +7,16 @@ class Main extends CI_Controller {
 		parent::__construct();
 	}
 
+	function check_login($value='')
+	{
+		if ( $this->session->userdata('logged_in') == FALSE ) {
+			$this->data['captcha']	= '';
+			$this->load->view('app_login', $this->data);
+		}else{
+			return true;
+		}
+	}
+
 	function index( $filename = 'index', $pages = '' )
 	{
 		$this->data['pageTitle']	= 'Title';
@@ -26,14 +36,16 @@ class Main extends CI_Controller {
 				$filenames = ($filename == 'index')? '' : $filename ;
 				$this->db->where('menu_link', $page.''.$filenames);
 				$cekmenu = $this->db->get('master_menu');
+				$include_uri = array('shopcart');
 				$menu = 0;
 
 				if ($filename != 'index'){
-					if ($cekmenu->num_rows() > 0){
+					if (($cekmenu->num_rows() > 0) || in_array($filename, $include_uri)){
+						$is_allowed = (in_array($filename, $include_uri))? 2 : 0;
 						$subrow = $cekmenu->row();
-						$menu = $subrow->menu_id;
-						set_title($subrow->menu_name);
-						$this->data['pageTitle']	= $subrow->menu_name;
+						$menu = ($is_allowed == 2) ? $is_allowed : $subrow->menu_id;
+						set_title(($is_allowed == 2) ? $filename : $subrow->menu_name);
+						$this->data['pageTitle']	= ($is_allowed == 2) ? $filename : $subrow->menu_name;
 						$this->session->set_userdata(['menu_id' => $menu]);
 
 						if ($this->accessmodel->CheckHakAccess('view', $menu)){
@@ -45,7 +57,7 @@ class Main extends CI_Controller {
 							$this->load->view('app_index', $this->data);
 						}else{
 							//echo 'here';
-							$this->empatkosongempat();
+							//$this->empatkosongempat();
 						}
 					}else{
 						$this->empatkosongempat();
@@ -71,6 +83,15 @@ class Main extends CI_Controller {
 
 		}
 		
+	}
+
+	public function register($upline='',$posisi='1',$token='')
+	{
+		$data['upline'] = $upline;
+		$data['posisi'] = $posisi;
+		if ($this->check_login()){
+			$this->load->view('app_register', $data, FALSE);
+		}
 	}
 
 	public function CheckAccess($mode='view', $menu = '')
@@ -112,25 +133,25 @@ class Main extends CI_Controller {
 			$this->load->helper('text');
 
 			if ( $userid == null ) {
-				$this->data['userid'] = $this->session->userdata('member_id');
+				$this->data['userid'] = $this->session->userdata('secure_id');
 			} else {
 				$this->data['userid'] = $userid;
 			}
 
-
-			if( $this->data['userid'] < $this->session->userdata('member_id') ){
-				$this->session->set_flashdata('message', SiteHelpers::alert('error', "User Tidak Ditemukan "));
-				redirect('main/networktree/'.$this->session->userdata('member_id').'','refresh');
+			if( $this->data['userid'] < $this->session->userdata('secure_id') ){
+				$this->session->set_flashdata('message', alert('error', "User Tidak Ditemukan "));
+				redirect('main/networktree/'.$this->session->userdata('secure_id').'','refresh');
 			}
 
-			$this->db->order_by('member_id', 'asc');
-			$get_user_data = $this->db->get_where('master_member', array('member_id' => $this->data['userid']));
+			$this->db->order_by('secure_id', 'asc');
+			$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+			$get_user_data = $this->db->get_where('master_secure', ['secure_id' => $this->data['userid']]);
 
 			if( $get_user_data->num_rows() > 0 )
 			{
 
 				$userdata = $get_user_data->row();
-				$userpacket = $this->db->get_where('master_paket', array( 'paket_id' => $userdata->member_paket ))->row();
+				$userpacket = $this->db->get_where('master_paket', array( 'paket_id' => $userdata->secure_paket ))->row();
 
 				//cecking file user avatar
 				if ( file_exists( 'assets/uploads/user/'.$userdata->member_foto ) ) {
@@ -139,18 +160,18 @@ class Main extends CI_Controller {
 					$user_avatar = 'user_man.png';
 				}
 
-				$this->data['main_user']['userid'] = $userdata->member_id;
-				$this->data['main_user']['pin'] 	= $userdata->member_pin;
+				$this->data['main_user']['userid'] = $userdata->secure_id;
+				$this->data['main_user']['pin'] 	= $userdata->secure_username;
 				$this->data['main_user']['fullname'] = $userdata->member_nama;
-				$this->data['main_user']['leftoffset'] = $userdata->member_jmlkiri;
-				$this->data['main_user']['rightoffset'] = $userdata->member_jmlkanan;
-				$this->data['main_user']['member_paket'] = $userdata->member_paket;
+				$this->data['main_user']['leftoffset'] = $userdata->secure_jmlkiri;
+				$this->data['main_user']['rightoffset'] = $userdata->secure_jmlkanan;
+				$this->data['main_user']['member_paket'] = $userdata->secure_paket;
 				$this->data['main_user']['packet'] = $userpacket->paket_nama;
 				$this->data['main_user']['packet_color'] = $userpacket->paket_warna;
 				$this->data['main_user']['result'] = '1';
 				$this->data['non_responsive']		= TRUE;
 				$this->data['main_user']['avatar'] = $user_avatar;
-
+				$this->data['footer'] = '';
 				$this->data['content'] = $this->load->view('library/lib_networktree', $this->data, true);
 				$this->load->view('app_index', $this->data);
 

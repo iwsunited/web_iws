@@ -19,7 +19,7 @@ class Admintablemodel extends CI_Model {
 
 		endforeach;
 
-    $this->db->from($table);
+    $this->db->from($table[0]);
     $i = 0;
     foreach ($coloumn as $item){
       if($_GET['search']['value']){
@@ -79,7 +79,7 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->where('paket_id', $filter_paket);
 	  	}
 	  	
-	    $this->_get_datatables_query(['master_pin']);
+	    $this->_get_datatables_query(['master_pin', 'master_paket']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
 	    $query = $this->db->get();
@@ -96,14 +96,14 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->where('paket_id', $filter_paket);
 	  	}
 	  	
-	    $this->_get_datatables_query(['master_pin']);
+	    $this->_get_datatables_query(['master_pin', 'master_paket']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }
 
 	  public function count_all_pin()
 	  {
-	    $this->db->from(['master_pin']);
+	    $this->db->from(['master_pin', 'master_paket']);
 	    return $this->db->count_all_results();
 	  }
   ////////////////////////////////////////

@@ -17,86 +17,16 @@
   
 <div class="row">
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-    <?php if ( $this->accessmodel->CheckHakAccess('insert')): ?>
 
     <div class="card">
       <div class="card-body">
-        <h3 class="card-title">BUAT PIN BARU</h3>
-
-        <?php echo form_open('', array('id' => 'GenerateForm'), null); ?>
-        <div class="row">
-          <div class="col-md-4 col-lg-4">
-            <input type="hidden" name="generate_leader" id="inputGenerate_leader" value="no">
-            <select name="generate_jenis" id="inputgenerate_jenis" class="form-control" required="required">
-              <option value="Perusahaan">Perusahaan</option>
-              <option value="Stockis">Stokis</option>
-            </select>
-          </div>
-          <div class="col-md-2 col-lg-2">
-            <input type="text" name="jumlah_generate" id="input" class="form-control" required="required" placeholder="Jumlah" required>
-          </div>
-          <div class="col-md-2 col-lg-2">
-            <select class="form-control" id="select_paket" name="select_paket" required="required">
-              <?php 
-                $get_paket = $this->db->get('master_paket');
-                foreach ($get_paket->result() as $data_paket) {
-                  echo '<option value="'.$data_paket->paket_id.'">'.$data_paket->paket_nama.'</option>';
-                }
-              ?>
-              
-            </select>
-          </div>
-          <div class="col-md-2 col-lg-2">
-            <select class="form-control" id="select_produk" name="select_produk" required="required">
-              
-              <?php 
-                $this->db->where('produk_bonus', 'pinserial');
-                foreach ($this->db->get('master_produk')->result() as $data) {
-                 echo '<option value="'.$data->produk_id.'">'.$data->produk_name.'</option>';
-                }
-              ?>
-            </select>
-          </div>
-          <div class="col-md-2 col-lg-2">
-            <button type="button" id="submitGenerate" class="btn btn-info">GENERATE</button>
-          </div>
-        </div>
-      </form>
-      <script type="text/javascript">
-      $("#submitGenerate").click(function(){
-        var formData = $('#GenerateForm').serialize();
-        $('body').loading();
-        $.ajax({
-          url: "<?php echo site_url('admindata/generate_pin') ?>" ,
-          data: formData + "&submit=true",
-          type: "post",
-        })
-        .done(function( data ) {
-          $('input[name=csrf_iws]').val( data.csrf_data );
-          Swal.fire({
-            title: data.heading,
-            html: data.message,
-            icon: data.type
-          }).then(function(){
-            if (data.status) {location.reload();}
-          })
-        })
-        .always(function(){
-          $('body').loading('stop');
-          
-        });
-      });
-      </script>
-      <hr>
-      <?php endif ?>
-      <?php echo $this->session->flashdata('send_message'); ?>
-  
       <h4>Filter Pin</h4>
       <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
         <div class="form-group">
           Jenis Paket : &nbsp; <select name="filter_paket" class="form-control" id="filter_paket">
             <option value="all" selected="">Semua</option>
             <?php 
+            $get_paket = $this->db->get('master_paket');
               foreach ($get_paket->result() as $data_paket) {
                 $selected = (get('filter_paket') == $data_paket->paket_id)? 'selected' : '';
                 echo '<option '.$selected.' value="'.$data_paket->paket_id.'">'.$data_paket->paket_nama.'</option>';
@@ -163,50 +93,21 @@
           },{
             "extend": 'print',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
-            "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5 ]
-            }
+            "action" : newexportaction
           },
           {
             "extend": 'excel',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
-            "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5 ]
-            }
+            "action" : newexportaction
           },{
             "extend": 'copy',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
-            "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5 ]
-            }
+            "action" : newexportaction
           },{
             "extend": 'pdf',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
-            "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5 ]
-            }
+            "action" : newexportaction
           },
-          <?php if ($this->accessmodel->CheckHakAccess('insert')){ ?>
-            {
-              "text": '<i class="fa fa-plus"> Add',
-              "className": 'btn btn-success float-right ml-1',
-              "action": function ( e, dt, node, config ) {
-                  $('body').loading();
-                  $.ajax({
-                    url: '<?=base_url('admindata/create_page/')?>',
-                    type: 'get',
-                    dataType: 'json',
-                    data: {for: 'event'},
-                  })
-                  .done(function(data) {
-                    $('#data_table').DataTable().ajax.reload();
-                  })
-                  .always(function() {
-                    $('body').loading('stop');
-                  });  
-              }
-            }
-          <?php } ?>
         ],
             
     });

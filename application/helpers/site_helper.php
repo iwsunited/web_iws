@@ -41,6 +41,12 @@
 		return $CI->session->userdata('member_id');
 	}
 
+	function secureid()
+	{
+		$CI =& get_instance();
+		return $CI->session->userdata('secure_id');
+	}
+
 	function userdata( $where_data = null )
 	{
 		$CI =& get_instance();
@@ -53,7 +59,7 @@
 			endforeach;
 		else:
 
-			$CI->db->where('member_id', userid() );
+			$CI->db->where('secure_id', secureid() );
 
 		endif;
 		$CI->db->join('master_secure', 'secure_member_id = member_id', 'left');
@@ -64,7 +70,7 @@
 			
 		} else if ( $get->num_rows() > 1 ) {
 
-			return $get->result();
+			return $get->row();
 
 		}
 	}

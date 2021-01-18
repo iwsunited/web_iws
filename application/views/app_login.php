@@ -197,7 +197,6 @@
                         <button type="submit" class="btn btn-login float-right">Masuk</button>
                       </div>
                       <br>
-                      <a href="?register=true" class="btn btn-warning btn-register">Saya Ingin Mendaftar Sebagai Mitra IWS</a>
                     <?php echo form_close(); ?>
                   <?php } ?>
                 </div> 

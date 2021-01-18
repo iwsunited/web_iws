@@ -91,7 +91,7 @@ class Admintable extends CI_Controller {
       $row = array();
       $row[] = $no;
       $row[] = $view->paket_nama;
-      $row[] = 'IWS'.$view->pin_id;
+      $row[] = $view->pin_id;
       $row[] = $view->pin_serial;
       $row[] = $view->pin_jenis;
 

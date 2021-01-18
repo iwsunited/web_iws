@@ -15,7 +15,7 @@ class Accessmodel extends CI_Model {
 		$return = false;
 		$menus = ($menu != null) ? $menu : $this->session->userdata('menu_id') ;
 		$access_id = $this->session->userdata('hak_access');	
-
+		
 		$this->db->join('master_menu', 'menu_id = amenu_menuid', 'left');
 		$this->db->where('amenu_accessid', $access_id);
 		$this->db->where('amenu_menuid', $menus); 
