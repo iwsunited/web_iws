@@ -51,8 +51,7 @@ class ApiRequestor
             CURLOPT_HTTPHEADER => array(
                 'Content-Type: application/json',
                 'Accept: application/json',
-                'Authorization: Basic ' . base64_encode($server_key . ':'),
-                'X-Append-Notification: https://revolusi.iwsunited.co.id/paymentdata/done'
+                'Authorization: Basic ' . base64_encode($server_key . ':')
             ),
             CURLOPT_RETURNTRANSFER => 1
         );
