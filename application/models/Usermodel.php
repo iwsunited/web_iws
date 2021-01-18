@@ -41,6 +41,9 @@ class Usermodel extends CI_Model {
 			$data['member_pass']  = $karyawan->karyawan_password;
 			$data['access_id'] 		= $karyawan->karyawan_accessid;
 			
+			$this->db->where('login_userid', $username);
+			$this->db->delete('master_secure_attemp');
+			
 			$session['admin_userid'] 	= $karyawan->karyawan_id;
 		}else{
 			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
