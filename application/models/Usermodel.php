@@ -74,7 +74,7 @@ class Usermodel extends CI_Model {
 					$return['status']		= FALSE;
 					$return['button']		= 'AKTIVASI';
 				}else{
-					$this->db->where('login_userid', $user_id);
+					$this->db->where('login_userid', $username);
 					$this->db->delete('master_secure_attemp');
 
 					$data['secure_id']   	= $user->secure_id;
@@ -157,6 +157,8 @@ class Usermodel extends CI_Model {
 			$return['status'] = false;
 			$return['message'] = 'PIN Salah';
 		}
+
+		
 
 
 
