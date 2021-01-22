@@ -25,9 +25,11 @@
 		}
 	} else {
 		if ($this->session->userdata('type') == 'member'){
-			$view_profile 	= FALSE;
-		// }else if ($this->accessmodel->UserCheck('edit_profil')->accessprefix_edit == 7){
-		// 	$view_profile 	= TRUE;
+			if (userdata()->secure_serial == 'no_serial'){
+				$view_profile 	= TRUE;
+			}else{
+				$view_profile 	= FALSE;
+			}
 		}else if ($this->accessmodel->CheckHakAccess('edit')){ 
 			$view_profile 	= TRUE;
 		}else {
@@ -71,19 +73,29 @@
 									<div class="col-md-6 col-lg-6">
 										<div class="form-group">
 											<label>Nomor PIN / ID :</label>
-											<input type="text" class="form-control text-uppercase" value="IWS<?=($user->secure_username)?>" required="required" readonly disabled>
+											<input type="text" class="form-control text-uppercase" value="<?=($user->secure_username)?>" required="required" readonly disabled>
 										</div>
 									</div>
 									<div class="col-md-6 col-lg-6">
 										<div class="form-group">
 											<label>Nomor Serial :</label>
-											<input type="text" class="form-control text-uppercase" value="<?=$user->secure_serial?>" required="required" readonly disabled>
+											<input type="text" class="form-control text-uppercase" value="<?=($user->secure_serial == 'no_serial')? 'LAKUKAN PEMBELIAN PODUK' : $user->secure_serial?>" required="required" readonly disabled>
 										</div>
 									</div>
 								</div>
-              	<div class="form-group">
-									<label>Nama Sesuai KTP :</label>
-									<input type="text" name="<?=($disabled == false)? 'nama' : 'name'?>" id="nama-lengkap" class="form-control" value="<?=$user->member_nama?>" required="required" <?=$disabled?> >
+								<div class="row">
+									<div class="col-md-6 col-lg-6">
+		              	<div class="form-group">
+											<label>Nama Sesuai KTP :</label>
+											<input type="text" name="<?=($disabled == false)? 'nama' : 'name'?>" id="nama-lengkap" class="form-control" value="<?=$user->member_nama?>" required="required" <?=$disabled?> >
+										</div>
+									</div>
+									<div class="col-md-6 col-lg-6">
+										<div class="form-group">
+											<label>Nama Panggilan :</label>
+											<input type="text" name="<?=($disabled == false)? 'nickname' : 'panggilan'?>" id="nama-panggilan" class="form-control" value="<?=$user->secure_nickname?>" required="required" <?=$disabled?> >
+										</div>
+									</div>
 								</div>
 								<div class="row">
 									<div class="col-md-6 col-lg-6">
@@ -136,7 +148,7 @@
 										<div class="form-group">
 								      <label for="provinsi" >Provinsi :</label>
 								      <div class="input-group">
-								      	<select name="provinsi" class="form-control text-uppercase" id="provinsi">
+								      	<select name="provinsi" class="form-control select2 text-uppercase" id="provinsi">
 								      		<option value="" selected="" disabled="">PILIH</option>
 								      		<?php 
 								      			$get_provinsi = $this->db->get('master_provinsi');
@@ -151,16 +163,22 @@
 
 								    <script type="text/javascript">
 								    	$('#provinsi').change(function(event) {
-								    		$('#kota').html('<select class="form-control" ><option value=""> - </option>;</select>');
-								    		$('#kecamatan').html('<select class="form-control" ><option value=""> - </option>;</select>');
+								    		$('#kota').html('<select class="form-control select2" name="kota"><option value=""> PILIH KOTA </option>;</select>');
+								    		$('#kecamatan').html('<select class="form-control select2" name="kecamatan"><option value=""> PILIH KOTA </option>;</select>');
 										    $.ajax({
-										    	url: '<?=base_url('ongkirmodel/loadcity')?>',
+										    	url: '<?=base_url('ongkirmodel/getcity')?>',
 										    	type: 'get',
 										    	dataType: 'json',
 										    	data: {id: $(this).val()},
 										    })
 										    .done(function(data) {
-										    	$('#select_kota').html(data.view);
+										    	select = document.getElementById('kota');
+										    	data.forEach( function(element, index) {
+										    		var opt = document.createElement('option');
+												    opt.value = element['value'];
+												    opt.innerHTML = element['text'];
+												    select.appendChild(opt);
+										    	});
 										    });
 
 								    	});
@@ -170,7 +188,7 @@
 										<div class="form-group">
 								      <label for="kota">Kota / Kabupaten :</label>
 								      <div class="input-group" id="select_kota">
-								      	<select name="kota" class="form-control" >
+								      	<select name="kota" class="form-control select2" id="kota">
 								      		<option value="" selected="" disabled="">-</option>
 								      		<?php  
 								      			$this->db->where('city_provinceid', $user->member_provinsi);
@@ -184,6 +202,26 @@
 								      </div>
 								    </div>
 									</div>
+									<script type="text/javascript">
+										$('#kota').change(function(event) {
+							    		$('#kecamatan').html('<select class="form-control" name="kecamatan"><option value=""> PILIH KECAMATAN </option>;</select>');
+									    $.ajax({
+									    	url: '<?=base_url('ongkirmodel/getdistrict')?>',
+									    	type: 'get',
+									    	dataType: 'json',
+									    	data: {id: $(this).val()},
+									    })
+									    .done(function(data) {
+									    	select = document.getElementById('kecamatan');
+									    	data.forEach( function(element, index) {
+									    		var opt = document.createElement('option');
+											    opt.value = element['value'];
+											    opt.innerHTML = element['text'];
+											    select.appendChild(opt);
+									    	});
+									    });
+							    	});
+									</script>
 								</div>
 
 								<div class="row">
@@ -191,7 +229,7 @@
 						    		<div class="form-group">
 								      <label for="kecamatan">Kecamatan :</label>
 								      <div class="input-group" id="select_kecamatan">
-								      	<select name="kecamatan" class="form-control" >
+								      	<select name="kecamatan" class="form-control select2" id="kecamatan">
 								      		<option value=""> - </option>
 								      		<?php  
 								      			$this->db->where('subdistrict_cityid', $user->member_kota);
@@ -214,12 +252,12 @@
 								    </div>
 						    	</div>
 						    </div>
-
-								<div class="form-group">
+              	
+						    <div class="form-group">
 									<label>Alamat Lengkap :</label>
 									<textarea type="text" name="alamat"  class="form-control text-uppercase" required="required"><?=$user->member_alamat?></textarea>
 								</div>
-              	
+
               	<div class="row">
 									<div class="col-md-6 col-lg-6">
 										<div class="form-group">
@@ -235,7 +273,7 @@
 							        <label for="wa" >Nomor Whatsapp :</label>
 							        <div class="input-group">
 												<span class="input-group-text" id="basic-addon1">+62</span>
-							        	<input type="text" name="tlf" data-name="<?=($disabled != false)? 'wa' : 'telepon'?>" id="wa" value="<?php $ltrim1 = ltrim($user->member_wa, '0'); $ltrim2 = ltrim($ltrim1, '+62'); echo $ltrim2?>" required class="form-control">
+							        	<input type="text" name="wa" data-name="<?=($disabled != false)? 'wa' : 'whatsapp'?>" id="wa" value="<?php $ltrim1 = ltrim($user->member_wa, '0'); $ltrim2 = ltrim($ltrim1, '+62'); echo $ltrim2?>" required class="form-control">
 							        </div>
 							      </div>
 									</div>
@@ -248,6 +286,7 @@
 		              	<div class="form-group">
 											<label>Nama Bank :</label>
 											<select name="<?=($disabled == false)? 'namabank' : 'bank'?>" class="form-control" required="required" <?=$disabled?>>
+												<option value="0">Tidak Punya Rekening</option>
 												<?php 
 													$get_bank  = $this->db->get('master_bank');
 													foreach ($get_bank->result() as $bank) {
@@ -321,7 +360,7 @@
 						$('#bigForm').submit(function(event) {
 							event.preventDefault();
 							$.ajax({
-								url: '<?=base_url('user/apis/usermodel/save_profile')?>',
+								url: '<?=base_url('userdata/save_profile')?>',
 								type: 'post',
 								dataType: 'json',
 								data: $('#bigForm').serialize(),

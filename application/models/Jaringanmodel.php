@@ -10,6 +10,46 @@ class Jaringanmodel extends CI_Model {
 		
 	}
 
+	public function get_upline_keatas( $user_id = null, $where = '')
+	{
+
+		$userid = ( $user_id == null ) ? userid() : $user_id ;
+
+		$get = $this->db->query('
+			SELECT
+				`secure_id`,
+				`secure_username`,
+				`secure_upline`,
+				`secure_posisi`
+			FROM(SELECT	* FROM master_secure 
+			ORDER BY `secure_id`,`secure_upline`) tb_users_sorted, (SELECT @pv := '.$userid.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
+			AND @pv := concat(@pv, ",", `secure_upline`) ORDER BY secure_id DESC
+		');
+
+		return $get->result();
+
+	}
+
+	public function get_sponsor_keatas( $user_id = null)
+	{
+
+		$userid = ( $user_id == null ) ? userid() : $user_id ;
+
+		$get = $this->db->query('
+			SELECT
+				`secure_id`,
+				`secure_username`,
+				`secure_sponsor`,
+				`secure_posisi`
+			FROM(SELECT	* FROM master_secure 
+			ORDER BY `secure_id`,`secure_sponsor`) tb_users_sorted, (SELECT @pv := '.$userid.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
+			AND @pv := concat(@pv, ",", `secure_sponsor`) ORDER BY secure_id DESC
+		');
+
+		return $get->result();
+
+	}
+
 	function getJenisPacket($id = '1') {
 		$get = $this->db->get_where('master_paket', array(
 			'paket_id' => $id
@@ -22,6 +62,9 @@ class Jaringanmodel extends CI_Model {
 
 	function userPosition($upline = 'null', $member_posisi = 'null') {
 		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+		$this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
+		$this->db->join('master_bv', 'bv_userid = secure_id', 'left');
+
 		$query = $this->db->get_where('master_secure', array(
 			'secure_upline' => $upline,
 			'secure_posisi' => $member_posisi
@@ -39,15 +82,16 @@ class Jaringanmodel extends CI_Model {
 			$data['userid']       = $userdata->secure_id;
 			$data['pin']       	  = $userdata->secure_username;
 			$data['fullname']     = $userdata->member_nama;
-			$data['leftoffset']   = $userdata->secure_jmlkiri;
-			$data['rightoffset']  = $userdata->secure_jmlkanan;
+			$data['mybv']   			= $userdata->bv_amount;
+			$data['leftoffset']   = $userdata->bvjaringan_left;
+			$data['rightoffset']  = $userdata->bvjaringan_right;
 			$data['packet']       = $this->getJenisPacket($userdata->secure_paket . '')->paket_nama;
 			$data['packet_color'] = $this->getJenisPacket($userdata->secure_paket . '')->paket_warna;
 			$data['jenis_paket']  = $userdata->secure_paket;
 			$data['avatar']		    = $member_foto;
 			$data['result']       = '1';
 		} else {
-			$this->db->select('member_id, secure_upline, member_token');
+			$this->db->select('member_id, secure_upline');
 			$this->db->join('master_secure', 'secure_member_id = member_id', 'left');
 			$user_referensi_token = $this->db->get_where('master_member', array(
 				'member_id' => $upline
@@ -55,7 +99,6 @@ class Jaringanmodel extends CI_Model {
 			if ($user_referensi_token->num_rows() == 1) {
 				$result       = $user_referensi_token->row();
 				$posisi     	= $member_posisi;
-				$user_token   = $result->member_token;
 				$referensi_id = $upline;
 			} else {
 				$posisi     = 'null';
@@ -63,7 +106,6 @@ class Jaringanmodel extends CI_Model {
 				$referensi_id = 'null';
 			}
 			$data['upline']      = $upline;
-			$data['token']       = $user_token;
 			$data['posisi']    	 = $member_posisi;
 			$data['userid']      = '';
 			$data['username']    = '';

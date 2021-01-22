@@ -131,7 +131,7 @@
 		    <div class="form-group">
 		      <label for="kota">Kota / Kabupaten :</label>
 		      <div class="input-group" id="select_kota">
-		      	<select name="kota" class="form-control" >
+		      	<select name="kota" id="kota" class="form-control" >
 		      		<option value="" selected="" disabled="">-</option>
 		      		<?php  
 		      			$this->db->where('city_provinceid', $provinsi);
@@ -144,13 +144,31 @@
 		      	</select>
 		      </div>
 		    </div>
+
+		    <script type="text/javascript">
+		    	$('#kota').change(function(event) {
+		    		$('#kecamatan').html('<select class="form-control" ><option value=""> - </option>;</select>');
+		    		$('#kurir').html('<select class="form-control" ><option value=""> - </option>;</select>');
+		    		$('#service').html('<select class="form-control" ><option value=""> - </option>;</select>');
+				    $.ajax({
+				    	url: '<?=base_url('ongkirmodel/getkecamatan')?>',
+				    	type: 'get',
+				    	dataType: 'json',
+				    	data: {id: $(this).val()},
+				    })
+				    .done(function(data) {
+				    	$('#select_kecamatan').html(data.view);
+				    });
+
+		    	});
+		    </script>
 		    
 		    <div class="row">
 		    	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 		    		<div class="form-group">
 				      <label for="kecamatan">Kecamatan :</label>
 				      <div class="input-group" id="select_kecamatan">
-				      	<select name="kecamatan" class="form-control" >
+				      	<select name="kecamatan" id="kecamatan" class="form-control" >
 				      		<option value=""> - </option>
 				      		<?php  
 				      			$this->db->where('subdistrict_cityid', $kota);
@@ -163,6 +181,22 @@
 				      	</select>
 				      </div>
 				    </div>
+				    <script type="text/javascript">
+				    	$('#kecamatan').change(function(event) {
+				    		$('#kurir').html('<select class="form-control" ><option value=""> - </option>;</select>');
+				    		$('#service').html('<select class="form-control" ><option value=""> - </option>;</select>');
+						    $.ajax({
+						    	url: '<?=base_url('ongkirmodel/getkurir')?>',
+						    	type: 'get',
+						    	dataType: 'json',
+						    	data: {kecamatan: $(this).val()},
+						    })
+						    .done(function(data) {
+						    	$('#select_kurir').html(data.view);
+						    });
+
+				    	});
+				    </script>
 		    	</div>
 		    	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 		    		<div class="form-group">
@@ -325,23 +359,54 @@
 		Metode Pembayaran : <br>
 		<div class="row">
     	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-    		<div class="custom-control custom-radio">
-	        <input type="radio" id="manual"  required="" name="metode" value="manual" class="custom-control-input metode_bayar">
-	        <label class="custom-control-label" for="manual">Manual</label>
-	      </div>
+    		<?php 
+	  			if (option('payment_manual') == 'enable'){
+	  		?>
+	    		<div class="custom-control custom-radio">
+		        <input type="radio" id="manual"  required="" name="metode" value="manual" class="custom-control-input metode_bayar">
+		        <label class="custom-control-label" for="manual">Manual</label>
+		      </div>
+		   <?php }else{ ?>
+		   		<div class="custom-control custom-radio">
+		        <input type="radio" id="manual_pay" disabled="" required="" value="manual" class="custom-control-input metode_bayar">
+		        <label class="custom-control-label" for="manual">Manual</label>
+		      </div>
+		   <?php } ?>
+		   		<label><i>Metode pembayaran ini harus mengunggah bukti pembayaran yang sah. Nominal harus sesuai dengan jumlah order Anda.</i></label>
+		   		<label id="manual_pay" class="text-danger" style="display: none"><i>Silahkan klik order lalu transfer uang ke <br> - BCA <br> - 0333816706 <br> - PT. Indonesia Wijaya Sejahtera </i><br></label>
     	</div>
-  	
     	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+  		<?php 
+  			if (option('payment_otomatis') == 'enable'){
+  		?>
+    	
     		<div class="custom-control custom-radio">
 	        <input type="radio" id="otomatis" required="" name="metode" value="otomatis" class="custom-control-input metode_bayar">
 	        <label class="custom-control-label" for="otomatis">Otomatis</label>
 	      </div>
-    	</div>
+    <?php }else{ ?>
+    		<div class="custom-control custom-radio">
+	        <input type="radio" id="otomatic" disabled="" title="Disable During Holiday" required="" name="metods" value="otomatic" class="custom-control-input">
+	        <label class="custom-control-label" for="otomatis">Otomatis</label>
+	      </div>
+    <?php } ?>
+    <label><i>Metode pembayaran dengan konfirmasi otomatis system</i></label>
+    		<label id="auto_pay" class="text-danger" style="display: none"><i>- BCA Online 24 Jam, selain BCA ikut jam kerja <br> - Mohon maaf saat untuk ini pembayaran otomatis belum tersedia, silahkan hubungi admin kami +621331254440 / indo.wijaya.adm@gmail.com</i></label>
 		</div>
 		<hr>
 
-		<input type="hidden" id="method" value="manual">
+		<script type="text/javascript">
+			$('#otomatis').change(function(event) {
+				$('#auto_pay').show();
+				$('#manual_pay').hide();
+			});
+			$('#manual').change(function(event) {
+				$('#manual_pay').show();
+				$('#auto_pay').hide();
+			});
+		</script>
 
+		<input type="hidden" id="method" value="manual">
 		<button type="submit" class="btn btn-success"><i class="mdi mdi-credit-card"></i> Simpan dan Bayar</button>
 		<?php echo form_close(); ?>
 	</div>
@@ -364,7 +429,7 @@
 
 		$('body').loading();
 			$.ajax({
-				url: '<?=base_url('user/apis/usermodel/manual_checkout')?>',
+				url: '<?=base_url('shopdata/manual_checkout')?>',
 				type: 'post',
 				dataType: 'json',
 				data: $('#formShipping').serialize(),
@@ -378,7 +443,7 @@
 		        icon: data.type
 		      }).then(function(){
 		      	if (data.status){
-		        	location.replace("<?=base_url('shop_history')?>");
+		        	location.replace("<?=base_url('page/shop_history?type=2')?>");
 		        }
 		      });
 		    }else{
@@ -399,7 +464,7 @@
 		}else{
 			$('body').loading();
 			$.ajax({
-				url: '<?=base_url('user/apis/usermodel/checkout')?>', 
+				url: '<?=base_url('shopdata/checkout')?>', 
 				type: 'post',
 				dataType: 'json',
 				data: $('#formShipping').serialize(),
@@ -409,7 +474,7 @@
 					$('body').loading('stop');
 					destroyCart = 'true';
 	  			$.ajax({
-	  				url: '<?=base_url('payment/apis/paymentsmodel/handling')?>',
+	  				url: '<?=base_url('paymentdata/handling')?>',
 	  				type: 'get',
 	  				dataType: 'json',
 	  				data: {result_data, status, destroyCart},
@@ -422,7 +487,7 @@
 			        icon: dataPembayaran.type
 			      }).then(function(){
 			      	if (data.status){
-				        location.replace("<?=base_url('shop_history')?>");
+				        location.replace("<?=base_url('page/shop_history?type=2')?>");
 				      }
 			      });
 	  			})

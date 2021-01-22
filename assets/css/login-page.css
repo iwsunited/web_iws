@@ -4,7 +4,7 @@
 .container-login{background:#fff; border-radius: 10px; box-shadow:15px 20px 0px rgba(0,0,0,0.1);width: 880px !important;padding-right: 15px;padding-left: 15px;margin-right: auto;margin-left: auto;}
 .carousel-inner{border-radius:0 10px 10px 0;}
 .carousel-caption{text-align:left; left:5%;}
-.login-sec{padding: 50px 30px; position:relative;}
+.login-sec{padding: 30px 30px; position:relative;}
 .login-sec .copy-text{position:absolute; width:80%; bottom:20px; font-size:13px; text-align:center;}
 .login-sec .copy-text i{color:#ff0000;}
 .login-sec .copy-text a{color:rgb(31, 203, 155);}
@@ -17,3 +17,10 @@
 .banner-text p{color:#fff;}
 .swiper-container { width: 100%; height: 100%;}
 .swiper-slide {overflow: hidden;}
+.div-notice{
+	font-size: 7px;
+  color: #901b1b;
+  background-color: #ffffb9;
+  padding: 5px;
+  border: 1px solid #ebebeb;
+}

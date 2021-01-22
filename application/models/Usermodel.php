@@ -83,7 +83,7 @@ class Usermodel extends CI_Model {
 					$data['secure_id']   	= $user->secure_id;
 					$data['member_id']   	= $user->secure_member_id;
 					$data['member_pass']  = $user->secure_password;
-					$data['access_id'] 		= $user->member_access;
+					$data['access_id'] 		= $user->secure_access;
 
 					if ($data['type_user'] == 'member'){
 						$update_lastlogin['secure_last_login'] = date('Y-m-d H:i:s');
@@ -124,7 +124,8 @@ class Usermodel extends CI_Model {
 		$this->form_validation->set_rules('posisi', 'Data Posisi', 'trim|required');
 		$this->form_validation->set_rules('pin', 'PIN', 'trim|required');
 		$this->form_validation->set_rules('name', 'Nama', 'trim|required');
-		$this->form_validation->set_rules('ktp', 'No KTP', 'trim|required');
+		$this->form_validation->set_rules('nickname', 'Nama Panggilan', 'trim|required');
+		$this->form_validation->set_rules('ktp', 'No KTP', 'trim|required|min_length[16]');
 		$this->form_validation->set_rules('kota_lahir', 'Kota Tempat Lahir', 'trim|required');
 		$this->form_validation->set_rules('tgl_lahir', 'Tanggal Lahir', 'trim|required');
 		$this->form_validation->set_rules('bulan_lahir', 'Bulan Lahir', 'trim|required');
@@ -140,7 +141,7 @@ class Usermodel extends CI_Model {
 		$this->form_validation->set_rules('password', 'Password', 'trim|required');
 		$this->form_validation->set_rules('repassword', 'Ulangi Password', 'trim|required|matches[password]');
 		$this->form_validation->set_rules('namabank', 'Nama Bank', 'trim|required');
-		if (post('namabank') != 0){
+		if (post('namabank') != '0'){
 			$this->form_validation->set_rules('norekening', 'No Rekening', 'trim|required');
 			$this->form_validation->set_rules('namarekening', 'Nama Rekening', 'trim|required');
 		}
@@ -156,18 +157,177 @@ class Usermodel extends CI_Model {
 		// Cek Kepemilikan PIN dengan orang yang mendaftarkan
 		$this->db->where('pin_id', post('pin'));
 		$cek_pin = $this->db->get('master_pin');
+		$data_pin = [];
 		if ($cek_pin->num_rows() == 0){
 			$return['status'] = false;
 			$return['message'] = 'PIN Salah';
+		}else{
+			$data_pin = $cek_pin->row();
+			// cek active pin
+			if ($data_pin->pin_status != 'no_serial'){
+				$return['status'] = false;
+				$return['message'] = 'PIN Tidak Sesuai';
+			}
+			// Cek PIN dengan upline
+			if ($data_pin->pin_upline != post('upline')){
+				$return['status'] = false;
+				$return['message'] = 'PIN Tidak Sesuai';
+			}
+			// Cek PIN dengan posisi
+			if ($data_pin->pin_posisi != post('posisi')){
+				$return['status'] = false;
+				$return['message'] = 'PIN Tidak Sesuai';
+			}
+			// Cek Kepemilikan PIN dengan orang yang mendaftarkan
+			if ($data_pin->pin_memberid != userid()){
+				$return['status'] = false;
+				$return['message'] = 'PIN Tidak Sesuai';
+			}
 		}
 
-		
+		if ($return['status']){
+			$member_data['member_nama'] = post('name');
+			$member_data['member_email'] = post('email');
+			$member_data['member_kelamin'] = post('jk');
+			$member_data['member_telf'] = post('tlf');
+			$member_data['member_wa'] = post('wa');
+			$member_data['member_alamat'] = post('alamat');
+			$member_data['member_provinsi'] = post('provinsi');
+			$member_data['member_kota'] = post('kota');
+			$member_data['member_kecamatan'] = post('kecamatan');
+			$member_data['member_kodepost'] = post('kodepos');
+			$member_data['member_tempatlahir'] = post('kota_lahir');
+			$member_data['member_tanggallahir'] = date('Y-m-d', strtotime(post('tahun_lahir').'-'.post('bulan_lahir').'-'.post('tgl_lahir')));
+			$member_data['member_nama_rekening'] = post('name');
+			$member_data['member_no_rekening'] = post('norekening');
+			$member_data['member_bank'] = post('namabank');
+			$member_data['member_ktp'] = post('ktp');
+			$member_data['member_npwp'] = post('npwp');
+			$member_data['member_nama_ibu'] = post('waris_nama_ibu');
+			$member_data['member_nama_ahli_waris'] = post('waris_nama_ahli');
+			$member_data['member_hubungan_aw'] = post('waris_hubungan');
+			$member_data['member_produk'] = '0';
+			$member_data['member_tanggal_join'] = date('now');
+			$member_data['member_foto'] = (post('jk') == '1')? 'user_man.png' : 'user_girl.png';
+			$this->db->insert('master_member', $member_data);
 
+			$this->db->limit(1);
+			$this->db->order_by('member_id', 'desc');
+			$this->db->where('member_ktp', post('ktp'));
+			$get_member_last = $this->db->get('master_member')->row()->member_id;
 
+			$secure_data['secure_username'] = 'IWS'.post('pin');
+			$secure_data['secure_password'] = md5(post('password'));
+			$secure_data['secure_member_id'] = $get_member_last;
+			$secure_data['secure_nickname'] = post('nickname');
+			$secure_data['secure_status'] = 'aktif';
+			$secure_data['secure_serial'] = 'no_serial';
+			$secure_data['secure_sponsor'] = userid();
+			$secure_data['secure_upline'] = post('upline');
+			$secure_data['secure_posisi'] = post('posisi');
+			$secure_data['secure_jmlkiri'] = '0';
+			$secure_data['secure_jmlkanan'] = '0';
+			$secure_data['secure_paket'] = '0';
+			$secure_data['secure_last_login'] = date('Y-m-d H:i:s');
+			$this->db->insert('master_secure', $secure_data);
+
+			$return['type'] = 'success';
+			$return['message'] = 'Pendaftaran Berhasil!'."\n".'Silahkan login untuk mengaktifkan akun Anda';
+			//biar tidak reset
+			$return['status'] = false;
+			// update master pin
+			$this->db->where('pin_id', post('pin'));
+			$update['pin_status'] = 'no_serial_active';
+			$this->db->update('master_pin', $update);
+
+			$this->db->where('secure_username', 'IWS'.post('pin'));
+			$get_secure_id_last = $this->db->get('master_secure')->row()->secure_id;
+
+			
+			$this->bvmodel->insertBv(option('nilai_bv_register'), $get_secure_id_last);
+			
+		}
+	
+		return $return;
+	}
+
+	public function save_profile($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+
+		$this->form_validation->set_rules('nama', 'Nama', 'trim|required');
+		$this->form_validation->set_rules('nickname', 'Nama Panggilan', 'trim|required');
+		$this->form_validation->set_rules('ktp', 'No KTP', 'trim|required|min_length[16]');
+		$this->form_validation->set_rules('kota_lahir', 'Kota Tempat Lahir', 'trim|required');
+		$this->form_validation->set_rules('tgllahir', 'Tanggal Lahir', 'trim|required');
+		$this->form_validation->set_rules('sex', 'Jenis Kelamin', 'trim|required');
+		$this->form_validation->set_rules('provinsi', 'Provinsi', 'trim|required');
+		$this->form_validation->set_rules('kota', 'Kota', 'trim|required');
+		$this->form_validation->set_rules('kecamatan', 'Kecamatan', 'trim|required');
+		$this->form_validation->set_rules('kodepos', 'Kode Pos', 'trim|required');
+		$this->form_validation->set_rules('alamat', 'Alamat', 'trim|required');
+		$this->form_validation->set_rules('tlf', 'No. Telf', 'trim|required');
+		$this->form_validation->set_rules('wa', 'No. Whatsapp', 'trim|required');
+
+		$this->form_validation->set_rules('namabank', 'Nama Bank', 'trim|required');
+		if (post('namabank') != '0'){
+			$this->form_validation->set_rules('norekening', 'No Rekening', 'trim|required');
+		}
+		$this->form_validation->set_rules('member_nama_ibu', 'Nama Ibu', 'trim|required');
+		$this->form_validation->set_rules('member_nama_ahli_waris', 'Nama Ahli Waris', 'trim|required');
+		$this->form_validation->set_rules('member_hubungan_aw', 'Hubungan Ahli Waris', 'trim|required');
+
+		if ($this->form_validation->run() == false) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}
 
 		if ($return['status']){
+			$member_data['member_nama'] = post('nama');
+			$member_data['member_kelamin'] = post('sex');
+			$member_data['member_telf'] = post('tlf');
+			$member_data['member_wa'] = post('wa');
+			$member_data['member_alamat'] = post('alamat');
+			$member_data['member_provinsi'] = post('provinsi');
+			$member_data['member_kota'] = post('kota');
+			$member_data['member_kecamatan'] = post('kecamatan');
+			$member_data['member_kodepost'] = post('kodepos');
+			$member_data['member_tempatlahir'] = post('kota_lahir');
+			$member_data['member_tanggallahir'] = date('Y-m-d', strtotime(post('tgllahir')));
+			$member_data['member_nama_rekening'] = post('nama');
+			$member_data['member_no_rekening'] = post('norekening');
+			$member_data['member_bank'] = post('namabank');
+			$member_data['member_ktp'] = post('ktp');
+			$member_data['member_npwp'] = post('npwp');
+			$member_data['member_nama_ibu'] = post('waris_nama_ibu');
+			$member_data['member_nama_ahli_waris'] = post('waris_nama_ahli');
+			$member_data['member_hubungan_aw'] = post('waris_hubungan');
+			$member_data['member_foto'] = (post('jk') == '1')? 'user_man.png' : 'user_girl.png';
+			$this->db->where('member_id', userid());
+			$this->db->update('master_member', $member_data);
+
+			$secure_data['secure_nickname'] = post('nickname');
+			$this->db->where('secure_id', secureid());
+			$this->db->update('master_secure', $secure_data);
+
 			$return['type'] = 'success';
-			$return['message'] = '';
+			$return['message'] = 'Pendaftaran Berhasil!'."\n".'Silahkan login untuk mengaktifkan akun Anda';
+			//biar tidak reset
+			$return['status'] = false;
+			// update master pin
+			$this->db->where('pin_id', post('pin'));
+			$update['pin_status'] = 'no_serial_active';
+			$this->db->update('master_pin', $update);
+
+			$this->db->where('secure_username', 'IWS'.post('pin'));
+			$get_secure_id_last = $this->db->get('master_secure')->row()->secure_id;
+
+			
+			$this->bvmodel->insertBv(option('nilai_bv_register'), $get_secure_id_last);
+			
 		}
 	
 		return $return;
@@ -408,129 +568,4 @@ class Usermodel extends CI_Model {
 		return $return;
 	}
 
-	public function buyItem()
-	{
-		$return['status'] = true;
-		$return['type'] = 'error';
-		$return['message'] = '';
-		$return['csrf_data'] = $this->security->get_csrf_hash();
-		$produk = '';
-		$this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
-		$getProduk = $this->db->get_where('master_produk', ['produk_id' => get('produkId')]);
-		if ($getProduk->num_rows() == 0){
-			$return['status'] = false;
-			$return['message'] = 'Produk Tidak ditemukan';
-		}else{
-			$produk = $getProduk->row();
-			if ($produk->produk_maxbuy != '0'){
-				foreach ($this->cart->contents() as $items){
-					if ($items['id'] == $produk->produk_id){
-						if ($items['qty'] >= $produk->produk_maxbuy){
-							$return['status'] = false;
-							$return['message'] = 'Maximal pembelian hanya '.$produk->produk_maxbuy;
-						}
-					}
-				}
-			}
-
-			$getStock = $produk->produk_stock;
-	    
-	    if ($getStock < 1){
-	    	$return['status'] = false;
-				$return['message'] = 'Maaf Stock limit';
-	    }
-	  
-		}
-		if ($return['status']){
-			$promo = '';
-			if (($produk->promo_start <= date('Y-m-d H:i:s')) && ($produk->promo_end >= date('Y-m-d H:i:s'))){
-				$promo = $produk->promo_promo;
-			}
-
-			$data = array(
-        'id'      			=> $produk->produk_id,
-        'qty'     			=> 1,
-        'price'   			=> $produk->produk_price,
-        'name'    			=> $produk->produk_name,
-        'options'				=> ['image' => $produk->produk_image],
-        'maxbuy' 				=> $produk->produk_maxbuy,
-        'promo' 				=> $promo,
-        'diskon' 				=> $produk->produk_discount, 
-        'weight' 				=> $produk->produk_weight,
-        'tanggal_acara' => $produk->produk_date_acara
-			);
-
-			$this->cart->insert($data);
-
-			$return['type'] = 'success';
-			$return['message'] = 'Produk ditambahkan ke keranjang';
-		}
-
-		return $return;
-	}
-
-	public function change_item()
-	{
-		$return['status'] = true;
-		$return['type'] = 'warning';
-		$return['message'] = '';
-		$return['csrf_data'] = $this->security->get_csrf_hash();
-		$qty = $this->cart->get_item(get('rowID'))['qty'];
-		$produk = $this->db->get_where('master_produk', ['produk_id' => $this->cart->get_item(get('rowID'))['id']])->row();
-		$getStock = $produk->produk_stock;
-
-		$new_qty = 0;
-		if (get('option') == 'plus'){
-			if ($produk->produk_maxbuy){
-				if ($qty >= $produk->produk_maxbuy){
-					$return['status'] = false;
-					$return['message'] = 'Maximal pembelian hanya '.$produk->produk_maxbuy;
-					$new_qty = $produk->produk_maxbuy;
-				}else{
-					$new_qty = $qty + 1;
-				}
-			}else{
-				if ($qty < $getStock){
-					$new_qty = $qty + 1;
-				}else{
-					$return['status'] = false;
-					$return['message'] = 'Maaf stok kami terbatas'; 
-				}
-			}
-		}else{
-			if ($qty > 1){
-				$new_qty = $qty - 1;
-			}else{
-				$return['status'] = false;
-				$return['message'] = 'Maaf, tidak boleh kurang dari 1';
-			}
-		}
-
-		if ($return['status']){
-			$data = array(
-        'rowid'  => get('rowID'),
-        'qty'    => $new_qty,
-			);
-
-			$this->cart->update($data);
-		}
-	
-		return $return;
-	}
-
-	public function deleteItem()
-	{
-		$return['status'] = true;
-		$return['type'] = 'error';
-		$return['message'] = '';
-		$return['csrf_data'] = $this->security->get_csrf_hash();
-	
-		if ($return['status']){
-			$return['type'] = 'success';
-
-			$this->cart->remove(get('rowID'));
-		}
-	
-		return $return;
-	}
 }

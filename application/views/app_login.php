@@ -180,7 +180,7 @@
                     <?php echo form_close(); ?>
                   <?php }else{ ?>
                     <?php echo form_open('', ['id' => 'formLogin']); ?>
-                      <h2 class="text-center">Login Now</h2>
+                      
                       <p>Selamat Datang di IWS United</p>
                       <div class="form-group">
                         <label for="exampleInputEmail1" class="text-uppercase">ID. Member</label>
@@ -197,6 +197,10 @@
                         <button type="submit" class="btn btn-login float-right">Masuk</button>
                       </div>
                       <br>
+                      <div class="div-notice">
+                        <b>Pemberitahuan Penting</b> <br>
+Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi atau merusak terhadap konten situs web ini adalah kejahatan serius dan tindakan semacam itu atau upaya Anda untuk melakukannya akan menyebabkan diambilnya tindakan hukum dan tuntutan terhadap Anda. Tindakan hukum tersebut termasuk tuntutan kriminal dan tindakan untuk penggantian kerugian dan kerusakan akibat aktifitas ilegal tersebut
+                      </div>
                     <?php echo form_close(); ?>
                   <?php } ?>
                 </div> 

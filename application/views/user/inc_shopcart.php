@@ -88,7 +88,7 @@
             function changeQty(option, rowID){
               $('body').loading();
               $.ajax({
-                url: '<?=base_url('userdata/change_item')?>',
+                url: '<?=base_url('shopdata/change_item')?>',
                 type: 'get',
                 dataType: 'json',
                 data: {option, rowID},
@@ -125,7 +125,7 @@
                 if (result.value) {
                   $('body').loading();
                   $.ajax({  
-                    url: '<?=base_url('userdata/deleteItem')?>', 
+                    url: '<?=base_url('shopdata/deleteItem')?>', 
                     type: 'get',
                     dataType: 'json',
                     data: {rowID},

@@ -121,6 +121,50 @@ class Admintable extends CI_Controller {
       "data" => $data,
     );
     echo json_encode($output);
+  }  
+
+  function data_sale(){
+
+    $list = $this->admintablemodel->get_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->sale_orderid;
+      $row[] = date('d F Y H:i:s', strtotime($view->sale_date));
+      $row[] = $view->member_nama.' ('.$view->secure_username.')';
+      $sale_price = $view->sale_price;
+      $sale_ongkir = $view->sale_ongkir;
+      $sale_discount = $view->sale_discount;
+      $sale_biayalain = $view->sale_biayalain;
+      $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
+      $row[] = strtoupper(humanize($view->sale_status));
+      $row[] = humanize($view->sale_method);
+      $row[] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
+      
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Edit Hak Akses" 
+          data-href="'.site_url('adminedit/hakakses?id='.$view->sale_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>' : '';
+      $row[] = $edit;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
   } 
 
 }

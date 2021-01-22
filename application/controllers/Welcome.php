@@ -19,17 +19,16 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function index($values=['master_paket', 'master_pin'])
+	public function index()
 	{
-		
-		$coloumn = [];
-		foreach ($values as $key => $value) {
-			$coloumn = array_merge($coloumn, $this->db->list_fields($value));
-		}
-
+		$this->load->model('jaringanmodel');
 		echo "<pre>";
-		print_r ($coloumn);
+		print_r ($this->jaringanmodel->get_upline_keatas('19'));
 		echo "</pre>";
+
+		$this->load->model('bvmodel');
+		$this->bvmodel->insertBv('5', '19');
+		
 	}
 
 }

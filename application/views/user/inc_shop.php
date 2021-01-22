@@ -174,7 +174,11 @@
                 if ($category->produkcategory_id != '1'){
                   $url .= $category->produkcategory_id.'';
                 }
-
+                if ($this->session->userdata('type') == 'member'){
+                  if (userdata()->secure_serial == 'no_serial'){
+                    $this->db->where('produk_bv', '2000');
+                  }
+                }
                 $this->db->like('produk_cat', $category->produkcategory_id, 'right');
                 $this->db->where('produk_stock >', '0');
                 $this->db->where('produk_status', 'aktif');
@@ -202,12 +206,22 @@
     <div class="card">
       <div class="card-body">
 
-        <?php  
+        <?php 
+          if ($this->session->userdata('type') == 'member'){
+            if (userdata()->secure_serial == 'no_serial'){
+              $this->db->where('produk_bv', '2000');
+            }
+          } 
           $this->db->where('produk_stock >', '0');
           $this->db->where('produk_status', 'aktif');
+
           $total_semua_produk = $this->db->get('master_produk')->num_rows();
 
-          
+          if ($this->session->userdata('type') == 'member'){
+            if (userdata()->secure_serial == 'no_serial'){
+              $this->db->where('produk_bv', '2000');
+            }
+          }
           if (get('cat')){
             $this->db->join('master_produkcategory', 'FIND_IN_SET(produkcategory_id,produk_cat) != 0', 'left');
             $this->db->where('produkcategory_id', get('cat'));
@@ -219,6 +233,7 @@
           if (get('q')){
             $this->db->like('produk_name', get('q'), 'BOTH');
           }
+          
           $this->db->where('produk_stock >', '0');
           $this->db->where('produk_status', 'aktif');
           $getDB = $this->db->get('master_produk');
@@ -287,7 +302,7 @@
   function buyItem(produkId) {
     $('body').loading();
     $.ajax({
-      url: '<?=base_url('userdata/buyItem')?>',
+      url: '<?=base_url('shopdata/buyItem')?>',
       type: 'get',
       dataType: 'json',
       data: {produkId},

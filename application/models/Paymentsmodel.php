@@ -57,6 +57,7 @@ class Paymentsmodel extends CI_Model {
 				'register_posisi' => post('posisi'),
 				'register_secureid' => $this->session->userdata('secure_id'),
 				'register_price' => option('harga_join_iws'),
+				'register_end' => date('Y-m-d H:i:s', strtotime(option('register_end'))),
 			];
 			$this->db->insert('master_register', $object);
 

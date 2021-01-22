@@ -48,7 +48,7 @@ class Main extends CI_Controller {
 						$this->data['pageTitle']	= ($is_allowed == 2) ? $filename : $subrow->menu_name;
 						$this->session->set_userdata(['menu_id' => $menu]);
 
-						if ($this->accessmodel->CheckHakAccess('view', $menu)){
+						if (($this->accessmodel->CheckHakAccess('view', $menu)) || ($is_allowed == 2)){
 							
 								$this->data['content'] = $this->load->view($prefix.'/inc_'.$filename, $this->data, true);
 								
@@ -130,6 +130,9 @@ class Main extends CI_Controller {
 	{
 		//chek login sek
 		if ( $this->session->userdata('logged_in') == TRUE ) {
+			if ($this->accessmodel->CheckHakAccess('view', '5') == false){
+				redirect('', 'refresh');
+			}
 			$this->load->helper('text');
 
 			if ( $userid == null ) {
@@ -145,6 +148,8 @@ class Main extends CI_Controller {
 
 			$this->db->order_by('secure_id', 'asc');
 			$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+			$this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
+			$this->db->join('master_bv', 'bv_userid = secure_id', 'left');
 			$get_user_data = $this->db->get_where('master_secure', ['secure_id' => $this->data['userid']]);
 
 			if( $get_user_data->num_rows() > 0 )
@@ -163,8 +168,9 @@ class Main extends CI_Controller {
 				$this->data['main_user']['userid'] = $userdata->secure_id;
 				$this->data['main_user']['pin'] 	= $userdata->secure_username;
 				$this->data['main_user']['fullname'] = $userdata->member_nama;
-				$this->data['main_user']['leftoffset'] = $userdata->secure_jmlkiri;
-				$this->data['main_user']['rightoffset'] = $userdata->secure_jmlkanan;
+				$this->data['main_user']['mybv'] = $userdata->bv_amount;
+				$this->data['main_user']['leftoffset'] = $userdata->bvjaringan_left;
+				$this->data['main_user']['rightoffset'] = $userdata->bvjaringan_right;
 				$this->data['main_user']['member_paket'] = $userdata->secure_paket;
 				$this->data['main_user']['packet'] = $userpacket->paket_nama;
 				$this->data['main_user']['packet_color'] = $userpacket->paket_warna;
