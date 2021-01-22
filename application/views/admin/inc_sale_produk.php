@@ -69,10 +69,6 @@
     </div>
   </div>
 </div>
-
-<?php echo "<pre>";
-print_r ($this->db->get('master_sale')->result());
-echo "</pre>"; ?>
 <?php echo form_hidden('csrf_cadangan', $this->security->get_csrf_hash()); ?>
 
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
