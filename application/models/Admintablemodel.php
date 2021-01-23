@@ -110,13 +110,13 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->where('sale_status', $filter_status);
 	  	}
 	  	if ($date_start != ''){
-	  		$this->db->where('DATE(sale_date) <= ', strtotime($date_start));
+	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
 	  	}
 	  	if ($metode_pembayaran != ''){
 	  		$this->db->where('sale_method', $metode_pembayaran);	
 	  	}
 	  	if ($date_end != ''){
-	  		$this->db->where('DATE(sale_date) >= ', strtotime($date_end));
+	  		$this->db->where('DATE(sale_date) <= ', date('Y-m-d', strtotime($date_end)));
 	  	}
 	  	
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
@@ -134,13 +134,13 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->where('sale_status', $filter_status);
 	  	}
 	  	if ($date_start != ''){
-	  		$this->db->where('DATE(sale_date) <= ', strtotime($date_start));
+	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
 	  	}
 	  	if ($metode_pembayaran != ''){
 	  		$this->db->where('sale_method', $metode_pembayaran);	
 	  	}
 	  	if ($date_end != ''){
-	  		$this->db->where('DATE(sale_date) >= ', strtotime($date_end));
+	  		$this->db->where('DATE(sale_date) <= ', date('Y-m-d', strtotime($date_end)));
 	  	}
 	  	
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
