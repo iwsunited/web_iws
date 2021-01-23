@@ -100,12 +100,6 @@ class Admintablemodel extends CI_Model {
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }
-
-	  public function count_all_pin()
-	  {
-	    $this->db->from(['master_pin', 'master_paket']);
-	    return $this->db->count_all_results();
-	  }
   ////////////////////////////////////////
 
   ////////////////////////////////////////
@@ -154,11 +148,6 @@ class Admintablemodel extends CI_Model {
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
-	  }
-	  public function count_all_sale($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='')
-	  {
-	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
-	    return $this->db->count_all_results();
 	  }
   ////////////////////////////////////////
 

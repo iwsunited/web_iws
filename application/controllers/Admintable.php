@@ -75,7 +75,7 @@ class Admintable extends CI_Controller {
     $output = array(
       "draw" => get('draw'),
       "recordsTotal" => $this->admintablemodel->count_filtered_hakakses(),
-      "recordsFiltered" => $this->admintablemodel->count_all_hakakses(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_hakakses(),
       "data" => $data,
     );
     echo json_encode($output);
@@ -117,7 +117,7 @@ class Admintable extends CI_Controller {
     $output = array(
       "draw" => get('draw'),
       "recordsTotal" => $this->admintablemodel->count_filtered_pin(get('filter_pin'), get('filter_paket') ),
-      "recordsFiltered" => $this->admintablemodel->count_all_pin(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_pin(get('filter_pin'), get('filter_paket') ),
       "data" => $data,
     );
     echo json_encode($output);
@@ -161,7 +161,7 @@ class Admintable extends CI_Controller {
     $output = array(
       "draw" => get('draw'),
       "recordsTotal" => $this->admintablemodel->count_filtered_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
-      "recordsFiltered" => $this->admintablemodel->count_all_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
       "data" => $data,
     );
     echo json_encode($output);
