@@ -68,12 +68,7 @@
   </div>
 </div>
 
-<script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.js')?>"></script>
-<script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.date.js')?>"></script>
-<script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.time.js')?>"></script>
-<script src="<?=base_url('assets/libs/pickadate/lib/compressed/legacy.js')?>"></script>
-<script src="<?=base_url('assets/libs/moment/moment.js')?>"></script>
-<script src="<?=base_url('assets/libs/daterangepicker/daterangepicker.js')?>"></script>
+
 <script>
   $('.pickadate').pickadate({
     format: 'yyyy-mm-dd',
