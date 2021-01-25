@@ -1,9 +1,9 @@
-<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css">
 
-
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
-<script type="text/javascript" src="https://cdn.datatables.net/v/dt/jszip-2.5.0/dt-1.10.20/b-1.6.1/b-flash-1.6.1/b-html5-1.6.1/b-print-1.6.1/datatables.min.js"></script>
+<link rel="stylesheet" href="<?=base_url('assets/datatable_manual/')?>jquery.dataTables.css" />
+<link rel="stylesheet" href="<?=base_url('assets/datatable_manual/')?>select.dataTables.css" />
+<script type="text/javascript" src="<?=base_url('assets/datatable_manual/')?>pdfmake.min.js"></script>
+<script type="text/javascript" src="<?=base_url('assets/datatable_manual/')?>vfs_fonts.js"></script>
+<script type="text/javascript" src="<?=base_url('assets/datatable_manual/')?>datatables.min.js"></script>
 
 <script type="text/javascript">
 	function hapus_data(id, from){

@@ -93,7 +93,7 @@
 									<div class="col-md-6 col-lg-6">
 										<div class="form-group">
 											<label>Nama Panggilan :</label>
-											<input type="text" name="<?=($disabled == false)? 'nickname' : 'panggilan'?>" id="nama-panggilan" class="form-control" value="<?=$user->secure_nickname?>" required="required" <?=$disabled?> >
+											<input type="text" name="nickname" id="nama-panggilan" class="form-control" value="<?=$user->secure_nickname?>" required="required">
 										</div>
 									</div>
 								</div>
@@ -290,9 +290,8 @@
 												<?php 
 													$get_bank  = $this->db->get('master_bank');
 													foreach ($get_bank->result() as $bank) {
-														$selected = ($user->member_bank == $bank->bank_nama)? 'selected' : '';
-														echo $user->member_bank.' '.$bank->bank_nama;
-														echo '<option '.$selected.' value="'.$bank->bank_nama.'">'.$bank->bank_nama.'</option>';
+														$selected = ($user->member_bank == $bank->bank_id)? 'selected' : '';
+														echo '<option '.$selected.' value="'.$bank->bank_id.'">'.$bank->bank_nama.'</option>';
 													}
 												?>
 											</select>
@@ -302,7 +301,11 @@
 										<div class="form-group">
 											<label>Nomor Rekening :</label>
 											<input type="text" name="<?=($disabled == false)? 'norekening' : 'rek'?>"  class="form-control text-uppercase" required value="<?=$user->member_no_rekening?>" <?=$disabled?> >
+											<?php if ($this->accessmodel->CheckHakAccess('edit') == false){ ?>
+												<div class="text-right"><label><a data-toggle="modal" data-modalsize="modal-md" data-title="Edit Data Rekening" data-href="<?=site_url('user/modal/ubah_rekening')?>" class="" data-target="#ajax-modal" href="javascript:void(0)">Ubah Data Rekening ?</a></label></div>
+											<?php } ?>
 										</div>
+
 									</div>
 								</div>
 								<br>

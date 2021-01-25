@@ -399,87 +399,85 @@
           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-right">
             No. Pesanan <?=$data_detail->sale_orderid?>
           </div>
+        </div>
 
-          <hr>
-          <div class="card bg-light border-primary col-lg-12">
-            <div class="card-header"><h4>Alamat Pengiriman</h4> </div>
-            <div class="card-body">
-              <p class="card-text">
-                <?php
-                  if ($data_detail->sale_pengiriman == 'ambil'){
-                    echo 'Dapat di ambil di Kantor Pusat kami <br> Dapat di ambil pada jam kantor kami di jam 9 Pagi hingga jam 6 Sore'; 
-                  }else{
-                    $data_member = json_decode($data_detail->sale_datamember);
-                    echo $data_member->member_name;echo '<br>';
-                    echo '(+62) '.$data_member->member_telf;echo '<br>';
-                    $provinsi = $this->db->get_where('master_provinsi', ['provinsi_id' => $data_member->member_provinsi])->row()->provinsi_nama;
-                    $city = $this->db->get_where('master_city', ['city_id' => $data_member->member_kota])->row()->city_name;
-                    echo $data_member->member_alamat.', '.$provinsi.', '.$city.', '.$data_member->member_pos;
-                  }
-                ?>
-              </p>
-            </div>
+        <hr class="border-doted">
+        <div class="col-lg-12">
+          <div><h4>Alamat Pengiriman</h4> </div>
+          <p class="card-text">
+            <?php
+              if ($data_detail->sale_pengiriman == 'ambil'){
+                echo 'Dapat di ambil di Kantor Pusat kami <br> Dapat di ambil pada jam kantor kami di jam 9 Pagi hingga jam 6 Sore'; 
+              }else{
+                $data_member = json_decode($data_detail->sale_datamember);
+                echo $data_member->member_name;echo '<br>';
+                echo '(+62) '.$data_member->member_telf;echo '<br>';
+                $provinsi = $this->db->get_where('master_provinsi', ['provinsi_id' => $data_member->member_provinsi])->row()->provinsi_nama;
+                $city = $this->db->get_where('master_city', ['city_id' => $data_member->member_kota])->row()->city_name;
+                echo $data_member->member_alamat.', '.$provinsi.', '.$city.', '.$data_member->member_pos;
+              }
+            ?>
+          </p>
+        </div>
+        <hr class="border-doted">
+
+        <h4>Data Pembelian </h4>
+        <?php 
+          foreach (json_decode($data_detail->sale_datapembelian) as $item) {
+            $produk_image = $item->options->image;
+        ?>
+        <div class="row mb-1">
+          <div class="col-sm-2 col-md-2 col-lg-2">
+            <img src="<?=base_url('assets/uploads/produk/'.$produk_image)?>" class="card-img-top" alt="">
+          </div>
+          <div class="col-sm-7 col-md-7 col-lg-7">
+            <label><?=$item->name?></label> <br>
+            <label>x <?=$item->qty?></label>
+          </div>
+          <div class="col-sm-3 col-md-3 col-lg-3 text-right text-danger">
+            <label><?=uang($item->price)?></label> <br>
+            <label></label>
           </div>
         </div>
-        <hr>
-          <h4>Data Pembelian </h4>
-          <?php 
-            foreach (json_decode($data_detail->sale_datapembelian) as $item) {
-              $produk_image = $item->options->image;
-          ?>
-          <div class="row mb-1">
-            <div class="col-sm-2 col-md-2 col-lg-2">
-              <img src="<?=base_url('assets/uploads/produk/'.$produk_image)?>" class="card-img-top" alt="">
-            </div>
-            <div class="col-sm-7 col-md-7 col-lg-7">
-              <label><?=$item->name?></label> <br>
-              <label>x <?=$item->qty?></label>
-            </div>
-            <div class="col-sm-3 col-md-3 col-lg-3 text-right text-danger">
-              <label><?=uang($item->price)?></label> <br>
-              <label></label>
-            </div>
-          </div>
-          <?php } ?>
+        <?php } ?>
 
-          <?php 
-            $sale_price = $data_detail->sale_price;
-            $sale_ongkir = $data_detail->sale_ongkir;
-            $sale_discount = $data_detail->sale_discount;
-            $sale_biayalain = $data_detail->sale_biayalain;
-          ?>
-          <hr>
-          <div class="row">
-            <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right">
-              Sub Total Pembelian : 
-            </div>
-            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
-              <?=uang($sale_price)?>
-            </div>
-            <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right">
-              Pengiriman : 
-            </div>
-            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
-              <?=uang($sale_ongkir)?>
-            </div>
-            <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right">
-              Voucher : 
-            </div>
-            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
-              <?=uang($sale_discount)?>
-            </div>
-            <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right">
-              Biaya Penanganan : 
-            </div>
-            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
-              <?=uang($sale_biayalain)?>
-            </div>
-            <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right" style="border-top: 1px solid #ebebeb">
-              Total : 
-            </div>
-            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right text-danger" style="border-top: 1px solid #ebebeb; font-size: 20px">
-              <?=uang($sale_price + $sale_ongkir + $sale_biayalain -  $sale_discount )?>
-            </div>
+        <?php 
+          $sale_price = $data_detail->sale_price;
+          $sale_ongkir = $data_detail->sale_ongkir;
+          $sale_discount = $data_detail->sale_discount;
+          $sale_biayalain = $data_detail->sale_biayalain;
+        ?>
+        <hr>
+        <div class="row">
+          <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right">
+            Sub Total Pembelian : 
+          </div>
+          <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
+            <?=uang($sale_price)?>
+          </div>
+          <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right">
+            Pengiriman : 
+          </div>
+          <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
+            <?=uang($sale_ongkir)?>
+          </div>
+          <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right">
+            Voucher : 
+          </div>
+          <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
+            <?=uang($sale_discount)?>
+          </div>
+          <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right">
+            Biaya Penanganan : 
+          </div>
+          <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
+            <?=uang($sale_biayalain)?>
+          </div>
+          <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right" style="border-top: 1px solid #ebebeb">
+            Total : 
+          </div>
+          <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right text-danger" style="border-top: 1px solid #ebebeb; font-size: 20px">
+            <?=uang($sale_price + $sale_ongkir + $sale_biayalain -  $sale_discount )?>
           </div>
         </div>
       </div>

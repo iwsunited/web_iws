@@ -43,30 +43,68 @@ class Usertablemodel extends CI_Model {
   }
 
   ////////////////////////////////////////
-	// ALL SHOP HISTORI
-	  function get_shop_histori()
+	// DAILY BONUS
+	  function get_daily_bonus($datemin = '', $datemax = '')
 	  {
-	  	$this->db->where('sale_secureid', secureid());
-	    $this->_get_datatables_query(['master_sale']);
+	  	$this->db->where('bonus_secureid', secureid());
+	  	if ($datemin != ''){
+	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
+	  	}
+	  	if ($datemax != ''){
+	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
+	  	}
+	    $this->_get_datatables_query(['master_bonus']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
 	    $query = $this->db->get();
 	    return $query->result();
 	  }
 
-	  function count_filtered_shop_histori()
+	  function count_filtered_daily_bonus($datemin = '', $datemax = '')
 	  {	
-	  	$this->db->where('sale_secureid', secureid());
-	    $this->_get_datatables_query(['master_sale']);
+	  	$this->db->where('bonus_secureid', secureid());
+	  	if ($datemin != ''){
+	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
+	  	}
+	  	if ($datemax != ''){
+	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
+	  	}
+	    $this->_get_datatables_query(['master_bonus']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }
+  ////////////////////////////////////////
 
-	  public function count_all_shop_histori()
+	////////////////////////////////////////
+	// NOTIFIKASI
+	  function get_notifikasi($datemin = '', $datemax = '')
 	  {
-	  	$this->db->where('sale_secureid', secureid());
-	    $this->db->from(['master_sale']);
-	    return $this->db->count_all_results();
+	  	$this->db->where('notif_secureid', secureid());
+	  	if ($datemin != ''){
+	  		$this->db->where('DATE(notif_created) >= ', date('Y-m-d', strtotime($datemin)));
+	  	}
+	  	if ($datemax != ''){
+	  		$this->db->where('DATE(notif_created) <= ', date('Y-m-d', strtotime($datemax)));
+	  	}
+	    $this->_get_datatables_query(['master_notif']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_notifikasi($datemin = '', $datemax = '')
+	  {	
+	  	$this->db->where('notif_secureid', secureid());
+	  	if ($datemin != ''){
+	  		$this->db->where('DATE(notif_created) >= ', date('Y-m-d', strtotime($datemin)));
+	  	}
+	  	if ($datemax != ''){
+	  		$this->db->where('DATE(notif_created) <= ', date('Y-m-d', strtotime($datemax)));
+	  	}
+	    $this->_get_datatables_query(['master_notif']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
 

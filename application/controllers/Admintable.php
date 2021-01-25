@@ -62,7 +62,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Edit Hak Akses" 
-          data-href="'.site_url('adminedit/hakakses?id='.$view->access_id).'" 
+          data-href="'.site_url('adminmodal/hakakses?id='.$view->access_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-edit"></i>
@@ -104,7 +104,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Edit Hak Akses" 
-          data-href="'.site_url('adminedit/hakakses?id='.$view->pin_id).'" 
+          data-href="'.site_url('adminmodal/hakakses?id='.$view->pin_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-edit"></i>
@@ -118,6 +118,46 @@ class Admintable extends CI_Controller {
       "draw" => get('draw'),
       "recordsTotal" => $this->admintablemodel->count_filtered_pin(get('filter_pin'), get('filter_paket') ),
       "recordsFiltered" => $this->admintablemodel->count_filtered_pin(get('filter_pin'), get('filter_paket') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
+
+  function userlist(){
+
+    $list = $this->admintablemodel->get_member(get('filter_pin'), get('filter_nama') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      if ($view->secure_sponsor != 0){
+        $sponsor = userdata(['secure_id' => $view->secure_sponsor]);
+        $secure_username = $sponsor->secure_username;
+        $member_nama = $sponsor->member_nama;
+      }else{
+        $secure_username = 'SYSTEM';
+        $member_nama = 'SYSTEM';
+      }
+      $row[] = $secure_username.' <br>'.$member_nama;
+      $row[] = number_format($view->bv_amount, 0, ',','.');
+
+      $row[] = date('d F Y H:i:s', strtotime($view->secure_created));
+      
+      $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
+      $jaringan = '<a href="'.base_url('networktree/'.$view->secure_id).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="fas fa-sitemap"></i></a>';
+      $row[] = $edit.' '.$jaringan;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama') ),
       "data" => $data,
     );
     echo json_encode($output);
@@ -147,11 +187,11 @@ class Admintable extends CI_Controller {
       $edit = ($this->allow_update)? '<button 
           type="button" 
           data-toggle="modal" 
-          data-title="Edit Hak Akses" 
-          data-href="'.site_url('adminedit/hakakses?id='.$view->sale_id).'" 
+          data-title="Lihat Detail Pembelian" 
+          data-href="'.site_url('adminmodal/detailpembelian?id='.$view->sale_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
-          <i class="fa fa-edit"></i>
+          <i class="fa fa-info"></i>
         </button>' : '';
       $row[] = $edit;
 

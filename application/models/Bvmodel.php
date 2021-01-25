@@ -67,8 +67,8 @@ class Bvmodel extends CI_Model {
 					$this->db->update('master_bvjaringan', $bv);
 				}
 				$bv_history[$nomer]['bvhistori_userid'] 	= $data->secure_id;
-				$bv_history[$nomer]['bvhistori_left'] 		= $bv['bvjaringan_left'];
-				$bv_history[$nomer]['bvhistori_right'] 		= $bv['bvjaringan_right'];
+				$bv_history[$nomer]['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
+				$bv_history[$nomer]['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
 				$bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s');
 				$bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member'.$data->secure_username;
 				$nomer++;

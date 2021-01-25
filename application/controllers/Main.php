@@ -130,8 +130,10 @@ class Main extends CI_Controller {
 	{
 		//chek login sek
 		if ( $this->session->userdata('logged_in') == TRUE ) {
-			if ($this->accessmodel->CheckHakAccess('view', '5') == false){
-				redirect('', 'refresh');
+			if ($this->session->userdata('type') != 'admin'){
+				if ($this->accessmodel->CheckHakAccess('view', '5') == false){
+					redirect('', 'refresh');
+				}
 			}
 			$this->load->helper('text');
 

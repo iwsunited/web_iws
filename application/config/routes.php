@@ -12,7 +12,7 @@ $route['shopdata/(:any)']				 		= 'user/getmodel/shopmodel/$1';
 $route['ongkirmodel/(:any)']				= 'user/getmodel/ongkirmodel/$1';
 $route['admindata/(:any)']				 	= 'admin/postdata/adminmodel/$1';
 $route['paymentdata/(:any)'] 				= 'payment/apis/paymentsmodel/$1';
-$route['adminedit/(:any)'] 					= 'admin/modal/$1';
+$route['adminmodal/(:any)'] 					= 'admin/modal/$1';
 
 $route['default_controller'] = 'main';
 $route['404_override'] = 'main/empatkosongempat';

@@ -28,6 +28,7 @@
 		$this->db->join('master_menu', 'menu_id = amenu_menuid', 'left');
 		$this->db->where('amenu_accessid', $access_id);
 		$this->db->where('menu_headid', '0');
+		$this->db->where('menu_view', 'true');
 		$access_menu = $this->db->get('master_amenu');
 		foreach ($access_menu->result() as $menu) {
 			if ($menu->menu_link != '-'){
@@ -47,6 +48,7 @@
 				$this->db->where('amenu_accessid', $access_id);
 				$this->db->where('menu_headid', $menu->menu_id);
 				$this->db->where('amenu_read', 1);
+				$this->db->where('menu_view', 'true');
 
 				$this->db->order_by('menu_order', 'asc');
 				$cek_submenu = $this->db->get('master_amenu');

@@ -318,7 +318,7 @@
 								<?php 
 									$get_bank  = $this->db->get('tb_bank');
 									foreach ($get_bank->result() as $bank) { 
-										echo '<option value="'.$bank->bank_nama.'">'.$bank->bank_nama.'</option>';
+										echo '<option value="'.$bank->bank_id.'">'.$bank->bank_nama.'</option>';
 									}
 								?>
 							</select>

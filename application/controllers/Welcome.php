@@ -19,16 +19,31 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function index()
+	public function index($bv = 2000)
 	{
-		$this->load->model('jaringanmodel');
-		echo "<pre>";
-		print_r ($this->jaringanmodel->get_upline_keatas('19'));
-		echo "</pre>";
+		$this->db->where('sale_id', '19');
+		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		$user = $this->db->get('master_sale')->row();
 
-		$this->load->model('bvmodel');
-		$this->bvmodel->insertBv('5', '19');
-		
+		$get_bv = 0;
+		foreach (json_decode($user->sale_datapembelian) as $item) {
+			$get_bv += $item->bv;
+		}
+		echo $get_bv;
+		echo explode('IWS', 'IWS0000001')[1];
+		echo '<br>';
+		if ($bv < 2000){
+			$paket = 0;
+		}else if ($bv < 4000){
+			$paket = 1;
+		}else if ($bv < 5000){
+			$paket = 2;
+		}else{
+			$paket = 3;
+		}
+
+		echo $paket;
 	}
 
 }

@@ -157,6 +157,74 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function konfirmasi_pembelian($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		if ($return['status']){
+			$object['sale_status'] = post('status_pembelian');
+			$this->db->where('sale_id', post('sale_id'));
+			$this->db->update('master_sale', $object);
+
+			$this->db->where('sale_id', post('sale_id'));
+			$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+			$user = $this->db->get('master_sale')->row();
+
+			$get_bv = 0;
+			foreach (json_decode($user->sale_datapembelian) as $item) {
+				$get_bv += $item->bv;
+			}
+			//echo $get_bv;
+			if (post('status_pembelian') == 'sukses'){
+				// check apabila member baru
+				if ($user->secure_serial == 'no_serial'){
+					$this->aktifkan_member($user, $get_bv);
+				}
+				// kirim bv
+				$this->bvmodel->insertBv($get_bv, $user->secure_id);
+				// kirim bonus sponsor dan pasangan
+				$this->bonusmodel->add_bonus($user);
+			}
+
+			$return['type'] = 'success';
+			$return['message'] = 'Status Berubah';
+		}
+	
+		return $return;
+	}
+
+	public function aktifkan_member($user, $bv)
+	{
+
+		$pin_tanpa_iws = explode('IWS', $user->secure_username)[1];
+		$this->db->where('pin_id', $pin_tanpa_iws);
+		$get_serial = $this->db->get('master_pin')->row()->pin_serial;
+
+		$update_pin['pin_status'] = 'aktif';
+		$update_pin['pin_jenis'] = 'Perusahaan';
+		$this->db->where('pin_id', $pin_tanpa_iws);
+		$this->db->update('master_pin', $update_pin);
+		
+		if ($bv < 2000){
+			$paket = 0;
+		}else if ($bv < 4000){
+			$paket = 1;
+		}else if ($bv < 5000){
+			$paket = 2;
+		}else{
+			$paket = 3;
+		}
+		$update_secure['secure_serial'] = $get_serial;
+		$update_secure['secure_access'] = '2';
+		$update_secure['secure_paket'] = $paket;
+		$this->db->where('secure_id', $user->secure_id);
+		$this->db->update('master_secure', $update_secure);
+	}
+
 }
 
 /* End of file  */

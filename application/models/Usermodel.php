@@ -10,6 +10,49 @@ class Usermodel extends CI_Model {
 		
 	}
 
+	public function status_view_notif()
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+	
+		if ($return['status']){
+			$this->db->where('notif_id', get('id'));
+			$status = (get('view') == 'unread')? 'done' : 'unread';
+			$object['notif_statusmember'] = $status;
+			$this->db->update('master_notif', $object);
+			$return['type'] = 'success';
+			$return['message'] = '';
+		}
+	
+		return $return;
+	}
+
+	public function read_notif($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		if ($return['status']){
+			if (get('selectedIds')){
+				foreach (get('selectedIds') as $key => $value) {
+					$explode1 = explode('<input value="', $value);
+					$dataID = explode('" type="hidden">', $explode1[1]);
+					$object['notif_statusmember'] = get('mode');
+					$this->db->where('notif_id', $dataID[0]);
+					$this->db->update('master_notif', $object);
+				}
+			}else{
+				$object['notif_statusmember'] = (get('view') == 'done')? 'unread' : 'done';
+				$this->db->where('notif_id', get('id'));
+				$this->db->update('master_notif', $object);
+			}
+			$return['type'] = 'success';
+			$return['message'] = $object['notif_statusmember'];
+		}
+		return $return;
+	}
+
 	public function do_login()
 	{
 		$username = post('username');
@@ -124,7 +167,7 @@ class Usermodel extends CI_Model {
 		$this->form_validation->set_rules('posisi', 'Data Posisi', 'trim|required');
 		$this->form_validation->set_rules('pin', 'PIN', 'trim|required');
 		$this->form_validation->set_rules('name', 'Nama', 'trim|required');
-		$this->form_validation->set_rules('nickname', 'Nama Panggilan', 'trim|required');
+		//$this->form_validation->set_rules('nickname', 'Nama Panggilan', 'trim|required');
 		$this->form_validation->set_rules('ktp', 'No KTP', 'trim|required|min_length[16]');
 		$this->form_validation->set_rules('kota_lahir', 'Kota Tempat Lahir', 'trim|required');
 		$this->form_validation->set_rules('tgl_lahir', 'Tanggal Lahir', 'trim|required');
@@ -179,7 +222,7 @@ class Usermodel extends CI_Model {
 				$return['message'] = 'PIN Tidak Sesuai';
 			}
 			// Cek Kepemilikan PIN dengan orang yang mendaftarkan
-			if ($data_pin->pin_memberid != userid()){
+			if ($data_pin->pin_memberid != secureid()){
 				$return['status'] = false;
 				$return['message'] = 'PIN Tidak Sesuai';
 			}
@@ -222,7 +265,7 @@ class Usermodel extends CI_Model {
 			$secure_data['secure_nickname'] = post('nickname');
 			$secure_data['secure_status'] = 'aktif';
 			$secure_data['secure_serial'] = 'no_serial';
-			$secure_data['secure_sponsor'] = userid();
+			$secure_data['secure_sponsor'] = secureid();
 			$secure_data['secure_upline'] = post('upline');
 			$secure_data['secure_posisi'] = post('posisi');
 			$secure_data['secure_jmlkiri'] = '0';
@@ -233,8 +276,6 @@ class Usermodel extends CI_Model {
 
 			$return['type'] = 'success';
 			$return['message'] = 'Pendaftaran Berhasil!'."\n".'Silahkan login untuk mengaktifkan akun Anda';
-			//biar tidak reset
-			$return['status'] = false;
 			// update master pin
 			$this->db->where('pin_id', post('pin'));
 			$update['pin_status'] = 'no_serial_active';
@@ -243,7 +284,6 @@ class Usermodel extends CI_Model {
 			$this->db->where('secure_username', 'IWS'.post('pin'));
 			$get_secure_id_last = $this->db->get('master_secure')->row()->secure_id;
 
-			
 			$this->bvmodel->insertBv(option('nilai_bv_register'), $get_secure_id_last);
 			
 		}
@@ -258,9 +298,16 @@ class Usermodel extends CI_Model {
 		$return['message'] = '';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 
-		$this->form_validation->set_rules('nama', 'Nama', 'trim|required');
+		if ($this->accessmodel->CheckHakAccess('edit') == true){
+			$this->form_validation->set_rules('nama', 'Nama', 'trim|required');
+			$this->form_validation->set_rules('ktp', 'No KTP', 'trim|required|min_length[16]');
+			$this->form_validation->set_rules('namabank', 'Nama Bank', 'trim|required');
+			if (post('namabank') != '0'){
+				$this->form_validation->set_rules('norekening', 'No Rekening', 'trim|required');
+			}
+		}
+
 		$this->form_validation->set_rules('nickname', 'Nama Panggilan', 'trim|required');
-		$this->form_validation->set_rules('ktp', 'No KTP', 'trim|required|min_length[16]');
 		$this->form_validation->set_rules('kota_lahir', 'Kota Tempat Lahir', 'trim|required');
 		$this->form_validation->set_rules('tgllahir', 'Tanggal Lahir', 'trim|required');
 		$this->form_validation->set_rules('sex', 'Jenis Kelamin', 'trim|required');
@@ -272,10 +319,6 @@ class Usermodel extends CI_Model {
 		$this->form_validation->set_rules('tlf', 'No. Telf', 'trim|required');
 		$this->form_validation->set_rules('wa', 'No. Whatsapp', 'trim|required');
 
-		$this->form_validation->set_rules('namabank', 'Nama Bank', 'trim|required');
-		if (post('namabank') != '0'){
-			$this->form_validation->set_rules('norekening', 'No Rekening', 'trim|required');
-		}
 		$this->form_validation->set_rules('member_nama_ibu', 'Nama Ibu', 'trim|required');
 		$this->form_validation->set_rules('member_nama_ahli_waris', 'Nama Ahli Waris', 'trim|required');
 		$this->form_validation->set_rules('member_hubungan_aw', 'Hubungan Ahli Waris', 'trim|required');
@@ -286,7 +329,12 @@ class Usermodel extends CI_Model {
 		}
 
 		if ($return['status']){
-			$member_data['member_nama'] = post('nama');
+			if ($this->accessmodel->CheckHakAccess('edit') == true){
+				$member_data['member_nama'] = post('nama');
+				$member_data['member_ktp'] = post('ktp');
+				$member_data['member_no_rekening'] = post('norekening');
+				$member_data['member_bank'] = post('namabank');
+			}
 			$member_data['member_kelamin'] = post('sex');
 			$member_data['member_telf'] = post('tlf');
 			$member_data['member_wa'] = post('wa');
@@ -298,13 +346,10 @@ class Usermodel extends CI_Model {
 			$member_data['member_tempatlahir'] = post('kota_lahir');
 			$member_data['member_tanggallahir'] = date('Y-m-d', strtotime(post('tgllahir')));
 			$member_data['member_nama_rekening'] = post('nama');
-			$member_data['member_no_rekening'] = post('norekening');
-			$member_data['member_bank'] = post('namabank');
-			$member_data['member_ktp'] = post('ktp');
 			$member_data['member_npwp'] = post('npwp');
-			$member_data['member_nama_ibu'] = post('waris_nama_ibu');
-			$member_data['member_nama_ahli_waris'] = post('waris_nama_ahli');
-			$member_data['member_hubungan_aw'] = post('waris_hubungan');
+			$member_data['member_nama_ibu'] = post('member_nama_ibu');
+			$member_data['member_nama_ahli_waris'] = post('member_nama_ahli_waris');
+			$member_data['member_hubungan_aw'] = post('member_hubungan_aw');
 			$member_data['member_foto'] = (post('jk') == '1')? 'user_man.png' : 'user_girl.png';
 			$this->db->where('member_id', userid());
 			$this->db->update('master_member', $member_data);
@@ -314,20 +359,62 @@ class Usermodel extends CI_Model {
 			$this->db->update('master_secure', $secure_data);
 
 			$return['type'] = 'success';
-			$return['message'] = 'Pendaftaran Berhasil!'."\n".'Silahkan login untuk mengaktifkan akun Anda';
-			//biar tidak reset
+			$return['message'] = 'Update Sukses';
+		}
+	
+		return $return;
+	}
+
+	public function ubah_rekening($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+		
+		$this->form_validation->set_rules('nama_rekening', 'Nama Rekening', 'trim|required');
+		$this->form_validation->set_rules('nomer_rekening', 'Nomer Rekening', 'trim|required');
+		$this->form_validation->set_rules('bank_id', 'Nama Bank', 'trim|required');
+		if ($this->form_validation->run() == false) {
 			$return['status'] = false;
-			// update master pin
-			$this->db->where('pin_id', post('pin'));
-			$update['pin_status'] = 'no_serial_active';
-			$this->db->update('master_pin', $update);
+			$return['message'] = validation_errors(' ',' <br>');
+		}	
 
-			$this->db->where('secure_username', 'IWS'.post('pin'));
-			$get_secure_id_last = $this->db->get('master_secure')->row()->secure_id;
+		$config['upload_path'] = './assets/uploads/user/rekening/';
+		$config['allowed_types'] = 'gif|jpg|png|jpeg';
+		$config['max_size']  = '1000';
+		$config['max_width']  = '5000';
+		$config['max_height']  = '5000';
+		
+		$this->load->library('upload', $config);
+		
+		if ( ! $this->upload->do_upload() ){
+			$return['status'] = false;
+			$return['message'] = $this->upload->display_errors();
+		}else{
+			
+			$upload_data 	=  $this->upload->data();
+			$config['image_library']    =   'gd2';
+			$config['source_image']     =   $_SERVER['DOCUMENT_ROOT'].'/assets/uploads/user/rekening/'. $upload_data['file_name'];
+			$config['create_thumb']     =   false;
+			$config['maintain_ratio']   =   TRUE;
+			$config['quality']          =   '80%';
+			$config['width']            =   600;
+			$config['new_image']        =   $_SERVER['DOCUMENT_ROOT'].'/assets/uploads/user/rekening/'. $upload_data['file_name'];
+			$this->load->library('image_lib', $config);
+			$this->image_lib->resize();
 
-			
-			$this->bvmodel->insertBv(option('nilai_bv_register'), $get_secure_id_last);
-			
+			$insert['rekening_image'] = $upload_data['file_name'];
+			$insert['rekening_nomer'] = post('nomer_rekening');
+			$insert['rekening_name'] 	= post('nama_rekening');
+			$insert['rekening_bank'] 	= post('bank_id');
+			$insert['rekening_userid'] 	= userid();
+			$this->db->insert('master_rekening', $insert);
+		}
+	
+		if ($return['status']){
+			$return['type'] = 'success';
+			$return['message'] = 'Rekening Dalam Tahap Validasi, mohon menunggu';
 		}
 	
 		return $return;

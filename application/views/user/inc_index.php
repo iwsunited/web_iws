@@ -110,7 +110,7 @@
                 <a href="<?=base_url('page/shop')?>"><img width="100%"  onmouseover="this.src='<?=base_url('assets/button/i-shop.png')?>';" onmouseout="this.src='<?=base_url('assets/button/i-shop2.png')?>';" src="<?=base_url('assets/button/i-shop2.png')?>"></a>
               </div>
               <div class="col mb-1">
-                <a href="<?=base_url('shop_history')?>"><img width="100%"  onmouseover="this.src='<?=base_url('assets/button/shophistory.png')?>';" onmouseout="this.src='<?=base_url('assets/button/shophistory2.png')?>';" src="<?=base_url('assets/button/shophistory2.png')?>"></a>
+                <a href="<?=base_url('page/shop_history')?>"><img width="100%"  onmouseover="this.src='<?=base_url('assets/button/shophistory.png')?>';" onmouseout="this.src='<?=base_url('assets/button/shophistory2.png')?>';" src="<?=base_url('assets/button/shophistory2.png')?>"></a>
               </div>
               <?php 
                 if (option('pembelian_stokis') == 'enabled'){
@@ -157,7 +157,7 @@
                 <tbody>
                   <?php 
                     $this->db->order_by('message_id', 'desc');
-                    $get_message = $this->db->get_where('master_message', ['message_to' => userid(), 'message_status !=' => '2']); 
+                    $get_message = $this->db->get_where('master_message', ['message_to' => secureid(), 'message_status !=' => '2']); 
                     $no = 1;
                     foreach ($get_message->result() as $data_message) {
                       $warna = ($data_message->message_status == 1)? option('notif_read') : option('notif_unread');
@@ -188,14 +188,14 @@
                 </thead>
                 <tbody>
                   <?php 
-                  $this->db->where('saldo_created >=', date('Y-m-d'));
-                    $this->db->order_by('saldo_id', 'desc');
-                    $get_saldo = $this->db->get_where('master_saldo', ['saldo_userid' => userid()]); 
-                    foreach ($get_saldo->result() as $data_saldo) {
+                    $this->db->where('bonus_date >=', date('Y-m-d'));
+                    $this->db->order_by('bonus_id', 'desc');
+                    $get_bonus = $this->db->get_where('master_bonus', ['bonus_secureid' => secureid()]); 
+                    foreach ($get_bonus->result() as $data_bonus) {
                       echo '
                         <tr>
-                          <td style="font-size:12px">'.$data_saldo->saldo_bonus.'</td>
-                          <td style="font-size:12px">'.uang($data_saldo->saldo_cash).'</td>
+                          <td style="font-size:12px">'.$data_bonus->bonus_name.'</td>
+                          <td style="font-size:12px">'.uang($data_bonus->bonus_amount).'</td>
                         </tr>
                       ';
                     }
@@ -204,8 +204,8 @@
                 <tfoot>
                   <tr>
                     <?php 
-                    $this->db->select('SUM(saldo_cash) as total');
-                    $getTotalBonus = $this->db->get_where('master_saldo', ['saldo_userid' => userid()])->row(); ?>
+                    $this->db->select('SUM(bonus_amount) as total');
+                    $getTotalBonus = $this->db->get_where('master_bonus', ['bonus_secureid' => secureid()])->row(); ?>
                     <th colspan="2">Total Bonus : <?=uang($getTotalBonus->total)?></th>
                   </tr>
                 </tfoot>

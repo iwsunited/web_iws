@@ -103,6 +103,43 @@ class Admintablemodel extends CI_Model {
   ////////////////////////////////////////
 
   ////////////////////////////////////////
+	// ALL MEMBER
+	  function get_member($filter_pin= '', $filter_nama='')
+	  {
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bv', 'bv_userid = secure_id', 'left');
+	  	if ($filter_pin != ''){
+	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
+	  	}
+	  	if ($filter_nama != 'all'){
+	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
+	  	}
+	  	
+	    $this->_get_datatables_query(['master_secure', 'master_member', 'master_bv']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_member($filter_pin= '', $filter_nama='')
+	  {	
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bv', 'bv_userid = secure_id', 'left');
+	  	if ($filter_pin != ''){
+	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
+	  	}
+	  	if ($filter_nama != 'all'){
+	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
+	  	}
+	  	
+	    $this->_get_datatables_query(['master_secure', 'master_member', 'master_bv']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+  ////////////////////////////////////////
 	// ALL SALE
 	  function get_sale($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='')
 	  {

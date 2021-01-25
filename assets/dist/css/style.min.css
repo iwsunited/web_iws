@@ -165,7 +165,7 @@
     }
   }
 
-  hr {
+  .hr {
 	  border: 0;
 	  height: 1px;
 	  background-image: -webkit-gradient(linear, right top, left top, from(rgba(0, 0, 0, 0)), color-stop(rgba(0, 0, 0, 0.2)), to(rgba(0, 0, 0, 0)));
@@ -200,4 +200,17 @@
 	  border-bottom: 1px solid #ddd;
 	}
 
-	
+	.border-doted{
+	  content: '';
+	  height: 2px;
+	  left: 0;
+	  right: 0;
+		background: #ed8034; /* Old browsers */
+
+		background: linear-gradient(135deg, #ed8034 0%, #ed8034 5%, #ebebeb 5%, #ebebeb 10%, #2184cd 10%, #2184cd 15%, #ebebeb 15%, #ebebeb 20%, #ed8034 20%, #ed8034 25%, #ebebeb 25%, #ebebeb 30%, #2184cd 30%, #2184cd 35%, #ebebeb 35%, #ebebeb 40%, #ed8034 40%, #ed8034 45%, #ebebeb 45%, #ebebeb 50%, #2184cd 50%, #2184cd 55%, #ebebeb 55%, #ebebeb 60%, #2184cd 60%, #2184cd 65%, #ebebeb 65%, #ebebeb 70%, #ed8034 70%, #ed8034 75%, #ebebeb 75%, #ebebeb 80%, #2184cd 80%, #2184cd 85%, #ebebeb 85%, #ebebeb 90%, #ed8034 90%, #ed8034 95%, #ebebeb 95%, #ebebeb 99%, #2184cd 99%, #2184cd 100% );
+
+		background: -webkit-linear-gradient(-45deg,#ed8034 0%, #ed8034 5%, #ebebeb 5%, #ebebeb 10%, #2184cd 10%, #2184cd 15%, #ebebeb 15%, #ebebeb 20%, #ed8034 20%, #ed8034 25%, #ebebeb 25%, #ebebeb 30%, #2184cd 30%, #2184cd 35%, #ebebeb 35%, #ebebeb 40%, #ed8034 40%, #ed8034 45%, #ebebeb 45%, #ebebeb 50%, #2184cd 50%, #2184cd 55%, #ebebeb 55%, #ebebeb 60%, #2184cd 60%, #2184cd 65%, #ebebeb 65%, #ebebeb 70%, #ed8034 70%, #ed8034 75%, #ebebeb 75%, #ebebeb 80%, #2184cd 80%, #2184cd 85%, #ebebeb 85%, #ebebeb 90%, #ed8034 90%, #ed8034 95%, #ebebeb 95%, #ebebeb 99%, #2184cd 99%, #2184cd 100% );
+		background: -moz-linear-gradient(-45deg, #ed8034 0%, #ed8034 5%, #ebebeb 5%, #ebebeb 10%, #2184cd 10%, #2184cd 15%, #ebebeb 15%, #ebebeb 20%, #ed8034 20%, #ed8034 25%, #ebebeb 25%, #ebebeb 30%, #2184cd 30%, #2184cd 35%, #ebebeb 35%, #ebebeb 40%, #ed8034 40%, #ed8034 45%, #ebebeb 45%, #ebebeb 50%, #2184cd 50%, #2184cd 55%, #ebebeb 55%, #ebebeb 60%, #2184cd 60%, #2184cd 65%, #ebebeb 65%, #ebebeb 70%, #ed8034 70%, #ed8034 75%, #ebebeb 75%, #ebebeb 80%, #2184cd 80%, #2184cd 85%, #ebebeb 85%, #ebebeb 90%, #ed8034 90%, #ed8034 95%, #ebebeb 95%, #ebebeb 99%, #2184cd 99%, #2184cd 100% );
+		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ed8034', endColorstr='#ffffff',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
+
+	}
