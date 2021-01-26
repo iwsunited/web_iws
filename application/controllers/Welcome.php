@@ -19,7 +19,55 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function index($bv = 2000)
+	public function index($datemin ='',$datemax='', $status='', $bank='')
+	{
+		$admin = karyawandata()->karyawan_allowed_bank;
+		$where_datemin = '';
+		$where_datemax = '';
+		$where_status = '';
+		$where_bank = 'WHERE ';
+		if ($datemin != ''){
+    	$where_datemin = "AND DATE(bonus_date) >= ".date('Y-m-d', strtotime($datemin));
+    }
+    if ($datemax != ''){
+    	$where_datemax = "AND DATE(bonus_date) <= ".date('Y-m-d', strtotime($datemax));
+    }
+    if ($status){
+    	$where_status = "AND bonus_status = ".$status;
+    }
+    if ($bank == ''){
+			$where_bank = '';
+		}else{
+			if ($admin!= 'ALL'){
+  			$data_admin = explode(',', $admin);
+  			$count = count($data_admin);
+  			for ($i=0; $i < $count; $i++) { 
+  				$this->db->where('bank_id', $data_admin[$i]);
+    			$get = $this->db->get('master_bank')->row();
+    			$where_bank .= 'member_bank ='. $get->bank_id;
+    			if ($i < $count){
+    				$where_bank .= 'OR ';
+    			}
+  			}
+  		}
+  	}
+		$get = $this->db->query("SELECT CONCAT(date(bonus_date),'|',bonus_secureid) as the_id,bonus_status,secure_username,member_nama,bonus_amount,bonus_date,bonus_secureid,GROUP_CONCAT(CONCAT(bonus_name ,'(',cnt,')')) cnt
+		FROM (SELECT bonus_status,sum(bonus_amount) as bonus_amount,bonus_name, bonus_date, bonus_secureid,COUNT(*) cnt FROM master_bonus GROUP BY bonus_secureid,DATE(bonus_date)) q
+		
+    INNER JOIN master_secure on bonus_secureid = secure_id
+    INNER JOIN master_member on member_id = secure_member_id
+    INNER JOIN master_bank on bank_id = member_bank
+    ".$where_bank." ". $where_datemin." ".$where_datemax." ".$where_status."
+    GROUP BY DATE(bonus_date),bonus_secureid 
+    ");
+		
+
+		echo "<pre>";
+		print_r ($get->result());
+		echo "</pre>";
+	}
+
+	public function indexx($bv = 2000)
 	{
 		$this->db->where('sale_id', '19');
 		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');

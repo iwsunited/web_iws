@@ -75,6 +75,33 @@
 		}
 	}
 
+	function karyawandata( $where_data = null )
+	{
+		$CI =& get_instance();
+
+		if ( $where_data != null ):
+			foreach ($where_data as $key => $value) :
+
+				$CI->db->where( $key , $value);
+
+			endforeach;
+		else:
+
+			$CI->db->where('karyawan_id', userid() );
+
+		endif;
+		$get 	= $CI->db->get('master_karyawan');
+		if ( $get->num_rows() == 1 ) {
+			
+			return $get->row();
+			
+		} else if ( $get->num_rows() > 1 ) {
+
+			return $get->row();
+
+		}
+	}
+
 	if ( ! function_exists('option'))
 	{
 
@@ -97,10 +124,19 @@
 			$get 	= $CI->db->get_where('master_options', array('option_name' => $option_name) );
 			if ( $get->num_rows() == 1 ) {
 				$CI->db->where('option_name', $option_name);
-				$CI->db->update('tb_options', ['option_value' => $update]);
+				$CI->db->update('master_options', ['option_value' => $update]);
 			}
 		}
 
+	}
+
+	function bastp($nomer){
+		$jumlah = strlen($nomer);
+		$return = '';
+		for ($i=$jumlah; $i < 6; $i++) { 
+			$return .= '0';
+		}
+		return $return .= $nomer;
 	}
 
 	if ( ! function_exists( 'post' ) ) {

@@ -11,6 +11,7 @@ $route['userdata/(:any)']				 		= 'user/getmodel/usermodel/$1';
 $route['shopdata/(:any)']				 		= 'user/getmodel/shopmodel/$1';
 $route['ongkirmodel/(:any)']				= 'user/getmodel/ongkirmodel/$1';
 $route['admindata/(:any)']				 	= 'admin/postdata/adminmodel/$1';
+
 $route['paymentdata/(:any)'] 				= 'payment/apis/paymentsmodel/$1';
 $route['adminmodal/(:any)'] 					= 'admin/modal/$1';
 

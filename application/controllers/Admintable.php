@@ -207,6 +207,136 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function get_bonus(){
+
+    $list = $this->admintablemodel->get_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = '<input value="'.date('Y-m-d', strtotime($view->bonus_date)).'|'.$view->bonus_secureid.'" type="hidden">';
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
+      $row[] = $view->bonus_name;
+      //$row[] = $view->bonus_name.' ('.$view->jml.')';
+      $row[] = uang($view->bonus_amount);
+      $row[] = humanize($view->bonus_status);
+      if ($view->bonus_status == 'pending'){
+        $transfer = '<button 
+            type="button" 
+            data-toggle="modal" 
+            data-title="Lihat Detail Pembelian" 
+            data-href="'.site_url('adminmodal/detailpembelian?id='.$view->bonus_id).'" 
+            class="btn btn-sm btn-info ml-1" 
+            data-target="#ajax-modal">
+            Transfer
+          </button>';
+        $kirim_notif = '<a 
+            type="button"  
+            href="javascript:void(0)" 
+            class="btn btn-sm btn-danger ml-1 kirim_notif'.$view->bonus_secureid.'" >
+            Kirim Notif
+          </button>';
+        $script = "
+          <script>
+          $('.kirim_notif".$view->bonus_secureid."').click(function(event){
+            id = $(this).data('id');
+            $('body').loading();
+            status = $(this).data('status');
+            event.preventDefault();
+            $.ajax({
+              url: '".site_url('admindata/kirim_notif')."' ,
+              data: 'secure_id=".$view->bonus_secureid."',
+              type: 'get',
+              success: function(data){
+                Swal.fire({
+                  position: 'top-end',
+                  type: data.type,
+                  icon: data.type,
+                  title: data.message,
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload();
+                })
+                $('body').loading('stop');
+              }
+            }); 
+          })  
+          </script>
+        ";
+        $kirim_notif .= $script;
+        }else{
+          $transfer = '<button 
+            type="button" 
+            data-toggle="modal" 
+            data-title="Lihat Detail Pembelian" 
+            data-href="'.site_url('adminmodal/detailpembelian?id='.$view->bonus_id).'" 
+            class="btn btn-sm btn-primary ml-1" 
+            data-target="#ajax-modal">
+            lihat Detail
+          </button>';
+          $kirim_notif = '';
+        }
+      $row[] = $transfer.' '.$kirim_notif;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function sale_pengiriman(){
+
+    $list = $this->admintablemodel->get_pengiriman(get('status_kurir'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = humanize($view->sale_statuskurir);
+      $row[] = $view->sale_orderid;
+      $row[] = date('d F Y H:i:s', strtotime($view->sale_date));
+      $row[] = $view->member_nama.' ('.$view->secure_username.')';
+      $sale_price = $view->sale_price;
+      $sale_ongkir = $view->sale_ongkir;
+      $sale_discount = $view->sale_discount;
+      $sale_biayalain = $view->sale_biayalain;
+      $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
+      $kurir = json_decode($view->sale_datapengiriman);
+      $row[] = strtoupper($kurir->kirim_kurir).' - '.$kurir->kirim_service;
+      if ($view->sale_statuskurir == 'cetak'){
+        $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".site_url('adminmodal/detailpembelian?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button> <button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".site_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button></center>";
+      }else if ($view->sale_statuskurir == 'resi'){
+        $button = "<center><button title='CETAK ULANG' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".site_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-printer'></i></button> <button type='button' onclick=input_resi('".$view->sale_id."','".$view->sale_orderid."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button></center>";
+      }else if ($view->sale_statuskurir == 'on_transit'){
+        $button = "<center><button type='button' onclick=input_resi(".$view->sale_id.",'".$view->sale_orderid."','".$view->sale_resi."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button> <button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak?id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-eye'> Lacak</i></button></center>";
+      }else if ($view->sale_statuskurir == 'sukses'){
+        $button = "<center><button type='button' data-toggle='modal' data-title='Shop Detail' data-href='".site_url('adminmodal/detailpembelian?id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-delete'></i></button></center>";
+      }
+      $row[] = $button;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_pengiriman(get('status_kurir')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_pengiriman(get('status_kurir')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
 }
 
 /* End of file  */

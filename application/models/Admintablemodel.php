@@ -188,6 +188,124 @@ class Admintablemodel extends CI_Model {
 	  }
   ////////////////////////////////////////
 
+  ////////////////////////////////////////
+	// ALL PENGIRIMAN
+	  function get_pengiriman($filter_status= 'resi')
+	  {
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_statuskurir', $filter_status);
+	  	}
+	  	
+	  	$this->db->where('sale_pengiriman', 'kirim');
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_pengiriman($filter_status= 'resi')
+	  {	
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_statuskurir', $filter_status);
+	  	}
+	  	
+	  	$this->db->where('sale_pengiriman', 'kirim');
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// DAILY BONUS
+	  function get_bonus($datemin = '', $datemax = '', $status = '', $bank = '')
+	  {
+	  	$admin = karyawandata()->karyawan_allowed_bank;
+	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+			if ($bank != ''){
+				$this->db->where('member_bank', $bank);
+			}else{
+				if ($admin!= 'ALL'){
+	  			$data_admin = explode(',', $admin);
+	  			$count = count($data_admin);
+	  			for ($i=0; $i < $count; $i++) { 
+	  				$this->db->where('bank_id', $data_admin[$i]);
+	    			$get = $this->db->get('master_bank')->row();
+	    			$this->db->where('member_bank', $get->bank_id);
+	  			}
+	  		}
+	  	}
+
+	  	if ($datemin != ''){
+	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
+	  	}
+	  	if ($datemax != ''){
+	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
+	  	}
+			if ($status != ''){
+	  		$this->db->where('bonus_status', $status);
+	  	}
+	  	$this->db->group_by('secure_id');
+	  	$this->db->group_by('date(bonus_date)');
+	  	$this->db->select('bonus_secureid,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id');
+	  	// $this->db->select('(GROUP_CONCAT(distinct(bonus_name) SEPARATOR ", " COUNT(bonus_name))) as bonus_name');
+	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "<br>" ) as bonus_name');
+	  	$this->db->select('COUNT(bonus_name) as jml');
+	  	$this->db->select_sum('bonus_amount');
+	    $this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_bonus($datemin = '', $datemax = '', $status = '', $bank = '')
+	  {	
+	  	$admin = karyawandata()->karyawan_allowed_bank;
+	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+			if ($bank != ''){
+				$this->db->where('member_bank', $bank);
+			}else{
+				if ($admin!= 'ALL'){
+	  			$data_admin = explode(',', $admin);
+	  			$count = count($data_admin);
+	  			for ($i=0; $i < $count; $i++) { 
+	  				$this->db->where('bank_id', $data_admin[$i]);
+	    			$get = $this->db->get('master_bank')->row();
+	    			$this->db->where('member_bank', $get->bank_id);
+	  			}
+	  		}
+	  	}
+	  	if ($datemin != ''){
+	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
+	  	}
+	  	if ($datemax != ''){
+	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
+	  	}
+			if ($status != ''){
+	  		$this->db->where('bonus_status', $status);
+	  	}
+	  	$this->db->group_by('secure_id');
+	  	$this->db->group_by('date(bonus_date)');
+	  	$this->db->select('bonus_secureid,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id');
+	  	// $this->db->select('(GROUP_CONCAT(distinct(bonus_name) SEPARATOR ", " COUNT(bonus_name))) as bonus_name');
+	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "<br>" ) as bonus_name');
+	  	$this->db->select('COUNT(bonus_name) as jml');
+	  	$this->db->select_sum('bonus_amount');
+	    $this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 /* End of file Admintablemodel.php */

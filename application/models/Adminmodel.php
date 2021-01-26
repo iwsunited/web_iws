@@ -225,6 +225,220 @@ class Adminmodel extends CI_Model {
 		$this->db->update('master_secure', $update_secure);
 	}
 
+	public function masiv_transfer($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+
+		if ($return['status']){
+			foreach (get('selectedIds') as $key => $value) {
+				$explode1 = explode('<input value="', $value);
+				$dataID = explode('" type="hidden">', $explode1[1]);
+				$tanggal = explode('|', $dataID[0])[0];
+				$secureid = explode('|', $dataID[0])[1];
+				$object['notif_status'] = get('mode');
+				
+				$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
+				$this->db->where('bonus_secureid', $secureid);
+				$get = $this->db->get('master_bonus');
+				foreach ($get->result() as $data_trf) {
+					$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
+				}
+			}
+
+			$return['type'] = 'success';
+			$return['message'] = 'Sukses Transfer';
+		}
+	
+		return $return;
+	}
+
+	public function masive_notif($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+
+		foreach (get('selectedIds') as $key => $value) {
+			$explode1 = explode('<input value="', $value);
+			$dataID = explode('" type="hidden">', $explode1[1]);
+			$tanggal = explode('|', $dataID[0])[0];
+			$secureid = explode('|', $dataID[0])[1];
+			$object['notif_status'] = get('mode');
+			
+			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+			$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+			$this->db->where('secure_id', $secureid);
+			$get = $this->db->get('master_secure');
+			foreach ($get->result() as $member) {
+				$this->notifmodel->send($member);
+			}
+		}
+		$return['type'] = 'success';
+		$return['message'] = 'Sukses Kirim Notif';
+	
+		return $return;
+	}
+
+	public function kirim_notif($member = '')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+
+
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+		$this->db->where('secure_id', get('secure_id'));
+		$member = $this->db->get('master_secure')->row();	
+		
+		$this->notifmodel->send($member);
+		$return['type'] = 'success';
+		$return['message'] = 'Sukses Kirim Notif';
+		return $return;
+	}
+
+	public function create_bastp($order_id = '12', $take_form='0000001', $mode = 'auto')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		if ($return['status']){
+
+			$cek_pengambilan = $this->db->get_where('master_take', ['take_saleid' => $order_id]);
+			if ($cek_pengambilan->num_rows() > 0){
+				$data_peng = $cek_pengambilan->row();
+				$return['type'] = 'success';
+				$return['message'] = '';
+				$return['no_pengambilan'] = $data_peng->take_no;
+			}else{
+
+				$this->db->where('sale_id', $order_id);
+				$data_shop = $this->db->get('master_sale')->row();
+
+				$no_urut = option('bastp') + 1;
+				$key = 0;
+				$ep = '';
+				$take_form = userdata(['secure_id' => $data_shop->sale_secureid])->secure_username;
+				$pin_user = $take_form;
+				foreach (json_decode($data_shop->sale_datapembelian) as $value) {
+					for ($i=1; $i <= $value->qty; $i++) { 
+						if ($value->id == '1'){
+							$ep = 'EP1-';
+						}else if ($value->id == '2'){
+							$ep = 'EP2-';
+						}
+
+						if (isset($value->promo)){
+							if ($value->promo == 'MERDEKA'){
+								$ep = ($value->id == 6)? 'EP1-' : 'EP2-';
+								$ep_id = ($value->id == 6)? '1' : '2';
+								$serial = $ep.date('my').'-'.option('no_urut_produk');
+								option_update('no_urut_produk', option('no_urut_produk') + 1);
+								$simpan[$key]['take_from'] = $take_form;
+								$simpan[$key]['take_no'] = $no_urut;
+								$simpan[$key]['take_for'] = $pin_user;
+								$simpan[$key]['take_produk'] = $ep_id;
+								$simpan[$key]['take_date'] = date('Y-m-d H:i:s');
+								$simpan[$key]['take_serial'] = $serial;
+								$simpan[$key]['take_admin'] = option('admin_pengambilan');
+								$simpan[$key]['take_saleid'] = $order_id;
+								$simpan[$key]['take_mode'] = $mode;
+								$key++;
+								
+									$ep = 'EP2-';
+									$ep_id = '2';
+								
+								$serial = $ep.date('my').'-'.option('no_urut_produk');
+								option_update('no_urut_produk', option('no_urut_produk') + 1);
+								$simpan[$key]['take_from'] = $take_form;
+								$simpan[$key]['take_no'] = $no_urut;
+								$simpan[$key]['take_for'] = $pin_user;
+								$simpan[$key]['take_produk'] = $ep_id;
+								$simpan[$key]['take_date'] = date('Y-m-d H:i:s');
+								$simpan[$key]['take_serial'] = $serial;
+								$simpan[$key]['take_admin'] = option('admin_pengambilan');
+								$simpan[$key]['take_saleid'] = $order_id;
+								$simpan[$key]['take_mode'] = $mode;
+								$key++;
+							}else{
+
+								if ($value->promo == 'BUY1GET1'){
+									$serial = $ep.date('my').'-'.option('no_urut_produk');
+									option_update('no_urut_produk', option('no_urut_produk') + 1);
+									$simpan[$key]['take_from'] = $take_form;
+									$simpan[$key]['take_no'] = $no_urut;
+									$simpan[$key]['take_for'] = $pin_user;
+									$simpan[$key]['take_produk'] = $value->id;
+									$simpan[$key]['take_date'] = date('Y-m-d H:i:s');
+									$simpan[$key]['take_serial'] = $serial;
+									$simpan[$key]['take_admin'] = option('admin_pengambilan');
+									$simpan[$key]['take_saleid'] = $order_id;
+									$simpan[$key]['take_mode'] = $mode;
+									$key++;
+								}
+
+								$serial = $ep.date('my').'-'.option('no_urut_produk');
+								option_update('no_urut_produk', option('no_urut_produk') + 1);
+								$simpan[$key]['take_from'] = $take_form;
+								$simpan[$key]['take_no'] = $no_urut;
+								$simpan[$key]['take_for'] = $pin_user;
+								$simpan[$key]['take_produk'] = $value->id;
+								$simpan[$key]['take_date'] = date('Y-m-d H:i:s');
+								$simpan[$key]['take_serial'] = $serial;
+								$simpan[$key]['take_admin'] = option('admin_pengambilan');
+								$simpan[$key]['take_saleid'] = $order_id;
+								$simpan[$key]['take_mode'] = $mode;
+							}
+						}
+						$key++;
+					}
+					$key++;
+
+				}
+				//iwslog('insert', 'Menambahkan data pengambilan baru No BASTP-'.$no_urut.'');
+				//add_message($data_shop->shop_userid, 'Packing Barang '.$data_shop->shop_orderid, 'Barang Sedang Dalam Tahap Packing, <a href="'.base_url('shop_history').'">Cek Disini</a>', $data_shop->shop_orderid, 'notif');
+				$this->db->insert_batch('master_take', $simpan);
+				option_update('bastp', $no_urut);
+				$return['type'] = 'success';
+				$return['message'] = '';
+				$return['no_pengambilan'] = $no_urut;
+			}
+		}
+	
+		return $return;
+	}
+
+	public function input_resi()
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = 'asdasd';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+		$data = json_decode(file_get_contents('php://input'),1);
+		
+		if ($return['status']){
+			$return['type'] = 'success';
+			$this->db->where('sale_id', $data['shopID']);
+			$object['sale_resi'] = $data['resi'];
+			$object['sale_statuskurir'] = 'on_transit';
+			$this->db->update('master_sale', $object);
+			$return['message'] = 'Resi Ditambahkan';
+			//$data_sale = $this->db->get_where('master_sale', ['sale_id' => $sale_id])->row();
+			//add_message($data_sale->sale_userid, 'Pengiriman Barang', 'Barang Anda sudah dalam perjalanan, silahkan melakukan tracking <a href="'.base_url('sale_history').'">Cek Disini</a>', $sale_id, 'notif');
+		}
+	
+		return $return;
+
+
+	}
+
 }
 
 /* End of file  */

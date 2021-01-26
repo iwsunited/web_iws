@@ -10,6 +10,20 @@ class Bonusmodel extends CI_Model {
 		
 	}
 
+	public function transfer($bonusid='',$secureid='', $amount='')
+	{
+		$bonus_update['bonus_status'] = 'terkirim';
+		$bonus_update['bonus_senddate'] = date('Y-m-d H:i:s');
+		$this->db->where('bonus_id', $bonusid);
+		$this->db->update('master_bonus', $bonus_update);
+
+		$this->db->where('saldo_secureid', $secureid);
+		$get_saldo = $this->db->get('master_saldo')->row();
+		$saldo_update['saldo_keluar'] = $amount + $get_saldo->saldo_keluar;
+		$this->db->where('saldo_secureid', $secureid);
+		$this->db->update('master_saldo', $saldo_update);
+	}
+
 	public function add_bonus($user='')
 	{
 		$this->bonus_sponsor($user->secure_sponsor);

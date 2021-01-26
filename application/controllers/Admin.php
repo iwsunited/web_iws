@@ -17,10 +17,15 @@ class Admin extends CI_Controller {
 
 	public function modal( $filename = 'null' )
 	{
+		$data = '';
+		if ($this->input->get('create_pengambilan') == true){
+			$this->load->model('adminmodel');
+			$data = $this->adminmodel->create_bastp(get('id'));
+		}
 
 		if ( file_exists('application/views/admin/modal/modal_'.$filename.'.php') ) {
 			
-			echo $this->load->view( 'admin/modal/modal_'.$filename , [] , TRUE);
+			echo $this->load->view( 'admin/modal/modal_'.$filename , ($data == '')? array() : $data , TRUE);
 
 		}else{
 			redirect('main/empatkosongempat','refresh');

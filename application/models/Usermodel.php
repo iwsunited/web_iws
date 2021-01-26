@@ -79,7 +79,7 @@ class Usermodel extends CI_Model {
 			$return['status']			= TRUE;
 			$karyawan = $cek_karyawan->row();
 			$data['type_user']		= 'admin';
-			$data['member_id']   	= $karyawan->karyawan_setmember;
+			$data['member_id']   	= $karyawan->karyawan_id;
 			$data['secure_id']   	= $karyawan->karyawan_setmember;
 			$data['member_pass']  = $karyawan->karyawan_password;
 			$data['access_id'] 		= $karyawan->karyawan_accessid;
@@ -127,6 +127,7 @@ class Usermodel extends CI_Model {
 					$data['member_id']   	= $user->secure_member_id;
 					$data['member_pass']  = $user->secure_password;
 					$data['access_id'] 		= $user->secure_access;
+					$data['allowed_bank'] = '';
 
 					if ($data['type_user'] == 'member'){
 						$update_lastlogin['secure_last_login'] = date('Y-m-d H:i:s');

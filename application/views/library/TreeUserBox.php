@@ -15,6 +15,24 @@
 
     <a href="<?php echo site_url('networktree/'.$userid.'') ?>" style="border: 1px solid #ebebeb;">
       <p title="<?=$fullname?>"><span class="label" style="background-color: <?=$packet_color?>"><?php echo strtoupper(substr($fullname, 0 , 10).''.$a = (strlen($fullname) > 10)? '...' : ''); ?></span></p>
+      <p>
+      <?php 
+        if (($userid == secureid()) || ($this->session->userdata('type') == 'admin')){
+          $this->db->where('bv_userid', $userid);
+          $get = $this->db->get('master_bv');
+          if ($get->num_rows() != 0){
+            $mybv = $get->row()->bv_amount;
+            if ($this->session->userdata('type') == 'admin'){
+              echo $mybv; 
+            }else{
+              echo $mybv = ($mybv > 5000)? 5000 : $mybv;
+            }
+          }else{
+            echo '0';
+          }
+          echo ' BV';
+        }
+        ?></p>
       <img class="img-thumbnail img-circle" src="<?php echo $user_picture ?>" width="70px" style="height: 70px !important;"><br><br>
       <?php echo $pin; ?><br>
       <span style="font-size:9px; margin-top:0px;"><?php echo number_format($leftoffset,0,',','.'). ' BV'; ?></span> | <span style="font-size:9px;"><?php echo number_format($rightoffset,0,',','.'). ' BV'; ?></span>
