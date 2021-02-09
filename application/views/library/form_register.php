@@ -12,6 +12,16 @@
     if ($data->register_secureid == $this->session->userdata('secure_id')){
       if ($data->register_statuspembayaran == 'success'){
         $show = true;
+        $now = strtotime(date('Y-m-d H:i:s'));
+        $end = strtotime($data->register_end) ;
+        $diff = abs($end - $now); 
+        $years = floor($diff / (365*60*60*24));  
+        $months = floor(($diff - $years * 365*60*60*24) / (30*60*60*24));
+        $days = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24)/ (60*60*24)); 
+        $hours = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24) / (60*60));  
+        $minutes = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24 - $hours*60*60)/ 60);
+        $seconds = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24 - $hours*60*60 - $minutes*60));
+        $register_end =  $hours.' Jam '.$minutes.' Menit';
       }else{
         redirect(site_url('register/'.$upline.'/'.$posisi),'refresh');
       }
@@ -388,7 +398,7 @@
 
 			<div class="row" style="margin: 30px 0 50px 0;">
 				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-center">
-					<button style="min-width: 200px;" type="button" onclick="javascript:location.href='<?=site_url('networktree')?>'" class="btn btn-danger"><i class="fa fa-times"></i> BATALKAN</button>
+					<button style="min-width: 200px;" type="button" onclick="munculnotif()" class="btn btn-danger"><i class="fa fa-times"></i> LANJUTKAN NANTI</button>
 					<button style="min-width: 200px;" type="submit" id="SubmitRegister" value="true" class="btn btn-success"><i class="fa fa-check"></i> LANJUTKAN</button>
 				</div>
 			</div>
@@ -396,6 +406,16 @@
 			<?php echo form_close(); ?>
 
 			<script type="text/javascript">
+				function munculnotif(argument) {
+					Swal.fire({
+	          title: 'PERINGATAN',
+	          html: 'Waktu Register dan Pembelian hanya kurang <?=$register_end?>',
+	          icon: 'warning'
+	        }).then(function(){
+	          window.location.href='<?=site_url('networktree')?>'
+	        })
+					
+				}
 		  	$('#registerInside').submit(function(event) {
 		  		event.preventDefault();
 		      $('body').loading();

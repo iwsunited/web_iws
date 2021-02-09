@@ -33,6 +33,37 @@ class Usertable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function get_statement_bank(){
+
+    $list = $this->usertablemodel->get_statement_bank(get('mindate'),get('maxdate'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
+      $row[] = $view->bonus_name.' ('.$view->jml.')';
+      $row[] = uang($view->bonus_amount);
+      if ($view->bonus_status == 'pending'){
+        $status = '<span class="badge badge-dark">'.humanize($view->bonus_status).'</span>';
+      }else{
+        $status = '<span class="badge badge-success">'.humanize($view->bonus_status).'</span>';
+      }
+      $row[] = $status;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->usertablemodel->count_filtered_statement_bank(get('mindate'),get('maxdate')),
+      "recordsFiltered" => $this->usertablemodel->count_filtered_statement_bank(get('mindate'),get('maxdate')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
   function get_notifikasi(){
 
     $list = $this->usertablemodel->get_notifikasi(get('mindate'),get('maxdate'));

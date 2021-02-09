@@ -3,6 +3,7 @@
 <link rel="stylesheet" href="<?=base_url('assets/datatable_manual/')?>select.dataTables.css" />
 <script type="text/javascript" src="<?=base_url('assets/datatable_manual/')?>pdfmake.min.js"></script>
 <script type="text/javascript" src="<?=base_url('assets/datatable_manual/')?>vfs_fonts.js"></script>
+
 <script type="text/javascript" src="<?=base_url('assets/datatable_manual/')?>datatables.min.js"></script>
 
 <script type="text/javascript">

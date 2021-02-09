@@ -2869,18 +2869,41 @@
 	</div>
 </div>
 
-
+<?= form_open('', ['id' => 'form_register']); ?>
 <div class="row " style="margin: 30px 0 35px 0;">
-	<div class="col-md-12 col-lg-12 text-center">
-		<input type="checkbox" name="setuju1"> Saya setuju untuk melakukan pembelian <br>
-		<input type="checkbox" name="setuju1"> Saya setuju untuk mentaati segala macam syarat dan ketentuan <br>
+	<div class="col-md-12 col-lg-12">
+		<table width="100%" >
+			<tr style="vertical-align: top">
+				<td><input type="checkbox" id="setuju1" name="setuju1" required=""></td>
+				<td style="margin-left: 8px"> <label for="setuju1">Saya setuju untuk melakukan pembelian seharga <?=uang(option('harga_join_iws'))?></label></td>
+			</tr>
+			<tr style="vertical-align: top">
+				<td><input type="checkbox" id="setuju2" name="setuju2" required=""></td>
+				<td style="margin-left: 8px"> <label for="setuju2">Saya setuju untuk mentaati segala macam syarat dan ketentuan</label></td>
+			</tr>
+			<tr style="vertical-align: top">
+				<td><input type="checkbox" id="setuju3" name="setuju3" required=""></td>
+				<td style="margin-left: 8px"> <label for="setuju3">Saya setuju untuk melakukan pembelian pertama guna mengaktifkan ID</label></td>
+			</tr>
+			<tr style="vertical-align: top">
+				<td><input type="checkbox" id="setuju4" name="setuju4" required=""></td>
+				<td style="margin-left: 8px"> <label for="setuju4">Saya setuju untuk melakukan aktifasi (mensponsori) minimal 2 orang 1 di kiri dan 1 di kanan untuk mendapat bonus pasangan</label></td>
+			</tr>
+			<tr style="vertical-align: top">
+				<td><input type="checkbox" id="setuju5" name="setuju5" required=""></td>
+				<td style="margin-left: 8px"> <label for="setuju5">Saya setuju untuk menjadi anggota member IWS. dan telah memahami tentang kode etik perusahaan. apabila saya melanggar maka saya bersedia di berikan sanksi dari perusahaan sesuai dengan yang telah di jelaskan dalam kode etik. dan apabila di hari yang sama saya tidak melakukan Pembelian Produk Pertama saya. saya tidak keberatan ID saya Hapus.</label></td>
+			</tr>
+			
+		</table>
+		</div>
+		<div class="col-md-12 col-lg-12 text-center">
 		<a href="<?=site_url('networktree')?>" class="btn btn-danger" style="min-width:200px; margin: 5px 0;">
 			<i class="fa fa-history"></i> Kembali
 		</a>
 		<?php 
 			$harga_join = option('harga_join_iws');
 				?>
-				<?= form_open('', ['id' => 'form_register']); ?>
+				
 				<input type="hidden" name="upline" value="<?=$upline?>">
 				<input type="hidden" name="posisi" value="<?=$posisi?>">
 				<button type="submit" class="btn btn-success" style="min-width:200px;"><i class="fa fa-check"></i> Setuju</a>

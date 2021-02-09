@@ -107,7 +107,6 @@ class Admintablemodel extends CI_Model {
 	  function get_member($filter_pin= '', $filter_nama='')
 	  {
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-	  	$this->db->join('master_bv', 'bv_userid = secure_id', 'left');
 	  	if ($filter_pin != ''){
 	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
 	  	}
@@ -115,7 +114,7 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
 	  	
-	    $this->_get_datatables_query(['master_secure', 'master_member', 'master_bv']);
+	    $this->_get_datatables_query(['master_secure', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
 	    $query = $this->db->get();
@@ -125,7 +124,6 @@ class Admintablemodel extends CI_Model {
 	  function count_filtered_member($filter_pin= '', $filter_nama='')
 	  {	
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-	  	$this->db->join('master_bv', 'bv_userid = secure_id', 'left');
 	  	if ($filter_pin != ''){
 	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
 	  	}
@@ -133,7 +131,44 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
 	  	
-	    $this->_get_datatables_query(['master_secure', 'master_member', 'master_bv']);
+	    $this->_get_datatables_query(['master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// ALL MEMBER_REG
+	  function get_member_reg($filter_pin= '', $filter_nama='')
+	  {
+	  	$this->db->join('master_secure', 'secure_id = register_secureid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	if ($filter_pin != ''){
+	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
+	  	}
+	  	if ($filter_nama != 'all'){
+	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
+	  	}
+	  	
+	    $this->_get_datatables_query(['master_register', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_member_reg($filter_pin= '', $filter_nama='')
+	  {	
+	  	$this->db->join('master_secure', 'secure_id = register_secureid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	if ($filter_pin != ''){
+	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
+	  	}
+	  	if ($filter_nama != 'all'){
+	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
+	  	}
+	  	
+	    $this->_get_datatables_query(['master_register', 'master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }
@@ -143,6 +178,10 @@ class Admintablemodel extends CI_Model {
 	// ALL SALE
 	  function get_sale($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='')
 	  {
+	  	if ($this->accessmodel->CheckHakAccess() == false){
+	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
+	  		$this->db->where('Field / comparison', $Value);
+	  	}
 	  	if ($filter_status != ''){
 	  		$this->db->where('sale_status', $filter_status);
 	  	}
@@ -167,6 +206,10 @@ class Admintablemodel extends CI_Model {
 
 	  function count_filtered_sale($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='')
 	  {	
+	  	if ($this->accessmodel->CheckHakAccess() == false){
+	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
+	  		$this->db->where('Field / comparison', $Value);
+	  	}
 	  	if ($filter_status != ''){
 	  		$this->db->where('sale_status', $filter_status);
 	  	}
@@ -302,6 +345,63 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
 	    $this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// ALL SALE
+	  function get_report_sale($filter_status= 'sukses', $date_start='', $date_end='', $metode_pembayaran='')
+	  {
+	  	if ($this->accessmodel->CheckHakAccess() == false){
+	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
+	  		$this->db->where('Field / comparison', $Value);
+	  	}
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_status', $filter_status);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($metode_pembayaran != ''){
+	  		$this->db->where('sale_method', $metode_pembayaran);	
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(sale_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_report_sale($filter_status= 'sukses', $date_start='', $date_end='', $metode_pembayaran='')
+	  {	
+	  	if ($this->accessmodel->CheckHakAccess() == false){
+	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
+	  		$this->db->where('Field / comparison', $Value);
+	  	}
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_status', $filter_status);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($metode_pembayaran != ''){
+	  		$this->db->where('sale_method', $metode_pembayaran);	
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(sale_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }

@@ -19,7 +19,7 @@
 
     <script src="<?=base_url('assets/plugin/jquery/jquery.min.js')?>"></script> 
     <script src="<?=base_url('assets/plugin/jquery-loading/jquery.loading.js')?>"></script> 
-    <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="<?=MIDTRANS_CLIENT_KEY?>"></script>
+    <!-- <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="<?=MIDTRANS_CLIENT_KEY?>"></script> -->
     <link rel="stylesheet" type="text/css" href="<?=base_url('assets/libs/pickadate/lib/themes/default.css')?>">
     <link rel="stylesheet" type="text/css" href="<?=base_url('assets/libs/pickadate/lib/themes/default.date.css')?>">
     <link rel="stylesheet" type="text/css" href="<?=base_url('assets/libs/pickadate/lib/themes/default.time.css')?>">

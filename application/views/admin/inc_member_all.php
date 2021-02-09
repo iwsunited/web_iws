@@ -39,6 +39,8 @@
               <th width="15%">Nama</th>
               <th width="15%">SPONSOR</th>
               <th width="5%">BV</th>
+              <th width="5%">KIRI</th>
+              <th width="5%">KANAN</th>
               <th width="15%">TANGGAL JOIN</th>
               <th width="5%">OPSI</th>
             </tr>
@@ -48,15 +50,18 @@
     </div>
   </div>
 </div>
+
 <script type="text/javascript">
   var table;
+
   $(document).ready(function() {
     //datatables
-
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true, 
-        "order": [[5, 'desc']], 
+        "columnDefs" : [{"targets":7, "type":"date"}],
+        "order": [[4, 'desc']], 
+        "ordering" : true,
         "ajax": {
             "url": '<?php echo base_url('admintable/userlist')?>',
             "type": "GET",
@@ -65,7 +70,6 @@
               data.filter_nama      = $('#nama').val();
             }
         },
-
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [

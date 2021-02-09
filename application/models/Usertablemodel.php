@@ -75,6 +75,43 @@ class Usertablemodel extends CI_Model {
 	  }
   ////////////////////////////////////////
 
+  ////////////////////////////////////////
+	// DAILY STATEMENT BANK
+	  function get_statement_bank($datemin = '', $datemax = '')
+	  {
+	  	$this->db->where('bonus_secureid', secureid());
+	  	if ($datemin != ''){
+	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
+	  	}
+	  	if ($datemax != ''){
+	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
+	  	}
+	  	$this->db->select('count(bonus_name) as jml, sum(bonus_amount) as bonus_amount, bonus_name, bonus_status, bonus_date');
+	  	$this->db->group_by('bonus_name');
+	    $this->_get_datatables_query(['master_bonus']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_statement_bank($datemin = '', $datemax = '')
+	  {	
+	  	$this->db->where('bonus_secureid', secureid());
+	  	if ($datemin != ''){
+	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
+	  	}
+	  	if ($datemax != ''){
+	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
+	  	}
+	  	$this->db->select('count(bonus_name) as jml, sum(bonus_amount) as bonus_amount, bonus_name, bonus_status, bonus_date');
+	  	$this->db->group_by('bonus_name');
+	    $this->_get_datatables_query(['master_bonus']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
 	////////////////////////////////////////
 	// NOTIFIKASI
 	  function get_notifikasi($datemin = '', $datemax = '')

@@ -122,6 +122,8 @@ class Bonusmodel extends CI_Model {
 									$posisi = 'kiri';
 									if ( $flashout == TRUE ) {
 										$this->insert_pasangan( $user_data->secure_id, $presentase_bonus);
+									}else{
+										$this->insert_reward($user_data->secure_id, $get_paket->paket_reward);
 									}
 								}
 							}else {
@@ -133,6 +135,8 @@ class Bonusmodel extends CI_Model {
 									$posisi = 'kanan';
 									if ( $flashout == TRUE ) {
 										$this->insert_pasangan( $user_data->secure_id, $presentase_bonus);
+									}else{
+										$this->insert_reward($user_data->secure_id, $get_paket->paket_reward);
 									}
 								}
 							}
@@ -146,6 +150,8 @@ class Bonusmodel extends CI_Model {
 									$posisi = 'kanan';
 									if ( $flashout == TRUE ) {
 										$this->insert_pasangan( $user_data->secure_id, $presentase_bonus);
+									}else{
+										$this->insert_reward($user_data->secure_id, $get_paket->paket_reward);
 									}
 								}
 							}else{
@@ -157,6 +163,8 @@ class Bonusmodel extends CI_Model {
 									$posisi = 'kiri';
 									if ( $flashout == TRUE ) {
 										$this->insert_pasangan( $user_data->secure_id, $presentase_bonus);
+									}else{
+										$this->insert_reward($user_data->secure_id, $get_paket->paket_reward);
 									}
 								}
 							}
@@ -224,6 +232,39 @@ class Bonusmodel extends CI_Model {
 			return ($type == 'masuk')? $data->saldo_masuk : $data->saldo_keluar;
 		}else{
 			return 0;
+		}
+	}
+
+	public function insert_reward($secureid='', $get_paket= '')
+	{
+		$reward = json_decode($get_paket->paket_reward);
+		if ($reward->reward_name == 'evi'){
+			$this->db->where('evi_userid', $secureid);
+			$cek = $this->db->get('master_evi');
+			if ($cek->num_row() > 0){
+				$data = $cek->row();
+				$this->db->where('evi_userid', $secureid);
+				$update['evi_amount'] = $data->evi_amount + $reward->reward_amount;
+				$this->db->update('master_evi', $update);
+			}else{
+				$insert['evi_amount'] = $reward->reward_amount;
+				$insert['evi_userid'] = $secureid;
+				$this->db->insert('master_evi', $insert);
+			}
+
+			$inserthev['hevi_amount'] = $reward->reward_amount;
+			$inserthev['hevi_userid'] = $secureid;
+			$inserthev['hevi_date'] = date('Y-m-d H:i:s');
+			$this->db->insert('master_hevi', $inserthev);
+		}else if ($reward->reward_name == 'free_ongkir'){
+			$insert['voucher_userid'] = $secureid;
+			$insert['voucher_amount'] = $reward->reward_amount;
+			$insert['voucher_value'] = $reward->reward_value;
+			$insert['voucher_code'] = random_code(15);
+			$insert['voucher_type'] = 'free_ongkir';
+			$insert['voucher_datelimit'] = date('Y-m-d H:i:s', strtotime('+1 Year'));
+			$this->db->insert('master_voucher', $insert);
+		
 		}
 	}
 

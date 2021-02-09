@@ -166,32 +166,36 @@ class Adminmodel extends CI_Model {
 	
 		if ($return['status']){
 			$object['sale_status'] = post('status_pembelian');
+			if (post('status_pembelian') == 'sukses'){
+				$object['sale_faktur'] = option('no_faktur');
+				option_update('no_faktur', option('no_faktur') + 1);
+
+				$this->db->where('sale_id', post('sale_id'));
+				$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+				$user = $this->db->get('master_sale')->row();
+
+				$get_bv = 0;
+				foreach (json_decode($user->sale_datapembelian) as $item) {
+					$get_bv += $item->bv;
+				}
+				//echo $get_bv;
+				if (post('status_pembelian') == 'sukses'){
+					// check apabila member baru
+					if ($user->secure_serial == 'no_serial'){
+						$this->aktifkan_member($user, $get_bv);
+					}
+					// kirim bv
+					$this->bvmodel->insertBv($get_bv, $user->secure_id);
+					// kirim bonus sponsor dan pasangan
+					$this->bonusmodel->add_bonus($user);
+				}
+			}
 			$this->db->where('sale_id', post('sale_id'));
 			$this->db->update('master_sale', $object);
 
-			$this->db->where('sale_id', post('sale_id'));
-			$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
-			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-			$user = $this->db->get('master_sale')->row();
-
-			$get_bv = 0;
-			foreach (json_decode($user->sale_datapembelian) as $item) {
-				$get_bv += $item->bv;
-			}
-			//echo $get_bv;
-			if (post('status_pembelian') == 'sukses'){
-				// check apabila member baru
-				if ($user->secure_serial == 'no_serial'){
-					$this->aktifkan_member($user, $get_bv);
-				}
-				// kirim bv
-				$this->bvmodel->insertBv($get_bv, $user->secure_id);
-				// kirim bonus sponsor dan pasangan
-				$this->bonusmodel->add_bonus($user);
-			}
-
 			$return['type'] = 'success';
-			$return['message'] = 'Status Berubah';
+			$return['message'] = 'Status Berubah '.humanize(post('status_pembelian'));
 		}
 	
 		return $return;

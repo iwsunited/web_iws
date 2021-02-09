@@ -37,7 +37,7 @@
           
           
           <div class="table-responsive ">
-            <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('usertable/get_notifikasi')?>">
+            <table id="data_table_notif" class="display" style="width:100%" data-url="<?=base_url('usertable/get_notifikasi')?>">
               <thead>
                 <tr> 
                   <th width="5%">Select</th>
@@ -75,7 +75,7 @@
   $(document).ready(function() {
     //datatables
     var selectedIds = '';
-    table = $('#data_table').DataTable({ 
+    table = $('#data_table_notif').DataTable({ 
         "processing": true, 
         "serverSide": true, 
         "order": [[2, 'desc']], 
@@ -89,7 +89,7 @@
             "selector": 'td:first-child'
         },
         "ajax": {
-            "url": $('#data_table').data('url'),
+            "url": $('#data_table_notif').data('url'),
             "type": "GET",
             "data": function(data){
               data.filterstatus      = $('#filterstatus').val();
@@ -120,7 +120,7 @@
                 data: {selectedIds,mode:'done'},
               })
               .done(function(data) {
-                $('#data_table').DataTable().ajax.reload();
+                $('#data_table_notif').DataTable().ajax.reload();
               })
             }
           },{ 
@@ -136,14 +136,14 @@
                 data: {selectedIds,mode:'unread'},
               })
               .done(function(data) {
-                $('#data_table').DataTable().ajax.reload();
+                $('#data_table_notif').DataTable().ajax.reload();
               })
             }
           },{
             "text": '<i class="fa fa-retweet" title="Reload"></i>',
             "className": 'btn btn-success float-right ml-1',
             "action": function ( e, dt, node, config ) {
-              $('#data_table').DataTable().ajax.reload();  
+              $('#data_table_notif').DataTable().ajax.reload();  
             }
           }
         ],
@@ -153,7 +153,7 @@
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
     $('#min, #max').change( function() {
-        $('#data_table').DataTable().ajax.reload();  
+        $('#data_table_notif').DataTable().ajax.reload();  
     } );
 
     });

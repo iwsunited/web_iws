@@ -10,6 +10,27 @@ class Mainmodel extends CI_Model {
 		
 	}
 
+	public function checkRegisterJaringan($value='')
+	{
+		$this->db->where('register_end <', date('Y-m-d H:i:s'));
+		$cek = $this->db->get('master_register');
+		if ($cek->num_rows() > 0){
+			foreach ($cek->result() as $data) {
+				// cek pin apakah sudah aktif
+				$this->db->where('pin_upline', $data->register_upline);
+				$this->db->where('pin_posisi', $data->register_posisi);
+				$pin = $this->db->get('master_pin')->row();
+				if ($pin->pin_status != 'aktif'){
+					//Hapus data Register dan PIN
+					$this->db->where('pin_id', $pin->pin_id);
+					$this->db->delete('master_pin');
+					$this->db->where('register_id', $data->register_id);
+					$this->db->delete('master_register');
+				}
+			}
+		}
+	}
+
 	public function send_email($to='', $mail = '', $subject='Forget Password Code')
 	{
 		

@@ -117,7 +117,7 @@
           }],
 
           "bFilter": true,
-          "dom": 'lfrtip', //lBfrtip
+          "dom": 'lBfrtip', //lBfrtip
           "buttons": [
             {
               "text": '<i class="fa fa-retweet" title="Reload"></i>',
@@ -125,24 +125,7 @@
               "action": function ( e, dt, node, config ) {
                 $('#data_table').DataTable().ajax.reload();  
               }
-            },{
-              "extend": 'print',
-              "className": 'btn btn-primary float-right ml-1 hidden-phone',
-              "action" : newexportaction
-            },
-            {
-              "extend": 'excel',
-              "className": 'btn btn-primary float-right ml-1 hidden-phone',
-              "action" : newexportaction
-            },{
-              "extend": 'copy',
-              "className": 'btn btn-primary float-right ml-1 hidden-phone',
-              "action" : newexportaction
-            },{
-              "extend": 'pdf',
-              "className": 'btn btn-primary float-right ml-1 hidden-phone',
-              "action" : newexportaction
-            },
+            }
           ],
             
     });

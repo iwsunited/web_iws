@@ -19,6 +19,9 @@ class Main extends CI_Controller {
 
 	function index( $filename = 'index', $pages = '' )
 	{
+		// Proses cek posisi pembelian
+			$this->mainmodel->checkRegisterJaringan();
+		// end proses cek
 		$this->data['pageTitle']	= 'Title';
 		if ($filename == 'register'){
 			$this->load->view('app_registeroutsite', '');
@@ -128,6 +131,10 @@ class Main extends CI_Controller {
 
 	public function networktree( $userid = null )
 	{
+		// Proses cek posisi pembelian
+			$this->mainmodel->checkRegisterJaringan();
+		// end proses cek
+
 		//chek login sek
 		if ( $this->session->userdata('logged_in') == TRUE ) {
 			if ($this->session->userdata('type') != 'admin'){

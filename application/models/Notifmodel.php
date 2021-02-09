@@ -10,6 +10,31 @@ class Notifmodel extends CI_Model {
 		
 	}
 
+	public function count($secureid='')
+	{
+		$secureid = ($secureid == '')? secureid() : $secureid;
+		$this->db->where('notif_secureid', $secureid);
+		$this->db->where('notif_statusmember', 'unread');
+		$get = $this->db->get('master_notif');
+		return $get->num_rows();
+	}
+
+	public function contents($secureid='')
+	{
+		$secureid = ($secureid == '')? secureid() : $secureid;
+		$this->db->where('notif_secureid', $secureid);
+		$this->db->where('notif_statusmember', 'unread');
+		$this->db->limit(5);
+		$this->db->order_by('notif_id', 'desc');
+		$this->db->order_by('notif_statusmember', 'asc');
+		$get = $this->db->get('master_notif');
+		if ($get->num_rows != 0){
+			return $get->result();
+		}else{
+			return 'false';
+		}
+	}
+
 	public function send($member)
 	{
 		//$this->load->model('smsmodel');

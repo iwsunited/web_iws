@@ -134,7 +134,7 @@ class Admintable extends CI_Controller {
       $row[] = $no;
       $row[] = $view->secure_username;
       $row[] = $view->member_nama;
-      if ($view->secure_sponsor != 0){
+      if (($view->secure_sponsor != 0) || ($view->secure_upline != 0)){
         $sponsor = userdata(['secure_id' => $view->secure_sponsor]);
         $secure_username = $sponsor->secure_username;
         $member_nama = $sponsor->member_nama;
@@ -143,9 +143,12 @@ class Admintable extends CI_Controller {
         $member_nama = 'SYSTEM';
       }
       $row[] = $secure_username.' <br>'.$member_nama;
-      $row[] = number_format($view->bv_amount, 0, ',','.');
+      $get_bv = $this->db->get_where('master_bv', ['bv_userid' => $view->secure_id])->row();
+      $row[] = number_format($get_bv->bv_amount, 0, ',','.');
+      $row[] = number_format($view->secure_jmlkiri, 0, ',','.');
+      $row[] = number_format($view->secure_jmlkanan, 0, ',','.');
 
-      $row[] = date('d F Y H:i:s', strtotime($view->secure_created));
+      $row[] = '<span style="display:none;">'.strtotime($view->secure_created).'</span>'.date('d F Y H:i:s', strtotime($view->secure_created));
       
       $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
       $jaringan = '<a href="'.base_url('networktree/'.$view->secure_id).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="fas fa-sitemap"></i></a>';
@@ -158,6 +161,43 @@ class Admintable extends CI_Controller {
       "draw" => get('draw'),
       "recordsTotal" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama') ),
       "recordsFiltered" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
+
+  function user_reg(){
+
+    $list = $this->admintablemodel->get_member_reg(get('filter_pin'), get('filter_nama') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = humanize($view->register_statuspembayaran);
+      $row[] = $view->secure_username.' <br>'.$view->member_nama;
+
+      $upline = userdata(['secure_id' => $view->register_upline]);
+      $secure_username = $upline->secure_username;
+      $member_nama = $upline->member_nama;
+      
+      $row[] = $secure_username.' <br>'.$member_nama;
+      $row[] = date('d F Y H:i:s', strtotime($view->register_created));
+
+      $row[] = date('d F Y H:i:s', strtotime($view->register_end));
+      
+      $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
+      $jaringan = '<a href="'.base_url('networktree/'.$view->register_upline).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="fas fa-sitemap"></i></a>';
+      $row[] = $edit.' '.$jaringan;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member_reg(get('filter_pin'), get('filter_nama') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member_reg(get('filter_pin'), get('filter_nama') ),
       "data" => $data,
     );
     echo json_encode($output);
@@ -337,6 +377,49 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function report_sale(){
+
+    $list = $this->admintablemodel->get_report_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->sale_orderid;
+      $row[] = date('d F Y H:i:s', strtotime($view->sale_date));
+      $row[] = $view->member_nama.' ('.$view->secure_username.')';
+      $sale_price = $view->sale_price;
+      $sale_ongkir = $view->sale_ongkir;
+      $sale_discount = $view->sale_discount;
+      $sale_biayalain = $view->sale_biayalain;
+      $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
+      $row[] = strtoupper(humanize($view->sale_status));
+      $row[] = humanize($view->sale_method);
+      $row[] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
+      
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Lihat Detail Pembelian" 
+          data-href="'.site_url('adminmodal/detailpembelian?id='.$view->sale_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-info"></i>
+        </button>' : '';
+      $row[] = $edit;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_report_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_report_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
 }
 
 /* End of file  */
