@@ -19,79 +19,87 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function index($datemin ='',$datemax='', $status='', $bank='')
+	public function tes($length='')
 	{
-		$admin = karyawandata()->karyawan_allowed_bank;
-		$where_datemin = '';
-		$where_datemax = '';
-		$where_status = '';
-		$where_bank = 'WHERE ';
-		if ($datemin != ''){
-    	$where_datemin = "AND DATE(bonus_date) >= ".date('Y-m-d', strtotime($datemin));
-    }
-    if ($datemax != ''){
-    	$where_datemax = "AND DATE(bonus_date) <= ".date('Y-m-d', strtotime($datemax));
-    }
-    if ($status){
-    	$where_status = "AND bonus_status = ".$status;
-    }
-    if ($bank == ''){
-			$where_bank = '';
-		}else{
-			if ($admin!= 'ALL'){
-  			$data_admin = explode(',', $admin);
-  			$count = count($data_admin);
-  			for ($i=0; $i < $count; $i++) { 
-  				$this->db->where('bank_id', $data_admin[$i]);
-    			$get = $this->db->get('master_bank')->row();
-    			$where_bank .= 'member_bank ='. $get->bank_id;
-    			if ($i < $count){
-    				$where_bank .= 'OR ';
-    			}
-  			}
-  		}
-  	}
-		$get = $this->db->query("SELECT CONCAT(date(bonus_date),'|',bonus_secureid) as the_id,bonus_status,secure_username,member_nama,bonus_amount,bonus_date,bonus_secureid,GROUP_CONCAT(CONCAT(bonus_name ,'(',cnt,')')) cnt
-		FROM (SELECT bonus_status,sum(bonus_amount) as bonus_amount,bonus_name, bonus_date, bonus_secureid,COUNT(*) cnt FROM master_bonus GROUP BY bonus_secureid,DATE(bonus_date)) q
-		
-    INNER JOIN master_secure on bonus_secureid = secure_id
-    INNER JOIN master_member on member_id = secure_member_id
-    INNER JOIN master_bank on bank_id = member_bank
-    ".$where_bank." ". $where_datemin." ".$where_datemax." ".$where_status."
-    GROUP BY DATE(bonus_date),bonus_secureid 
-    ");
-		
+		$explode 	= explode('IWS', $length) ;
+		echo count($explode);
 
+		// $characters = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  //   $charactersLength = strlen($characters);
+  //   $randomString = '';
+  //   for ($i = 0; $i < $length; $i++) {
+  //       $randomString .= $characters[rand(0, $charactersLength - 1)];
+  //   }
+  //   echo $randomString;
+	}
+
+	public function update_masteranggota($value='')
+	{
+		$this->db->where('id <= ', '45038');
+		$member = $this->db->get('tb_anggota');
+		foreach ($member->result() as $data) {
+			$update['secure_jmlkiri'] 	= $data->jmlkiri;
+			$update['secure_jmlkanan'] 	= $data->jmlkanan;
+			$update['secure_serial'] 		= $data->actifasi_user;
+			$update['secure_password'] 	= $data->password;
+			$this->db->update('master_secure', $update);
+		}
+	}
+
+	public function insert_anggota($value='')
+	{
+		$this->db->where('id >', '45038');
+		$member = $this->db->get('tb_anggota');
 		echo "<pre>";
-		print_r ($get->result());
+		print_r ($member->result());
 		echo "</pre>";
+		foreach ($member->result() as $data) {
+			$secure['secure_member_id'] 	= $data->id;
+			$secure['secure_username'] 	= 'IWS'.$data->pin;
+			$secure['secure_password'] 	= $data->password;
+			$secure['secure_serial'] 		= $data->actifasi_user;
+			$secure['secure_sponsor'] 		= $data->generasi_dari;
+			$secure['secure_upline'] 		= $data->idreferensi;
+			$secure['secure_posisi'] 		= $data->posisi;
+			$secure['secure_jmlkiri'] 	= $data->jmlkiri;
+			$secure['secure_jmlkanan'] 	= $data->jmlkanan;
+			$secure['secure_paket'] 	= $data->jenis_paket;
+
+			//$this->db->insert('master_secure', $secure);
+
+			$member['member_nama'] = $data->nama;
+			$member['member_id'] = $data->id;
+			$member['member_email'] = $data->email;
+			$member['member_kelamin'] = $data->jk;
+			$member['member_telf'] = '+62'.$data->tlf;
+			$member['member_wa'] = '';
+			$member['member_alamat'] = $data->alamat;
+			$member['member_provinsi'] = $data->provinsi;
+			$member['member_kota'] = $data->kota;
+			$member['member_kecamatan'] = '';
+			$member['member_kodepost'] = $data->kodepos;
+			$member['member_tempatlahir'] = $data->kota_lahir;
+			$member['member_tanggallahir'] = date('Y-m-d', strtotime($data->tgllahir));
+			$member['member_nama_rekening'] = $data->namarekening;
+			$member['member_no_rekening'] = $data->norekening;
+			$member['member_bank'] = $data->namabank;
+			$member['member_ktp'] = $data->ktp;
+			$member['member_npwp'] = $data->npwp;
+			$member['member_nama_ibu'] = $data->waris_nama_ibu;
+			$member['member_nama_ahli_waris'] = $data->waris_nama_ahli;
+			$member['member_hubungan_aw'] = $data->waris_hubungan;
+			$member['member_tanggal_join'] = date('Y-m-d H:i:s', strtotime($data->date_join));
+			$member['member_foto'] = $data->avatar;
+			
+			//$this->db->insert('master_member', $member);
+
+			$bv['bv_userid'] = $data->id;
+			$bv['bv_amount'] = '2000';
+
+			//$this->db->insert('master_bv', $bv);
+		}
 	}
 
-	public function indexx($bv = 2000)
-	{
-		$this->db->where('sale_id', '19');
-		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
-		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-		$user = $this->db->get('master_sale')->row();
-
-		$get_bv = 0;
-		foreach (json_decode($user->sale_datapembelian) as $item) {
-			$get_bv += $item->bv;
-		}
-		echo $get_bv;
-		echo explode('IWS', 'IWS0000001')[1];
-		echo '<br>';
-		if ($bv < 2000){
-			$paket = 0;
-		}else if ($bv < 4000){
-			$paket = 1;
-		}else if ($bv < 5000){
-			$paket = 2;
-		}else{
-			$paket = 3;
-		}
-
-		echo $paket;
-	}
-
+	// Tinggal ubah Provinsi dan kota
+	// ubah juga BANK
 }
