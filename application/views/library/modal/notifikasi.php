@@ -1,4 +1,4 @@
-<?php $data = $this->db->get('master_notif', ['notif_id' => get('id')])->row(); 
+<?php $data = $this->db->get_where('master_notif', ['notif_id' => get('id')])->row(); 
 	
 	if ($this->session->userdata('type') != 'member'){
 		$update['notif_statusadmin'] = 'done';
@@ -7,6 +7,7 @@
 	}
 	$this->db->where('notif_id', get('id'));
 	$this->db->update('master_notif', $update);
+
  ?>
 
 <div class="card bg-light border-light" >

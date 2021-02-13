@@ -187,9 +187,10 @@ class Admintable extends CI_Controller {
 
       $row[] = date('d F Y H:i:s', strtotime($view->register_end));
       
-      $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
+      // $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
       $jaringan = '<a href="'.base_url('networktree/'.$view->register_upline).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="fas fa-sitemap"></i></a>';
-      $row[] = $edit.' '.$jaringan;
+      // $row[] = $edit.' '.$jaringan;
+      $row[] = $jaringan;
 
       $data[] = $row;
     }
@@ -198,6 +199,55 @@ class Admintable extends CI_Controller {
       "draw" => get('draw'),
       "recordsTotal" => $this->admintablemodel->count_filtered_member_reg(get('filter_pin'), get('filter_nama') ),
       "recordsFiltered" => $this->admintablemodel->count_filtered_member_reg(get('filter_pin'), get('filter_nama') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
+
+  function user_rekening(){
+
+    $list = $this->admintablemodel->get_member_rek(get('filter_pin'), get('filter_nama') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = humanize($view->rekening_status);
+      $row[] = date('d F Y H:i:s', strtotime($view->rekening_created));
+      $row[] = $view->secure_username.'<br>'.$view->member_nama;
+      $bank = $this->db->get_where('master_bank', ['bank_id' => $view->rekening_bank])->row();
+      $row[] = 'Bank Lama : '.$view->bank_nama.'<br>Bank Baru :'.$bank->bank_nama;
+      $row[] = 'Nama Lama : '.$view->member_nama_rekening.'<br>Nama Baru : '.$view->rekening_name;
+      $row[] = 'Nomor Lama : '.$view->member_no_rekening.'<br>Nomor Baru : '.$view->rekening_nomer;
+      
+      $histori = '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Lihat Histori Perubahan Rekening" 
+          data-href="'.site_url('adminmodal/historirekening?id='.$view->rekening_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-history"></i>
+        </button>';
+      $lihat = '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Cek Perubahan Rekening" 
+          data-href="'.site_url('adminmodal/ubahrekening?id='.$view->rekening_id).'" 
+          class="btn btn-sm btn-warning ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>';
+      $row[] = $histori.' '.$lihat;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member_rek(get('filter_pin'), get('filter_nama') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member_rek(get('filter_pin'), get('filter_nama') ),
       "data" => $data,
     );
     echo json_encode($output);

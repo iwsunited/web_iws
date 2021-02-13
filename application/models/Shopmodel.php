@@ -247,7 +247,7 @@ class Shopmodel extends CI_Model {
 		$return['message'] = '';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 		$vouchers = ($voucher != '')? $voucher : get('code');
-		$this->db->where('voucher_name', $vouchers);
+		$this->db->where('voucher_code', $vouchers);
 		$cek = $this->db->get('master_voucher');
 		
 		if ($cek->num_rows() == 0){

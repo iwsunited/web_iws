@@ -65,7 +65,7 @@
 	$('.to_default').click(function(event) {
     $('body').loading();
 		$.ajax({
-			url: '<?=base_url('user/apis/usermodel/save_image_upload')?>',
+			url: '<?=base_url('userdata/save_image_upload')?>',
 			type: 'get',
 			dataType: 'json',
 			data: {userfile: 'bringDefault', userid : $('#userid').val()},
@@ -91,7 +91,7 @@
     $('body').loading();
     $.ajax({
       type:'POST',
-      url: '<?=base_url('user/apis/usermodel/save_image_upload')?>',
+      url: '<?=base_url('userdata/save_image_upload')?>',
       data:formData,
       cache:false,
       contentType: false,

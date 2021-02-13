@@ -330,6 +330,7 @@ class Usermodel extends CI_Model {
 		}
 
 		if ($return['status']){
+			$userdata = userdata();
 			if ($this->accessmodel->CheckHakAccess('edit') == true){
 				$member_data['member_nama'] = post('nama');
 				$member_data['member_ktp'] = post('ktp');
@@ -352,12 +353,23 @@ class Usermodel extends CI_Model {
 			$member_data['member_nama_ahli_waris'] = post('member_nama_ahli_waris');
 			$member_data['member_hubungan_aw'] = post('member_hubungan_aw');
 			$member_data['member_foto'] = (post('jk') == '1')? 'user_man.png' : 'user_girl.png';
+			$perubahan['member'] = $member_data;
+			$perubahan['member_old'] = userdata();
+			$this->historymodel->insert($perubahan);
 			$this->db->where('member_id', userid());
 			$this->db->update('master_member', $member_data);
 
-			$secure_data['secure_nickname'] = post('nickname');
-			$this->db->where('secure_id', secureid());
-			$this->db->update('master_secure', $secure_data);
+
+			if ($userdata->secure_nickname != post('nickname')){
+				$secure_data['secure_nickname'] = post('nickname');
+				$perubahan2['nickname_old'] = $userdata->secure_nickname;
+				$perubahan2['nickname'] = post('nickname');
+				$this->historymodel->insert($perubahan2);
+				
+				$this->db->where('secure_id', secureid());
+				$this->db->update('master_secure', $secure_data);
+			}
+			
 
 			$return['type'] = 'success';
 			$return['message'] = 'Update Sukses';
@@ -421,109 +433,6 @@ class Usermodel extends CI_Model {
 		return $return;
 	}
 
-	public function do_reset()
-	{
-		$return['status'] = true;
-		$return['heading'] 		= 'Authentication';
-		$return['type'] = 'error';
-		$return['message'] = true;
-		$return['csrf_data'] 	=	$this->security->get_csrf_hash();
-
-		$user_id = '';
-		$explode 	= explode('IWS', $this->input->post('username')) ;
-		if (count( $explode ) == 2 ) {
-			$user_id 	= $explode['1'];
-		} else {
-			$return['status'] = false;
-			$return['message'] = 'Maaf PIN salah';
-		}
-
-		$get_user = $this->db->get_where('tb_anggota', ['pin' => $user_id]);
-		if ($get_user->num_rows() == 0){
-			$return['status'] = false;
-			$return['message'] = 'Maaf PIN tidak ditemukan';
-		}else{
-
-			$userdata = $get_user->row();
-			$cek_email = $this->db->get_where('tb_verif', ['verif_userid' => $userdata->id, 'verif_done' => 'N', 'verif_for' => 'forget', 'verif_pin' => $this->input->post('kodepin')]);
-			if ($cek_email->num_rows() == 0){
-				$return['status'] = false;
-				$return['message'] = 'Maaf KODE PIN salah';
-			}
-
-			if ($this->input->post('password') != $this->input->post('repassword')){
-				$return['status'] = false;
-				$return['message'] = 'Maaf password tidak sama';
-			}
-
-			if ($return['status']){
-				$object_data['verif_done'] = 'Y';
-				$this->db->where('verif_userid' , $userdata->id);
-				$this->db->where('verif_pin' ,  $this->input->post('kodepin'));
-				$this->db->where('verif_email' , $userdata->email);
-				$this->db->where('verif_for' , 'forget');
-				$this->db->update('tb_verif', $object_data);
-
-
-				$this->db->where('id', $userdata->id);
-				$this->db->update('tb_anggota', ['password' => md5($this->input->post('password')), 'last_update_password' => date('Y-m-d H:i:s'), 'active_login' => 'Y']);
-
-				iwslog('success', 'User ID '.$userdata->id.' sukses melakukan reset password', $userdata->id, '4');
-
-				$data_email['content'] = 'accountupdate';
-				$data_email['additional']['subject'] = 'Password';
-				
-				$this->mainmodel->kirimEmail($userdata->email, 'Perubahan Data', $this->load->view('app_email', $data_email, TRUE));
-				
-				$return['message'] = 'Sukses melakukan reset password, silahkan Login';
-				$return['type'] = 'success';
-			}
-		}
-		return $return;
-	}
-
-	public function do_reactivasi()
-	{
-		$return['status'] = true;
-		$return['type'] = 'error';
-		$return['message'] = '';
-		$return['csrf_data'] = $this->security->get_csrf_hash();
-	
-		$this->form_validation->set_rules('pin', 'PIN', 'trim|required|min_length[10]');
-		$this->form_validation->set_rules('serial', 'SERIAL', 'trim|required|min_length[13]');
-		$this->form_validation->set_rules('tanggal', 'Tanggal Lahir', 'trim|required');
-		$this->form_validation->set_rules('ibu_kandung', 'Nama Ibu Kandung', 'trim|required');
-
-		if ($this->form_validation->run() == false) {
-			$return['status'] = false;
-			$return['message'] = validation_errors(' ',' <br>');
-		}
-		
-		$this->db->where('pin', explode('IWS', strtoupper(post('pin')))[1] );
-		$this->db->where('actifasi_user', post('serial') );
-		$this->db->where('tgllahir', date('Y-m-d', strtotime(post('tanggal'))) );
-		$this->db->where('UPPER(waris_nama_ibu)', strtoupper(post('ibu_kandung')) );
-		$get_anggota = $this->db->get('tb_anggota');
-
-		if ($get_anggota->num_rows() == 0){
-			$return['status'] = false;
-			$return['message'] = 'Maaf data tidak Sesuai ';
-		}
-
-		if ($return['status']){
-			$return['type'] = 'success';
-			$userid = $get_anggota->row();
-			$this->db->where('id', $userid->id);
-			$this->db->update('tb_anggota', ['last_login' => date('Y-m-d H:i:s'), 'active_login' => 'Y']);
-
-			$this->db->where('login_userid', $userid->pin);
-			$this->db->delete('tb_login_attemp');
-			$return['message'] = 'Data member sudah active kembali, silahkan login ke virtual office Anda';
-		}
-	
-		return $return;
-	}
-
 	public function do_forget()
 	{
 		$return['status'] = true;
@@ -541,47 +450,179 @@ class Usermodel extends CI_Model {
 
 			$pin = random_int(100000, 999999);
 			$user_id = '';
-			$explode 	= explode('IWS', $this->input->post('username')) ;
-			if (count( $explode ) == 2 ) {
-				$user_id 	= $explode['1'];
-			} else {
+			$explode 	= explode('IWS', post('username')) ;
+			if (count( $explode ) < 2 ) {
 				$return['status'] = false;
 				$return['message'] = 'Maaf PIN salah';
-			}
-
-			$get_user = $this->db->get_where('tb_anggota', ['pin' => $user_id]);
-			if ($get_user->num_rows() == 0){
-				$return['status'] = false;
-				$return['message'] = 'Maaf PIN tidak ditemukan';
-			}
-			
-
-			$userdata = $get_user->row();
-			$cek_email = $this->db->get_where('tb_verif', ['verif_userid' => $userdata->id, 'verif_done' => 'N', 'verif_for' => 'forget']);
-			if ($cek_email->num_rows() > 0){
-				$return['status'] = false;
-				$return['message'] = 'Mohon menunggu, kami telah mengirimkan E-Mail kepada Anda, apabila tidak menerima, Anda dapat melakukan konfirmasi ke Admin dalam 1x24 Jam';
+			}else{
+				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+				$get_user = $this->db->get_where('master_secure', ['secure_username' => post('username')]);
+				if ($get_user->num_rows() == 0){
+					$return['status'] = false;
+					$return['message'] = 'Maaf PIN tidak ditemukan';
+				}else{
+					$userdata = $get_user->row();
+					$cek_email = $this->db->get_where('master_forget', ['forget_userid' => $userdata->secure_id, 'forget_status' => 'F', 'forget_date >=' => date('Y-m-d H:i:s', strtotime('-12 Hours'))]);
+					if ($cek_email->num_rows() > 0){
+						$return['status'] = false;
+						$return['message'] = 'Mohon menunggu, kami telah mengirimkan E-Mail kepada Anda, apabila tidak menerima, Anda dapat melakukan konfirmasi ke Admin dalam 1x24 Jam';
+					}
+				}
 			}
 		}
 
 		if ($return['status']){
-			$object_data['verif_userid'] = $userdata->id;
-			$object_data['verif_pin'] = $pin;
-			$object_data['verif_email'] = $userdata->email;
-			$object_data['verif_done'] = 'N';
-			$object_data['verif_for'] = 'forget';
-			$this->db->insert('tb_verif', $object_data);
-			iwslog('warning', 'User ID '.$userdata->id.', PIN User = "'.$this->input->post('username').'" ingin melakukan reset password, dengan kode = "'.$pin.'"', $userdata->id, '4');
+			$object_data['forget_userid'] = $userdata->secure_id;
+			$object_data['forget_code'] = $pin;
+			$object_data['forget_status'] = 'F'; 
+			$this->db->insert('master_forget', $object_data);
+			
 
 			$data_email['content'] = 'forgot';
 			$data_email['additional']['pin_forget'] = $pin;
 			
-			$this->mainmodel->kirimEmail($userdata->email, 'Forget Password', $this->load->view('app_email', $data_email, TRUE));
+			// $this->mainmodel->kirimEmail($userdata->member_email, 'Forget Password', $this->load->view('app_email', $data_email, TRUE));
 
 			$return['message'] = 'Mohon menunggu, kami telah mengirimkan E-Mail kepada Anda, silahkan cek inbox E-Mail Anda, Terima Kasih';
 			$return['type'] = 'success';
 
 		}
+		return $return;
+	}
+
+	public function do_reset()
+	{
+		$return['status'] = true;
+		$return['heading'] 		= 'Authentication';
+		$return['type'] = 'error';
+		$return['message'] = true;
+		$return['csrf_data'] 	=	$this->security->get_csrf_hash();
+
+		$user_id = '';
+		$explode 	= explode('IWS', post('username')) ;
+		if (count( $explode ) < 2 ) {
+			$return['status'] = false;
+			$return['message'] = 'Maaf PIN salah';
+		}
+
+		$get_user = $this->db->get_where('master_secure', ['secure_username' => post('username')]);
+		if ($get_user->num_rows() == 0){
+			$return['status'] = false;
+			$return['message'] = 'Maaf PIN tidak ditemukan';
+		}else{
+
+			$userdata = $get_user->row();
+			$this->db->order_by('forget_id', 'desc');
+			$cek_email = $this->db->get_where('master_forget', ['forget_userid' => $userdata->secure_id, 'forget_status' => 'F', 'forget_code' => post('kodepin')]);
+			if ($cek_email->num_rows() == 0){
+				$return['status'] = false;
+				$return['message'] = 'Maaf KODE PIN salah';
+			}
+
+			if ($this->input->post('password') != $this->input->post('repassword')){
+				$return['status'] = false;
+				$return['message'] = 'Maaf password tidak sama';
+			}
+
+			if ($return['status']){
+				$object_data['forget_status'] = 'T';
+				$this->db->where('forget_userid' , $userdata->secure_id);
+				$this->db->where('forget_code' ,  post('kodepin')); 
+				$this->db->update('master_forget', $object_data);
+
+				$perubahan['password'] = md5(post('password'));
+				$perubahan['password_old'] = md5(userdata()->secure_password);
+				$this->historymodel->insert($perubahan);
+
+				$this->db->where('secure_id', $userdata->secure_id);
+				$this->db->update('master_secure', ['secure_password' => md5(post('password')), 'secure_status' => 'aktif']);
+
+
+				$data_email['content'] = 'accountupdate';
+				$data_email['additional']['subject'] = 'Password';
+				
+				// $this->mainmodel->kirimEmail($userdata->email, 'Perubahan Data', $this->load->view('app_email', $data_email, TRUE));
+				
+				$return['message'] = 'Sukses melakukan reset password, silahkan Login';
+				$return['type'] = 'success';
+			}
+		}
+		return $return;
+	}
+
+	public function save_image_upload(){
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+
+		if (get('userfile') == 'bringDefault'){ // jangan diganti ini sudah benar pakai GET
+			$return['message'] = 'Berhasil update';
+			$return['type'] = 'success';
+			$foto = 'user_man.png';
+			$userdataini = userdata(['member_id' => get('userid')]);
+			if ( !($userdataini->member_foto == 'user_man.png') || ($userdataini->member_foto == 'user_girl.png') ){
+				if ($userdataini->member_kelamin == '1'){
+					$foto = 'user_man.png';
+				}else{
+					$foto = 'user_girl.png';
+				}
+			}
+
+			if (!($userdataini->member_foto == 'user_man.png') || ($userdataini->member_foto == 'user_girl.png')){
+				if (file_exists('assets/uploads/user/'. $userdataini->member_foto)){
+					//unlink($_SERVER['DOCUMENT_ROOT'].'/assets/uploads/user/'. $userdataini->member_foto);	
+				}
+			}
+
+			$perubahan['member_foto'] = $foto;
+			$perubahan['member_foto_old'] = $userdataini->member_foto;
+			$this->db->update('master_member', array('member_foto' => $foto), array('member_id' => get('userid')) );
+		}else{
+	
+			$config['upload_path'] = './assets/uploads/user/';
+			$config['allowed_types'] = 'gif|jpg|png|jpeg';
+			$config['max_size']  = '1000';
+			$config['max_width']  = '5000';
+			$config['max_height']  = '5000';
+			
+			$this->load->library('upload', $config);
+			
+			if ( ! $this->upload->do_upload() ){
+				$return['status'] = false;
+				$return['message'] = $this->upload->display_errors();
+			}else{
+				
+				$upload_data 	=  $this->upload->data();
+				$config['image_library']    =   'gd2';
+				$config['source_image']     =   $_SERVER['DOCUMENT_ROOT'].'/assets/uploads/user/'. $upload_data['file_name'];
+				$config['create_thumb']     =   false;
+				$config['maintain_ratio']   =   TRUE;
+				$config['quality']          =   '80%';
+				$config['width']            =   600;
+				//$config['height']           =   600;
+				$config['new_image']        =   $_SERVER['DOCUMENT_ROOT'].'/assets/uploads/user/'. $upload_data['file_name'];
+				$this->load->library('image_lib', $config);
+				$this->image_lib->resize();
+
+				$get = userdata(['member_id' => post('userid')]);
+				if (!($get->member_foto == 'user_man.png') || ($get->member_foto == 'user_girl.png')){
+					if (file_exists('assets/uploads/user/'. $get->member_foto)){
+						//unlink($_SERVER['DOCUMENT_ROOT'].'/assets/uploads/user/'. $get->member_foto);	
+					}
+				}
+				
+				$return['message'] = 'Foto berhasil diubah';
+				$return['type'] = 'success';
+
+				$perubahan['member_foto_old'] = $get->member_foto;
+				$perubahan['member_foto'] = $upload_data['file_name'];
+				$this->db->update('master_member', array('member_foto' => $upload_data['file_name']), array('member_id' => $this->input->post('userid')) );
+			}
+		}
+		
+		$this->historymodel->insert($perubahan);
+
 		return $return;
 	}
 

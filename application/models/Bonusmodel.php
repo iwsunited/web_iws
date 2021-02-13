@@ -27,6 +27,7 @@ class Bonusmodel extends CI_Model {
 	public function add_bonus($user='')
 	{
 		$this->bonus_sponsor($user->secure_sponsor);
+		makeNotif('Selamat Anda mendapatkan Bonus Sponsor dari pendaftaran member '.$user->secure_username, $user->secure_sponsor);
 		$this->bonus_pasangan($user);
 		// Master Bonus untuk histori bonus dan nama bonusnya, systemnya insert terus
 		// master Saldo untuk jumlah saldo yang dimiliki, systemnya insert dan update
@@ -122,8 +123,10 @@ class Bonusmodel extends CI_Model {
 									$posisi = 'kiri';
 									if ( $flashout == TRUE ) {
 										$this->insert_pasangan( $user_data->secure_id, $presentase_bonus);
+										makeNotif('Selamat Anda mendapat Bonus Pasangan dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
 									}else{
 										$this->insert_reward($user_data->secure_id, $get_paket->paket_reward);
+										makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
 									}
 								}
 							}else {
@@ -135,8 +138,10 @@ class Bonusmodel extends CI_Model {
 									$posisi = 'kanan';
 									if ( $flashout == TRUE ) {
 										$this->insert_pasangan( $user_data->secure_id, $presentase_bonus);
+										makeNotif('Selamat Anda mendapat Bonus Pasangan dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
 									}else{
 										$this->insert_reward($user_data->secure_id, $get_paket->paket_reward);
+										makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
 									}
 								}
 							}
@@ -150,8 +155,10 @@ class Bonusmodel extends CI_Model {
 									$posisi = 'kanan';
 									if ( $flashout == TRUE ) {
 										$this->insert_pasangan( $user_data->secure_id, $presentase_bonus);
+										makeNotif('Selamat Anda mendapat Bonus Pasangan dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
 									}else{
 										$this->insert_reward($user_data->secure_id, $get_paket->paket_reward);
+										makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
 									}
 								}
 							}else{
@@ -163,8 +170,10 @@ class Bonusmodel extends CI_Model {
 									$posisi = 'kiri';
 									if ( $flashout == TRUE ) {
 										$this->insert_pasangan( $user_data->secure_id, $presentase_bonus);
+										makeNotif('Selamat Anda mendapat Bonus Pasangan dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
 									}else{
 										$this->insert_reward($user_data->secure_id, $get_paket->paket_reward);
+										makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
 									}
 								}
 							}

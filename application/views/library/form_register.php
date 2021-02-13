@@ -335,10 +335,23 @@
 		        </div>
 		      </div>
 
+		      <script type="text/javascript">
+		      	$('#namabank').change(function(event) {
+		      		console.log($('#namabank').val());
+		      		if ($('#namabank').val() === '0'){
+		      			$('#norekening').prop('disabled', true);
+		      			$('#namarekening').prop('disabled', true);
+		      		}else{
+		      			$('#norekening').prop('disabled', false);
+		      			$('#namarekening').prop('disabled', false);
+		      		}
+		      	});
+		      </script>
+
 					<div class="form-group">
 		        <label for="norekening" >No Rekening :</label>
 		        <div class="input-group">
-		        	<input type="text" name="norekening" id="norekening" class="form-control text-uppercase">
+		        	<input type="text" name="norekening" disabled="" id="norekening" class="form-control text-uppercase">
 		        </div>
 		      </div>
 
