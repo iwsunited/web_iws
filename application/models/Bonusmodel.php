@@ -7,7 +7,7 @@ class Bonusmodel extends CI_Model {
 	public function __construct()
 	{
 		parent::__construct();
-		
+	
 	}
 
 	public function transfer($bonusid='',$secureid='', $amount='')
