@@ -358,7 +358,7 @@
 					<div class="form-group">
 		        <label for="namarekening">Nama Pada Rekening :</label>
 		        <div class="input-group">
-		        	<input type="text" name="namarekening" id="namarekening" class="form-control text-uppercase">
+		        	<input type="text" name="namarekening" disabled id="namarekening" class="form-control text-uppercase">
 		        </div>
 		      </div>
 
