@@ -326,7 +326,7 @@
 		        	<select name="namabank" id="namabank" class="form-control text-uppercase" required="required">
 		        		<option value="0">Tidak Punya Rekening</option>
 								<?php 
-									$get_bank  = $this->db->get('tb_bank');
+									$get_bank  = $this->db->get('master_bank');
 									foreach ($get_bank->result() as $bank) { 
 										echo '<option value="'.$bank->bank_id.'">'.$bank->bank_nama.'</option>';
 									}
