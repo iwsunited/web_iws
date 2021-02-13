@@ -53,6 +53,7 @@
             );
             $cek = $this->db->get('master_register');
             $claimable = false;
+            $time = '';
             if ($cek->num_rows() > 0){
               $data = $cek->row();
               if ($data->register_secureid == $this->session->userdata('secure_id')){
@@ -62,12 +63,23 @@
                   $text = 'LANJUT DAFTAR';
                   $warna = 'danger';
                   $daftar = true;
+                  $now = strtotime(date('Y-m-d H:i:s'));
+                  $end = strtotime($data->register_end) ;
+                  $diff = abs($end - $now); 
+                  $years = floor($diff / (365*60*60*24));  
+                  $months = floor(($diff - $years * 365*60*60*24) / (30*60*60*24));
+                  $days = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24)/ (60*60*24)); 
+                  $hours = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24) / (60*60));  
+                  $minutes = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24 - $hours*60*60)/ 60);
+                  $seconds = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24 - $hours*60*60 - $minutes*60));
+                  $time =  'LIMIT WAKTU : <br>'.$hours.' Jam '.$minutes.' Menit';
                 }else{
                   $claimable = true;
                   $text = 'LANJUT DAFTAR';
                   $warna = 'danger';
                   $daftar = true;
                   $url = site_url('register/'.$data->register_upline.'/'.$data->register_posisi.'');
+
                 }
               }else{
                 $claimable = false;
@@ -87,8 +99,8 @@
               <img class="img-thumbnail img-circle" src="<?=base_url('assets/img/user_lock.png')?>" width="70"><br>
             </a>
           <?php }else{ ?>
-            <a href="<?=$url?>">
-              <p><span class="label label-<?=$warna?> <?=($daftar)? 'blink_me2' : '' ?>"><?=$text?></span></p>
+            <a href="<?=$url?>" style="border: 1px solid #ebebeb;">
+              <p><span class="label label-<?=$warna?> <?=($daftar)? 'blink_me2' : '' ?>"><?=$text?></span><p><?=$time?></p></p>
               <img class="img-thumbnail img-circle" src="<?=base_url('assets/img/user_plus.png')?>" width="70"><br>
             </a>
           <?php } ?>
