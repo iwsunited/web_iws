@@ -13,6 +13,7 @@ class Bvmodel extends CI_Model {
 
 	public function insertBv($jumlah_bv, $member_baru)
 	{
+		$pin_member_baru = userdata(['secure_id' => $member_baru])->secure_username;
 		if (option('send_bv') == 'sponsor'){
 			$jaringan = $this->jaringanmodel->get_sponsor_keatas($member_baru);
 		}else{
@@ -43,7 +44,7 @@ class Bvmodel extends CI_Model {
 			$claim_posisi[$no]['id'] = $data->secure_id;
 			$claim_posisi[$no]['posisi'] = $data->secure_posisi;
 			
-			// if ($data->secure_id != $member_baru){
+			if ($data->secure_id != $member_baru){
 				$posisi_sebelumnya = $claim_posisi[$no-1]['posisi'];
 
 				if ($cek->num_rows() == 0){
@@ -77,9 +78,9 @@ class Bvmodel extends CI_Model {
 				$bv_his['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
 				$bv_his['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
 				$bv_his['bvhistori_date']	 		= date('Y-m-d H:i:s');
-				$bv_his['bvhistori_detail'] 	= 'Get Dari Member'.$data->secure_username;
+				$bv_his['bvhistori_detail'] 	= 'Get Dari Member'.$pin_member_baru;
 				$this->db->insert('master_bvhistori', $bv_his);
-			// }
+			}
 			
 			$no++;
 		}
