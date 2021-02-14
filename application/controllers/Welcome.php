@@ -44,7 +44,7 @@ class Welcome extends CI_Controller {
 	public function jaringan($value='11')
 	{
 		echo "<pre>";
-		print_r ($this->jaringanmodel->get_upline_keatas($value));
+		print_r ($this->jaringanmodel->get_upline_keatas_mode_baru($value));
 		echo "</pre>";
 
 	}
