@@ -4,6 +4,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $route['page'] 										= 'main';
 $route['page/(:any)'] 							= 'main/index/$1/page';
 $route['adminpage/(:any)'] 					= 'main/index/$1/adminpage';
+$route['adminpage/(:any)/(:any)'] 					= 'main/index/$1/adminpage/$2';
 $route['networktree'] 							= 'main/networktree';
 $route['networktree/(:any)']				= 'main/networktree/$1';
 $route['register/(:any)/(:any)']		= 'main/register/$1/$2';
