@@ -27,59 +27,7 @@ class Welcome extends CI_Controller {
 		echo "</pre>";
 	}
 
-	public function cek_data($jumlah_bv='2000', $member_baru='')
-	{
-		$jaringan = $this->jaringanmodel->get_upline_keatas($member_baru);
-		foreach ($jaringan as $data) {
-			// cek dia sudah ada record belum
-			$this->db->where('bvjaringan_userid', $data->secure_id);
-			$cek = $this->db->get('master_bvjaringan');
-			$claim_posisi[$no]['id'] = $data->secure_id;
-			$claim_posisi[$no]['posisi'] = $data->secure_posisi;
-			
-			if ($data->secure_id != $member_baru){
-				$posisi_sebelumnya = $claim_posisi[$no-1]['posisi'];
-
-				if ($cek->num_rows() == 0){
-					// model insert
-					$bv['bvjaringan_left'] = ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
-					$bv['bvjaringan_right'] = ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
-					$bv['bvjaringan_userid'] = $data->secure_id;
-					
-					$this->db->insert('master_bvjaringan', $bv);
-				}else{
-					// model update
-					$data_bv = $cek->row();
-					if ($posisi_sebelumnya == 1){
-						$bv['bvjaringan_left'] = $jumlah_bv+$data_bv->bvjaringan_left;
-						$bv['bvjaringan_right'] = $data_bv->bvjaringan_right;
-					}else{
-						$bv['bvjaringan_right'] = $jumlah_bv+$data_bv->bvjaringan_right;
-						$bv['bvjaringan_left'] = $data_bv->bvjaringan_left;
-					}
-					$this->db->where('bvjaringan_userid', $data->secure_id);
-					$this->db->update('master_bvjaringan', $bv);
-				}
-				// $bv_history[$nomer]['bvhistori_userid'] 	= $data->secure_id;
-				// $bv_history[$nomer]['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
-				// $bv_history[$nomer]['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
-				// $bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s');
-				// $bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member'.$data->secure_username;
-				$nomer++;
-
-				$bv_his['bvhistori_userid'] 	= $data->secure_id;
-				$bv_his['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
-				$bv_his['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
-				$bv_his['bvhistori_date']	 		= date('Y-m-d H:i:s');
-				$bv_his['bvhistori_detail'] 	= 'Get Dari Member'.$data->secure_username;
-				$this->db->insert('master_bvhistori', $bv_his);
-			}
-			
-			$no++;
-		}
-		// $this->db->insert_batch('master_bvhistori', $bv_history);
-	}
-	}
+	
 
 	public function update_secure($value='')
 	{
