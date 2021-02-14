@@ -246,7 +246,7 @@ class Bonusmodel extends CI_Model {
 
 	public function insert_reward($secureid='', $get_paket= '')
 	{
-		$reward = json_decode($get_paket->paket_reward);
+		$reward = json_decode($get_paket);
 		if ($reward->reward_name == 'evi'){
 			$this->db->where('evi_userid', $secureid);
 			$cek = $this->db->get('master_evi');
