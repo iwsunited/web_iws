@@ -618,10 +618,11 @@ class Usermodel extends CI_Model {
 				$perubahan['member_foto_old'] = $get->member_foto;
 				$perubahan['member_foto'] = $upload_data['file_name'];
 				$this->db->update('master_member', array('member_foto' => $upload_data['file_name']), array('member_id' => $this->input->post('userid')) );
+				$this->historymodel->insert($perubahan);
 			}
 		}
 		
-		$this->historymodel->insert($perubahan);
+		
 
 		return $return;
 	}
