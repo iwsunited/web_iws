@@ -22,9 +22,12 @@ class Welcome extends CI_Controller {
 	public function cek_jaringan($member_baru='45689')
 	{
 		$jaringan = $this->jaringanmodel->get_upline_keatas($member_baru);
-		echo "<pre>";
-		print_r ($jaringan);
-		echo "</pre>";
+		foreach ($jaringan as $data) {
+			$bawahnya = $this->jaringanmodel->get_upline_keatas($data->secure_id);
+			echo "<pre>";
+			print_r ($bawahnya);
+			echo "</pre>";
+		}
 	}
 
 	
