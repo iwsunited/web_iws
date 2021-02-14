@@ -606,12 +606,12 @@
 							</div>
 						</div>
 
-						<div class="card"> 
+						<!-- <div class="card"> 
 							<div class="card-block">
 								<h4 class="card-title"><i class="fa fa-list-alt"></i> History Perubahan Data</h4><hr>
 								<?php echo $this->load->view('library/user_history', '', true); ?>
 							</div>
-						</div>
+						</div> -->
 				</div>
 			</div>
 		</div>
