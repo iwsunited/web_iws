@@ -14,11 +14,7 @@ class Bvmodel extends CI_Model {
 	public function insertBv($jumlah_bv, $member_baru)
 	{
 		$pin_member_baru = userdata(['secure_id' => $member_baru])->secure_username;
-		if (option('send_bv') == 'sponsor'){
-			$jaringan = $this->jaringanmodel->get_sponsor_keatas($member_baru);
-		}else{
-			$jaringan = $this->jaringanmodel->get_upline_keatas($member_baru);
-		}
+		$jaringan = $this->jaringanmodel->get_upline_keatas($member_baru);
 		$nomer = 0;
 		$bv_history = [];
 
