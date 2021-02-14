@@ -2893,6 +2893,10 @@
 				<td><input type="checkbox" id="setuju5" name="setuju5" required=""></td>
 				<td style="margin-left: 8px"> <label for="setuju5">Saya setuju untuk menjadi anggota member IWS. dan telah memahami tentang kode etik perusahaan. apabila saya melanggar maka saya bersedia di berikan sanksi dari perusahaan sesuai dengan yang telah di jelaskan dalam kode etik. dan apabila di hari yang sama saya tidak melakukan Pembelian Produk Pertama saya. saya tidak keberatan ID saya Hapus.</label></td>
 			</tr>
+			<tr style="vertical-align: top">
+				<td><input type="checkbox" id="setuju6" name="setuju6" required=""></td>
+				<td style="margin-left: 8px"> <label for="setuju6">Saya setuju bahwa apabila dalam kurun waktu <?=option('register_end')?> akun tidak diaktifasi maka akan otomatis dihapus oleh system</label></td>
+			</tr>
 			
 		</table>
 		</div>
