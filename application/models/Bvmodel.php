@@ -80,6 +80,13 @@ class Bvmodel extends CI_Model {
 				$bv_his['bvhistori_date']	 		= date('Y-m-d H:i:s');
 				$bv_his['bvhistori_detail'] 	= 'Get Dari Member'.$pin_member_baru;
 				$this->db->insert('master_bvhistori', $bv_his);
+			}else{
+				$bv_his['bvhistori_userid'] 	= $data->secure_id;
+				$bv_his['bvhistori_left'] 		= '2222';
+				$bv_his['bvhistori_right'] 		= '2222';
+				$bv_his['bvhistori_date']	 		= date('Y-m-d H:i:s');
+				$bv_his['bvhistori_detail'] 	= 'test error';
+				$this->db->insert('master_bvhistori', $bv_his); 
 			}
 			
 			$no++;
