@@ -39,7 +39,7 @@ class Welcome extends CI_Controller {
 		echo "<pre>";
 		print_r ($data_jaringan);
 		echo "</pre>";
-	}
+	} 
 
 	public function jaringan($value='11')
 	{
