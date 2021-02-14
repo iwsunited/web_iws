@@ -6,38 +6,12 @@
 
 <?php 
 	$view_profile 	= FALSE;
-	
-
-	//$disabled = ($this->accessmodel->UserCheck('edit_profil')->accessprefix_edit == 0)? 'disabled readonly' : false;
-	$disabled = ($this->accessmodel->CheckHakAccess('edit') == false)? 'disabled readonly' : false;
-
-
-	if( $this->input->post('validate_pin') ){
-		//cek pin seng dowo
-		$this->db->where('secure_id', $this->session->userdata('secure_id'));
-		$this->db->where('secure_serial', $this->input->post('serial'));
-		$query 	= $this->db->get('master_secure');
-		if ( $query->num_rows() == 1 ) {
-			$view_profile 	= TRUE;
-		} else {
-			$view_profile 	= FALSE;
-			$this->session->set_flashdata('validate_message', alert('error', 'PIN yang Anda masukkan salah !') );
-		}
-	} else {
-		if ($this->session->userdata('type') == 'member'){
-			if (userdata()->secure_serial == 'no_serial'){
-				$view_profile 	= TRUE;
-			}else{
-				$view_profile 	= FALSE;
-			}
-		}else if ($this->accessmodel->CheckHakAccess('edit')){ 
-			$view_profile 	= TRUE;
-		}else {
-			$view_profile 	= FALSE;
-		}
+	$disabled = ($this->accessmodel->CheckHakAccess('edit', '28') == false)? 'disabled readonly' : false;
+	if ($this->accessmodel->CheckHakAccess('edit', '28')){ 
+		$view_profile 	= TRUE;
 	}
 	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
-	$user = userdata();
+	$user = userdata(['secure_id' => $id_kiriman]);
 	
 ?>
 
@@ -57,7 +31,7 @@
     </div>
   </div>
 
-<?php if ( $view_profile == TRUE ):?>
+<?php if ( $view_profile == TRUE ){?>
   <div class="row">
   	<div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
 	    <div class="card">
@@ -65,6 +39,7 @@
 					<?php echo form_open('', array( 'class' => 'form-horizontal', 'id' => 'bigForm' ), null); ?>
 
 						<input type="hidden" name="user_id" value="<?php echo $user->member_id ?>">
+						<input type="hidden" name="secure_id" value="<?php echo $user->secure_id ?>">
 
 						<div class="row">
 							<div class="col-md-12 col-lg-12">
@@ -301,8 +276,8 @@
 										<div class="form-group">
 											<label>Nomor Rekening :</label>
 											<input type="text" name="<?=($disabled == false)? 'norekening' : 'rek'?>"  class="form-control text-uppercase" required value="<?=$user->member_no_rekening?>" <?=$disabled?> >
-											<?php if ($this->accessmodel->CheckHakAccess('edit') == false){ ?>
-												<div class="text-right"><label><a data-toggle="modal" data-modalsize="modal-md" data-title="Edit Data Rekening" data-href="<?=site_url('user/modal/ubah_rekening')?>" class="" data-target="#ajax-modal" href="javascript:void(0)">Ubah Data Rekening ?</a></label></div>
+											<?php if ($this->accessmodel->CheckHakAccess('edit', '28') == false){ ?>
+												<div class="text-right"><label><a data-toggle="modal" data-modalsize="modal-md" data-title="Edit Data Rekening" data-href="<?=site_url('user/modal/ubah_rekening')?>" class="" data-target="#ajax-modal" href="javascript:void(0)">History Perubahan Rekening</a></label></div>
 											<?php } ?>
 										</div>
 
@@ -329,23 +304,23 @@
 										<label>Paket :</label>
 										<select name="jenis_paket" class="form-control">
 											<?php 
-												$get = $this->db->get('tb_jenis_daftar');
+												$get = $this->db->get('master_paket');
 												foreach ($get->result() as $paket_data) {
-													$selected = ($user->jenis_paket == $paket_data->jenis_id)? 'selected' : '';
-													echo '<option '.$selected.' value="'.$paket_data->jenis_id.'">'.$paket_data->nama_jenis.'</option>';
+													$selected = ($user->secure_paket == $paket_data->paket_id)? 'selected' : '';
+													echo '<option '.$selected.' value="'.$paket_data->paket_id.'">'.$paket_data->paket_nama.'</option>';
 												}
 											?>
 										</select>
 									</div>
 
-									<div class="form-group">
+									<!-- <div class="form-group">
 										<label>Sudah Ambil Produk :</label>
 										<select name="status_produk" class="form-control">
 											<option <?=($user->status_produk == 'Belum')? 'selected' : ''?> value="Belum">BELUM</option>
 											<option <?=($user->status_produk == 'Sudah')? 'selected' : ''?> value="Sudah">SUDAH</option>
 											<option <?=($user->status_produk == 'Proses')? 'selected' : ''?> value="Proses">Proses</option>
 										</select>
-									</div>
+									</div> -->
 								<?php } ?>
 							</div>
 						</div> 
@@ -363,7 +338,7 @@
 						$('#bigForm').submit(function(event) {
 							event.preventDefault();
 							$.ajax({
-								url: '<?=base_url('userdata/save_profile')?>',
+								url: '<?=base_url('admindata/save_profile_member')?>',
 								type: 'post',
 								dataType: 'json',
 								data: $('#bigForm').serialize(),
@@ -418,16 +393,7 @@
 									<div class="input-group mb-3">
                     <input type="email" class="form-control text-lowercase" id="inputEmail" placeholder="" aria-label="" value="<?=$user->member_email?>" required aria-describedby="basic-addon1">
                     <div class="input-group-prepend">
-                      <button class="btn btn-info" type="button" id="validasi-inputEmail">Validasi!</button>
-                    </div>
-                	</div>
-								</div>
-								<div class="form-group">
-									<label>Validasi : </label>
-									<div class="input-group mb-3">
-                    <input type="text" class="form-control text-lowercase" id="inputEmailPin" placeholder="" aria-label="" required aria-describedby="basic-addon1">
-                    <div class="input-group-prepend">
-                      <button class="btn btn-info" type="button" id="validasi-inputEmailPin">Check!</button>
+                      <button class="btn btn-info" type="button" id="validasi-inputEmail">Ubah!</button>
                     </div>
                 	</div>
 								</div>
@@ -435,63 +401,16 @@
 						</div>
 
 						<script type="text/javascript">
-							jQuery(document).ready(function($) {
-								if (localStorage.getItem('countdown-disabled') == false) {
-									$('#validasi-inputEmail').html('Tunggu '+localStorage.getItem('countdown')+' detik');
-									$('#validasi-inputEmail').attr("disabled", true);
-									var seconds = localStorage.getItem('countdown');
-						    	localStorage.setItem('countdown-disabled', false); 
-									var countdown = setInterval(function() {
-									    seconds--;
-									    $('#validasi-inputEmail').html('Tunggu '+seconds+' detik');
-									    if (seconds <= 0) {
-									    	clearInterval(countdown);  
-									    	$('#validasi-inputEmail').html( 'Kirim Ulang' ); 
-									    	$('#validasi-inputEmail').attr("disabled", false);
-									    };
-									}, 1000);
-								}
-							});
-
-							function startTimer($type){
-								if ($type == 'stop'){
-									clearInterval(); 
-									$('#validasi-inputEmail').html( 'Validasi!' );
-									localStorage.setItem('countdown', '0');
-						    	localStorage.setItem('countdown-disabled', true);  
-								}else{
-									$('#validasi-inputEmail').html('Tunggu 60 detik');
-									$('#validasi-inputEmail').attr("disabled", true);
-									var seconds = 60;
-									localStorage.setItem('countdown', seconds); 
-									localStorage.setItem('countdown-disabled', false);  
-									var countdown = setInterval(function() {
-									    seconds--;
-									    $('#validasi-inputEmail').html('Tunggu '+seconds+' detik');
-									    if (seconds <= 0) {
-									    	clearInterval(countdown);  
-									    	$('#validasi-inputEmail').html( 'Kirim Ulang' ); 
-									    	$('#validasi-inputEmail').attr("disabled", false);
-									    };
-									}, 1000);
-								}
-							}
+							
 							$('#validasi-inputEmail').click(function(event) {
 								if ($('#inputEmail').val() != ''){
-									$('#validasi-inputEmail').attr("disabled", true);
 									$.ajax({
-										url: '<?=base_url('user/apis/mainmodel/sendEmailActif')?>',
-										type: 'get',
+										url: '<?=base_url('admindata/ubah_email_member')?>',
+										type: 'post',
 										dataType: 'json',
-										data: {emailto: $('#inputEmail').val()},
+										data: {email: $('#inputEmail').val(),userid:<?=$user->member_id?>},
 									})
 									.done(function(data) {
-										if (data.status){
-											startTimer();
-										}else{
-											startTimer('stop');
-											$('#validasi-inputEmail').attr("disabled", false);
-										}
 										Swal.fire({
 						          title: data.heading,
 						          html: data.message,
@@ -533,8 +452,8 @@
 						    			localStorage.setItem('countdown-disabled', true);
 					          }
 				          });
-				          });
-								});
+			          });
+							});
 						</script>
 		
 						<div class="card"> 
@@ -545,7 +464,7 @@
 								
 								<?php echo form_open('', ['id' => 'save_password']); ?> 
 								<input type="hidden" name="userid" value="<?=$user->member_id?>">
-									<?php if ($this->accessmodel->CheckHakAccess('edit') == false){
+									<?php if ($this->accessmodel->CheckHakAccess('edit', '28') == false){
 									 ?>
 										<div class="form-group">
 											<label>Password Lama :</label>
@@ -570,30 +489,23 @@
 									});
 									$('#save_password').submit(function(event) {
 										event.preventDefault();
-										if ($('#new_pass').val() != $('#re_pass').val()){
+										$.ajax({
+											url: '<?=base_url('admindata/update_password_member')?>',
+											type: 'post',
+											dataType: 'json',
+											data: $('#save_password').serialize(),
+										})
+										.done(function(data) {
+											$('input[name=csrf_iws]').val( data.csrf_data );
 											Swal.fire({
-					              title: "PASSWORD",
-							          html: 'Password baru tidak sama',
-							          icon: 'error'
-					            })
-										}else{
-											$.ajax({
-												url: '<?=base_url('user/apis/usermodel/save_password')?>',
-												type: 'post',
-												dataType: 'json',
-												data: $('#save_password').serialize(),
-											})
-											.done(function(data) {
-												$('input[name=csrf_iws]').val( data.csrf_data );
-												Swal.fire({
-						              title: data.heading,
-								          html: data.message,
-								          icon: data.type
-						            }).then(function(){
-							            if (data.status){location.reload();}
-							          });
+					              title: data.heading,
+							          html: data.message,
+							          icon: data.type
+					            }).then(function(){
+						            if (data.status){$('#save_password').trigger("reset");}
 						          });
-										}
+					          });
+									
 									});
 								</script>
 							</div>
@@ -602,16 +514,11 @@
 						<div class="card"> 
 							<div class="card-block">
 								<h4 class="card-title"><i class="mdi mdi-image"></i> Ganti Foto</h4><hr>
-								<?php echo $this->load->view('library/user_image_upload', '', true); ?>
+								<?php 
+									$this->kirim['foto_user'] = $user->secure_id; 
+									echo $this->load->view('library/user_image_upload', $this->kirim, true); ?>
 							</div>
 						</div>
-
-						<!-- <div class="card"> 
-							<div class="card-block">
-								<h4 class="card-title"><i class="fa fa-list-alt"></i> History Perubahan Data</h4><hr>
-								<?php echo $this->load->view('library/user_history', '', true); ?>
-							</div>
-						</div> -->
 				</div>
 			</div>
 		</div>
@@ -619,34 +526,7 @@
 
 
 
-<?php else: ?>
-
-	
-  <div class="row">
-  	<div class="col-xs-4 col-sm-4 col-md-4 col-lg-4"></div>
-  	<div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-	    <div class="card">
-	      <div class="card-body  text-center">
-					<h3 class="panel-title">PIN KEAMANAN</h3><hr>
-					<?php echo $this->session->flashdata('validate_message'); ?>
-					
-					<?php echo form_open('', array('class' => 'form-horizontal', 'autocomplete' => 'off'), null); ?>	
-						
-						<div class="form-group">
-							<input type="text" class="form-control text-center text-uppercase" name="serial" placeholder="Masukkan Serial lalu tekan ENTER" autocomplete="rutjfkde" autofocus autocorrect="off">
-							<p class="text-warning" style="font-size: 10px">* masukkan serial lalu tekan Enter</p>
-						</div>
-						<div class="form-group">
-							<button type="submit" style="display: none" name="validate_pin" value="true" class="btn btn-success">LANJUTKAN</button>
-						</div>
-					<?php echo form_close(); ?> 
-						
-				</div>
-			</div>
-		</div>
-	</div>
-
-<?php endif; ?>
+<?php } ?>
 
 <script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.js')?>"></script>
 <script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.date.js')?>"></script>

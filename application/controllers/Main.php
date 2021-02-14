@@ -17,7 +17,7 @@ class Main extends CI_Controller {
 		}
 	}
 
-	function index( $filename = 'index', $pages = '' )
+	function index( $filename = 'index', $pages = '', $userid='' )
 	{
 		// Proses cek posisi pembelian
 			$this->mainmodel->checkRegisterJaringan();
@@ -39,7 +39,7 @@ class Main extends CI_Controller {
 				$filenames = ($filename == 'index')? '' : $filename ;
 				$this->db->where('menu_link', $page.''.$filenames);
 				$cekmenu = $this->db->get('master_menu');
-				$include_uri = array('shopcart');
+				$include_uri = array('shopcart','edit_user');
 				$menu = 0;
 
 				if ($filename != 'index'){
@@ -52,7 +52,7 @@ class Main extends CI_Controller {
 						$this->session->set_userdata(['menu_id' => $menu]);
 
 						if (($this->accessmodel->CheckHakAccess('view', $menu)) || ($is_allowed == 2)){
-							
+								$this->data['id_kiriman'] = $userid;
 								$this->data['content'] = $this->load->view($prefix.'/inc_'.$filename, $this->data, true);
 								
 								$this->data['footer'] = $this->load->view('library/admin_footer', $this->data, true);

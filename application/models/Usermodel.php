@@ -182,7 +182,7 @@ class Usermodel extends CI_Model {
 		$this->form_validation->set_rules('alamat', 'Alamat', 'trim|required');
 		$this->form_validation->set_rules('tlf', 'No. Telf', 'trim|required');
 		$this->form_validation->set_rules('email', 'e-Mail', 'trim|required');
-		$this->form_validation->set_rules('password', 'Password', 'trim|required');
+		$this->form_validation->set_rules('password', 'Password', 'trim|required|min_length[6]');
 		$this->form_validation->set_rules('repassword', 'Ulangi Password', 'trim|required|matches[password]');
 		$this->form_validation->set_rules('namabank', 'Nama Bank', 'trim|required');
 		if (post('namabank') != '0'){
@@ -354,9 +354,9 @@ class Usermodel extends CI_Model {
 			$member_data['member_hubungan_aw'] = post('member_hubungan_aw');
 			$member_data['member_foto'] = (post('jk') == '1')? 'user_man.png' : 'user_girl.png';
 			$perubahan['member'] = $member_data;
-			$perubahan['member_old'] = userdata();
+			$perubahan['member_old'] = $userdata;
 			$this->historymodel->insert($perubahan);
-			$this->db->where('member_id', userid());
+			$this->db->where('member_id', post('user_id'));
 			$this->db->update('master_member', $member_data);
 
 
@@ -366,7 +366,7 @@ class Usermodel extends CI_Model {
 				$perubahan2['nickname'] = post('nickname');
 				$this->historymodel->insert($perubahan2);
 				
-				$this->db->where('secure_id', secureid());
+				$this->db->where('secure_id', post('secure_id'));
 				$this->db->update('master_secure', $secure_data);
 			}
 			

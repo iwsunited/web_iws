@@ -25,15 +25,16 @@
 	  background-color: black;
 	}
 </style>
+<?php $userdata = userdata(['secure_id' => $foto_user]) ?>
 
 <?php echo form_open('administrator/update_profile_photo', array('enctype' => 'multipart/form-data', 'id' => 'imageUploadForm'), null); ?>
-	<input type="hidden" name="userid" id="userid" value="<?=userdata()->member_id?>" >
+	<input type="hidden" name="userid" id="userid" value="<?=$userdata->member_id?>" >
 	<br>
 	<center class="m-t-30"> 
 		<div class="img-container">
-			<img id="blah" src="<?=base_url('assets/uploads/user/' .userdata()->member_foto)?>" alt="your image" class="text-center" style="padding: 3px; border: 1px solid #ebebeb; cursor: pointer;" width="136" height="136" onClick="$('#upload_file').click()">
+			<img id="blah" src="<?=base_url('assets/uploads/user/' .$userdata->member_foto)?>" alt="your image" class="text-center" style="padding: 3px; border: 1px solid #ebebeb; cursor: pointer;" width="136" height="136" onClick="$('#upload_file').click()">
 			<?php 
-				$ava = userdata()->member_foto;  
+				$ava = $userdata->member_foto;  
 				if (($ava == 'user_man.png') || ($ava == 'user_girl.png')){ 
 					echo '<i class="mdi mdi-image-filter-center-focus-weak"></i>';
 				}else{
@@ -77,7 +78,7 @@
 	      html: data.message,
 	      icon: data.type
 	    }).then(function(){
-	      if (data.status){location.reload();}
+	      if (data.status){}
 	    });
     })
     .always(function(){
@@ -104,7 +105,7 @@
 	      html: data.message,
 	      icon: data.type
 	    }).then(function(){
-	      if (data.status){location.reload();}
+	      if (data.status){}
 	    });
     })
     .always(function(){
