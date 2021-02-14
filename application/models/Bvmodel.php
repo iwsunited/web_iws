@@ -43,7 +43,7 @@ class Bvmodel extends CI_Model {
 			$claim_posisi[$no]['id'] = $data->secure_id;
 			$claim_posisi[$no]['posisi'] = $data->secure_posisi;
 			
-			if ($data->secure_id != $member_baru){
+			// if ($data->secure_id != $member_baru){
 				$posisi_sebelumnya = $claim_posisi[$no-1]['posisi'];
 
 				if ($cek->num_rows() == 0){
@@ -71,15 +71,15 @@ class Bvmodel extends CI_Model {
 				// $bv_history[$nomer]['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
 				// $bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s');
 				// $bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member'.$data->secure_username;
-				// $nomer++;
+				$nomer++;
 
-				$bv_history['bvhistori_userid'] 	= $data->secure_id;
-				$bv_history['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
-				$bv_history['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
-				$bv_history['bvhistori_date']	 		= date('Y-m-d H:i:s');
-				$bv_history['bvhistori_detail'] 	= 'Get Dari Member'.$data->secure_username;
-				$this->db->insert('master_bvhistori', $bv_history);
-			}
+				$bv_his['bvhistori_userid'] 	= $data->secure_id;
+				$bv_his['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
+				$bv_his['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
+				$bv_his['bvhistori_date']	 		= date('Y-m-d H:i:s');
+				$bv_his['bvhistori_detail'] 	= 'Get Dari Member'.$data->secure_username;
+				$this->db->insert('master_bvhistori', $bv_his);
+			// }
 			
 			$no++;
 		}
