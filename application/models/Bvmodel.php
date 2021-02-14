@@ -66,17 +66,24 @@ class Bvmodel extends CI_Model {
 					$this->db->where('bvjaringan_userid', $data->secure_id);
 					$this->db->update('master_bvjaringan', $bv);
 				}
-				$bv_history[$nomer]['bvhistori_userid'] 	= $data->secure_id;
-				$bv_history[$nomer]['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
-				$bv_history[$nomer]['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
-				$bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s');
-				$bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member'.$data->secure_username;
-				$nomer++;
+				// $bv_history[$nomer]['bvhistori_userid'] 	= $data->secure_id;
+				// $bv_history[$nomer]['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
+				// $bv_history[$nomer]['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
+				// $bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s');
+				// $bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member'.$data->secure_username;
+				// $nomer++;
+
+				$bv_history['bvhistori_userid'] 	= $data->secure_id;
+				$bv_history['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
+				$bv_history['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
+				$bv_history['bvhistori_date']	 		= date('Y-m-d H:i:s');
+				$bv_history['bvhistori_detail'] 	= 'Get Dari Member'.$data->secure_username;
+				$this->db->insert('master_bvhistori', $bv_history);
 			}
 			
 			$no++;
 		}
-		$this->db->insert_batch('master_bvhistori', $bv_history);
+		// $this->db->insert_batch('master_bvhistori', $bv_history);
 	}
 
 }
