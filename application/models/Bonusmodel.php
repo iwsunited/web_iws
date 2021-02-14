@@ -250,7 +250,7 @@ class Bonusmodel extends CI_Model {
 		if ($reward->reward_name == 'evi'){
 			$this->db->where('evi_userid', $secureid);
 			$cek = $this->db->get('master_evi');
-			if ($cek->num_row() > 0){
+			if ($cek->num_rows() > 0){
 				$data = $cek->row();
 				$this->db->where('evi_userid', $secureid);
 				$update['evi_amount'] = $data->evi_amount + $reward->reward_amount;
