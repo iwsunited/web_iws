@@ -19,15 +19,34 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function cek_jaringan($member_baru='45689')
+	public function cek_jaringan($member_baru='11')
 	{
-		$jaringan = $this->jaringanmodel->get_upline_keatas($member_baru);
-		foreach ($jaringan as $data) {
-			$bawahnya = $this->jaringanmodel->get_upline_keatas($data->secure_id);
-			echo "<pre>";
-			print_r ($bawahnya);
-			echo "</pre>";
+		//45689
+		$this->db->select('secure_id,secure_username,secure_upline,secure_posisi');
+		$this->db->where('secure_id', $member_baru);
+		$get_member = $this->db->get('master_secure')->row();
+		$data_jaringan[] = $get_member;
+		$upline = $get_member->secure_upline;
+		for ($i=$get_member->secure_id; $i > 0; $i--) { 
+			if ($upline != 0){
+				$this->db->select('secure_id,secure_username,secure_upline,secure_posisi');
+				$this->db->where('secure_id', $upline);
+				$get_upline = $this->db->get('master_secure')->row();
+				$data_jaringan[] = $get_upline;
+				$upline = $get_upline->secure_upline;
+			}
 		}
+		echo "<pre>";
+		print_r ($data_jaringan);
+		echo "</pre>";
+	} 
+
+	public function jaringan($value='11')
+	{
+		echo "<pre>";
+		print_r ($this->jaringanmodel->get_upline_keatas($value));
+		echo "</pre>";
+
 	}
 
 	
