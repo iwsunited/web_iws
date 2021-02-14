@@ -15,18 +15,34 @@ class Jaringanmodel extends CI_Model {
 
 		$userid = ( $user_id == null ) ? userid() : $user_id ;
 
-		$get = $this->db->query('
-			SELECT
-				`secure_id`,
-				`secure_username`,
-				`secure_upline`,
-				`secure_posisi`
-			FROM(SELECT	* FROM master_secure 
-			ORDER BY `secure_id`,`secure_upline`) tb_users_sorted, (SELECT @pv := '.$userid.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
-			AND @pv := concat(@pv, ",", `secure_upline`) ORDER BY secure_id DESC
-		');
+		// $get = $this->db->query('
+		// 	SELECT
+		// 		`secure_id`,
+		// 		`secure_username`,
+		// 		`secure_upline`,
+		// 		`secure_posisi`
+		// 	FROM(SELECT	* FROM master_secure 
+		// 	ORDER BY `secure_id`,`secure_upline`) tb_users_sorted, (SELECT @pv := '.$userid.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
+		// 	AND @pv := concat(@pv, ",", `secure_upline`) ORDER BY secure_id DESC
+		// ');
+		// return $get->result();
 
-		return $get->result();
+
+		$this->db->select('secure_id,secure_username,secure_upline,secure_posisi');
+		$this->db->where('secure_id', $userid);
+		$get_member = $this->db->get('master_secure')->row();
+		$data_jaringan[] = $get_member;
+		$upline = $get_member->secure_upline;
+		for ($i=$get_member->secure_id; $i > 0; $i--) { 
+			if ($upline != 0){
+				$this->db->select('secure_id,secure_username,secure_upline,secure_posisi');
+				$this->db->where('secure_id', $upline);
+				$get_upline = $this->db->get('master_secure')->row();
+				$data_jaringan[] = $get_upline;
+				$upline = $get_upline->secure_upline;
+			}
+		}
+		return $data_jaringan;
 
 	}
 
