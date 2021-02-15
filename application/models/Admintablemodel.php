@@ -324,9 +324,9 @@ class Admintablemodel extends CI_Model {
 	  			$data_admin = explode(',', $admin);
 	  			$count = count($data_admin);
 	  			for ($i=0; $i < $count; $i++) { 
-	  				$this->db->where('bank_id', $data_admin[$i]);
-	    			$get = $this->db->get('master_bank')->row();
-	    			$this->db->where('member_bank', $get->bank_id);
+	  				//$this->db->where('bank_id', $data_admin[$i]);
+	    			//$get = $this->db->get('master_bank')->row();
+	    			$this->db->where('member_bank', $data_admin[$i]);
 	  			}
 	  		}
 	  	}
@@ -347,7 +347,7 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
-	    $this->_get_datatables_query(['master_bonus','master_secure', 'master_member']);
+	    $this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
 	    $query = $this->db->get();
@@ -367,9 +367,9 @@ class Admintablemodel extends CI_Model {
 	  			$data_admin = explode(',', $admin);
 	  			$count = count($data_admin);
 	  			for ($i=0; $i < $count; $i++) { 
-	  				$this->db->where('bank_id', $data_admin[$i]);
-	    			$get = $this->db->get('master_bank')->row();
-	    			$this->db->where('member_bank', $get->bank_id);
+	  				//$this->db->where('bank_id', $data_admin[$i]);
+	    			//$get = $this->db->get('master_bank')->row();
+	    			$this->db->where('member_bank', $data_admin[$i]);
 	  			}
 	  		}
 	  	}
@@ -389,7 +389,7 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
-	    $this->_get_datatables_query(['master_bonus','master_secure', 'master_member']);
+	    $this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }
