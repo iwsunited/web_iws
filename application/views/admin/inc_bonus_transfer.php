@@ -37,6 +37,7 @@
             		<option value="">Semua</option>
             		<option value="pending" selected="">Pending</option>
             		<option value="terkirim">Terkirim</option>
+                <option value="arsip">Arsip</option>
             	</select>
             </div>&nbsp;
 
@@ -76,8 +77,8 @@
                   <th width="15%">TANGGAL</th> 
                   <th width="15%">BONUS</th>
                   <th width="10%">NOMINAL</th>
-                  <th width="10%">STATUS</th> 
-                  <th width="10%">OPSI</th> 
+                  <th width="5%">STATUS</th> 
+                  <th width="40%">OPSI</th> 
                 </tr>
               </thead>
          	 	</table>
@@ -141,7 +142,7 @@
             "text": 'Tandai Semua',
             "className": 'btn btn-success float-left ml-1',
           },{ 
-            "extend": 'selectNone',
+            "extend": 'selectNone', 
              "text": 'Hilangkan Tanda',
             "className": 'btn btn-success float-left ml-1',
           },{ 
@@ -152,10 +153,68 @@
               selectedIds = dt.rows( { selected: true } ).data().pluck(0).toArray();
               $('body').loading();
               $.ajax({
-                url: '<?=base_url('admindata/masiv_transfer')?>',
+                url: '<?=base_url('admindata/masiv_bonus')?>',
                 type: 'get',
                 dataType: 'json',
-                data: {selectedIds},
+                data: {selectedIds,mode:'terkirim'},
+              })
+              .done(function(data) {
+                Swal.fire({
+                  position: 'top-end',
+                  type: data.type,
+                  icon: data.type,
+                  title: data.message,
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload();
+                })
+              })
+              .always(function() {
+                $('body').loading('stop');
+              });
+            }
+          },{ 
+            "extend": 'selected',
+            "text": 'Arsipkan Sekaligus',
+            "className": 'btn btn-warning float-left ml-1',
+            action: function ( e, dt, button, config ) {
+              selectedIds = dt.rows( { selected: true } ).data().pluck(0).toArray();
+              $('body').loading();
+              $.ajax({
+                url: '<?=base_url('admindata/masiv_bonus')?>',
+                type: 'get',
+                dataType: 'json',
+                data: {selectedIds,mode:'arsip'},
+              })
+              .done(function(data) {
+                Swal.fire({
+                  position: 'top-end',
+                  type: data.type,
+                  icon: data.type,
+                  title: data.message,
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload();
+                })
+              })
+              .always(function() {
+                $('body').loading('stop');
+              });
+            }
+          },{ 
+            "extend": 'selected',
+            "text": 'Antrikan Sekaligus',
+            "className": 'btn btn-primary float-left ml-1',
+            action: function ( e, dt, button, config ) {
+              selectedIds = dt.rows( { selected: true } ).data().pluck(0).toArray();
+              $('body').loading();
+              $.ajax({
+                url: '<?=base_url('admindata/masiv_bonus')?>',
+                type: 'get',
+                dataType: 'json',
+                data: {selectedIds,mode:'pending'},
               })
               .done(function(data) {
                 Swal.fire({

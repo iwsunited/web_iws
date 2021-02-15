@@ -177,7 +177,7 @@ class Adminmodel extends CI_Model {
 
 				$get_bv = 0;
 				foreach (json_decode($user->sale_datapembelian) as $item) {
-					$get_bv += $item->bv;
+					$get_bv += $item->bv * $item->qty;
 				}
 				//echo $get_bv;
 				if (post('status_pembelian') == 'sukses'){
@@ -230,7 +230,43 @@ class Adminmodel extends CI_Model {
 		makeNotif('INFO : Selamat User Anda Telah Aktif, berikut data nomer serial Anda<br> No Serial Anda : <b>'.$get_serial.'</b><br>Harap simpan nomer serial ini dengan baik. Karena notifikasi ini akan hilang dalam 24 Jam', $user->secure_id);
 	}
 
-	public function masiv_transfer($value='')
+	public function transfer_bonus($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		if ($return['status']){
+			
+			
+			$tanggal = post('tgl');
+			$secureid = post('user');
+			$mode = post('mode');
+			
+
+			$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
+			$this->db->where('bonus_secureid', $secureid);
+			$get = $this->db->get('master_bonus');
+			foreach ($get->result() as $data_trf) {
+				if ($mode == 'terkirim'){
+					$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
+					$return['message'] = 'Sukses Transfer';
+				}else if($mode == 'pending'){
+					$return['message'] = 'Sukses Antrikan';
+					$this->bonusmodel->antrikan($data_trf->bonus_id,$data_trf->bonus_secureid);
+				}else if($mode == 'arsip'){
+					$return['message'] = 'Bonus Di Arsipkan';
+					$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
+				}
+			}
+			$return['type'] = 'success';
+		}
+	
+		return $return;
+	}
+
+	public function masiv_bonus($value='')
 	{
 		$return['status'] = true;
 		$return['type'] = 'error';
@@ -243,18 +279,25 @@ class Adminmodel extends CI_Model {
 				$dataID = explode('" type="hidden">', $explode1[1]);
 				$tanggal = explode('|', $dataID[0])[0];
 				$secureid = explode('|', $dataID[0])[1];
-				$object['notif_status'] = get('mode');
-				
+				$mode = get('mode');
 				$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
 				$this->db->where('bonus_secureid', $secureid);
 				$get = $this->db->get('master_bonus');
 				foreach ($get->result() as $data_trf) {
-					$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
+					if ($mode == 'terkirim'){
+						$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
+						$return['message'] = 'Sukses Transfer';
+					}else if($mode == 'pending'){
+						$return['message'] = 'Sukses Antrikan';
+						$this->bonusmodel->antrikan($data_trf->bonus_id,$data_trf->bonus_secureid);
+					}else if($mode == 'arsip'){
+						$return['message'] = 'Bonus Di Arsipkan';
+						$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
+					}
 				}
 			}
 
 			$return['type'] = 'success';
-			$return['message'] = 'Sukses Transfer';
 		}
 	
 		return $return;
@@ -272,7 +315,6 @@ class Adminmodel extends CI_Model {
 			$dataID = explode('" type="hidden">', $explode1[1]);
 			$tanggal = explode('|', $dataID[0])[0];
 			$secureid = explode('|', $dataID[0])[1];
-			$object['notif_status'] = get('mode');
 			
 			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 			$this->db->join('master_bank', 'bank_id = member_bank', 'left');
@@ -575,6 +617,34 @@ class Adminmodel extends CI_Model {
 
 			$return['type'] = 'success';
 			$return['message'] = 'Update Sukses';
+		}
+	
+		return $return;
+	}
+
+	public function ubah_rekening_member($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		if ($return['status']){
+			$object['member_bank'] = post('bank_id');
+			$object['member_nama_rekening'] = post('nama_rekening');
+			$object['member_no_rekening'] = post('nomer_rekening');
+			$this->db->where('member_id', post('member_id'));
+			$this->db->update('master_member', $object);
+			$return['type'] = 'success';
+			$return['message'] = 'Rekening Berubah';
+
+			$updae['rekening_status'] = 'sukses';
+			$this->db->where('rekening_id', post('id_rek'));
+			$this->db->update('master_rekening', $updae);
+			// arsipkan bonus
+			$this->bonusmodel->arsipkan('ALL', post('secure_id'));
+
+			makeNotif('Pembaruan Rekening Anda disetujui oleh Admin. Silahkan cek pada menu profil Anda. Terima Kasih', post('secure_id'));
 		}
 	
 		return $return;

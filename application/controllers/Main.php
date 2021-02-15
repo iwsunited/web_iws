@@ -5,6 +5,10 @@ class Main extends CI_Controller {
 	public function __construct()
 	{
 		parent::__construct();
+		// Proses cek posisi pembelian
+		$this->mainmodel->checkRegisterJaringan();
+		// Proses arsip bonus kemarin
+		$this->bonusmodel->arsipkan_bonus_kemarin();
 	}
 
 	function check_login($value='')
@@ -19,9 +23,7 @@ class Main extends CI_Controller {
 
 	function index( $filename = 'index', $pages = '', $userid='' )
 	{
-		// Proses cek posisi pembelian
-			$this->mainmodel->checkRegisterJaringan();
-		// end proses cek
+		
 		$this->data['pageTitle']	= 'Title';
 		if ($filename == 'register'){
 			$this->load->view('app_registeroutsite', '');
@@ -131,9 +133,6 @@ class Main extends CI_Controller {
 
 	public function networktree( $userid = null )
 	{
-		// Proses cek posisi pembelian
-			$this->mainmodel->checkRegisterJaringan();
-		// end proses cek
 
 		//chek login sek
 		if ( $this->session->userdata('logged_in') == TRUE ) {

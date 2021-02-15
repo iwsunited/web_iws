@@ -32,6 +32,8 @@ class Bvmodel extends CI_Model {
 			$this->db->where('bv_userid', $member_baru);
 			$this->db->update('master_bv', $update);
 		}
+		// Cek Naik Pangkat paket atau tidak
+		$this->cek_kenaikan_pangkat($member_baru, $update['bv_amount']);
 		
 		$no = 0;
 		foreach ($jaringan as $data) {
@@ -77,6 +79,23 @@ class Bvmodel extends CI_Model {
 		$this->db->insert_batch('master_bvhistori', $bv_history);
 	}
 
+
+	public function cek_kenaikan_pangkat($memberid='', $nilai_bv='')
+	{
+		$this->db->order_by('paket_bv', 'asc');
+		$paket = $this->db->get('master_paket');
+		foreach ($paket->result() as $data) {
+			if ($nilai_bv >= $data->paket_bv){
+				$paket = $data->paket_id;
+				$nama = $data->paket_nama;
+			}
+		}
+		$this->db->where('secure_id', $memberid);
+		$update_member['secure_paket'] = $paket;
+		$this->db->update('master_secure', $update_member);
+
+		makeNotif('Selamat status Anda Naik menjadi Member '.$nama, $memberid);
+	}
 }
 
 /* End of file  */

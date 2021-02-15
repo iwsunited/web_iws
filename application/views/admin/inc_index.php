@@ -15,11 +15,11 @@
               <div>
                 <h3 class="text-white mb-0">
                 	<?php 
-                		// echo uang($this->smsmodel->cekBalance()->credit);
+                		echo '-';// echo uang($this->smsmodel->cekBalance()->credit);
                     
                 	?>
                 </h3>
-                <span class="text-white op-5"><?php //echo $this->smsmodel->cekBalance()->expired;?></span>
+                <span class="text-white op-5"><?php echo 'SMS Server Unavailable'//echo $this->smsmodel->cekBalance()->expired;?></span>
               </div>
             </div>
           </div> 
@@ -46,7 +46,7 @@
               <div>
                 <h3 class="text-white mb-0">
                 <?php 
-                		$user = $this->db->get_where('master_member', ['member_daftar_ulang' => 'Y']);
+                		$user = $this->db->get_where('master_secure', ['secure_status' => 'aktif']);
                 		echo angka($user->num_rows());
               	?></h3>
                 <span class="text-white op-5">Member Aktif</span>
