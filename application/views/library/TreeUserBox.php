@@ -56,6 +56,16 @@
             $time = '';
             if ($cek->num_rows() > 0){
               $data = $cek->row();
+              $now = strtotime(date('Y-m-d H:i:s'));
+              $end = strtotime($data->register_end) ;
+              $diff = abs($end - $now); 
+              $years = floor($diff / (365*60*60*24));  
+              $months = floor(($diff - $years * 365*60*60*24) / (30*60*60*24));
+              $days = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24)/ (60*60*24)); 
+              $hours = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24) / (60*60));  
+              $minutes = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24 - $hours*60*60)/ 60);
+              $seconds = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24 - $hours*60*60 - $minutes*60));
+              $time =  'LIMIT WAKTU : <br>'.$hours.' Jam '.$minutes.' Menit';
               if ($data->register_secureid == $this->session->userdata('secure_id')){
                 if ($data->register_statuspembayaran == 'success'){
                   $claimable = true;
@@ -63,16 +73,6 @@
                   $text = 'LANJUT DAFTAR';
                   $warna = 'danger';
                   $daftar = true;
-                  $now = strtotime(date('Y-m-d H:i:s'));
-                  $end = strtotime($data->register_end) ;
-                  $diff = abs($end - $now); 
-                  $years = floor($diff / (365*60*60*24));  
-                  $months = floor(($diff - $years * 365*60*60*24) / (30*60*60*24));
-                  $days = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24)/ (60*60*24)); 
-                  $hours = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24) / (60*60));  
-                  $minutes = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24 - $hours*60*60)/ 60);
-                  $seconds = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24 - $hours*60*60 - $minutes*60));
-                  $time =  'LIMIT WAKTU : <br>'.$hours.' Jam '.$minutes.' Menit';
                 }else{
                   $claimable = true;
                   $text = 'LANJUT DAFTAR';
@@ -95,7 +95,7 @@
           ?>
           <?php if ($claimable == false){ ?>
             <a href="javascript:" style="cursor: not-allowed;">
-              <p><span class="label blink_me" >PENDING</span></p>
+              <p><span class="label blink_me" >PENDING</span><p><?=$time?></p></p>
               <img class="img-thumbnail img-circle" src="<?=base_url('assets/img/user_lock.png')?>" width="70"><br>
             </a>
           <?php }else{ ?>
