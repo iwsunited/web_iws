@@ -1,23 +1,23 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css">
 
   <div class="row">
-  	<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-  		<div class="row">
-  	    <div class="col-12" style="padding: 1.5rem; background-color: #343a40; ">
-    	    <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+      <div class="row">
+        <div class="col-12" style="padding: 1.5rem; background-color: #343a40; ">
+          <div class="row">
            <div class="col-md-12 col-lg-12" style="padding-left: 0.5rem; padding-top: 0.5rem">
              <div class="breaking-box">
                <div id="carouselbreaking" class="carousel slide" data-ride="carousel">
                  <!--breaking news-->
                  <div class="carousel-inner">
                     <?php 
-  			      		$get_breaking = $this->db->get_where('master_breaking', ['breaking_show' => 'Y']);
-  			      		$no = 1;
-  			      		foreach ($get_breaking->result_array() as $data_breaking) {
-  			      			$active = ($no == 1)? 'active' : '';
-  			      			$link = ($data_breaking['breaking_url'] != '')? $data_breaking['breaking_url'] : '#';
-  			      			$target = ($data_breaking['breaking_url'] != '')? '_blank' : '';
-  			      			echo '
+                  $get_breaking = $this->db->get_where('master_breaking', ['breaking_show' => 'Y']);
+                  $no = 1;
+                  foreach ($get_breaking->result_array() as $data_breaking) {
+                    $active = ($no == 1)? 'active' : '';
+                    $link = ($data_breaking['breaking_url'] != '')? $data_breaking['breaking_url'] : '#';
+                    $target = ($data_breaking['breaking_url'] != '')? '_blank' : '';
+                    echo '
                       <div class="carousel-item '.$active.'">
                          <a style="cursor:pointer" data-toggle="modal" data-title="Breaking news IWS" data-href="'.site_url('user/modal/modal_breaking?id='.$data_breaking['breaking_id']).'" data-target="#ajax-modal">
                             <span class="position-relative mx-2 badge badge-primary rounded-0" style="padding: 6px; margin-right: 10px">
@@ -28,10 +28,10 @@
                                '.$data_breaking['breaking_news'].'
                          </a>
                       </div>
-  			      			';
-  			      			$no++;
-  			      		}
-  			      	?>
+                    ';
+                    $no++;
+                  }
+                ?>
                  </div>
                  <!--end breaking news-->
                  
@@ -54,20 +54,20 @@
            </div>
           </div>
         </div>
-  		</div>
-  	</div>
+      </div>
+    </div>
   </div>
 
   <div class="row">
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="margin-bottom: 1rem">
       <div class="card">
         <div class="card-body">
-	
-		<div class="row">
-			<div class="col-xs-12 col-sm-12 col-md-8 col-lg-8" style="margin-bottom: 1rem; border-right: 1px solid #ebebeb; ">
-				<div class="row">
-					<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-						<div id="slider" class="carousel slide" data-ride="carousel">
+  
+    <div class="row">
+      <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8" style="margin-bottom: 1rem; border-right: 1px solid #ebebeb; ">
+        <div class="row">
+          <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div id="slider" class="carousel slide" data-ride="carousel">
               <ol class="carousel-indicators">
                 <?php 
                   $count_slide = $this->db->get_where('master_slide', ['slide_show' => 'Y', 'slide_position' => 'home'])->num_rows();
@@ -97,7 +97,7 @@
               </div>
             </div>
           </div>
-					<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mt-1 pt-1" id='content-menu'>
+          <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mt-1 pt-1" id='content-menu'>
             <?php 
               $userdata = userdata();
               $col = ($userdata->member_stockis == 'Y')? 'col-xs-12 col-sm-4 col-md-2 col-lg-2' : 'col-xs-12 col-sm-3 col-md-3 col-lg-3';
@@ -134,18 +134,18 @@
                 <?php } ?>
               <?php } ?>
             </div>
-					</div>	
-				</div>
-				
-			</div>
-			<div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
-				<div class="card">
+          </div>  
+        </div>
+        
+      </div>
+      <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
+        <div class="card">
           <div class="card-body">
             <div class="row"> 
-  					  <h3>Notifikasi</h3>
+              <h3>Notifikasi</h3>
             </div>
             <div class="table-responsive">
-    					<table id="zero_config" class="table table-hover table-sm" style="margin-bottom: 20px">
+              <table id="zero_config" class="table table-hover table-sm" style="margin-bottom: 20px">
                 <thead>
                   <tr>
                     <th>No</th>
@@ -156,18 +156,21 @@
                 </thead>
                 <tbody>
                   <?php 
-                    $this->db->order_by('message_id', 'desc');
-                    $get_message = $this->db->get_where('master_message', ['message_to' => secureid(), 'message_status !=' => '2']); 
+                    $this->db->limit(25);
+                    $this->db->order_by('notif_statusmember', 'asc');
+                    $this->db->order_by('notif_id', 'desc');
+                    $get_message = $this->db->get_where('master_notif', ['notif_secureid' => secureid()]); 
                     $no = 1;
                     foreach ($get_message->result() as $data_message) {
-                      $warna = ($data_message->message_status == 1)? option('notif_read') : option('notif_unread');
+                      $text = (strlen($data_message->notif_text) > 80 )? substr($data_message->notif_text, 0, 80).'...' : $data_message->notif_text;
+                      $warna = ($data_message->notif_statusmember == 'unread')? option('notif_read') : option('notif_unread');
                       echo '
                         <tr style="color:'.$warna.'">
                           <td>'.$no++.'</td>
-                          <td style="font-size:12px">'.nice_date($data_message->message_created, 'd-m-Y H:i:s').'</td>
-                          <td style="font-size:12px">'.$data_message->message_judul.'</td>
+                          <td style="font-size:12px">'.nice_date($data_message->notif_created, 'd-m-Y H:i:s').'</td>
+                          <td style="font-size:12px">'.$text.'</td>
                           <td style="font-size:12px">
-                            <button class="btn btn-sm btn-default" data-toggle="modal" data-title="'.$data_message->message_judul.'" data-href="'.site_url('user/modal/message_modal?id=').$data_message->message_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
+                            <button class="btn btn-sm btn-default" data-toggle="modal" data-title="Notifikasi" data-href="'.site_url('user/modal/notifikasi?id=').$data_message->notif_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
                           </td>
                         </tr>
                       ';
@@ -177,8 +180,8 @@
               </table>
             </div>
             <hr>
-  					<h3>Bonus Hari Ini</h3>
-  					<div class="table-responsive">
+            <h3>Bonus Hari Ini</h3>
+            <div class="table-responsive">
               <table id="zero_config2" class="table table-hover table-sm" style="margin-bottom: 20px">
                 <thead>
                   <tr>
@@ -204,24 +207,25 @@
                 <tfoot>
                   <tr>
                     <?php 
+
                     $this->db->select('SUM(bonus_amount) as total');
-                    $getTotalBonus = $this->db->get_where('master_bonus', ['bonus_secureid' => secureid()])->row(); ?>
+                    $getTotalBonus = $this->db->get_where('master_bonus', ['bonus_secureid' => secureid(), 'date(bonus_date) >=' => date('Y-m-d') ])->row(); ?>
                     <th colspan="2">Total Bonus : <?=uang($getTotalBonus->total)?></th>
                   </tr>
                 </tfoot>
               </table>
             </div>
-  					<div class="clearfix" style="margin-bottom: 1rem;"><hr></div>
-  					<div class="row text-right">
-  						<a href="<?=base_url('bonuses/all')?>" class="btn btn-success btn-block">Semua Bonus</a>
-  						<a href="<?=base_url('bonuses/statement')?>" class="btn btn-warning btn-block">History Transfer</a>
-  					</div>
-  				</div>
-        </div>
-			</div>
+            <div class="clearfix" style="margin-bottom: 1rem;"><hr></div>
+            <div class="row text-right">
+              <a href="<?=base_url('page/daily_bonus')?>" class="btn btn-success btn-block">Semua Bonus</a>
+              <a href="<?=base_url('page/statement_bank')?>" class="btn btn-warning btn-block">History Transfer</a>
+            </div>
+          </div>
         </div>
       </div>
-	</div>
+        </div>
+      </div>
+  </div>
 </div>
 
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
