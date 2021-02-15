@@ -310,7 +310,12 @@ class Admintable extends CI_Controller {
       $row[] = $view->secure_username;
       $row[] = $view->member_nama;
       $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
-      $row[] = $view->bonus_name;
+      $explode = explode(', ', $view->bonus_name);
+      $isi = '';
+      foreach (array_count_values($explode) as $key => $value) {
+        $isi .= $key.' ('.$value.') <br>';
+      }
+      $row[] = $isi;
       //$row[] = $view->bonus_name.' ('.$view->jml.')';
       $row[] = uang($view->bonus_amount);
       $row[] = humanize($view->bonus_status);
