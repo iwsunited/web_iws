@@ -68,7 +68,7 @@ class Bvmodel extends CI_Model {
 				$bv_history[$nomer]['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
 				$bv_history[$nomer]['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
 				$bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s');
-				$bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member'.$data->secure_username;
+				$bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member'.$pin_member_baru;
 				$nomer++;
 			}
 			
