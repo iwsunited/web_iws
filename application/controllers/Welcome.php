@@ -19,6 +19,18 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function pecah_bonus($value='')
+	{
+		$text = 'SPONSOR, PASANGAN, SPONSOR, PASANGAN, SPONSOR, PASANGAN, PASANGAN, SPONSOR, PASANGAN, PASANGAN';
+		$exp = explode(', ', $text);
+		echo "<pre>";
+		print_r ($exp);
+		echo "</pre>";
+		foreach (array_count_values($exp) as $key => $value) {
+			echo $key.' - '.$value;
+		}
+	}
+
 	public function cek_jaringan($member_baru='11')
 	{
 		//45689

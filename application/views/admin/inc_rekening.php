@@ -28,6 +28,12 @@
         <div class="form-group">
             <input type="text" name="nama" id="nama" value="" class="form-control pickadate" placeholder="By Nama" >
         </div>
+        <select id="status" class="form-control ml-2" name="status">
+            <option value="">Semua</option> 
+            <option value="validasi" selected="">Validasi</option>
+            <option value="sukses">Success</option>
+            <option value="failed">Batal</option>
+          </select>
       <?php echo form_close(); ?> 
 
       <div class="table-responsive ">
@@ -64,6 +70,7 @@
             "data": function(data){
               data.filter_pin       = $('#pin').val();
               data.filter_nama      = $('#nama').val();
+              data.status           = $('#status').val();
             }
         },
 
@@ -100,7 +107,7 @@
 
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
-    $('#pin, #nama').change( function() {
+    $('#pin, #nama, #status').change( function() {
         $('#data_table').DataTable().ajax.reload();  
     } );
 

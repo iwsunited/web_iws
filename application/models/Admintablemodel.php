@@ -176,8 +176,11 @@ class Admintablemodel extends CI_Model {
 
 	////////////////////////////////////////
 	// ALL MEMBER_REKENING
-	  function get_member_rek($filter_pin= '', $filter_nama='')
+	  function get_member_rek($filter_pin= '', $filter_nama='', $status='')
 	  {
+	  	if ($status != ''){
+	  		$this->db->where('rekening_status', $status);
+	  	}
 	  	$this->db->join('master_secure', 'secure_id = rekening_userid', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
@@ -195,8 +198,11 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_member_rek($filter_pin= '', $filter_nama='')
+	  function count_filtered_member_rek($filter_pin= '', $filter_nama='', $status='')
 	  {	
+	  	if ($status != ''){
+	  		$this->db->where('rekening_status', $status);
+	  	}
 	  	$this->db->join('master_secure', 'secure_id = rekening_userid', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');

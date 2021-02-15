@@ -10,6 +10,18 @@ class Bonusmodel extends CI_Model {
 	
 	}
 
+	public function arsipkan_bonus_kemarin($value='')
+	{
+		$this->db->where('bonus_status', 'pending');
+		$this->db->where('date(bonus_date)', date('Y-m-d', strtotime('-1 Day')));
+		$get = $this->db->get('master_bonus');
+		if ($get->num_rows() > 0){
+			foreach ($get->result() as $data_trf) {
+				$this->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
+			}
+		}
+	}
+
 	public function transfer($bonusid='',$secureid='', $amount='')
 	{
 		$bonus_update['bonus_status'] = 'terkirim';
@@ -22,6 +34,24 @@ class Bonusmodel extends CI_Model {
 		$saldo_update['saldo_keluar'] = $amount + $get_saldo->saldo_keluar;
 		$this->db->where('saldo_secureid', $secureid);
 		$this->db->update('master_saldo', $saldo_update);
+	}
+
+	public function antrikan($bonusid='',$secureid='')
+	{
+		$bonus_update['bonus_status'] = 'pending';
+		$this->db->where('bonus_id', $bonusid);
+		$this->db->update('master_bonus', $bonus_update);
+	}
+
+	public function arsipkan($bonusid='',$secureid='')
+	{
+		if ($bonusid != 'ALL'){
+			$this->db->where('bonus_id', $bonusid);
+		}else{
+			$this->db->where(['bonus_secureid' => $secureid, 'bonus_status !=' => 'terkirim']);
+		}
+		$bonus_update['bonus_status'] = 'arsip';
+		$this->db->update('master_bonus', $bonus_update);
 	}
 
 	public function add_bonus($user='')

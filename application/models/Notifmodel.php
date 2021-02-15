@@ -10,11 +10,16 @@ class Notifmodel extends CI_Model {
 		
 	}
 
-	public function count($secureid='')
+	public function count($is_admin = 'F', $secureid='')
 	{
 		$secureid = ($secureid == '')? secureid() : $secureid;
-		$this->db->where('notif_secureid', $secureid);
-		$this->db->where('notif_statusmember', 'unread');
+		if ($is_admin == 'T'){
+			$this->db->where('notif_adminid', $secureid);
+			$this->db->where('notif_statusadmin', 'unread');
+		}else{
+			$this->db->where('notif_secureid', $secureid);
+			$this->db->where('notif_statusmember', 'unread');
+		}
 		$get = $this->db->get('master_notif');
 		return $get->num_rows();
 	}

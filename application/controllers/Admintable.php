@@ -207,7 +207,7 @@ class Admintable extends CI_Controller {
 
   function user_rekening(){
 
-    $list = $this->admintablemodel->get_member_rek(get('filter_pin'), get('filter_nama') );
+    $list = $this->admintablemodel->get_member_rek(get('filter_pin'), get('filter_nama'), get('status') );
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -247,8 +247,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_member_rek(get('filter_pin'), get('filter_nama') ),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_member_rek(get('filter_pin'), get('filter_nama') ),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member_rek(get('filter_pin'), get('filter_nama'), get('status') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member_rek(get('filter_pin'), get('filter_nama'), get('status') ),
       "data" => $data,
     );
     echo json_encode($output);
@@ -316,28 +316,74 @@ class Admintable extends CI_Controller {
         $isi .= $key.' ('.$value.') <br>';
       }
       $row[] = $isi;
-      //$row[] = $view->bonus_name.' ('.$view->jml.')';
       $row[] = uang($view->bonus_amount);
       $row[] = humanize($view->bonus_status);
+      $transfer = '';
+      $kirim_notif = '';
       if ($view->bonus_status == 'pending'){
         $transfer = '<button 
             type="button" 
-            data-toggle="modal" 
-            data-title="Lihat Detail Pembelian" 
-            data-href="'.site_url('adminmodal/detailpembelian?id='.$view->bonus_id).'" 
-            class="btn btn-sm btn-info ml-1" 
-            data-target="#ajax-modal">
-            Transfer
-          </button>';
-        $kirim_notif = '<a 
+            data-mode="terkirim";
+            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+            data-user="'.$view->bonus_secureid.'"
+            class="btn btn-sm btn-info ml-1 transfer'.$no.'">Transfer</button>';
+        $transfer .= '<button 
+            type="button" 
+            data-mode="arsip";
+            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+            data-user="'.$view->bonus_secureid.'"
+            class="btn btn-sm btn-warning ml-1 transfer'.$no.'">Arsipkan</button>';
+        $kirim_notif = '<a
             type="button"  
             href="javascript:void(0)" 
-            class="btn btn-sm btn-danger ml-1 kirim_notif'.$view->bonus_secureid.'" >
+            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
             Kirim Notif
-          </button>';
-        $script = "
+          </a>';
+      }else if ($view->bonus_status == 'arsip'){
+        $transfer = '<button 
+            type="button" 
+            data-mode="pending";
+            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+            data-user="'.$view->bonus_secureid.'"
+            class="btn btn-sm btn-primary ml-1 transfer'.$no.'">Antrikan</button>';
+        $kirim_notif = '<a
+            type="button"  
+            href="javascript:void(0)" 
+            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
+            Kirim Notif
+          </a>';
+      }
+      
+      
+      $script = "
           <script>
-          $('.kirim_notif".$view->bonus_secureid."').click(function(event){
+          $('.transfer".$no."').click(function(event){
+            user = $(this).data('user');
+            tgl = $(this).data('tgl');
+            mode = $(this).data('mode');
+            $('body').loading();
+            status = $(this).data('status');
+            event.preventDefault();
+            $.ajax({
+              url: '".site_url('admindata/transfer_bonus')."' ,
+              data: {tgl,user,mode},
+              type: 'post',
+              success: function(data){
+                Swal.fire({
+                  position: 'top-end',
+                  type: data.type,
+                  icon: data.type,
+                  title: data.message,
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload();
+                })
+                $('body').loading('stop');
+              }
+            }); 
+          })  
+          $('.kirim_notif".$no."').click(function(event){
             id = $(this).data('id');
             $('body').loading();
             status = $(this).data('status');
@@ -363,20 +409,7 @@ class Admintable extends CI_Controller {
           })  
           </script>
         ";
-        $kirim_notif .= $script;
-        }else{
-          $transfer = '<button 
-            type="button" 
-            data-toggle="modal" 
-            data-title="Lihat Detail Pembelian" 
-            data-href="'.site_url('adminmodal/detailpembelian?id='.$view->bonus_id).'" 
-            class="btn btn-sm btn-primary ml-1" 
-            data-target="#ajax-modal">
-            lihat Detail
-          </button>';
-          $kirim_notif = '';
-        }
-      $row[] = $transfer.' '.$kirim_notif;
+      $row[] = '<center>'.$transfer.' '.$kirim_notif.' </center>'.$script;
 
       $data[] = $row;
     }
