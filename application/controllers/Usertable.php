@@ -91,7 +91,7 @@ class Usertable extends CI_Controller {
             data: 'submit=true&view=' + view +'&id=' + id,
             type: 'get',
             success: function(data){
-              $('#data_table').DataTable().ajax.reload();
+              $('#data_table_notif').DataTable().ajax.reload();  
             }
           }); 
         })  
@@ -99,7 +99,7 @@ class Usertable extends CI_Controller {
       ";
       
       $row[] = $switch.''.$script;
-      $row[] = date('d F Y H:i:s', strtotime($view->notif_created));
+      $row[] = '<input value="'.strtotime($view->notif_created).'" type="hidden">'.date('d F Y H:i:s', strtotime($view->notif_created));
 
       $row[] = (strlen($view->notif_text) > 80 )? substr($view->notif_text, 0, 80).'...' : $view->notif_text;
       $edit = '<button 
