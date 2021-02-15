@@ -184,11 +184,12 @@ class Adminmodel extends CI_Model {
 					// check apabila member baru
 					if ($user->secure_serial == 'no_serial'){
 						$this->aktifkan_member($user, $get_bv);
+						// kirim bonus sponsor dan pasangan
+						$this->bonusmodel->add_bonus($user);
 					}
 					// kirim bv
 					$this->bvmodel->insertBv($get_bv, $user->secure_id);
-					// kirim bonus sponsor dan pasangan
-					$this->bonusmodel->add_bonus($user);
+					
 				}
 			}
 			$this->db->where('sale_id', post('sale_id'));
