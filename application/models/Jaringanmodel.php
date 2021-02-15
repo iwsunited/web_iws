@@ -10,7 +10,7 @@ class Jaringanmodel extends CI_Model {
 		
 	}
 
-	public function get_upline_keatas( $user_id = null, $where = '')
+	public function get_upline_keatas_mode_baru( $user_id = null, $where = '')
 	{
 
 		$userid = ( $user_id == null ) ? userid() : $user_id ;
@@ -46,7 +46,7 @@ class Jaringanmodel extends CI_Model {
 
 	}
 
-	public function get_upline_keatas_mode_baru( $user_id = null, $where = '')
+	public function get_upline_keatas( $user_id = null, $where = '')
 	{
 
 		$userid = ( $user_id == null ) ? userid() : $user_id ;
