@@ -466,6 +466,41 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function sale_pengambilan(){
+
+    $list = $this->admintablemodel->get_pengambilan(get('status_kurir'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = humanize($view->sale_statuskurir);
+      $row[] = $view->sale_orderid;
+      $row[] = date('d F Y H:i:s', strtotime($view->sale_date));
+      $row[] = $view->member_nama.' ('.$view->secure_username.')';
+      $sale_price = $view->sale_price;
+      $sale_ongkir = $view->sale_ongkir;
+      $sale_discount = $view->sale_discount;
+      $sale_biayalain = $view->sale_biayalain;
+      $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
+
+      $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".site_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button> <button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".site_url('adminmodal/cetak_pengiriman?create_pengambilan=true&mode_ambil=ambil&id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button></center>";
+      
+      $row[] = $button;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_pengambilan(get('status_kurir')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_pengambilan(get('status_kurir')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
   function report_sale(){
 
     $list = $this->admintablemodel->get_report_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') );

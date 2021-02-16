@@ -20,7 +20,7 @@ class Admin extends CI_Controller {
 		$data = '';
 		if ($this->input->get('create_pengambilan') == true){
 			$this->load->model('adminmodel');
-			$data = $this->adminmodel->create_bastp(get('id'));
+			$data = $this->adminmodel->create_bastp(get('id'), get('mode_ambil'));
 		}
 
 		if ( file_exists('application/views/admin/modal/modal_'.$filename.'.php') ) {
