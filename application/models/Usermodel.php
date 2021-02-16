@@ -285,7 +285,7 @@ class Usermodel extends CI_Model {
 			$this->db->where('secure_username', 'IWS'.post('pin'));
 			$get_secure_id_last = $this->db->get('master_secure')->row()->secure_id;
 
-			$this->bvmodel->insertBv(option('nilai_bv_register'), $get_secure_id_last);
+			// $this->bvmodel->insertBv(option('nilai_bv_register'), $get_secure_id_last);
 			
 		}
 	

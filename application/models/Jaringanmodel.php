@@ -62,10 +62,6 @@ class Jaringanmodel extends CI_Model {
 			AND @pv := concat(@pv, ",", `secure_upline`) ORDER BY secure_id DESC
 		');
 		return $get->result();
-
-
-		
-
 	}
 
 	public function get_sponsor_keatas( $user_id = null)

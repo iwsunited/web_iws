@@ -26,14 +26,16 @@ class Bvmodel extends CI_Model {
 			$insert['bv_amount'] = $jumlah_bv;
 			$insert['bv_userid'] = $member_baru;
 			$this->db->insert('master_bv', $insert);
+			$bvvvvv = $insert['bv_amount'];
 		}else{
 			$get_bv = $cek_probadi->row();
 			$update['bv_amount'] = $jumlah_bv+$get_bv->bv_amount;
 			$this->db->where('bv_userid', $member_baru);
 			$this->db->update('master_bv', $update);
+			$bvvvvv = $update['bv_amount'];
 		}
 		// Cek Naik Pangkat paket atau tidak
-		$this->cek_kenaikan_pangkat($member_baru, $update['bv_amount']);
+		$this->cek_kenaikan_pangkat($member_baru, $bvvvvv);
 		
 		$no = 0;
 		foreach ($jaringan as $data) {
