@@ -144,8 +144,8 @@ class Admintable extends CI_Controller {
       }
       $row[] = $secure_username.' <br>'.$member_nama;
       $get_bv = $this->db->get_where('master_bv', ['bv_userid' => $view->secure_id]);
-      $cek_dulu = ($get_bv->num_rows() == 0)? 'xx' : $get_bv->row()->bv_amount;
-      $row[] = number_format($cek_dulu, 0, ',','.');
+      $cek_dulu = ($get_bv->num_rows() == 0)? 'xx' : number_format($get_bv->row()->bv_amount, 0, ',','.');
+      $row[] = $cek_dulu;
       $row[] = number_format($view->secure_jmlkiri, 0, ',','.');
       $row[] = number_format($view->secure_jmlkanan, 0, ',','.');
 
