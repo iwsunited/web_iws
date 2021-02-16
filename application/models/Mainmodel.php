@@ -35,6 +35,15 @@ class Mainmodel extends CI_Model {
 					$this->db->insert('master_register_histori', $insert_his);
 					
 					//Hapus data Register dan PIN
+					$cek = $this->db->get_where('master_secure', ['secure_posisi' => $data->register_posisi, 'secure_upline' => $data->register_upline,'secure_serial' => 'no_serial']);
+					if ($cek->num_rows > 0){
+						$data_secure = $cek->row();
+						$this->db->where('member_id', $data_secure->secure_member_id);
+						$this->db->delete('master_member');
+
+						$this->db->where('bv_userid', $data_secure->secure_member_id);
+						$this->db->delete('master_bv');
+					}
 					$this->db->where(['secure_posisi' => $data->register_posisi, 'secure_upline' => $data->register_upline,'secure_serial' => 'no_serial']);
 					$this->db->delete('master_secure');
 
