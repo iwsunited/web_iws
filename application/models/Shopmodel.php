@@ -270,6 +270,7 @@ class Shopmodel extends CI_Model {
 
 	public function user_confirm()
 	{
+		$userdata = userdata();
 		$return['status'] = true;
 		$return['type'] = 'error';
 		$return['message'] = '';
@@ -319,7 +320,7 @@ class Shopmodel extends CI_Model {
     $sale_discount = $getShop->sale_discount;
     $sale_biayalain = $getShop->sale_biayalain;
 		$shop_total = $sale_price + $sale_ongkir + $sale_discount + $sale_biayalain ;
-		$userdata = userdata();
+		
 		$data_email['content'] = 'confirm';
 		$data_email['additional']['confirm_image'] = $image;
 		$data_email['additional']['confirm_pin'] = $userdata->secure_username;
@@ -328,6 +329,24 @@ class Shopmodel extends CI_Model {
 		$data_email['additional']['confirm_rekening'] = post('rekening');
 		$data_email['additional']['confirm_total'] = $shop_total;
 		// $this->mainmodel->kirimEmail('inc.sany@gmail.com', 'KONFIRMASI PEMBAYARAN', $this->load->view('app_email', $data_email, TRUE));
+		$this->smsmodel->send_wa("+6281334096660",'User '.$userdata->secure_username.' Melakukan konfirmasi Pembayaran <a href="member.iwsunited.co.id/adminpage/sale_produk">Lihat Pembayaran</a>');
+		// $this->smsmodel->send_wa("085157511818",'User '.$userdata->secure_username.' Melakukan konfirmasi Pembayaran <a href="member.iwsunited.co.id/adminpage/sale_produk">Lihat Pembayaran</a>');
+		// Cek Member Baru Atau Bukan
+		$this->db->where('secure_id', secureid());
+		$secure_ = $this->db->get('master_secure')->row();
+
+		$this->db->limit(1);
+		$this->db->order_by('register_id', 'desc');
+		$this->db->where('register_upline', $secure_->secure_upline);
+		$this->db->where('register_posisi', $secure_->secure_posisi);
+		$cek_regis = $this->db->get('master_register');
+		if ($cek_regis->num_rows() > 0){
+			// Member Baru
+			$data_regis = $cek_regis->row();
+			$upd['register_end'] = date('Y-m-d H:i:s', strtotime('+12 Hours'));
+			$this->db->where('register_id', $data_regis->register_id);
+			$this->db->update('master_register', $upd);
+		}
 		
 	
 		return $return;
