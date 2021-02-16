@@ -118,6 +118,9 @@ Data Pembelian
 	  </p>
 	</div>
 	<hr class="border-doted">
+	<?php 
+		if (get('view') != 'bastp'){
+	?>
 	<div class="row">
 		<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 		  <div class="form-group text-center">
@@ -165,6 +168,7 @@ Data Pembelian
 			<?php echo form_close(); ?>
 		</div>
 	</div>
+<?php } ?>
 
 <script type="text/javascript">
 	$('#konfirmasi_pembelian').submit(function(event) {
