@@ -58,7 +58,7 @@ class Bonusmodel extends CI_Model {
 	{
 		$this->bonus_sponsor($user->secure_sponsor);
 		makeNotif('Selamat Anda mendapatkan Bonus Sponsor dari pendaftaran member '.$user->secure_username, $user->secure_sponsor);
-		$this->bonus_pasangan($user);
+		// $this->bonus_pasangan($user);
 		// Master Bonus untuk histori bonus dan nama bonusnya, systemnya insert terus
 		// master Saldo untuk jumlah saldo yang dimiliki, systemnya insert dan update
 	}
@@ -88,7 +88,7 @@ class Bonusmodel extends CI_Model {
 		}
 	}
 
-	public function bonus_pasangan($user)
+	public function bonus_pasangan_sudah_tidak_digunakan($user)
 	{
 		//$pin, $serial, $produk, $dataPaket, $sponsor, $telfon
 		

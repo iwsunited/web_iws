@@ -19,6 +19,236 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function FunctionName($member_baru='2')
+	{
+		$this->db->order_by('bvjaringan_userid', 'asc');
+		$sec = $this->db->get('master_bvjaringan');
+		$no = 0;
+		foreach ($sec->result() as $data) {
+			$kaki_kiri = 0;
+			$kaki_kanan = 0;
+			if ($data->bvjaringan_left != $data->bvjaringan_right){
+				if ($data->bvjaringan_left > $data->bvjaringan_right){
+					$kaki_kiri = ($data->bvjaringan_left - $data->bvjaringan_right);
+				}else{
+					$kaki_kanan = ($data->bvjaringan_right - $data->bvjaringan_left);
+				}
+			}
+			$kaki['kaki_userid'] = $data->bvjaringan_userid;
+			$kaki['kaki_kiri'] = $kaki_kiri;
+			$kaki['kaki_kanan'] = $kaki_kanan;
+			$this->db->insert('master_kaki', $kaki);
+		}
+	}
+
+	public function aktifkan_member($member_baru='7')
+	{
+		$this->db->where('secure_id', $member_baru);
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		$user = $this->db->get('master_secure')->row();
+		$this->bvmodel->insertBv('4000', $member_baru);
+		// $this->bonusmodel->add_bonus($user);
+	}
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	public function fixkaki($memberid='', $nilai_bv='')
+	{
+		ini_set('memory_limit', '1024M');
+		
+		$anggota = $this->db->get('master_secure');
+		foreach ($anggota->result() as $data) {
+			$upd['bvjaringan_userid'] = $data->secure_id;
+			$upd['bvjaringan_left'] = $data->secure_jmlkiri*2000;
+			$upd['bvjaringan_right'] = $data->secure_jmlkanan*2000;
+			$this->db->insert('master_bvjaringan', $upd);
+		}
+		// echo '';
+	}
+
+	public function cek_member($value='')
+	{
+		$this->db->where('secure_id', secureid());
+		$secure_ = $this->db->get('master_secure')->row();
+
+		$this->db->limit(1);
+		$this->db->order_by('register_id', 'desc');
+		$this->db->where('register_upline', $secure_->secure_upline);
+		$this->db->where('register_posisi', $secure_->secure_posisi);
+		$cek_regis = $this->db->get('master_register');
+		if ($cek_regis->num_rows() > 0){
+			// Member Baru
+			$data_regis = $cek_regis->row();
+			$upd['register_end'] = date('Y-m-d H:i:s', strtotime('+12 Hours'));
+			$this->db->where('register_id', $data_regis->register_id);
+			$this->db->update('master_register', $upd);
+		}
+	}
+
+	public function isi_bvs($value='')
+	{
+		// $member = $this->db->get('master_secure');
+		// foreach ($member->result() as $data) {
+		// 	$object['kiri'] = 0;
+		// 	$object['kanan'] = 0;
+		// 	$object['userid'] = $data->secure_id;
+		// 	$this->db->insert('bv', $object);
+		// }
+		$this->db->order_by('secure_id', 'desc');
+		$member = $this->db->get('master_secure', 1, 0)->result();
+		echo "<pre>";
+		print_r ($member);
+		echo "</pre>";
+	}
+
+	public function test_script($userid='8657')
+	{
+		// $this->db->where('secure_id', $userid);
+		// $this->db->order_by('secure_id', 'desc');
+		// $member = $this->db->get('master_secure');
+		// $no = 0;
+		// $noo = 0;
+		// foreach ($member->result() as $data) {
+			$get = $this->db->query('
+				SELECT
+					`secure_id`,
+					`secure_username`,
+					`secure_upline`,
+					`secure_posisi`,
+					`secure_jmlkiri`,
+					`secure_jmlkanan`
+				FROM
+					(
+						SELECT
+							*
+						FROM
+							master_secure
+						ORDER BY
+							`secure_id`,
+							`secure_upline`
+					) tb_users_sorted,
+					(SELECT @pv := '.$userid.') initialisation
+				WHERE
+					find_in_set(`secure_id`, @pv) > 0
+				AND @pv := concat(@pv, ",", `secure_upline`)
+				ORDER BY secure_id DESC
+			');
+			// echo "<pre>";
+			// print_r ($get->result());
+			// echo "</pre>";
+			$no = 1;
+			$noo = 1;
+			foreach ($get->result() as $data) {
+				$claim_posisi[$no]['id'] = $data->secure_id;
+				$claim_posisi[$no]['posisi'] = $data->secure_posisi;
+				
+				$this->db->where('bvjaringan_userid', $data->secure_id);
+				$data_bv = $this->db->get('master_bvjaringan')->row();
+				if ($data->secure_id != $userid){
+					$posisi_sebelumnya = $claim_posisi[$no-1]['posisi'];
+					if ($posisi_sebelumnya == 1){
+						$bv[$noo]['bvjaringan_left'] = $data_bv->bvjaringan_left + 2000;
+						$bv[$noo]['bvjaringan_right'] = $data_bv->bvjaringan_right;
+					}else{
+						$bv[$noo]['bvjaringan_right'] = $data_bv->bvjaringan_right + 2000;
+						$bv[$noo]['bvjaringan_left'] = $data_bv->bvjaringan_left;
+					}
+					$bv[$noo]['bvjaringan_userid'] = $data->secure_id;
+				}
+				
+				$noo++;
+				$no++;
+			}
+			echo "<pre>";
+			print_r ($bv);
+			echo "</pre>";
+			// $this->db->update_batch('master_bvjaringan', $bv, 'bvjaringan_userid');
+		// 	$no++;
+		// 	$noo++;
+		// }
+		// echo "<pre>";
+		// print_r ($bv);
+		// echo "</pre>";
+		// //if (count($bv) > 0){
+		// 	$this->db->update_batch('bv', $bv, 'userid');
+		// //}
+
+		
+	}
+
+	public function get_upline_keatas($user_id='11')
+	{
+
+		$userid = $user_id ;
+		$this->db->limit(20);
+		$this->db->order_by('secure_id', 'asc');
+		$member = $this->db->get('master_secure');
+		foreach ($member->result() as $data) {
+			$get = $this->db->query('
+				SELECT
+					`secure_id`,
+					`secure_username`,
+					`secure_upline`,
+					`secure_posisi`,
+					`secure_jmlkiri`,
+					`secure_jmlkanan`
+				FROM(SELECT	* FROM master_secure 
+				ORDER BY `secure_id`,`secure_upline`) tb_users_sorted, (SELECT @pv := '.$data->secure_id.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
+				AND @pv := concat(@pv, ",", `secure_upline`) ORDER BY secure_id DESC
+			');
+			foreach ($get->result() as $isi_bv) {
+				
+			}
+			// echo $get->num_rows()-1;
+			echo '<br>';
+		}
+	}
+
+	public function isi_bv($value='')
+	{
+		$sec = $this->db->get('master_secure');
+		$no = 0;
+		foreach ($sec->result() as $data) {
+			$upd[$no]['bvjaringan_left'] = $data->secure_jmlkiri * 2000;
+			$upd[$no]['bvjaringan_right'] = $data->secure_jmlkanan * 2000;
+			$upd[$no]['bvjaringan_userid'] = $data->secure_id;
+			$no++;
+		}
+		$this->db->insert_batch('master_bvjaringan', $upd);
+	}
+
 	public function pecah_bonus($value='')
 	{
 		$text = 'SPONSOR, PASANGAN, SPONSOR, PASANGAN, SPONSOR, PASANGAN, PASANGAN, SPONSOR, PASANGAN, PASANGAN';
