@@ -383,7 +383,7 @@ class Adminmodel extends CI_Model {
 							$ep = 'EP2-';
 						}
 
-						if (isset($value->promo)){
+						/*if (isset($value->promo)){
 							if ($value->promo == 'MERDEKA'){
 								$ep = ($value->id == 6)? 'EP1-' : 'EP2-';
 								$ep_id = ($value->id == 6)? '1' : '2';
@@ -398,6 +398,9 @@ class Adminmodel extends CI_Model {
 								$simpan[$key]['take_admin'] = option('admin_pengambilan');
 								$simpan[$key]['take_saleid'] = $order_id;
 								$simpan[$key]['take_mode'] = $mode;
+								if (get('mode_ambil') == 'ambil'){
+									$simpan[$key]['take_status'] = 'Y';
+								}
 								$key++;
 								
 									$ep = 'EP2-';
@@ -414,6 +417,9 @@ class Adminmodel extends CI_Model {
 								$simpan[$key]['take_admin'] = option('admin_pengambilan');
 								$simpan[$key]['take_saleid'] = $order_id;
 								$simpan[$key]['take_mode'] = $mode;
+								if (get('mode_ambil') == 'ambil'){
+									$simpan[$key]['take_status'] = 'Y';
+								}
 								$key++;
 							}else{
 
@@ -429,22 +435,30 @@ class Adminmodel extends CI_Model {
 									$simpan[$key]['take_admin'] = option('admin_pengambilan');
 									$simpan[$key]['take_saleid'] = $order_id;
 									$simpan[$key]['take_mode'] = $mode;
+								if (get('mode_ambil') == 'ambil'){
+									$simpan[$key]['take_status'] = 'Y';
+								}
 									$key++;
 								}
 
-								$serial = $ep.date('my').'-'.option('no_urut_produk');
-								option_update('no_urut_produk', option('no_urut_produk') + 1);
-								$simpan[$key]['take_from'] = $take_form;
-								$simpan[$key]['take_no'] = $no_urut;
-								$simpan[$key]['take_for'] = $pin_user;
-								$simpan[$key]['take_produk'] = $value->id;
-								$simpan[$key]['take_date'] = date('Y-m-d H:i:s');
-								$simpan[$key]['take_serial'] = $serial;
-								$simpan[$key]['take_admin'] = option('admin_pengambilan');
-								$simpan[$key]['take_saleid'] = $order_id;
-								$simpan[$key]['take_mode'] = $mode;
+								// Sebelumnya disini
 							}
-						}
+						}*/
+
+						$serial = $ep.date('my').'-'.option('no_urut_produk');
+						option_update('no_urut_produk', option('no_urut_produk') + 1);
+						$simpan[$key]['take_from'] = $take_form;
+						$simpan[$key]['take_no'] = $no_urut;
+						$simpan[$key]['take_for'] = $pin_user;
+						$simpan[$key]['take_produk'] = $value->id;
+						$simpan[$key]['take_date'] = date('Y-m-d H:i:s');
+						$simpan[$key]['take_serial'] = $serial;
+						$simpan[$key]['take_admin'] = option('admin_pengambilan');
+						$simpan[$key]['take_saleid'] = $order_id;
+						$simpan[$key]['take_mode'] = $mode;
+						if (get('mode_ambil') == 'ambil'){
+							$simpan[$key]['take_status'] = 'Y';
+						} 
 						$key++;
 					}
 					$key++;

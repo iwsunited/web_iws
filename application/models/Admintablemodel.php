@@ -309,6 +309,39 @@ class Admintablemodel extends CI_Model {
 	  }
   ////////////////////////////////////////
 
+  ////////////////////////////////////////
+	// ALL PENGAMBILAN
+	  function get_pengambilan($filter_status= 'cetak')
+	  {
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_statuskurir', $filter_status);
+	  	}
+	  	$this->db->where('sale_status', 'sukses');
+	  	$this->db->where('sale_pengiriman', 'ambil');
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_pengambilan($filter_status= 'cetak')
+	  {	
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_statuskurir', $filter_status);
+	  	}
+	  	$this->db->where('sale_status', 'sukses');
+	  	$this->db->where('sale_pengiriman', 'ambil');
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
 	////////////////////////////////////////
 	// DAILY BONUS
 	  function get_bonus($datemin = '', $datemax = '', $status = '', $bank = '')
