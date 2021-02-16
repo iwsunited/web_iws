@@ -93,6 +93,7 @@
 			<input type="hidden" name="member_id" value="<?=$data->member_id?>">
 			<input type="hidden" name="secure_id" value="<?=$data->secure_id?>">
 			<input type="hidden" name="id_rek" value="<?=get('id')?>">
+			<input type="hidden" name="rekening_status" value="suk">
 		</div>
 
 		<div class="form-group">
@@ -123,49 +124,50 @@
 <?php echo form_close(); ?>
 
 <script type="text/javascript">
-	// $('#taksetuju').click(function(event) {
-		
- //    Swal.fire({
- //      title: 'Tolak Pengajuan?',
- //      input: 'text',
- //      text:  'Masukkan Alasan Anda',
- //      inputAttributes: {
- //        autocapitalize: 'off',
- //      },
- //      showCancelButton: true,
- //      confirmButtonText: 'SIMPAN',
- //      preConfirm: (resi) => {
- //        return fetch(`<?=site_url('admindata/ubah_rekening_member')?>`, {
- //          method: "POST",
- //          body: JSON.stringify({resi})
+	$('#taksetuju').click(function(event) {
+		id_rek = "<?=get('id')?>";
+    Swal.fire({
+      title: 'Tolak Pengajuan?',
+      input: 'text',
+      text:  'Masukkan Alasan Anda',
+      inputAttributes: {
+        autocapitalize: 'off',
+      },
+      showCancelButton: true,
+      confirmButtonText: 'SIMPAN',
+      preConfirm: (notes) => {
+        return fetch(`<?=site_url('admindata/ubah_rekening_member')?>`, {
+          method: "POST",
+          body: JSON.stringify({notes,rekening_status:'gagal',id_rek})
           
- //        })
- //          .then(response => {
- //            if (!response.ok) {
- //              throw new Error(response.statusText)
- //            }
- //            return response.json()
- //          })
- //          .catch(error => {
- //            Swal.showValidationMessage(
- //              `Request failed: ${error}`
- //            )
- //          })
- //      },
- //      allowOutsideClick: () => !Swal.isLoading()
- //    }).then((results) => {
- //      if (results.value){
- //        Swal.fire({
- //          title: results.value.message,
- //        }).then(() => {
- //          if (results.value.status){
- //            location.reload();
- //          }
- //        });
+        })
+          .then(response => {
+            if (!response.ok) {
+              throw new Error(response.statusText)
+            }
+            return response.json()
+          })
+          .catch(error => {
+            Swal.showValidationMessage(
+              `Request failed: ${error}`
+            )
+          })
+      },
+      allowOutsideClick: () => !Swal.isLoading()
+    }).then((results) => {
+      if (results.value){
+        Swal.fire({
+          title: results.value.message,
+          icon: results.value.type
+        }).then(() => {
+          if (results.value.status){
+            location.reload();
+          }
+        });
 
- //      }
- //    })
-	// });
+      }
+    })
+	});
 	$('#ubah_rekening').on('submit',(function(e) {
     e.preventDefault();
     var formData = new FormData(this);
