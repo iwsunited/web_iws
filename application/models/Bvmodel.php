@@ -11,7 +11,7 @@ class Bvmodel extends CI_Model {
 	}
 
 
-	public function insertBv($jumlah_bv, $member_baru)
+	public function insertBv($jumlah_bv, $member_baru, $cek_pangkat='yes')
 	{
 		$pin_member_baru = userdata(['secure_id' => $member_baru])->secure_username;
 		
@@ -35,7 +35,9 @@ class Bvmodel extends CI_Model {
 			$bvvvvv = $update['bv_amount'];
 		}
 		// Cek Naik Pangkat paket atau tidak
-		$this->cek_kenaikan_pangkat($member_baru, $bvvvvv);
+		if ($cek_pangkat == 'yes'){
+			$this->cek_kenaikan_pangkat($member_baru, $bvvvvv);
+		}
 		
 		$no = 0;
 		foreach ($jaringan as $data) {
@@ -84,12 +86,12 @@ class Bvmodel extends CI_Model {
 
 	public function cek_kenaikan_pangkat($memberid='', $nilai_bv='')
 	{
-		$this->db->order_by('paket_bv', 'asc');
+		$this->db->order_by('paket_id', 'asc');
 		$paket = $this->db->get('master_paket');
 		foreach ($paket->result() as $data) {
 			if ($nilai_bv >= $data->paket_bv){
 				$paket = $data->paket_id;
-				$nama = $data->paket_nama;
+				$nama = $data->paket_nama; 
 			}
 		}
 		$this->db->where('secure_id', $memberid);

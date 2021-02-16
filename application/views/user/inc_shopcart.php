@@ -111,35 +111,6 @@
                 $('body').loading('stop');
               })
             }
-
-            function deleteItem(rowID) {
-              Swal.fire({
-                title: 'Hapus Item ',
-                text: "Yakin menghapus item ini?",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Ya, hapus!'
-              }).then((result) => {
-                if (result.value) {
-                  $('body').loading();
-                  $.ajax({  
-                    url: '<?=base_url('shopdata/deleteItem')?>', 
-                    type: 'get',
-                    dataType: 'json',
-                    data: {rowID},
-                  })
-                  .done(function() {
-                    $(".table-cart").load(" .table-cart > *");
-                    $(".shopping_cart").load(" .shopping_cart > *");
-                  })
-                  .always(function() {
-                    $('body').loading('stop');
-                  })
-                }
-              }) 
-            }
           </script>
 
         </div>
