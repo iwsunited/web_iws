@@ -324,29 +324,6 @@
 									<label>Hubungan Ahli Waris :</label>
 									<input type="text" name="member_hubungan_aw"  class="form-control text-uppercase" value="<?=$user->member_hubungan_aw?>" required="required">
 								</div>
-								<?php if (($this->session->userdata('type') == 'admin')){ ?>
-									<div class="form-group">
-										<label>Paket :</label>
-										<select name="jenis_paket" class="form-control">
-											<?php 
-												$get = $this->db->get('tb_jenis_daftar');
-												foreach ($get->result() as $paket_data) {
-													$selected = ($user->jenis_paket == $paket_data->jenis_id)? 'selected' : '';
-													echo '<option '.$selected.' value="'.$paket_data->jenis_id.'">'.$paket_data->nama_jenis.'</option>';
-												}
-											?>
-										</select>
-									</div>
-
-									<div class="form-group">
-										<label>Sudah Ambil Produk :</label>
-										<select name="status_produk" class="form-control">
-											<option <?=($user->status_produk == 'Belum')? 'selected' : ''?> value="Belum">BELUM</option>
-											<option <?=($user->status_produk == 'Sudah')? 'selected' : ''?> value="Sudah">SUDAH</option>
-											<option <?=($user->status_produk == 'Proses')? 'selected' : ''?> value="Proses">Proses</option>
-										</select>
-									</div>
-								<?php } ?>
 							</div>
 						</div> 
 
@@ -396,7 +373,7 @@
 							$this->form_validation->set_rules('new_pass', 'Password', 'trim|required|min_length[5]|max_length[12]');
 							if ($this->form_validation->run() == TRUE) {
 							
-								$this->db->update('tb_anggota', array('password' => md5( $this->input->post('new_pass') )), array('id' => $this->input->post('user_id')) );
+								$this->db->update('master_secure', array('secure_password' => md5( $this->input->post('new_pass') )), array('secure_id' => $this->input->post('user_id')) );
 								$this->session->set_flashdata('password_message', alert('success', 'Password diperbaharui !'));
 
 							} else {
@@ -602,7 +579,7 @@
 						<div class="card"> 
 							<div class="card-block">
 								<h4 class="card-title"><i class="mdi mdi-image"></i> Ganti Foto</h4><hr>
-								<?php echo $this->load->view('library/user_image_upload', '', true); ?>
+								<?php echo $this->load->view('library/user_image_upload', ['foto_user' => $user->secure_id], true); ?>
 							</div>
 						</div>
 
