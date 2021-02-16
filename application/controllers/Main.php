@@ -6,9 +6,9 @@ class Main extends CI_Controller {
 	{
 		parent::__construct();
 		// Proses cek posisi pembelian
-		$this->mainmodel->checkRegisterJaringan();
+		// $this->mainmodel->checkRegisterJaringan();
 		// Proses arsip bonus kemarin
-		$this->bonusmodel->arsipkan_bonus_kemarin();
+		// $this->bonusmodel->arsipkan_bonus_kemarin();
 	}
 
 	function check_login($value='')
