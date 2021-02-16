@@ -32,7 +32,7 @@
             <option value="">Semua</option> 
             <option value="validasi" selected="">Validasi</option>
             <option value="sukses">Success</option>
-            <option value="failed">Batal</option>
+            <option value="failed">Ditolak</option>
           </select>
       <?php echo form_close(); ?> 
 

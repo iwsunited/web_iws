@@ -645,21 +645,32 @@ class Adminmodel extends CI_Model {
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 	
 		if ($return['status']){
-			$object['member_bank'] = post('bank_id');
-			$object['member_nama_rekening'] = post('nama_rekening');
-			$object['member_no_rekening'] = post('nomer_rekening');
-			$this->db->where('member_id', post('member_id'));
-			$this->db->update('master_member', $object);
-			$return['type'] = 'success';
-			$return['message'] = 'Rekening Berubah';
+			if (post('rekening_status') != ''){
+				$object['member_bank'] = post('bank_id');
+				$object['member_nama_rekening'] = post('nama_rekening');
+				$object['member_no_rekening'] = post('nomer_rekening');
+				$this->db->where('member_id', post('member_id'));
+				$this->db->update('master_member', $object);
+				$return['type'] = 'success';
+				$return['message'] = 'Rekening Berubah';
 
-			$updae['rekening_status'] = 'sukses';
-			$this->db->where('rekening_id', post('id_rek'));
-			$this->db->update('master_rekening', $updae);
-			// arsipkan bonus
-			$this->bonusmodel->arsipkan('ALL', post('secure_id'));
+				$updae['rekening_status'] = 'sukses';
+				$this->db->where('rekening_id', post('id_rek'));
+				$this->db->update('master_rekening', $updae);
+				// arsipkan bonus
+				$this->bonusmodel->arsipkan('ALL', post('secure_id'));
 
-			makeNotif('Pembaruan Rekening Anda disetujui oleh Admin. Silahkan cek pada menu profil Anda. Terima Kasih', post('secure_id'));
+				makeNotif('Pembaruan Rekening Anda disetujui oleh Admin. Silahkan cek pada menu profil Anda. Terima Kasih', post('secure_id'));
+			}else{
+				$request_body = file_get_contents('php://input');
+				$the = json_decode($request_body);
+				$updae['rekening_status'] = 'failed';
+				$updae['rekening_notes'] = $the->notes;
+				$this->db->where('rekening_id', $the->id_rek);
+				$this->db->update('master_rekening', $updae);
+				$return['type'] = 'error';
+				$return['message'] = 'Rekening Ditolak';
+			}
 		}
 	
 		return $return;
