@@ -564,24 +564,24 @@ class Adminmodel extends CI_Model {
 			$this->form_validation->set_rules('namabank', 'Nama Bank', 'trim|required');
 			if (post('namabank') != '0'){
 				$this->form_validation->set_rules('norekening', 'No Rekening', 'trim|required');
+				$this->form_validation->set_rules('namarekening', 'Nama Rekening', 'trim|required');
 			}
 		}
 
-		$this->form_validation->set_rules('nickname', 'Nama Panggilan', 'trim|required');
-		$this->form_validation->set_rules('kota_lahir', 'Kota Tempat Lahir', 'trim|required');
-		$this->form_validation->set_rules('tgllahir', 'Tanggal Lahir', 'trim|required');
-		$this->form_validation->set_rules('sex', 'Jenis Kelamin', 'trim|required');
-		$this->form_validation->set_rules('provinsi', 'Provinsi', 'trim|required');
-		$this->form_validation->set_rules('kota', 'Kota', 'trim|required');
-		$this->form_validation->set_rules('kecamatan', 'Kecamatan', 'trim|required');
-		$this->form_validation->set_rules('kodepos', 'Kode Pos', 'trim|required');
-		$this->form_validation->set_rules('alamat', 'Alamat', 'trim|required');
-		$this->form_validation->set_rules('tlf', 'No. Telf', 'trim|required');
-		$this->form_validation->set_rules('wa', 'No. Whatsapp', 'trim|required');
+		// $this->form_validation->set_rules('kota_lahir', 'Kota Tempat Lahir', 'trim|required');
+		// $this->form_validation->set_rules('tgllahir', 'Tanggal Lahir', 'trim|required');
+		// $this->form_validation->set_rules('sex', 'Jenis Kelamin', 'trim|required');
+		// $this->form_validation->set_rules('provinsi', 'Provinsi', 'trim|required');
+		// $this->form_validation->set_rules('kota', 'Kota', 'trim|required');
+		// $this->form_validation->set_rules('kecamatan', 'Kecamatan', 'trim|required');
+		// $this->form_validation->set_rules('kodepos', 'Kode Pos', 'trim|required');
+		// $this->form_validation->set_rules('alamat', 'Alamat', 'trim|required');
+		// $this->form_validation->set_rules('tlf', 'No. Telf', 'trim|required');
+		// $this->form_validation->set_rules('wa', 'No. Whatsapp', 'trim|required');
 
-		$this->form_validation->set_rules('member_nama_ibu', 'Nama Ibu', 'trim|required');
-		$this->form_validation->set_rules('member_nama_ahli_waris', 'Nama Ahli Waris', 'trim|required');
-		$this->form_validation->set_rules('member_hubungan_aw', 'Hubungan Ahli Waris', 'trim|required');
+		// $this->form_validation->set_rules('member_nama_ibu', 'Nama Ibu', 'trim|required');
+		// $this->form_validation->set_rules('member_nama_ahli_waris', 'Nama Ahli Waris', 'trim|required');
+		// $this->form_validation->set_rules('member_hubungan_aw', 'Hubungan Ahli Waris', 'trim|required');
 
 		if ($this->form_validation->run() == false) {
 			$return['status'] = false;
@@ -595,6 +595,7 @@ class Adminmodel extends CI_Model {
 				$member_data['member_ktp'] = post('ktp');
 				$member_data['member_no_rekening'] = post('norekening');
 				$member_data['member_bank'] = post('namabank');
+				$member_data['member_nama_rekening'] = post('namarekening');
 			}
 			$member_data['member_kelamin'] = post('sex');
 			$member_data['member_telf'] = post('tlf');
@@ -606,7 +607,6 @@ class Adminmodel extends CI_Model {
 			$member_data['member_kodepost'] = post('kodepos');
 			$member_data['member_tempatlahir'] = post('kota_lahir');
 			$member_data['member_tanggallahir'] = date('Y-m-d', strtotime(post('tgllahir')));
-			$member_data['member_nama_rekening'] = post('nama');
 			$member_data['member_npwp'] = post('npwp');
 			$member_data['member_nama_ibu'] = post('member_nama_ibu');
 			$member_data['member_nama_ahli_waris'] = post('member_nama_ahli_waris');
