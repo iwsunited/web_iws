@@ -39,7 +39,18 @@
     </a>
 
     <?php else: ?>
-
+      <?php 
+        // CEK BV
+        $this->db->where('bv_userid', $upline);
+        $cekbv = $this->db->get('master_bv');
+        if ($cekbv->num_rows() > 0){
+          if ($cekbv->row()->bv_amount < 2000){
+            $upline = null;
+          }
+        }else{
+          $upline = null;
+        }
+      ?>
         <?php if( $upline == null ):?>
         <a href="javascript:" style="cursor: not-allowed;">
             <p><span class="label" style="background-color: #999">UNAVAILABLE</span></p>
