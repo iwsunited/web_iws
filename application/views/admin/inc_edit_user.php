@@ -62,13 +62,13 @@
 									<div class="col-md-6 col-lg-6">
 		              	<div class="form-group">
 											<label>Nama Sesuai KTP :</label>
-											<input type="text" name="<?=($disabled == false)? 'nama' : 'name'?>" id="nama-lengkap" class="form-control" value="<?=$user->member_nama?>" required="required" <?=$disabled?> >
+											<input type="text" name="<?=($disabled == false)? 'nama' : 'name'?>" id="nama-lengkap" class="form-control" value="<?=$user->member_nama?>" <?=$disabled?> >
 										</div>
 									</div>
 									<div class="col-md-6 col-lg-6">
 										<div class="form-group">
 											<label>Nama Panggilan :</label>
-											<input type="text" name="nickname" id="nama-panggilan" class="form-control" value="<?=$user->secure_nickname?>" required="required">
+											<input type="text" name="nickname" id="nama-panggilan" class="form-control" value="<?=$user->secure_nickname?>">
 										</div>
 									</div>
 								</div>
@@ -76,7 +76,7 @@
 									<div class="col-md-6 col-lg-6">
 		              	<div class="form-group">
 											<label>Nomor KTP :</label>
-											<input type="text" name="<?=($disabled == false)? 'ktp' : 'noktp'?>"  class="form-control text-uppercase" <?=$disabled?> value="<?=$user->member_ktp?>" required="required">
+											<input type="text" name="<?=($disabled == false)? 'ktp' : 'noktp'?>"  class="form-control text-uppercase" <?=$disabled?> value="<?=$user->member_ktp?>">
 										</div>
 									</div>
 									<div class="col-md-6 col-lg-6">
@@ -90,13 +90,13 @@
 									<div class="col-md-6 col-lg-6">
 		              	<div class="form-group">
 											<label>Tempat Lahir :</label>
-											<input type="text" name="kota_lahir"  class="form-control text-uppercase" value="<?=$user->member_tempatlahir?>" required="required">
+											<input type="text" name="kota_lahir"  class="form-control text-uppercase" value="<?=$user->member_tempatlahir?>" >
 										</div>
 									</div>
 									<div class="col-md-6 col-lg-6">
 		              	<div class="form-group">
 											<label>Tanggal Lahir :</label>
-											<input type="text" name="tgllahir" class="form-control pickadate" data-format='yy-mm-dd' value="<?=(date('Y-m-d', strtotime($user->member_tanggallahir)) == '1970-01-01')? '' : date('Y-m-d', strtotime($user->member_tanggallahir)) ?>" required="required">		
+											<input type="text" name="tgllahir" class="form-control pickadate" data-format='yy-mm-dd' value="<?=(date('Y-m-d', strtotime($user->member_tanggallahir)) == '1970-01-01')? '' : date('Y-m-d', strtotime($user->member_tanggallahir)) ?>" >		
 										</div>
 									</div>
 								</div>
@@ -230,7 +230,7 @@
               	
 						    <div class="form-group">
 									<label>Alamat Lengkap :</label>
-									<textarea type="text" name="alamat"  class="form-control text-uppercase" required="required"><?=$user->member_alamat?></textarea>
+									<textarea type="text" name="alamat"  class="form-control text-uppercase" ><?=$user->member_alamat?></textarea>
 								</div>
 
               	<div class="row">
@@ -239,7 +239,7 @@
 							        <label for="telp" >Nomor Telepon :</label>
 							        <div class="input-group">
 												<span class="input-group-text" id="basic-addon1">+62</span>
-							        	<input type="text" name="tlf" data-name="<?=($disabled != false)? 'tlf' : 'telepon'?>" id="telp" value="<?php $ltrim1 = ltrim($user->member_telf, '0'); $ltrim2 = ltrim($ltrim1, '+62'); echo $ltrim2?>" required class="form-control">
+							        	<input type="text" name="tlf" data-name="<?=($disabled != false)? 'tlf' : 'telepon'?>" id="telp" value="<?php $ltrim1 = ltrim($user->member_telf, '0'); $ltrim2 = ltrim($ltrim1, '+62'); echo $ltrim2?>" class="form-control">
 							        </div>
 							      </div>
 									</div>
@@ -248,7 +248,7 @@
 							        <label for="wa" >Nomor Whatsapp :</label>
 							        <div class="input-group">
 												<span class="input-group-text" id="basic-addon1">+62</span>
-							        	<input type="text" name="wa" data-name="<?=($disabled != false)? 'wa' : 'whatsapp'?>" id="wa" value="<?php $ltrim1 = ltrim($user->member_wa, '0'); $ltrim2 = ltrim($ltrim1, '+62'); echo $ltrim2?>" required class="form-control">
+							        	<input type="text" name="wa" data-name="<?=($disabled != false)? 'wa' : 'whatsapp'?>" id="wa" value="<?php $ltrim1 = ltrim($user->member_wa, '0'); $ltrim2 = ltrim($ltrim1, '+62'); echo $ltrim2?>" class="form-control">
 							        </div>
 							      </div>
 									</div>
@@ -257,10 +257,10 @@
 							</div>
 							<div class="col-md-12 col-lg-12">
 								<div class="row">
-									<div class="col-md-6 col-lg-6">
+									<div class="col-md-4 col-lg-4">
 		              	<div class="form-group">
 											<label>Nama Bank :</label>
-											<select name="<?=($disabled == false)? 'namabank' : 'bank'?>" class="form-control" required="required" <?=$disabled?>>
+											<select name="<?=($disabled == false)? 'namabank' : 'bank'?>" class="form-control" <?=$disabled?>>
 												<option value="0">Tidak Punya Rekening</option>
 												<?php 
 													$get_bank  = $this->db->get('master_bank');
@@ -272,10 +272,17 @@
 											</select>
 										</div>
 									</div>
-									<div class="col-md-6 col-lg-6">
+									<div class="col-md-4 col-lg-4">
+										<div class="form-group">
+											<label>Nama Rekening :</label>
+											<input type="text" name="<?=($disabled == false)? 'namarekening' : 'namarek'?>"  class="form-control text-uppercase"  value="<?=$user->member_nama_rekening?>" <?=$disabled?> >
+										</div>
+
+									</div>
+									<div class="col-md-4 col-lg-4">
 										<div class="form-group">
 											<label>Nomor Rekening :</label>
-											<input type="text" name="<?=($disabled == false)? 'norekening' : 'rek'?>"  class="form-control text-uppercase" required value="<?=$user->member_no_rekening?>" <?=$disabled?> >
+											<input type="text" name="<?=($disabled == false)? 'norekening' : 'rek'?>"  class="form-control text-uppercase"  value="<?=$user->member_no_rekening?>" <?=$disabled?> >
 											<?php if ($this->accessmodel->CheckHakAccess('edit', '28') == false){ ?>
 												<div class="text-right"><label><a data-toggle="modal" data-modalsize="modal-md" data-title="Edit Data Rekening" data-href="<?=site_url('user/modal/ubah_rekening')?>" class="" data-target="#ajax-modal" href="javascript:void(0)">History Perubahan Rekening</a></label></div>
 											<?php } ?>
@@ -287,20 +294,20 @@
 								<h4 class="card-title">Data Ahli Waris</h4><hr>
 								<div class="form-group">
 									<label>Nama Ibu Kandung :</label>
-									<input type="text" name="member_nama_ibu"  class="form-control text-uppercase" value="<?=$user->member_nama_ibu?>" required="required">
+									<input type="text" name="member_nama_ibu"  class="form-control text-uppercase" value="<?=$user->member_nama_ibu?>">
 								</div>
 
 								<div class="form-group">
 									<label>Nama Ahli Waris :</label>	
-									<input type="text" name="member_nama_ahli_waris"  class="form-control text-uppercase" value="<?=$user->member_nama_ahli_waris?>" required="required">
+									<input type="text" name="member_nama_ahli_waris"  class="form-control text-uppercase" value="<?=$user->member_nama_ahli_waris?>">
 								</div>
 
 								<div class="form-group">
 									<label>Hubungan Ahli Waris :</label>
-									<input type="text" name="member_hubungan_aw"  class="form-control text-uppercase" value="<?=$user->member_hubungan_aw?>" required="required">
+									<input type="text" name="member_hubungan_aw"  class="form-control text-uppercase" value="<?=$user->member_hubungan_aw?>">
 								</div>
 								<?php if (($this->session->userdata('type') == 'admin')){ ?>
-									<div class="form-group">
+									<!-- <div class="form-group">
 										<label>Paket :</label>
 										<select name="jenis_paket" class="form-control">
 											<?php 
@@ -311,7 +318,7 @@
 												}
 											?>
 										</select>
-									</div>
+									</div> -->
 
 									<!-- <div class="form-group">
 										<label>Sudah Ambil Produk :</label>
