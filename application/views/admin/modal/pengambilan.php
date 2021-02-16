@@ -35,7 +35,7 @@
 			</tr>
 			<tr>
 				<td style="border: none">PIN Member</td>
-				<td style="border: none">: IWS<?=$userdata_pengambil->secure_username?></td>
+				<td style="border: none">: <?=$userdata_pengambil->secure_username?></td>
 
 				<td style="border: none" width="40%">&nbsp;</td>
 				<td style="border: none" width="10%">&nbsp;</td>
@@ -57,7 +57,6 @@
 	          <th width="10%" style="text-align: center">PIN</th>
 	          <th width="25%" style="text-align: center">PRODUK</th>
 	          <th width="25%" style="text-align: center">SERIAL PRODUK</th>
-	          <th width="15%" style="text-align: center">TANGGAL PIN DITERBITKAN</th>
 	          <th width="25%" style="text-align: center">TANGGAL POSTING</th>
 	          
 	        </tr>
@@ -66,44 +65,44 @@
 	      	<?php 
 	      	$no = 1;
 	      		$this->db->where('take_no', $id_ambil);
-	      		$this->db->join('master_pin', 'take_for = generate_id', 'left');
+	      		$this->db->join('master_pin', 'take_for = pin_id', 'left');
+	      		$this->db->join('master_secure', 'secure_username = take_for', 'left');
 	      		$this->db->join('master_produk', 'produk_id = take_produk', 'left');
 	      		$get = $this->db->get('master_take');
-	      			
+
 	      		foreach ($get->result() as $take) {
 
-	      			if ($take->take_mode == 'auto'){
-		      			$this->db->where('generate_shop_id', $take->take_shopid);
-		      			$get_pin = $this->db->get('tb_pin', 1, $no-1)->row();
-		      			$data_pin = $get_pin->generate_id;
-		      			$generate_date = $get_pin->generate_date;
-		      			$this->db->where('secure_username', $data_pin);
-		      			$cek_anggota = $this->db->get('tb_anggota');
-		      			if ($cek_anggota->num_rows() > 0){
-		      				$tanggal_posting = date('d F Y', strtotime($cek_anggota->row()->date_join));
-		      			}else{
-		      				$tanggal_posting = ' - ';
-		      			}
-		      		}else{
-		      			$data_pin = $take->take_for;
-		      			$generate_date = $take->generate_date;
-		      			$this->db->where('secure_username', $data_pin);
-		      			$cek_anggota = $this->db->get('tb_anggota');
-		      			if ($cek_anggota->num_rows() > 0){
-		      				$tanggal_posting = date('d F Y', strtotime($cek_anggota->row()->date_join));
-		      			}else{
-		      				$tanggal_posting = ' - ';
-		      			}
-		      		}
+	      			// if ($take->take_mode == 'auto'){
+		      		// 	$this->db->where('generate_shop_id', $take->take_shopid);
+		      		// 	$get_pin = $this->db->get('tb_pin', 1, $no-1)->row();
+		      		// 	$data_pin = $get_pin->generate_id;
+		      		// 	$generate_date = $get_pin->generate_date;
+		      		// 	$this->db->where('secure_username', $data_pin);
+		      		// 	$cek_anggota = $this->db->get('master_secure');
+		      		// 	if ($cek_anggota->num_rows() > 0){
+		      		// 		$tanggal_posting = date('d F Y', strtotime($cek_anggota->row()->date_join));
+		      		// 	}else{
+		      		// 		$tanggal_posting = ' - ';
+		      		// 	}
+		      		// }else{
+		      		// 	$data_pin = $take->take_for;
+		      		// 	$generate_date = $take->generate_date;
+		      		// 	$this->db->where('secure_username', $data_pin);
+		      		// 	$cek_anggota = $this->db->get('master_secure');
+		      		// 	if ($cek_anggota->num_rows() > 0){
+		      		// 		$tanggal_posting = date('d F Y', strtotime($cek_anggota->row()->date_join));
+		      		// 	}else{
+		      		// 		$tanggal_posting = ' - ';
+		      		// 	}
+		      		// }
 
 	      			?>
 	      				<tr id="take<?=$take->take_id?>" style="font-size: 13px">
 	      					<td style="text-align: center"><?= $no++ ?></td>
-	      					<td style="padding-left: 5px;">IWS<?= $data_pin ?></td>
-	      					<td style="padding-left: 5px;"><?= $take->produk_nama ?></td>
+	      					<td style="padding-left: 5px;"><?= $take->take_for ?></td>
+	      					<td style="padding-left: 5px;"><?= $take->produk_name ?></td>
 	      					<td style="padding-left: 5px;"><?= $take->take_serial ?></td>
-	      					<td style="padding-left: 5px;"><?= date('d F Y', strtotime($generate_date)) ?></td>
-	      					<td style="padding-left: 5px;"><?= $tanggal_posting ?></td>
+	      					<td style="padding-left: 5px;"><?= date('d F Y', strtotime($take->secure_created)) ?></td>
 	      				</tr>
 	      			<?php
 	      		}
@@ -132,7 +131,7 @@
 	    			</tr>
 	    			<tr style="text-align: center">
 	    				<td><hr width="120px"><?=$useradmin?></td>
-	    				<td><hr width="120px"><?=$nama_pengambil?></td>
+	    				<td><hr width="120px"><?=$userdata_pengambil->member_nama?></td>
 	    			</tr>
 	    		</table>
 	    	</p>

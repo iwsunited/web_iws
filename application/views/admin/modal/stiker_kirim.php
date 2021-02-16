@@ -1,9 +1,10 @@
 <?php 
-	$this->db->where('shop_id', $shop_id);
-	$shop = $this->db->get('tb_shop')->row();
-
+	$this->db->where('sale_id', $sale_id);
+	$shop = $this->db->get('master_sale')->row();
 	$this->db->where('take_no', $ambil_id);
-	$take = $this->db->get('tb_take');
+	$take = $this->db->get('master_take');
+	$datamember = json_decode($shop->sale_datamember);
+	$datapengiriman = json_decode($shop->sale_datapengiriman);
 ?>
 
 <style type="text/css">	
@@ -22,7 +23,7 @@
 		<table style="border : 10px double #ebebeb; width: 500px; padding: 10px">
 			<tr valign="middle">
 				<th><img width="200px" src="<?=base_url('assets/img/logo.png')?>"></th>
-				<th><img style="width: 150px;" src="http://barcodes4.me/barcode/c128b/<?=$shop->shop_orderid?>.png?IsTextDrawn=1&TextSize=20&IsBorderDrawn=1&resolution=2">
+				<th><img style="width: 150px;" src="http://www.barcode-generator.org/zint/api.php?bc_number=20&bc_data=<?=$shop->sale_orderid?>">
 				</th>
 			</tr>
 			<tr>
@@ -33,19 +34,19 @@
 					<table>
 						<tr>
 							<td>Penerima</td>
-							<td>: <?=$shop->shop_sh_name?></td>
+							<td>: <?=$datamember->member_name?></td>
 						</tr>
 						<tr>
 							<td>&nbsp;</td>
-							<td>: +62<?=$shop->shop_sh_telf?> <br>: <?=$shop->shop_sh_alamat?> <br>: <?=$shop->shop_sh_kodepos?></td>
+							<td>: +62<?=$datamember->member_telf?> <br>: <?=$datamember->member_alamat?> <br>: <?=$datamember->member_pos?></td>
 						</tr>
 						<tr>
 							<td>Email</td>
-							<td>: <?=$shop->shop_sh_email?></td>
+							<td>: <?=$datamember->member_email?></td>
 						</tr>
 						<tr>
 							<td>Kurir</td>
-							<td>: <?=strtoupper($shop->shop_ongkir_by).' - '.$shop->shop_ongkir_mode?></td>
+							<td>: <?=strtoupper($datapengiriman->kirim_kurir).' - '.$datapengiriman->kirim_service?></td>
 						</tr>
 					</table>
 				</td>
@@ -61,7 +62,7 @@
 						</tr>
 						<tr>
 							<td>Tujuan</td>
-							<td>: <?=$this->ongkir->city($shop->shop_sh_provinsi,explode('-', $shop->shop_sh_kota)[0])->city_name?></td>
+							<td>: <?=$this->lokasimodel->provinsi($datamember->member_provinsi)->provinsi_nama.' - '.$this->lokasimodel->kota($datamember->member_kota)->city_name?></td>
 						</tr>
 						<tr>
 							<td>No Serial</td>
@@ -77,7 +78,7 @@
 			<tr>
 				<td colspan="2" style="padding: 5px">
 					<hr>
-					<h5>Notes Member : <?=$shop->shop_notes?> </h5>
+					<h5>Notes Member : <?=$shop->sale_notes?> </h5>
 				</td>
 			</tr>
 			<tr>
