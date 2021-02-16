@@ -186,9 +186,11 @@ class Adminmodel extends CI_Model {
 						$this->aktifkan_member($user, $get_bv);
 						// kirim bonus sponsor dan pasangan
 						$this->bonusmodel->add_bonus($user);
+						$this->bvmodel->insertBv($get_bv, $user->secure_id,'no');
+					}else{
+						// kirim bv
+						$this->bvmodel->insertBv($get_bv, $user->secure_id);
 					}
-					// kirim bv
-					$this->bvmodel->insertBv($get_bv, $user->secure_id);
 					
 				}
 			}
