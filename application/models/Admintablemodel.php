@@ -484,6 +484,53 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// REPORT BONUS PENDING
+	  function get_report_bonus($status,$date_start='', $date_end='')
+	  {
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	
+	  	$this->db->where('bonus_status', $status);
+	  	$this->db->group_by('bonus_secureid');
+	  	$this->db->group_by('date(bonus_date)');
+	  	$this->db->select('*,SUM(bonus_amount)');
+	  	$this->db->join('master_secure', 'bonus_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	    $this->_get_datatables_query(['master_bonus', 'master_bank', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_report_bonus($status,$date_start='', $date_end='')
+	  {	
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	
+	  	$this->db->where('bonus_status', $status);
+	  	$this->db->group_by('bonus_secureid');
+	  	$this->db->group_by('date(bonus_date)');
+	  	$this->db->select('*,SUM(bonus_amount)');
+	  	$this->db->join('master_secure', 'bonus_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	    $this->_get_datatables_query(['master_bonus', 'master_bank', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 /* End of file Admintablemodel.php */
