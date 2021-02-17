@@ -489,11 +489,18 @@ class Admintablemodel extends CI_Model {
 	// REPORT BONUS PENDING
 	  function get_report_bonus($status,$date_start='', $date_end='')
 	  {
+	  	$field = 'bonus_date';
 	  	if ($date_start != ''){
-	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  		if ($status == 'terkirim'){
+	  			$field = 'bonus_senddate';
+	  		}
+	  		$this->db->where('DATE('.$field.') >= ', date('Y-m-d', strtotime($date_start)));
 	  	}
 	  	if ($date_end != ''){
-	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  		if ($status == 'terkirim'){
+	  			$field = 'bonus_senddate';
+	  		}
+	  		$this->db->where('DATE('.$field.') <= ', date('Y-m-d', strtotime($date_end)));
 	  	}
 	  	
 	  	$this->db->where('bonus_status', $status);
