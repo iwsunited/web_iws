@@ -185,6 +185,15 @@ class Adminmodel extends CI_Model {
 					if ($user->secure_serial == 'no_serial'){
 						// aktifkan serial member
 						$this->aktifkan_member($user, $get_bv);
+						$bv_insert['bvjaringan_left'] = 0;
+						$bv_insert['bvjaringan_right'] = 0;
+						$bv_insert['bvjaringan_userid'] = $user->secure_id;
+						$this->db->insert('master_bvjaringan', $bv_insert);
+
+						$insert_kaki['kaki_kiri'] = '0';
+						$insert_kaki['kaki_kanan'] = '0';
+						$insert_kaki['kaki_userid'] = $user->secure_id;
+						$this->db->insert('master_kaki', $insert_kaki);
 						// Insert BV sekaligus Bonus Pasangan
 						$this->bvmodel->insertBv($get_bv, $user->secure_id,'no');
 						// kirim bonus sponsor

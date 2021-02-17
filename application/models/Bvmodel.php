@@ -14,11 +14,6 @@ class Bvmodel extends CI_Model {
 	public function insertBv($jumlah_bv, $member_baru, $cek_pangkat='yes')
 	{
 		$pin_member_baru = userdata(['secure_id' => $member_baru])->secure_username;
-		
-		$insert_kaki['kaki_kiri'] = '0';
-		$insert_kaki['kaki_kanan'] = '0';
-		$insert_kaki['kaki_userid'] = $member_baru;
-		$this->db->insert('master_kaki', $insert_kaki);
 
 		$jaringan = $this->jaringanmodel->get_upline_keatas($member_baru);
 		$nomer = 0;
@@ -54,27 +49,20 @@ class Bvmodel extends CI_Model {
 			
 			if ($data->secure_id != $member_baru){
 				$posisi_sebelumnya = $claim_posisi[$no-1]['posisi'];
-
-				if ($cek->num_rows() == 0){
-					// model insert
-					$bv['bvjaringan_left'] = ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
-					$bv['bvjaringan_right'] = ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
-					$bv['bvjaringan_userid'] = $data->secure_id;
-					$this->db->insert('master_bvjaringan', $bv);
-				}else{
-					// model update
+				
+				// model update
+				if ($cek->num_rows() > 0){
 					$data_bv = $cek->row();
 					
 					if ($posisi_sebelumnya == 1){
-						$bv['bvjaringan_left'] = $jumlah_bv+$data_bv->bvjaringan_left;
-						$bv['bvjaringan_right'] = $data_bv->bvjaringan_right;
+						$bv_update['bvjaringan_left'] = $jumlah_bv+$data_bv->bvjaringan_left;
+						$bv_update['bvjaringan_right'] = $data_bv->bvjaringan_right;
 					}else{
-						$bv['bvjaringan_right'] = $jumlah_bv+$data_bv->bvjaringan_right;
-						$bv['bvjaringan_left'] = $data_bv->bvjaringan_left;			
+						$bv_update['bvjaringan_right'] = $jumlah_bv+$data_bv->bvjaringan_right;
+						$bv_update['bvjaringan_left'] = $data_bv->bvjaringan_left;			
 					}
-					
 					$this->db->where('bvjaringan_userid', $data->secure_id);
-					$this->db->update('master_bvjaringan', $bv);
+					$this->db->update('master_bvjaringan', $bv_update);
 				}
 				$get_kaki = $this->db->get_where('master_kaki', ['kaki_userid' => $data->secure_id])->row();
 				$kaki['kaki_kiri'] 	= ($posisi_sebelumnya == 1)? ($get_kaki->kaki_kiri+$jumlah_bv) : $get_kaki->kaki_kiri;
