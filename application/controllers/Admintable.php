@@ -526,7 +526,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Lihat Detail Pembelian" 
-          data-href="'.site_url('adminmodal/detailpembelian?id='.$view->sale_id).'" 
+          data-href="'.site_url('adminmodal/detailpembelian?view=bastp&id='.$view->sale_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-info"></i>

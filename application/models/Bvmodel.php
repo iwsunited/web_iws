@@ -116,7 +116,7 @@ class Bvmodel extends CI_Model {
 						}else{
 							if ($get_paket->paket_reward != ''){
 								$this->bonusmodel->insert_reward($data->secure_id, $get_paket->paket_reward);
-								makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$pin_member_baru,$data->secure_id);
+								// makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$pin_member_baru,$data->secure_id);
 							}
 						}
 					}
