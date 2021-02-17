@@ -55,8 +55,8 @@
                 ?>
                 <tr>
                   <td>Hari Ini</td>
-                  <td><?=angka($get_growbv->jml_bvhistori_left).' : '.angka($get_growbv2->bv_left).' BV'?></td>
-                  <td><?=angka($get_growbv->jml_bvhistori_right).' : '.angka($get_growbv2->bv_right).' BV'?></td>
+                  <td><?=angka($get_growbv->jml_bvhistori_left).' : '.angka($get_growbv->bv_left).' BV'?></td>
+                  <td><?=angka($get_growbv2->jml_bvhistori_right).' : '.angka($get_growbv2->bv_right).' BV'?></td>
                 </tr>
               </tbody>
             </table>
