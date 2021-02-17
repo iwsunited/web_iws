@@ -544,6 +544,37 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   } 
+
+  function report_bonus(){
+
+    $list = $this->admintablemodel->get_report_bonus(get('status'), get('mindate'), get('maxdate') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
+      if (get('status') == 'terkirim'){
+        $row[] = date('d F Y H:i:s', strtotime($view->bonus_senddate));
+      }
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = $view->bank_nama;
+      $row[] = $view->member_nama_rekening;
+      $row[] = $view->member_no_rekening;
+      $row[] = uang($view->bonus_amount);
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_report_bonus(get('status'), get('mindate'), get('maxdate') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_report_bonus(get('status'), get('mindate'), get('maxdate') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
 }
 
 /* End of file  */
