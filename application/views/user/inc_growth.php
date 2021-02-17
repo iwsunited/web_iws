@@ -15,7 +15,13 @@
     </div>
   </div>
 </div>
-
+<?php 
+  if($this->session->userdata('type') != 'admin'){
+    $the_id = secureid();
+  }else{
+    $the_id = '1';
+  }
+?>
 <div class="row">
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
       <div class="card">
@@ -34,42 +40,16 @@
               <tbody>
                 <?php 
                   // Get Total Today
-
-                  if($this->session->userdata('type') != 'admin'){
-                    $this->db->where('growth_userid', userid());
-                  }else{
-                    $this->db->where('growth_userid', '1');
-                  }
-                  $this->db->where('date(growth_date)', date('Y-m-d'));
-                  $this->db->select('SUM(growth_left) as hari_kiri, SUM(growth_right) as hari_kanan');
-                  $get_grow = $this->db->get('master_growth')->row();
-                  // Get Total This Month
-                  if($this->session->userdata('type') != 'admin'){
-                    $this->db->where('growth_userid', userid());
-                  }else{
-                    $this->db->where('growth_userid', '1');
-                  }
-                  $this->db->where('month(growth_date)', date('m'));
-                  $this->db->where('YEAR(growth_date)', date('Y'));
-
-                  $this->db->select('SUM(growth_left) as total_kiri, SUM(growth_right) as total_kanan');
-                  $get_grow2 = $this->db->get('master_growth')->row();
-
-
-                  $hari_kiri    = $get_grow->hari_kiri; 
-                  $hari_kanan   = $get_grow->hari_kanan;
-                  $total_kiri   = $get_grow2->total_kiri;
-                  $total_kanan  = $get_grow2->total_kanan;
+                  $this->db->where('bvhistori_userid', $the_id);
+                  $this->db->where('date(bvhistori_date)', date('Y-m-d'));
+                  $this->db->select('SUM(bvhistori_left) as bv_left, SUM(bvhistori_right) as bv_right , COUNT(bvhistori_left) as jml_bvhistori_left,COUNT(bvhistori_right) as jml_bvhistori_right');
+                  $get_growbv = $this->db->get('master_bvhistori')->row();
+                  
                 ?>
                 <tr>
                   <td>Hari Ini</td>
-                  <td><?=$hari_kiri?></td>
-                  <td><?=$hari_kanan?></td>
-                </tr>
-                <tr>
-                  <td>Total Bulan Ini</td>
-                  <td><?=$total_kiri?></td>
-                  <td><?=$total_kanan?></td>
+                  <td><?=angka($get_growbv->jml_bvhistori_left).' : '.angka($get_growbv->bv_left).' BV'?></td>
+                  <td><?=angka($get_growbv->jml_bvhistori_right).' : '.angka($get_growbv->bv_right).' BV'?></td>
                 </tr>
               </tbody>
             </table>
@@ -125,42 +105,45 @@
               <tbody>
                 <?php
 
-                  if($this->session->userdata('type') != 'admin'){
-                    $this->db->where('growth_userid', secureid());
-                  }else{
-                    $this->db->where('growth_userid', '1'); 
-                  }
-                  $this->db->group_by('day(growth_date)');
-                  $this->db->where('MONTH(growth_date)', $bulan);
-                  $this->db->where('YEAR(growth_date)', $tahun);
-                  $getNG = $this->db->get('master_growth');
+                  $this->db->where('bvhistori_userid', $the_id); 
+                  $this->db->group_by('day(bvhistori_date)');
+                  $this->db->where('MONTH(bvhistori_date)', $bulan);
+                  $this->db->where('YEAR(bvhistori_date)', $tahun);
+                  $getNG = $this->db->get('master_bvhistori');
                   $total_kiri = 0;
                   $total_kanan = 0;
+                  $total_bvkiri = 0;
+                  $total_bvkanan = 0;
                   foreach ($getNG->result() as $data) {
-                    $this->db->where('date(growth_date)', date('Y-m-d', strtotime($data->growth_date)));
-                    $this->db->where('growth_left', '1');
-                    $this->db->where('growth_userid', $data->growth_userid);
-                    
-                    $jumlah_kiri = $this->db->get('master_growth')->num_rows();
+                    $this->db->where('bvhistori_userid', $data->bvhistori_userid);
+                    $this->db->where('date(bvhistori_date)', date('Y-m-d', strtotime($data->bvhistori_date)));
+                    $this->db->where('bvhistori_left !=', '0');
+                    $this->db->select('SUM(bvhistori_left) as totalbv_left, COUNT(bvhistori_left) as jml_bvhistori_left');
+                    $the_bv = $this->db->get('master_bvhistori')->row(); 
 
-                    $this->db->where('date(growth_date)', date('Y-m-d', strtotime($data->growth_date)));
-                    $this->db->where('growth_right', '1');
-                    $this->db->where('growth_userid', $data->growth_userid);
-                    
-                    $jumlah_kanan = $this->db->get('master_growth')->num_rows();
+                    $this->db->where('bvhistori_userid', $data->bvhistori_userid);
+                    $this->db->where('date(bvhistori_date)', date('Y-m-d', strtotime($data->bvhistori_date)));
+                    $this->db->where('bvhistori_right !=', '0');
+                    $this->db->select('SUM(bvhistori_right) as totalbv_right ,COUNT(bvhistori_right) as jml_bvhistori_right');
+                    $the_bv2 = $this->db->get('master_bvhistori')->row(); 
+
+                    $total_kiri += $the_bv->jml_bvhistori_left;
+                    $total_kanan += $the_bv2->jml_bvhistori_right;
+                    $total_bvkiri += $the_bv->totalbv_left;
+                    $total_bvkanan += $the_bv2->totalbv_right;
                 ?>
                   <tr>
-                    <td><?=date('d', strtotime($data->growth_date))?></td> 
-                    <td><?php $total_kiri += $jumlah_kiri; echo $jumlah_kiri; ?></td>
-                    <td><?php $total_kanan += $jumlah_kanan; echo $jumlah_kanan; ?></td>
+                    <td><?=date('d', strtotime($data->bvhistori_date))?></td> 
+                    <td><?=angka($the_bv->jml_bvhistori_left).' : '.angka($the_bv->totalbv_left).' BV'; ?></td>
+                    <td><?=angka($the_bv2->jml_bvhistori_right).' : '.angka($the_bv2->totalbv_right).' BV'; ?></td>
                   </tr>
                 <?php } ?>
               </tbody>
               <tfoot>
                 <tr>
                   <th>TOTAL</th>
-                  <th><?=$total_kiri?></th>
-                  <th><?=$total_kanan?></th>
+                  <th><?=angka($total_kiri).' : '.angka($the_bv->totalbv_left).' BV'?></th>
+                  <th><?=angka($total_kanan).' : '.angka($the_bv2->totalbv_right).' BV'?></th>
                 </tr>
               </tfoot>
             </table>
