@@ -42,14 +42,21 @@
                   // Get Total Today
                   $this->db->where('bvhistori_userid', $the_id);
                   $this->db->where('date(bvhistori_date)', date('Y-m-d'));
-                  $this->db->select('SUM(bvhistori_left) as bv_left, SUM(bvhistori_right) as bv_right , COUNT(bvhistori_left) as jml_bvhistori_left,COUNT(bvhistori_right) as jml_bvhistori_right');
+                  $this->db->where('bvhistori_left !=', '0');
+                  $this->db->select('SUM(bvhistori_left) as bv_left, COUNT(bvhistori_left) as jml_bvhistori_left');
                   $get_growbv = $this->db->get('master_bvhistori')->row();
+
+                  $this->db->where('bvhistori_userid', $the_id);
+                  $this->db->where('date(bvhistori_date)', date('Y-m-d'));
+                  $this->db->where('bvhistori_right !=', '0');
+                  $this->db->select('SUM(bvhistori_right) as bv_right, COUNT(bvhistori_right) as jml_bvhistori_right');
+                  $get_growbv2 = $this->db->get('master_bvhistori')->row();
                   
                 ?>
                 <tr>
                   <td>Hari Ini</td>
-                  <td><?=angka($get_growbv->jml_bvhistori_left).' : '.angka($get_growbv->bv_left).' BV'?></td>
-                  <td><?=angka($get_growbv->jml_bvhistori_right).' : '.angka($get_growbv->bv_right).' BV'?></td>
+                  <td><?=angka($get_growbv->jml_bvhistori_left).' : '.angka($get_growbv2->bv_left).' BV'?></td>
+                  <td><?=angka($get_growbv->jml_bvhistori_right).' : '.angka($get_growbv2->bv_right).' BV'?></td>
                 </tr>
               </tbody>
             </table>
