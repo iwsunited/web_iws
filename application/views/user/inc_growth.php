@@ -169,7 +169,7 @@
           "serverSide": false, 
           "order": [[0, 'desc']], 
           "orderMulti": true,
-          "lengthMenu": [[30, 10, -1], [30, 10, "All"]],
+          "lengthMenu": [[31, 10, -1], [31, 10, "All"]],
           "bFilter": true,
           <?php if($this->session->userdata('type') == 'admin'){ ?>
             "dom": 'lBfrtip', //lBfrtip
