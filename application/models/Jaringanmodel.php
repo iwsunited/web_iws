@@ -27,15 +27,16 @@ class Jaringanmodel extends CI_Model {
 		// ');
 		// return $get->result();
 
-
-		$this->db->select('secure_id,secure_username,secure_upline,secure_posisi');
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		$this->db->select('secure_id,secure_username,secure_upline,secure_posisi,member_nama');
 		$this->db->where('secure_id', $userid);
 		$get_member = $this->db->get('master_secure')->row();
 		$data_jaringan[] = $get_member;
 		$upline = $get_member->secure_upline;
 		for ($i=$get_member->secure_id; $i > 0; $i--) { 
 			if ($upline != 0){
-				$this->db->select('secure_id,secure_username,secure_upline,secure_posisi');
+				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+				$this->db->select('secure_id,secure_username,secure_upline,secure_posisi,member_nama');
 				$this->db->where('secure_id', $upline);
 				$get_upline = $this->db->get('master_secure')->row();
 				$data_jaringan[] = $get_upline;
