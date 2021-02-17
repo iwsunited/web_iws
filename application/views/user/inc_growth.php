@@ -122,6 +122,7 @@
                   $total_bvkiri = 0;
                   $total_bvkanan = 0;
                   foreach ($getNG->result() as $data) {
+                    echo $data->bvhistori_userid;
                     $this->db->where('bvhistori_userid', $data->bvhistori_userid);
                     $this->db->where('date(bvhistori_date)', date('Y-m-d', strtotime($data->bvhistori_date)));
                     $this->db->where('bvhistori_left !=', '0');
@@ -149,8 +150,8 @@
               <tfoot>
                 <tr>
                   <th>TOTAL</th>
-                  <th><?=angka($total_kiri).' : '.angka($the_bv->totalbv_left).' BV'?></th>
-                  <th><?=angka($total_kanan).' : '.angka($the_bv2->totalbv_right).' BV'?></th>
+                  <th><?=angka($total_kiri).' : '.angka($total_bvkiri).' BV'?></th>
+                  <th><?=angka($total_kanan).' : '.angka($total_bvkanan).' BV'?></th>
                 </tr>
               </tfoot>
             </table>
