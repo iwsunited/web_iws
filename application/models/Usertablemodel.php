@@ -88,6 +88,7 @@ class Usertablemodel extends CI_Model {
 	  	}
 	  	$this->db->select('count(bonus_name) as jml, sum(bonus_amount) as bonus_amount, bonus_name, bonus_status, bonus_date');
 	  	$this->db->group_by('bonus_name');
+	  	$this->db->group_by('date(bonus_date)');
 	    $this->_get_datatables_query(['master_bonus']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -106,6 +107,7 @@ class Usertablemodel extends CI_Model {
 	  	}
 	  	$this->db->select('count(bonus_name) as jml, sum(bonus_amount) as bonus_amount, bonus_name, bonus_status, bonus_date');
 	  	$this->db->group_by('bonus_name');
+	  	$this->db->group_by('date(bonus_date)');
 	    $this->_get_datatables_query(['master_bonus']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
