@@ -6,13 +6,13 @@
   <div class="page-breadcrumb">
     <div class="row">
       <div class="col-5 align-self-center">
-        <h4 class="page-title"><i class="mdi mdi-bell-ring"></i> NOTIFIKASI</h4>
+        <h4 class="page-title"><i class="mdi mdi-briefcase-upload"></i> TRANSFER BONUS</h4>
         <div class="d-flex align-items-center">
           <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
               <li class="breadcrumb-item"><a href="<?=base_url('')?>">Home</a></li>
-              <li class="breadcrumb-item"><a href="<?=base_url('')?>">Report</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Notifikasi</li>
+              <li class="breadcrumb-item"><a href="<?=base_url('')?>">Bonus</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Transfer Bonus</li>
             </ol>
           </nav>
         </div>
