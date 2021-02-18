@@ -57,7 +57,7 @@ class Mainmodel extends CI_Model {
 		}
 	}
 
-	function send_email($emailto, $subject_email=='Forget Password Code', $message) {
+	function send_email($emailto, $subject_email='Forget Password Code', $message) {
     $config = [
         'mailtype'  => 'html',
         'charset'   => 'utf-8',
