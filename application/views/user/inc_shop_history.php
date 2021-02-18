@@ -14,6 +14,18 @@
   </div>
 </div>
 
+                                <?php 
+                                /*if ($data_sukses->sale_statuskurir == 'on_transit'){
+                                  $status_view = 'Transit';
+                                }else if ($data_sukses->sale_statuskurir == 'sukses'){
+                                  $status_view = 'Sukses';
+                                }else if (($data_sukses->sale_statuskurir == 'cetak') || ($data_sukses->sale_statuskurir == 'resi')){
+                                  $status_view = 'Proses Kirim';
+                                }else{
+                                  $status_view = 'Sukses';
+                                }*/
+                                ?>
+
 <?php 
   $this->db->order_by('sale_id', 'desc');
   $this->db->where('sale_secureid', secureid());
@@ -25,6 +37,7 @@
   $sukses = [];
   $batal = [];
   $no = 1;
+  $status_view = '-';
   foreach ($get_sale->result() as $data) {
     $no = $data->sale_id;
     if (count($all) != 10){
@@ -34,17 +47,23 @@
       if (count($unpaid) != 10){
         $unpaid[$no] = $data;
       }
+    }else if ($data->sale_status == 'sukses'){
+      if ($data->sale_statuskurir == 'on_transit'){
+        if (count($kirim) != 10){
+          $kirim[$no] = $data;
+        }
+      }else if (($data->sale_statuskurir == 'cetak') || ($data->sale_statuskurir == 'resi')){
+        if (count($proses) != 10){
+          $proses[$no] = $data;
+        }
+      }else{
+        if (count($sukses) != 10){
+          $sukses[$no] = $data;
+        }
+      }
     }else if ($data->sale_status == 'proses'){
       if (count($proses) != 10){
         $proses[$no] = $data;
-      }
-    }else if ($data->sale_status == 'kirim'){
-      if (count($kirim) != 10){
-        $kirim[$no] = $data;
-      }
-    }else if ($data->sale_status == 'sukses'){
-      if (count($sukses) != 10){
-        $sukses[$no] = $data;
       }
     }else{
       if (count($batal) != 10){
@@ -53,7 +72,6 @@
     }
   }
   $get_detail = $no;
-
 ?>
   
 <div class="row data_pembelian" style="display: <?=(get('todo') == 'show_detail')? 'none' : ''?>">
@@ -65,8 +83,7 @@
             <div class="col-md-12">
               <nav>
                 <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
-                  <a data-id="1" class="nav-item nav-link type <?=((get('type') == '1') || (get('type') == '') )? 'active' : ''?>" id="nav-all-tab" data-toggle="tab" href="#nav-all" role="tab" aria-controls="nav-all" aria-selected="true">Semua</a>
-                  <a data-id="2" class="nav-item nav-link type <?=(get('type') == '2')? 'active' : ''?>" id="nav-unpaid-tab" data-toggle="tab" href="#nav-unpaid" role="tab" aria-controls="nav-unpaid" aria-selected="false">Belum Bayar <span class="text-danger"><?=(count($unpaid) != 0)? '('.count($unpaid).')' : '' ?></span></a>
+                  <a data-id="2" class="nav-item nav-link type <?=((get('type') == '2') || (get('type') == '') )? 'active' : ''?>" id="nav-unpaid-tab" data-toggle="tab" href="#nav-unpaid" role="tab" aria-controls="nav-unpaid" aria-selected="false">Belum Bayar <span class="text-danger"><?=(count($unpaid) != 0)? '('.count($unpaid).')' : '' ?></span></a>
                   <a data-id="3" class="nav-item nav-link type <?=(get('type') == '3')? 'active' : ''?>" id="nav-proses-tab" data-toggle="tab" href="#nav-proses" role="tab" aria-controls="nav-proses" aria-selected="false">Diproses <span class="text-danger"><?=(count($proses) != 0)? '('.count($proses).')' : '' ?></span></a>
                   <a data-id="4" class="nav-item nav-link type <?=(get('type') == '4')? 'active' : ''?>" id="nav-kirim-tab" data-toggle="tab" href="#nav-kirim" role="tab" aria-controls="nav-kirim" aria-selected="false">kirim <span class="text-danger"><?=(count($kirim) != 0)? '('.count($kirim).')' : '' ?></span></a>
                   <a data-id="5" class="nav-item nav-link type <?=(get('type') == '5')? 'active' : ''?>" id="nav-sukses-tab" data-toggle="tab" href="#nav-sukses" role="tab" aria-controls="nav-sukses" aria-selected="false">Selesai</a>
@@ -74,70 +91,6 @@
                 </div>
               </nav>
               <div class="tab-content" id="nav-tabContent">
-                <div class="tab-pane fade <?=((get('type') == '1') || (get('type')  == '') )? 'show active' : ''?>" id="nav-all" role="tabpanel" aria-labelledby="nav-all-tab">
-                  <?php 
-                    foreach ($all as $data_all) :
-                  ?>
-                      <div class="card bg-light">
-                        <div class="card-body" style="border-bottom: 1px solid #ebebeb">
-                          <div class="row mb-2" style="border-bottom: 1px solid #ebebeb">
-                            <div class="col-sm-6">
-                              <h6 class="card-title"><?=strtoupper($data_all->sale_orderid)?></h6>
-                            </div>
-                            <div class="col-sm-6 text-right">
-                              <span class="text-danger"><?=strtoupper(humanize($data_all->sale_status))?></span>
-                            </div>
-                          </div>
-                          <?php 
-                            foreach (json_decode($data_all->sale_datapembelian) as $item) {
-                              $produk_image = $item->options->image;
-                          ?>
-                          <div class="row mb-1">
-                            <div class="col-sm-1 col-md-1 col-lg-1">
-                              <img src="<?=base_url('assets/uploads/produk/'.$produk_image)?>" class="card-img-top img-thumbnail" style="width: 80px;" alt="">
-                            </div>
-                            <div class="col-sm-7 col-md-7 col-lg-7">
-                              <label><?=$item->name?></label> <br>
-                              <label>x <?=$item->qty?></label>
-                            </div>
-                            <div class="col-sm-4 col-md-4 col-lg-4 text-right text-danger">
-                              <label><?=uang($item->price)?></label> <br>
-                              <label></label>
-                            </div>
-                          </div>
-                          <?php } ?>
-                          <div class="row mb-1">
-                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
-                              <?php if ($data_all->sale_status == 'belum_bayar'){ ?>
-                                Jumlah Harus Dibayar : <span class="text-danger" style="font-size: 25px"><?=uang($data_all->sale_price + $data_all->sale_biayalain + $data_all->sale_ongkir - $data_all->sale_discount)?></span>
-                              <?php }else{ ?>
-                                Total : <span class="text-danger" style="font-size: 25px"><?=uang($data_all->sale_price + $data_all->sale_biayalain + $data_all->sale_ongkir - $data_all->sale_discount)?></span>
-                              <?php } ?>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="row m-2">
-                          <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
-                            <?php if ($data_all->sale_status == 'belum_bayar'){ ?>
-                              <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lakukan Pembayaran" data-href="<?=site_url('user/modal/modal_pembayaran?id='.$data_all->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_all->sale_id?>">Bayar Sekarang</button>
-                              <button type="button" class="btn btn-dark detail" data-id="<?=$data_all->sale_id?>">Lihat Rincian</button>
-                              <button type="button" class="btn btn-danger batal" data-id="<?=$data_all->sale_id?>">Batalkan Pesanan</button>
-                              <button type="button" class="btn btn-warning ubah" data-id="<?=$data_all->sale_id?>">Ubah Cara Pembayaran</button>
-                            <?php }else if ($data_all->sale_status == 'proses'){ ?>
-                              <button type="button" class="btn btn-dark detail" data-id="<?=$data_all->sale_id?>">Lihat Rincian</button>
-                            <?php }else if ($data_all->sale_status == 'kirim'){ ?>
-                              <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lacak Pengiriman" data-href="<?=site_url('user/modal/modal_lacak?id='.$data_all->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_all->sale_id?>">Lacak Kiriman</button>
-                              <button type="button" class="btn btn-dark detail" data-id="<?=$data_all->sale_id?>">Lihat Rincian</button>
-                              <button type="button" class="btn btn-success terima" data-id="<?=$data_all->sale_id?>">Konfirmasi Terima</button>
-                            <?php }else{ ?>
-                              <!-- <button type="button" class="btn btn-primary beli" data-id="<?=$data_all->sale_id?>">Beli Lagi</button> -->
-                              <button type="button" class="btn btn-dark detail" data-id="<?=$data_all->sale_id?>">Lihat Rincian</button>
-                            <?php } ?>
-                          </div>
-                        </div>
-                      </div>
-                  <?php endforeach; ?>
-                </div>
                 <div class="tab-pane fade <?=(get('type') == '2')? 'show active' : ''?>" id="nav-unpaid" role="tabpanel" aria-labelledby="nav-unpaid-tab">
                   <?php 
                     foreach ($unpaid as $data_unpaid) :
@@ -198,7 +151,14 @@
                               <h6 class="card-title"><?=strtoupper($data_proses->sale_orderid)?></h6>
                             </div>
                             <div class="col-sm-6 text-right">
-                              <span class="text-danger"><?=strtoupper(humanize($data_proses->sale_status))?></span>
+                              <span class="text-danger">
+                                <?php 
+                                $default_status = $data_proses->sale_status;
+                                  if (($data_proses->sale_status == 'sukses') && (($data_proses->sale_statuskurir == 'cetak') || ($data_proses->sale_statuskurir == 'resi'))){
+                                    $default_status = 'Sedang Dikemas';
+                                  }
+                                ?>
+                                <?=strtoupper(humanize($default_status))?></span>
                             </div>
                           </div>
                           <?php 
@@ -233,6 +193,7 @@
                       </div>
                   <?php endforeach; ?>
                 </div>
+
                 <div class="tab-pane fade <?=(get('type') == '4')? 'show active' : ''?>" id="nav-kirim" role="tabpanel" aria-labelledby="nav-kirim-tab">
                   <?php 
                     foreach ($kirim as $data_kirim) :
@@ -244,7 +205,14 @@
                               <h6 class="card-title"><?=strtoupper($data_kirim->sale_orderid)?></h6>
                             </div>
                             <div class="col-sm-6 text-right">
-                              <span class="text-danger"><?=strtoupper(humanize($data_kirim->sale_status))?></span>
+                              <span class="text-danger">
+                                <?php 
+                                $default_status = $data_kirim->sale_status;
+                                  if (($data_kirim->sale_status == 'sukses') && ($data_kirim->sale_statuskurir == 'on_transit')){
+                                    $default_status = 'Kirim';
+                                  }
+                                ?>
+                                <?=strtoupper(humanize($default_status))?></span>
                             </div>
                           </div>
                           <?php 
@@ -292,7 +260,8 @@
                               <h6 class="card-title"><?=strtoupper($data_sukses->sale_orderid)?></h6>
                             </div>
                             <div class="col-sm-6 text-right">
-                              <span class="text-danger"><?=strtoupper(humanize($data_sukses->sale_status))?></span>
+                              <span class="text-danger">
+                                <?=strtoupper(humanize($data_sukses->sale_status))?></span>
                             </div>
                           </div>
                           <?php 

@@ -127,50 +127,26 @@ class Usertable extends CI_Controller {
 
   function get_pembelian(){
 
-    $list = $this->usertablemodel->get_notifikasi(get('mindate'),get('maxdate'));
+    $list = $this->usertablemodel->get_pembelian(get('status'));
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
       $no++;
       $row = array();
+      $row[] = '<input value="'.strtotime($view->sale_date).'" type="hidden">'.date('d F Y H:i:s', strtotime($view->sale_date));
+      $row[] = 'Sukses';
+      $row[] = $view->sale_orderid;
 
-      $row[] = '<input value="'.$view->notif_id.'" type="hidden">';
-      
-      $status = ($view->notif_statusmember == 'unread')? 'checked' : '';
-      $switch = '<div class="material-switch">
-                    <input id="notif_view'.$view->notif_id.'" name="notif_view" '.$status.' type="checkbox"/>
-                    <label for="notif_view'.$view->notif_id.'" title="'.humanize($view->notif_statusmember).'" data-view="'.$view->notif_statusmember.'" data-id="'.$view->notif_id.'" class="label-success notif_view'.$view->notif_id.'"></label>
-                </div>';
-      $script = "
-        <script>
-        $('.notif_view".$view->notif_id."').click(function(event){
-          id = $(this).data('id');
-          view = $(this).data('view');
-          event.preventDefault();
-          $.ajax({
-            url: '".site_url('userdata/status_view_notif')."' ,
-            data: 'submit=true&view=' + view +'&id=' + id,
-            type: 'get',
-            success: function(data){
-              $('#data_table_notif').DataTable().ajax.reload();  
-            }
-          }); 
-        })  
-        </script>
-      ";
-      
-      $row[] = $switch.''.$script;
-      $row[] = '<input value="'.strtotime($view->notif_created).'" type="hidden">'.date('d F Y H:i:s', strtotime($view->notif_created));
-
-      $row[] = (strlen($view->notif_text) > 80 )? substr($view->notif_text, 0, 80).'...' : $view->notif_text;
+      $row[] = uang($view->sale_price+$view->sale_ongkir-$view->sale_discount+$view->sale_biayalain);
+      $row[] = 'IWS-F'.$view->sale_faktur;
       $edit = '<button 
           type="button" 
           data-toggle="modal" 
           data-title="Lihat Detail" 
-          data-href="'.site_url('user/modal/notifikasi?id='.$view->notif_id).'" 
+          data-href="'.site_url('user/modal/cetak_report?id='.$view->sale_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
-          <i class="fa fa-window-restore"></i>
+          <i class="fa fa-print"></i> Cetak
         </button>';
 
       $row[] = $edit;
@@ -179,8 +155,8 @@ class Usertable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->usertablemodel->count_filtered_notifikasi(get('mindate'),get('maxdate')),
-      "recordsFiltered" => $this->usertablemodel->count_filtered_notifikasi(get('mindate'),get('maxdate')),
+      "recordsTotal" => $this->usertablemodel->count_filtered_pembelian(get('status')),
+      "recordsFiltered" => $this->usertablemodel->count_filtered_pembelian(get('status')),
       "data" => $data,
     );
     echo json_encode($output);

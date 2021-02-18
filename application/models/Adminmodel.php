@@ -166,7 +166,7 @@ class Adminmodel extends CI_Model {
 	
 		if ($return['status']){
 			$object['sale_status'] = post('status_pembelian');
-			if ((post('status_pembelian') == 'sukses') || (post('status_pembelian') == 'kirim')){
+			if (post('status_pembelian') == 'sukses'){
 				$object['sale_faktur'] = option('no_faktur');
 				option_update('no_faktur', option('no_faktur') + 1);
 
