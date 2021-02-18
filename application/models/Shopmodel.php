@@ -328,7 +328,7 @@ class Shopmodel extends CI_Model {
 		$data_email['additional']['confirm_shopid'] = post('sale_id');
 		$data_email['additional']['confirm_rekening'] = post('rekening');
 		$data_email['additional']['confirm_total'] = $shop_total;
-		$this->mainmodel->send_email('andreasflic18@gmail.com', 'KONFIRMASI PEMBAYARAN', $this->load->view('app_email', $data_email, TRUE));
+		$this->mainmodel->send_email('inc.sany@gmail.com', 'KONFIRMASI PEMBAYARAN', $this->load->view('app_email', $data_email, TRUE));
 		// $this->smsmodel->send_wa("+6281334096660",'User '.$userdata->secure_username.' Melakukan konfirmasi Pembayaran <a href="member.iwsunited.co.id/adminpage/sale_produk">Lihat Pembayaran</a>');
 		// $this->smsmodel->send_wa("085157511818",'User '.$userdata->secure_username.' Melakukan konfirmasi Pembayaran <a href="member.iwsunited.co.id/adminpage/sale_produk">Lihat Pembayaran</a>');
 		// Cek Member Baru Atau Bukan
