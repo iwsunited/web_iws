@@ -99,12 +99,16 @@ class Bvmodel extends CI_Model {
 						$presentase_bonus 	= $get_paket->paket_pasangan;
 						$flashout 					= $this->bonusmodel->cek_flashout($data->secure_id, $get_paket->paket_flashout);
 						if ( $flashout == TRUE ) {
-							$this->bonusmodel->insert_pasangan( $data->secure_id, $presentase_bonus);
-							makeNotif('Selamat Anda mendapat Bonus Pasangan dari pendaftaran member '.$pin_member_baru,$data->secure_id);
+							if ($data->secure_status == 'aktif'){
+								$this->bonusmodel->insert_pasangan( $data->secure_id, $presentase_bonus);
+								makeNotif('Selamat Anda mendapat Bonus Pasangan dari pendaftaran member '.$pin_member_baru,$data->secure_id);
+							}
 						}else{
 							if ($get_paket->paket_reward != ''){
-								$this->bonusmodel->insert_reward($data->secure_id, $get_paket->paket_reward);
-								// makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$pin_member_baru,$data->secure_id);
+								if ($data->secure_status == 'aktif'){
+									$this->bonusmodel->insert_reward($data->secure_id, $get_paket->paket_reward);
+									// makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$pin_member_baru,$data->secure_id);
+								}
 							}
 						}
 					}

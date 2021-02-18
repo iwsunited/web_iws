@@ -128,7 +128,7 @@
                             <?php }else if ($data_all->sale_status == 'kirim'){ ?>
                               <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lacak Pengiriman" data-href="<?=site_url('user/modal/modal_lacak?id='.$data_all->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_all->sale_id?>">Lacak Kiriman</button>
                               <button type="button" class="btn btn-dark detail" data-id="<?=$data_all->sale_id?>">Lihat Rincian</button>
-                              <button type="button" class="btn btn-danger terima" data-id="<?=$data_all->sale_id?>">Konfirmasi Terima</button>
+                              <button type="button" class="btn btn-success terima" data-id="<?=$data_all->sale_id?>">Konfirmasi Terima</button>
                             <?php }else{ ?>
                               <!-- <button type="button" class="btn btn-primary beli" data-id="<?=$data_all->sale_id?>">Beli Lagi</button> -->
                               <button type="button" class="btn btn-dark detail" data-id="<?=$data_all->sale_id?>">Lihat Rincian</button>
@@ -275,7 +275,7 @@
                           <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
                             <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lacak Pengiriman" data-href="<?=site_url('user/modal/modal_lacak?id='.$data_kirim->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_kirim->sale_id?>">Lacak Kiriman</button>
                             <button type="button" class="btn btn-dark detail" data-id="<?=$data_kirim->sale_id?>">Lihat Rincian</button>
-                            <button type="button" class="btn btn-danger terima" data-id="<?=$data_kirim->sale_id?>">Konfirmasi Terima</button>
+                            <button type="button" class="btn btn-success terima" data-id="<?=$data_kirim->sale_id?>">Konfirmasi Terima</button>
                           </div>
                         </div>
                       </div>
