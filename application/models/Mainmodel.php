@@ -57,10 +57,8 @@ class Mainmodel extends CI_Model {
 		}
 	}
 
-	public function send_email($to='', $mail = '', $subject='Forget Password Code')
-	{
-		
-		$config = [
+	function send_email($emailto, $subject_email='Forget Password Code', $message) {
+    $config = [
         'mailtype'  => 'html',
         'charset'   => 'utf-8',
         'protocol'  => 'smtp',
@@ -74,12 +72,12 @@ class Mainmodel extends CI_Model {
     ];
 
     $this->load->library('email', $config); 
-    $this->email->from(CNF_EMAIL, CNF_APPNAME);
+    $this->email->from('indo.wijaya.adm@gmail.com', 'IWS UNITED');
 
-    $this->email->to($to); 
-    $this->email->subject($subject); 
+    $this->email->to($emailto); 
+    $this->email->subject(''.CNF_APPNAME.' - '.$subject_email); 
     
-    $this->email->message($mail);
+    $this->email->message($message);
 
 		
 		if ($this->email->send()) {
@@ -87,6 +85,7 @@ class Mainmodel extends CI_Model {
 		} else {
 			return false;
 		}
+	
 	}
 
 }

@@ -95,11 +95,11 @@
         <div class="row">
           <div class="col-sm-9">
             <div>
-              <h4 class="card-title">Notifikasi Stockis Admin</h4>
+              <h4 class="card-title">Notifikasi Admin</h4>
             </div>
           </div>
           <div class="col-sm-3 float-right">
-            <button data-reload="stockis" class="btn btn-sm btn-primary float-right btn-reload"><i class="mdi mdi-reload"></i></button>
+            <button data-reload="all_notif" class="btn btn-sm btn-primary float-right btn-reload"><i class="mdi mdi-reload"></i></button>
           </div>
         </div>
       </div>
@@ -111,27 +111,27 @@
               <tr>
                 <th>No</th>
                 <th class="text-uppercase"><strong>Tanggal</strong></th>
-                <th class="text-uppercase"><strong>Judul</strong></th>
+                <th class="text-uppercase"><strong>Text</strong></th>
                 <th class="text-uppercase"><strong>Opsi</strong></th>
               </tr>
             </thead>
-            <tbody id="stockis">
+            <tbody id="all_notif">
               <?php 
-                $this->db->order_by('message_status', 'asc');
-                $this->db->order_by('message_id', 'desc');
-                $this->db->where('message_to', '0');
-                $this->db->where('message_mode', 'notif_stockis');
-                $get_message = $this->db->get('master_message'); 
+                $this->db->order_by('notif_statusadmin', 'asc');
+                $this->db->order_by('notif_id', 'desc');
+                $this->db->where('notif_adminid', '1');
+                $this->db->or_where('notif_adminid', $this->session->userdata('member_id'));
+                $get_notif = $this->db->get('master_notif'); 
                 $no = 1;
-                foreach ($get_message->result() as $data_message) {
-                  $warna = ($data_message->message_status == 1)? option('notif_read') : option('notif_unread');
+                foreach ($get_notif->result() as $notif) {
+                  $warna = ($notif->notif_statusadmin != 'unread')? option('notif_read') : option('notif_unread');  
                   echo '
                     <tr style="color:'.$warna.'">
                       <td>'.$no++.'</td>
-                      <td style="font-size:12px">'.nice_date($data_message->message_created, 'd-m-Y H:i:s').'</td>
-                      <td style="font-size:12px">'.$data_message->message_judul.'</td>
+                      <td style="font-size:12px">'.nice_date($notif->notif_created, 'd-m-Y H:i:s').'</td>
+                      <td style="font-size:12px">'.$notif->notif_text.'</td>
                       <td style="font-size:12px">
-                        <button class="btn btn-sm btn-default" data-toggle="modal" data-title="'.$data_message->message_judul.'" data-href="'.site_url('user/modal/message_modal?id=').$data_message->message_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
+                        <button class="btn btn-sm btn-default" data-toggle="modal" data-title="Notifikasi Admin" data-href="'.site_url('user/modal/notifikasi?id=').$notif->notif_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
                       </td>
                     </tr>
                   ';
@@ -197,61 +197,6 @@
     </div>
   </div>
 </div>
-<div class="row small-spacing">
-  <div class="col-md-12">
-    <div class="card">
-      <div class="card-header">
-        <div class="row">
-          <div class="col-sm-9">
-            <div>
-              <h4 class="card-title">Notifikasi Admin</h4>
-            </div>
-          </div>
-          <div class="col-sm-3 float-right">
-            <button data-reload="all_notif" class="btn btn-sm btn-primary float-right btn-reload"><i class="mdi mdi-reload"></i></button>
-          </div>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="table-responsive">
-          <table id="zero_config3" class="table table-hover table-sm" style="margin-bottom: 20px">
-            <thead>
-              <tr>
-                <th>No</th>
-                <th class="text-uppercase"><strong>Tanggal</strong></th>
-                <th class="text-uppercase"><strong>Judul</strong></th>
-                <th class="text-uppercase"><strong>Opsi</strong></th>
-              </tr>
-            </thead>
-            <tbody id="all_notif">
-              <?php 
-                $this->db->order_by('message_status', 'asc');
-                $this->db->order_by('message_id', 'desc');
-                $this->db->where('message_to', '0');
-                $this->db->where('message_mode', 'notif');
-                $get_message = $this->db->get('master_message'); 
-                $no = 1;
-                foreach ($get_message->result() as $data_message) {
-                  $warna = ($data_message->message_status == 1)? option('notif_read') : option('notif_unread');
-                  echo '
-                    <tr style="color:'.$warna.'">
-                      <td>'.$no++.'</td>
-                      <td style="font-size:12px">'.nice_date($data_message->message_created, 'd-m-Y H:i:s').'</td>
-                      <td style="font-size:12px">'.$data_message->message_judul.'</td>
-                      <td style="font-size:12px">
-                        <button class="btn btn-sm btn-default" data-toggle="modal" data-title="'.$data_message->message_judul.'" data-href="'.site_url('user/modal/message_modal?id=').$data_message->message_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
-                      </td>
-                    </tr>
-                  ';
-                }
-              ?>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
 
 
@@ -266,11 +211,6 @@
     "pageLength" : 10,
   });
   table = $('#zero_config2').DataTable({ 
-    "processing": true, 
-    "dom" : "rtp",
-    "pageLength" : 10,
-  });
-  table = $('#zero_config3').DataTable({ 
     "processing": true, 
     "dom" : "rtp",
     "pageLength" : 10,

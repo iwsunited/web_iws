@@ -19,6 +19,20 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function test_email($value='')
+	{
+		$userdata = userdata(['secure_id' => '1']);
+		$data_email['content'] = 'confirm';
+		$data_email['additional']['confirm_image'] = '$image';
+		$data_email['additional']['confirm_pin'] = $userdata->secure_username;
+		$data_email['additional']['confirm_nama'] = $userdata->member_nama;
+		$data_email['additional']['confirm_shopid'] = '123123123';
+		$data_email['additional']['confirm_rekening'] = '123123123';
+		$data_email['additional']['confirm_total'] = '10';
+		$this->mainmodel->kirimEmail('andreasflic18@gmail.com', 'KONFIRMASI PEMBAYARAN', $this->load->view('app_email', $data_email, TRUE));
+		echo $this->load->view('app_email', $data_email, TRUE);
+	}
+
 	public function FunctionName($member_baru='2')
 	{
 		$this->db->order_by('bvjaringan_userid', 'asc');
@@ -86,9 +100,8 @@ class Welcome extends CI_Controller {
 
 	public function fixkaki($memberid='', $nilai_bv='')
 	{
-		ini_set('memory_limit', '1024M');
+		// ini_set('memory_limit', '1024M');
 		
-		$anggota = $this->db->get('master_secure');
 		foreach ($anggota->result() as $data) {
 			$upd['bvjaringan_userid'] = $data->secure_id;
 			$upd['bvjaringan_left'] = $data->secure_jmlkiri*2000;
@@ -132,8 +145,11 @@ class Welcome extends CI_Controller {
 		print_r ($member);
 		echo "</pre>";
 	}
-
-	public function test_script($userid='8657')
+	// 45728
+	// 45729
+	// 45731
+	// 45723
+	public function test_script($userid='45728')
 	{
 		// $this->db->where('secure_id', $userid);
 		// $this->db->order_by('secure_id', 'desc');
@@ -195,9 +211,7 @@ class Welcome extends CI_Controller {
 			print_r ($bv);
 			echo "</pre>";
 			// $this->db->update_batch('master_bvjaringan', $bv, 'bvjaringan_userid');
-		// 	$no++;
-		// 	$noo++;
-		// }
+		
 		// echo "<pre>";
 		// print_r ($bv);
 		// echo "</pre>";
@@ -238,15 +252,15 @@ class Welcome extends CI_Controller {
 
 	public function isi_bv($value='')
 	{
-		$sec = $this->db->get('master_secure');
-		$no = 0;
-		foreach ($sec->result() as $data) {
-			$upd[$no]['bvjaringan_left'] = $data->secure_jmlkiri * 2000;
-			$upd[$no]['bvjaringan_right'] = $data->secure_jmlkanan * 2000;
-			$upd[$no]['bvjaringan_userid'] = $data->secure_id;
-			$no++;
-		}
-		$this->db->insert_batch('master_bvjaringan', $upd);
+		// $sec = $this->db->get('master_secure');
+		// $no = 0;
+		// foreach ($sec->result() as $data) {
+		// 	$upd[$no]['bvjaringan_left'] = $data->secure_jmlkiri * 2000;
+		// 	$upd[$no]['bvjaringan_right'] = $data->secure_jmlkanan * 2000;
+		// 	$upd[$no]['bvjaringan_userid'] = $data->secure_id;
+		// 	$no++;
+		// }
+		// $this->db->insert_batch('master_bvjaringan', $upd);
 	}
 
 	public function pecah_bonus($value='')

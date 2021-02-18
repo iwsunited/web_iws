@@ -198,9 +198,12 @@ class Adminmodel extends CI_Model {
 						$this->bvmodel->insertBv($get_bv, $user->secure_id,'no');
 						// kirim bonus sponsor
 						$this->bonusmodel->add_bonus($user);
+						$object['sale_type'] = 'Aktivasi';
 					}else{
 						// kirim bv
 						$this->bvmodel->insertBv($get_bv, $user->secure_id);
+						$object['sale_type'] = 'Repeat Order';
+						// ubah master_sale kalau ini adalah Repeat Order
 					}
 					
 				}
