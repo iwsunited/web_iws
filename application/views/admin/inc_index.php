@@ -99,7 +99,7 @@
             </div>
           </div>
           <div class="col-sm-3 float-right">
-            <button data-reload="stockis" class="btn btn-sm btn-primary float-right btn-reload"><i class="mdi mdi-reload"></i></button>
+            <button data-reload="all_notif" class="btn btn-sm btn-primary float-right btn-reload"><i class="mdi mdi-reload"></i></button>
           </div>
         </div>
       </div>
@@ -111,27 +111,27 @@
               <tr>
                 <th>No</th>
                 <th class="text-uppercase"><strong>Tanggal</strong></th>
-                <th class="text-uppercase"><strong>Judul</strong></th>
+                <th class="text-uppercase"><strong>Text</strong></th>
                 <th class="text-uppercase"><strong>Opsi</strong></th>
               </tr>
             </thead>
             <tbody id="all_notif">
               <?php 
-                $this->db->order_by('notif_status', 'asc');
+                $this->db->order_by('notif_statusadmin', 'asc');
                 $this->db->order_by('notif_id', 'desc');
                 $this->db->where('notif_adminid', '1');
                 $this->db->or_where('notif_adminid', $this->session->userdata('member_id'));
                 $get_notif = $this->db->get('master_notif'); 
                 $no = 1;
                 foreach ($get_notif->result() as $notif) {
-                  $warna = ($notif->message_status == 1)? option('notif_read') : option('notif_unread');
+                  $warna = ($notif->notif_statusadmin != 'unread')? option('notif_read') : option('notif_unread');  
                   echo '
                     <tr style="color:'.$warna.'">
                       <td>'.$no++.'</td>
-                      <td style="font-size:12px">'.nice_date($notif->message_created, 'd-m-Y H:i:s').'</td>
-                      <td style="font-size:12px">'.$notif->message_judul.'</td>
+                      <td style="font-size:12px">'.nice_date($notif->notif_created, 'd-m-Y H:i:s').'</td>
+                      <td style="font-size:12px">'.$notif->notif_text.'</td>
                       <td style="font-size:12px">
-                        <button class="btn btn-sm btn-default" data-toggle="modal" data-title="'.$notif->message_judul.'" data-href="'.site_url('user/modal/message_modal?id=').$notif->message_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
+                        <button class="btn btn-sm btn-default" data-toggle="modal" data-title="Notifikasi Admin" data-href="'.site_url('user/modal/notifikasi?id=').$notif->notif_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
                       </td>
                     </tr>
                   ';
