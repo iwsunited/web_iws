@@ -251,7 +251,7 @@ class Usermodel extends CI_Model {
 			$member_data['member_nama_ahli_waris'] = post('waris_nama_ahli');
 			$member_data['member_hubungan_aw'] = post('waris_hubungan');
 			$member_data['member_produk'] = '0';
-			$member_data['member_tanggal_join'] = date('now');
+			$member_data['member_tanggal_join'] = date('Y-m-d H:i:s');
 			$member_data['member_foto'] = (post('jk') == '1')? 'user_man.png' : 'user_girl.png';
 			$this->db->insert('master_member', $member_data);
 
