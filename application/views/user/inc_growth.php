@@ -17,7 +17,11 @@
 </div>
 <?php 
   if($this->session->userdata('type') != 'admin'){
-    $the_id = secureid();
+    if (get('user') != ''){
+      $the_id = get('user');
+    }else{
+      $the_id = secureid();
+    }
   }else{
     $the_id = '1';
   }
@@ -122,7 +126,6 @@
                   $total_bvkiri = 0;
                   $total_bvkanan = 0;
                   foreach ($getNG->result() as $data) {
-                    echo $data->bvhistori_userid;
                     $this->db->where('bvhistori_userid', $data->bvhistori_userid);
                     $this->db->where('date(bvhistori_date)', date('Y-m-d', strtotime($data->bvhistori_date)));
                     $this->db->where('bvhistori_left !=', '0');
