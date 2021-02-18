@@ -17,13 +17,13 @@
 </div>
 <?php 
   if($this->session->userdata('type') != 'admin'){
+    $the_id = secureid();
+  }else{
     if (get('user') != ''){
       $the_id = get('user');
     }else{
-      $the_id = secureid();
+      $the_id = '1';
     }
-  }else{
-    $the_id = '1';
   }
 ?>
 <div class="row">
