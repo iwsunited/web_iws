@@ -92,7 +92,8 @@
             "url": $('#data_table_notif').data('url'),
             "type": "GET",
             "data": function(data){
-              data.filterstatus      = $('#filterstatus').val();
+              data.mindate = $('#min').val();
+              data.maxdate = $('#max').val();
             }
         },
 

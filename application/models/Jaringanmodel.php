@@ -60,7 +60,8 @@ class Jaringanmodel extends CI_Model {
 				`secure_posisi`,
 				`secure_jmlkiri`,
 				`secure_jmlkanan`,
-				`secure_paket`
+				`secure_paket`,
+				`secure_status`
 			FROM(SELECT	* FROM master_secure 
 			ORDER BY `secure_id`,`secure_upline`) tb_users_sorted, (SELECT @pv := '.$userid.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
 			AND @pv := concat(@pv, ",", `secure_upline`) ORDER BY secure_id DESC

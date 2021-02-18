@@ -149,7 +149,9 @@ Data Pembelian
 				<hr>
 				<input type="hidden" name="sale_id" value="<?=get('id')?>">
 				<label for="status_pembelian">Ubah Status Pembelian</label> 
-				<?php $disabled = ''; //$disabled = ($sale->sale_status == 'sukses')? 'disabled="" readonly' : '';  ?>
+				<?php $disabled = (($sale->sale_status == 'sukses') || ($sale->sale_status == 'kirim'))? 'disabled="" readonly' : '';  
+					$status_pembelian = ($sale->sale_pengiriman == 'kirim')? 'kirim' : 'sukses';
+				?>
 				<select <?=$disabled?> id="status_pembelian" name="status_pembelian" class="form-control">
 					<option selected="" disabled="">PILIH</option>
 					<option <?=($sale->sale_status == 'sukses')? 'selected' : ''?> value="sukses">Pembelian Sukses</option>
@@ -164,7 +166,7 @@ Data Pembelian
 					<li> Apabila terjadi perubahan dari menggunakan pengiriman menjadi ambil di kantor, <span class="text-danger">biaya tidak berubah</span> / <span class="text-danger">tidak ada pengembalian dana ongkir</span> </li>
 					<li> Apabila terjadi perubahan dari ambil di kantor menjadi pengiriman ke Alamat rumah, maka <span class="text-danger">pembayaran harus dibatalkan</span>, dan member <span class="text-danger">harus melakukan pembelian ulang</span></li>
 				</ol>
-				<button type="submit" class="btn btn-success float-right">SIMPAN</button>
+				<button type="submit" <?=$disabled?> class="btn btn-success float-right">SIMPAN</button>
 			<?php echo form_close(); ?>
 		</div>
 	</div>

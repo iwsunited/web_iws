@@ -360,6 +360,7 @@ class Shopmodel extends CI_Model {
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 	
 		if ($return['status']){
+			$object['sale_statuskurir'] = 'sukses';
 			$object['sale_status'] = 'sukses';
 			$this->db->where('sale_id', post('sale_id'));
 			$this->db->update('master_sale', $object);

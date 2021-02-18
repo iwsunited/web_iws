@@ -227,9 +227,6 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
 	  		$this->db->where('Field / comparison', $Value);
 	  	}
-	  	if ($filter_status != ''){
-	  		$this->db->where('sale_status', $filter_status);
-	  	}
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
 	  	}
@@ -238,6 +235,9 @@ class Admintablemodel extends CI_Model {
 	  	}
 	  	if ($date_end != ''){
 	  		$this->db->where('DATE(sale_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_status', $filter_status);
 	  	}
 	  	
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
@@ -255,9 +255,6 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
 	  		$this->db->where('Field / comparison', $Value);
 	  	}
-	  	if ($filter_status != ''){
-	  		$this->db->where('sale_status', $filter_status);
-	  	}
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
 	  	}
@@ -266,6 +263,9 @@ class Admintablemodel extends CI_Model {
 	  	}
 	  	if ($date_end != ''){
 	  		$this->db->where('DATE(sale_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_status', $filter_status);
 	  	}
 	  	
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
@@ -285,6 +285,7 @@ class Admintablemodel extends CI_Model {
 	  	}
 	  	$this->db->where('sale_status', 'sukses');
 	  	$this->db->where('sale_pengiriman', 'kirim');
+	  	$this->db->or_where('sale_status', 'kirim');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
@@ -301,6 +302,7 @@ class Admintablemodel extends CI_Model {
 	  	}
 	  	$this->db->where('sale_status', 'sukses');
 	  	$this->db->where('sale_pengiriman', 'kirim');
+	  	$this->db->or_where('sale_status', 'kirim');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);

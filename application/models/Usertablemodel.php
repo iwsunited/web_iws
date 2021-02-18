@@ -147,6 +147,31 @@ class Usertablemodel extends CI_Model {
 	  }
   ////////////////////////////////////////
 
+	////////////////////////////////////////
+	// NOTIFIKASI
+	  function get_pembelian($status = '')
+	  {
+	  	$this->db->where('sale_status', $status);
+	  	$this->db->where('sale_statuskurir', 'sukses');
+	  	$this->db->where('sale_secureid', secureid());
+	    $this->_get_datatables_query(['master_sale']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_pembelian($status = '')
+	  {	
+	  	$this->db->where('sale_status', $status);
+	  	$this->db->where('sale_statuskurir', 'sukses');
+	  	$this->db->where('sale_secureid', secureid());
+	    $this->_get_datatables_query(['master_sale']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
 }
 
 /* End of file  */
