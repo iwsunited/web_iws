@@ -106,6 +106,7 @@ class Admintablemodel extends CI_Model {
 	// ALL MEMBER
 	  function get_member($filter_pin= '', $filter_nama='')
 	  {
+	  	$this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	if ($filter_pin != ''){
 	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
@@ -114,7 +115,7 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
 	  	
-	    $this->_get_datatables_query(['master_secure', 'master_member']);
+	    $this->_get_datatables_query(['master_secure', 'master_member', 'master_bvjaringan']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
 	    $query = $this->db->get();
@@ -123,6 +124,7 @@ class Admintablemodel extends CI_Model {
 
 	  function count_filtered_member($filter_pin= '', $filter_nama='')
 	  {	
+	  	$this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	if ($filter_pin != ''){
 	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
@@ -131,7 +133,7 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
 	  	
-	    $this->_get_datatables_query(['master_secure', 'master_member']);
+	    $this->_get_datatables_query(['master_secure', 'master_member', 'master_bvjaringan']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }
