@@ -62,7 +62,7 @@ class Main extends CI_Controller {
 							$this->load->view('app_index', $this->data);
 						}else{
 							//echo 'here';
-							//$this->empatkosongempat();
+							$this->empatkosongempat();
 						}
 					}else{
 						$this->empatkosongempat();
