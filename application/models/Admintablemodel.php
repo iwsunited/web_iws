@@ -106,7 +106,7 @@ class Admintablemodel extends CI_Model {
 	// ALL MEMBER
 	  function get_member($filter_pin= '', $filter_nama='')
 	  {
-	  	$this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
+	  	// $this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	if ($filter_pin != ''){
 	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
@@ -124,7 +124,7 @@ class Admintablemodel extends CI_Model {
 
 	  function count_filtered_member($filter_pin= '', $filter_nama='')
 	  {	
-	  	$this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
+	  	// $this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	if ($filter_pin != ''){
 	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
