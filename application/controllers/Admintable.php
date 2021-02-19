@@ -146,8 +146,8 @@ class Admintable extends CI_Controller {
       $get_bv = $this->db->get_where('master_bv', ['bv_userid' => $view->secure_id]);
       $cek_dulu = ($get_bv->num_rows() == 0)? '0' : number_format($get_bv->row()->bv_amount, 0, ',','.');
       $row[] = $cek_dulu;
-      $row[] = number_format($view->bvjaringan_left, 0, ',','.');
-      $row[] = number_format($view->bvjaringan_right, 0, ',','.');
+      $row[] = ($view->bvjaringan_left != '') ? number_format($view->bvjaringan_left, 0, ',','.') : '0';
+      $row[] = ($view->bvjaringan_right != '') ? number_format($view->bvjaringan_right, 0, ',','.') : '0';
 
       $row[] = '<span style="display:none;">'.strtotime($view->secure_created).'</span>'.date('d F Y H:i:s', strtotime($view->secure_created));
       
