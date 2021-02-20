@@ -39,8 +39,8 @@
               <th width="15%">Nama</th>
               <th width="15%">SPONSOR</th>
               <th width="5%">BV</th>
-              <!-- <th width="5%">KIRI</th>
-              <th width="5%">KANAN</th> -->
+              <th width="5%">KIRI</th>
+              <th width="5%">KANAN</th>
               <th width="15%">TANGGAL JOIN</th>
               <th width="5%">OPSI</th>
             </tr>
@@ -59,7 +59,7 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true, 
-        "columnDefs" : [{"targets":7, "type":"date"}],
+        "columnDefs" : [{"targets":5, "type":"date"}],
         "order": [[4, 'desc']], 
         "ordering" : true,
         "ajax": {

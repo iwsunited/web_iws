@@ -73,10 +73,11 @@
                 <tr> 
                   <th width="10%">Select</th>
                   <th width="10%">PIN</th>
-                  <th width="20%">NAMA MEMBER</th>
+                  <th width="10%">NAMA MEMBER</th>
                   <th width="15%">TANGGAL</th> 
                   <th width="15%">BONUS</th>
                   <th width="10%">NOMINAL</th>
+                  <th width="10%">DATA BANK</th>
                   <th width="5%">STATUS</th> 
                   <th width="40%">OPSI</th> 
                 </tr>
