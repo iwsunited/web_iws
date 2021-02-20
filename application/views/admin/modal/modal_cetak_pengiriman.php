@@ -16,33 +16,33 @@
 			// $no_pengambilan didapat dari controller
 		
 	?>
-	
+
+	<?php if (get('mode_ambil') != 'ambil'){ ?>
+		
+			<?php
+				$this->load->view('admin/modal/stiker_kirim', ['sale_id' => get('id'), 'ambil_id' => $no_pengambilan], FALSE);
+			?>
+				<br>
+				<br>
+			<?php
+				$this->load->view('admin/modal/stiker_kirim', ['sale_id' => get('id'), 'ambil_id' => $no_pengambilan], FALSE);
+			?>
+				<br>
+				<br>
+			<?php
+				$this->load->view('admin/modal/stiker_kirim', ['sale_id' => get('id'), 'ambil_id' => $no_pengambilan], FALSE);
+			?>
+	<?php } ?>
+	<div style="page-break-before:always;">
 	<?php
 		$this->load->view('admin/modal/surat_jalan', ['id_pengambilan' => $no_pengambilan, 'hidden_button' => 'true'], FALSE);
 	?>
+	</div>
 	<div style="page-break-before:always;">
 	<?php
 		$this->load->view('admin/modal/pengambilan', ['id_pengambilan' => $no_pengambilan, 'hidden_button' => 'true'], FALSE);
 	?>
 	</div>
-	<?php if (get('mode_ambil') != 'ambil'){ ?>
-	<!-- <div style="page-break-before:always;"> -->
-		<?php
-			// $this->load->view('admin/modal/stiker_kirim', ['sale_id' => get('id'), 'ambil_id' => $no_pengambilan], FALSE);
-		
-		?>
-			<br>
-			<br>
-		<?php
-			//$this->load->view('admin/modal/stiker_kirim', ['sale_id' => get('id'), 'ambil_id' => $no_pengambilan], FALSE);
-		?>
-		<br>
-		<br>
-		<?php
-			//$this->load->view('admin/modal/stiker_kirim', ['sale_id' => get('id'), 'ambil_id' => $no_pengambilan], FALSE);
-		?>
-	<!-- </div> -->
-	<?php } ?>
 </div>
 
 <script type="text/javascript">
