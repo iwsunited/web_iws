@@ -115,7 +115,7 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
 	  	
-	    $this->_get_datatables_query(['master_secure', 'master_member', 'master_bvjaringan']);
+	    $this->_get_datatables_query(['master_secure', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
 	    $query = $this->db->get();
@@ -133,7 +133,7 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
 	  	
-	    $this->_get_datatables_query(['master_secure', 'master_member', 'master_bvjaringan']);
+	    $this->_get_datatables_query(['master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }
@@ -379,8 +379,8 @@ class Admintablemodel extends CI_Model {
 	  	}
 	  	$this->db->group_by('secure_id');
 	  	$this->db->group_by('date(bonus_date)');
-	  	$this->db->select('bonus_secureid,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id');
-	  	// $this->db->select('(GROUP_CONCAT(distinct(bonus_name) SEPARATOR ", " COUNT(bonus_name))) as bonus_name');
+	  	$this->db->select('bonus_secureid,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id,bank_nama,member_nama_rekening,member_no_rekening');
+
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
@@ -421,8 +421,8 @@ class Admintablemodel extends CI_Model {
 	  	}
 	  	$this->db->group_by('secure_id');
 	  	$this->db->group_by('date(bonus_date)');
-	  	$this->db->select('bonus_secureid,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id');
-	  	// $this->db->select('(GROUP_CONCAT(distinct(bonus_name) SEPARATOR ", " COUNT(bonus_name))) as bonus_name');
+	  	$this->db->select('bonus_secureid,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id,bank_nama,member_nama_rekening,member_no_rekening');
+
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
@@ -506,8 +506,11 @@ class Admintablemodel extends CI_Model {
 	  		}
 	  		$this->db->where('DATE('.$field.') <= ', date('Y-m-d', strtotime($date_end)));
 	  	}
-	  	
-	  	$this->db->where('bonus_status', $status);
+	  	if ($status == 'terkirim'){
+	  		$this->db->where('bonus_status', $status);
+	  	}else{
+	  		$this->db->where('bonus_status !=', 'terkirim');
+	  	}
 	  	$this->db->group_by('bonus_secureid');
 	  	$this->db->group_by('date(bonus_date)');
 	  	$this->db->select('*,SUM(bonus_amount)');

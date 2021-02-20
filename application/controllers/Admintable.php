@@ -132,7 +132,7 @@ class Admintable extends CI_Controller {
       $no++;
       $row = array();
       $row[] = $no;
-      $row[] = $view->secure_username;
+      $row[] = '<span style="display:none">'.$view->secure_id.'</span>'.$view->secure_username;
       $row[] = $view->member_nama;
       if (($view->secure_sponsor != 0) || ($view->secure_upline != 0)){
         $sponsor = userdata(['secure_id' => $view->secure_sponsor]);
@@ -146,8 +146,16 @@ class Admintable extends CI_Controller {
       $get_bv = $this->db->get_where('master_bv', ['bv_userid' => $view->secure_id]);
       $cek_dulu = ($get_bv->num_rows() == 0)? '0' : number_format($get_bv->row()->bv_amount, 0, ',','.');
       $row[] = $cek_dulu;
-      // $row[] = number_format($view->secure_jmlkiri, 0, ',','.');
-      // $row[] = number_format($view->secure_jmlkanan, 0, ',','.');
+      $this->db->where('bvjaringan_userid', $view->secure_id);
+      $bv_jaringan = $this->db->get('master_bvjaringan');
+      $kiri = $knan = 0;
+      if ($bv_jaringan->num_rows() != 0){
+        $thebv = $bv_jaringan->row();
+        $kiri = $thebv->bvjaringan_left;
+        $knan = $thebv->bvjaringan_right;
+      }
+      $row[] = number_format($kiri, 0, ',','.');
+      $row[] = number_format($knan, 0, ',','.');
 
       $row[] = '<span style="display:none;">'.strtotime($view->secure_created).'</span>'.date('d F Y H:i:s', strtotime($view->secure_created));
       
@@ -317,6 +325,7 @@ class Admintable extends CI_Controller {
       }
       $row[] = $isi;
       $row[] = uang($view->bonus_amount);
+      $row[] = $view->bank_nama.'<br>'.$view->member_nama_rekening.'<br>'.$view->member_no_rekening;
       $row[] = humanize($view->bonus_status);
       $transfer = '';
       $kirim_notif = '';
