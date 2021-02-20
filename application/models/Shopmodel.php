@@ -328,8 +328,8 @@ class Shopmodel extends CI_Model {
 		$data_email['additional']['confirm_shopid'] = post('sale_id');
 		$data_email['additional']['confirm_rekening'] = post('rekening');
 		$data_email['additional']['confirm_total'] = $shop_total;
-		$this->mainmodel->send_email('inc.sany@gmail.com', 'KONFIRMASI PEMBAYARAN', $this->load->view('app_email', $data_email, TRUE));
-		$this->smsmodel->send_wa("+62813341254440",'User *'.$userdata->secure_username.'* Melakukan konfirmasi Pembayaran dengan sale id : *'.$getShop->sale_orderid.'*');
+		$this->mainmodel->send_email(option('email_server'), 'KONFIRMASI PEMBAYARAN', $this->load->view('app_email', $data_email, TRUE));
+		$this->smsmodel->send_wa(option('wa_server'),'User *'.$userdata->secure_username.'* Melakukan konfirmasi Pembayaran dengan sale id : *'.$getShop->sale_orderid.'*');
 		// Cek Member Baru Atau Bukan
 		$this->db->where('secure_id', secureid());
 		$secure_ = $this->db->get('master_secure')->row();
