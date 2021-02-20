@@ -43,9 +43,11 @@ class Androidmodel extends CI_Model {
     $result = curl_exec($ch);    
     curl_close($ch);
  
-  echo $data_id.'<br>';
     echo "<pre>";
-  print_r ($result);
+    print_r ($notification);
+    echo "</pre>";
+    echo "<pre>";
+  print_r (json_decode($result));
   echo "</pre>";
   
 }
