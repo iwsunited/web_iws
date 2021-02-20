@@ -16,7 +16,6 @@
                 <h3 class="text-white mb-0">
                 	<?php 
                 		echo uang($this->smsmodel->cekBalance()->credit);
-                    
                 	?>
                 </h3>
                 <span class="text-white op-5"><?php echo $this->smsmodel->cekBalance()->expired;?></span>

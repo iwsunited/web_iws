@@ -32,8 +32,8 @@ class Smsmodel extends CI_Model {
 		curl_setopt($curlHandle, CURLOPT_POSTFIELDS, array(
 		    'userkey' => $userkey,
 		    'passkey' => $passkey,
-		    'to' => $telepon,
-		    'message' => $message
+		    'nohp' => $telepon,
+		    'pesan' => $message
 		));
 		$results = json_decode(curl_exec($curlHandle), true);
 		curl_close($curlHandle);
