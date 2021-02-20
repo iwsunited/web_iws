@@ -10,25 +10,26 @@ class Androidmodel extends CI_Model {
 		
 	}
 
-	// Tutorial : https://yoi.home.blog/2020/06/13/mengirim-push-notification-dari-php-ke-android/
-	function sendPushNotification($fcm_token, $title, $message, $id = null,$action = null) {  
+	function sendPushNotification($fcm_token = null, $message = 'Isi Pesan', $title = 'IWS UNITED', $id = null,$action = null) {  
      
-    $url = "https://fcm.googleapis.com/fcm/send";            
+    $url = "https://fcm.googleapis.com/fcm/send";  
+    $server_key = "AAAACx1MOzk:APA91bF3D_A2FBjngFVaIJs9TbUVSPXie-ibM5z0daGXjkACsctOcylaexUiTLl4eehMaa8KPOrmKdWdsqUnBFgfdhcB1wxFD0yZJjpLdBmGU6ZfJzE0SL-u8JjQACLK3xR3V__EbZz4";          
     $header = [
-        'authorization: key=<TOKEN_MU>',
+        'authorization: key='.$server_key,
         'content-type: application/json'
     ];    
+    $data_id = random_int(10000, 99999);
  
+  //data" yang dikirim di hp ada disini
     $notification = [
-        'title' =>$title,
-        'body' => $message
+        'title' => $title,
+        'body' => $message,
+        'id_notification' => $data_id
     ];
-    $extraNotificationData = ["message" => $notification,"id" =>$id,'action'=>$action];
  
     $fcmNotification = [
         'to'        => $fcm_token,
-        'notification' => $notification,
-        'data' => $extraNotificationData
+        'notification' => $notification
     ];
  
     $ch = curl_init();
@@ -42,8 +43,12 @@ class Androidmodel extends CI_Model {
     $result = curl_exec($ch);    
     curl_close($ch);
  
-    return $result;
-	}
+  echo $data_id.'<br>';
+    echo "<pre>";
+  print_r ($result);
+  echo "</pre>";
+  
+}
 
 }
 

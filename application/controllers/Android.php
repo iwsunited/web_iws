@@ -9,16 +9,25 @@ class Android extends CI_Controller {
 
 	public function setToken()
 	{
-		$user_token 	= post('user_token');
-		$user_id 			= post('user_id');
-		$user_type 		= post('user_type');
+		if (! $this->input->post()){
+			echo 'Must Be In post';
+		}else{
+			$user_token 	= post('user_token');
+			$user_id 			= post('user_id');
+			$user_type 		= post('user_type');
 
-		if ($user_type == 'admin'){
-			$this->db->where('karyawan_id', $user_id);
-			$karyawan['karyawan_token'] = $user_token;
-			$this->db->update('master_karyawan', $karyawan);
+			if ($user_type == 'admin'){
+				$this->db->where('karyawan_id', $user_id);
+				$karyawan['karyawan_token'] = $user_token;
+				$this->db->update('master_karyawan', $karyawan);
+			}else{
+				echo 'cant set Token';
+			}
 		}
+		
 	}
+
+
 
 }
 
