@@ -15,11 +15,10 @@
               <div>
                 <h3 class="text-white mb-0">
                 	<?php 
-                		echo '-';// echo uang($this->smsmodel->cekBalance()->credit);
-                    
+                		echo uang($this->smsmodel->cekBalance()->credit);
                 	?>
                 </h3>
-                <span class="text-white op-5"><?php echo 'SMS Server Unavailable'//echo $this->smsmodel->cekBalance()->expired;?></span>
+                <span class="text-white op-5"><?php echo $this->smsmodel->cekBalance()->expired;?></span>
               </div>
             </div>
           </div> 
