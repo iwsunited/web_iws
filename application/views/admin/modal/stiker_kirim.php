@@ -23,7 +23,7 @@
 		<table style="border : 10px double #ebebeb; width: 500px; padding: 10px">
 			<tr valign="middle">
 				<th><img width="200px" src="<?=base_url('assets/img/logo.png')?>"></th>
-				<th><img style="width: 150px;" src="http://www.barcode-generator.org/zint/api.php?bc_number=20&bc_data=<?=$shop->sale_orderid?>">
+				<th><img style="width: 150px;" src="https://mobiledemand-barcode.azurewebsites.net/barcode/image?content=<?=$shop->sale_orderid?>&size=100&symbology=CODE_128&format=png&text=true">
 				</th>
 			</tr>
 			<tr>
