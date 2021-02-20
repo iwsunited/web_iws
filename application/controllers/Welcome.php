@@ -19,11 +19,14 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function coba($pesan= 'Ini Pesan Percobaan', $token='eXyD1e_tQCmlZxq27TkuC-%3AAPA91bGVyVTzQw_5JbFTv5ji_ibP-19QKskYVJrjbyOuhyro5KyD9QP9-nfuzXRX0MX_5CLaqq9i9AfRaMrn5IX-giFT2MdYDg-48OOZqSiOtk4QHJGgdo-UZPFvfH5V2Y5-QQ4cmj4-')
+	public function coba($pesan= 'Ini Pesan Percobaan')
 	{
-
+		$pesans = (get('pesan') != '')? get('pesan') : $pesan;
+		$this->db->where('karyawan_id', '10');
+		$karyawan = $this->db->get('master_karyawan')->row();
+		$token = $karyawan->karyawan_token;
 		$this->load->model('androidmodel');
-		$this->androidmodel->sendPushNotification($token, $pesan);
+		$this->androidmodel->sendPushNotification($token, $pesans);
 	}
 
 	public function lihat_token($value='')
