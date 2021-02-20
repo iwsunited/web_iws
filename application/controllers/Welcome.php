@@ -19,14 +19,20 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function coba($token='eXyD1e_tQCmlZxq27TkuC-%3AAPA91bGVyVTzQw_5JbFTv5ji_ibP-19QKskYVJrjbyOuhyro5KyD9QP9-nfuzXRX0MX_5CLaqq9i9AfRaMrn5IX-giFT2MdYDg-48OOZqSiOtk4QHJGgdo-UZPFvfH5V2Y5-QQ4cmj4-', $pesan= 'Ini Pesan Percobaan')
+	public function coba($pesan= 'Ini Pesan Percobaan', $token='eXyD1e_tQCmlZxq27TkuC-%3AAPA91bGVyVTzQw_5JbFTv5ji_ibP-19QKskYVJrjbyOuhyro5KyD9QP9-nfuzXRX0MX_5CLaqq9i9AfRaMrn5IX-giFT2MdYDg-48OOZqSiOtk4QHJGgdo-UZPFvfH5V2Y5-QQ4cmj4-')
 	{
-		// $this->db->where('paket_id', '3');
-		// 		$get_paket	= $this->db->get('master_paket')->row();
-		// $this->bonusmodel->insert_reward('2', $get_paket->paket_reward);
 
 		$this->load->model('androidmodel');
-		$this->androidmodel->sendPushNotification($token, '');
+		$this->androidmodel->sendPushNotification($token, $pesan);
+	}
+
+	public function lihat_token($value='')
+	{
+		$this->db->where('karyawan_id', '10');
+		$karyawan = $this->db->get('master_karyawan');
+		echo "<pre>";
+		print_r ($karyawan->row());
+		echo "</pre>";
 	}
 
 	
