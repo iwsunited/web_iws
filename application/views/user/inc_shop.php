@@ -279,7 +279,7 @@
                     <li><button type="button" data-tip="Stok Kosong" style="cursor: not-allowed;" ><i class="fa fa-shopping-cart"></i></button></li>
                   <?php // } ?> -->
                 </ul>
-                <?php if ($jumlah > 1){ ?>
+                <?php if ($jumlah > 0){ ?>
                   <button type="button" style="cursor: pointer;" class="add-to-cart btn" onclick="buyItem('<?=$produk->produk_id?>')">Masukkan Keranjang</button>
                 <?php }else{ ?>
                   <button type="button" class="add-to-cart" style="cursor: not-allowed;" >Stok Kosong</button>
