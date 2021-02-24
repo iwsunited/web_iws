@@ -181,7 +181,7 @@
                 }
                 $this->db->like('produk_cat', $category->produkcategory_id, 'right');
                 $this->db->where('produk_stock >', '0');
-                $this->db->where('produk_status', 'aktif');
+                $this->db->where('produk_status', 'T');
                 if ($category->produkcategory_id == '2'){
                   $this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
                   $this->db->where('DATE(promo_end) >= ', date('Y-m-d'));
@@ -205,7 +205,7 @@
   <div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
     <div class="card">
       <div class="card-body">
-
+ 
         <?php 
           if ($this->session->userdata('type') == 'member'){
             if (userdata()->secure_serial == 'no_serial'){
@@ -213,7 +213,7 @@
             }
           } 
           $this->db->where('produk_stock >', '0');
-          $this->db->where('produk_status', 'aktif');
+          $this->db->where('produk_status', 'T');
 
           $total_semua_produk = $this->db->get('master_produk')->num_rows();
 
@@ -235,7 +235,7 @@
           }
           
           $this->db->where('produk_stock >', '0');
-          $this->db->where('produk_status', 'aktif');
+          $this->db->where('produk_status', 'T');
           $getDB = $this->db->get('master_produk');
           $total_produk = $getDB->num_rows();
         ?>
