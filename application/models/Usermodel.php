@@ -12,11 +12,21 @@ class Usermodel extends CI_Model {
 
 	public function save_token($value='')
 	{
+
 		if ($this->session->userdata('type') == 'admin'){
+
+			$this->db->where('secure_tokenweb', post('currentToken'));
+			$to_def['secure_tokenweb'] = '';
+			$this->db->update('master_member', $to_def);
+
 			$this->db->where('karyawan_id', secureid());
 			$object['karyawan_tokenweb'] = post('currentToken');
 			$this->db->update('master_karyawan', $object);
 		}else{
+			$this->db->where('karyawan_tokenweb', post('currentToken'));
+			$to_def['karyawan_tokenweb'] = '';
+			$this->db->update('master_karyawan', $to_def);
+			
 			$this->db->where('secure_id', secureid());
 			$object['secure_tokenweb'] = post('currentToken');
 			$this->db->update('master_secure', $object);
