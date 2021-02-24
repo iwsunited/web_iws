@@ -101,7 +101,11 @@ class Bvmodel extends CI_Model {
 						if ( $flashout == TRUE ) {
 							if ($data->secure_status == 'aktif'){
 								$this->bonusmodel->insert_pasangan( $data->secure_id, $presentase_bonus);
-								makeNotif('Selamat Anda mendapat Bonus Pasangan dari pendaftaran member '.$pin_member_baru,$data->secure_id);
+								makeNotif('Selamat Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru,$data->secure_id);
+								$token = $data->secure_tokenweb;
+								if ($token != ''){
+									$this->androidmodel->sendPushWeb($token, 'Selamat Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru);
+								}
 							}
 						}else{
 							if ($get_paket->paket_reward != ''){
@@ -141,7 +145,10 @@ class Bvmodel extends CI_Model {
 		$this->db->where('secure_id', $memberid);
 		$update_member['secure_paket'] = $paket;
 		$this->db->update('master_secure', $update_member);
-
+		$token = $this->db->get_where('master_secure', ['secure_id' => $memberid])->row()->secure_tokenweb;
+		if ($token != ''){
+			$this->androidmodel->sendPushWeb($token, "Selamat status Anda Naik menjadi Member ".$nama);
+		}
 		makeNotif('Selamat status Anda Naik menjadi Member '.$nama, $memberid);
 	}
 }
