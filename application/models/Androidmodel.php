@@ -77,24 +77,22 @@ class Androidmodel extends CI_Model {
       $fcm_token = '';
       $this->db->where('karyawan_tokenweb !=', '');
       $karyawan = $this->db->get('master_karyawan');
-      $NO = 0;
       foreach ($karyawan->result() as $data) {
-        $fcmNotification[$NO] = [
+        $fcmNotification = [
           'to'        => $data->karyawan_tokenweb,
           'notification' => $notification
         ];
-        $NO++;
      
-        // $ch = curl_init();
-        // curl_setopt($ch, CURLOPT_URL, $url);
-        // curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        // curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
-        // curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
-        // curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($fcmNotification));
-        // curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
+        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($fcmNotification));
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
      
-        // $result = curl_exec($ch);    
-        // curl_close($ch);
+        $result = curl_exec($ch);    
+        curl_close($ch);
       }
     }else{
 
@@ -103,9 +101,7 @@ class Androidmodel extends CI_Model {
           'notification' => $notification
       ];
 
-    }
-   
-    $ch = curl_init();
+      $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $url);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
@@ -115,6 +111,10 @@ class Androidmodel extends CI_Model {
  
     $result = curl_exec($ch);    
     curl_close($ch);
+
+    }
+   
+    
 
     // echo json_encode($result);
     return true;
