@@ -161,7 +161,9 @@ class Admintable extends CI_Controller {
       
       $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
       $jaringan = '<a href="'.base_url('networktree/'.$view->secure_id).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="fas fa-sitemap"></i></a>';
-      $row[] = $edit.' '.$jaringan;
+
+      $coba_notif = '<button onclick="kirim()"> NOTIF</button>';
+      $row[] = $edit.' '.$jaringan.' '.$coba_notif;
 
       $data[] = $row;
     }
