@@ -175,6 +175,11 @@ class Adminmodel extends CI_Model {
 				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 				$user = $this->db->get('master_sale')->row();
 
+				$token = $user->secure_tokenweb;
+				if ($token != ''){
+					$this->androidmodel->sendPushWeb($token, 'Selamat Pembelian Anda telah dikonfirmasi Oleh Admin');
+				}
+
 				$get_bv = 0;
 				foreach (json_decode($user->sale_datapembelian) as $item) {
 					$get_bv += $item->bv * $item->qty;

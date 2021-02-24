@@ -59,6 +59,11 @@ class Bonusmodel extends CI_Model {
 		if ($user->secure_status == 'aktif'){
 			$this->bonus_sponsor($user->secure_sponsor);
 			makeNotif('Selamat Anda mendapatkan Bonus Sponsor dari pendaftaran member '.$user->secure_username, $user->secure_sponsor);
+
+			$token = $user->secure_tokenweb;
+			if ($token != ''){
+				$this->androidmodel->sendPushWeb($token, 'Selamat Anda mendapatkan Bonus Sponsor dari pendaftaran member '.$user->secure_username);
+			}
 			// $this->bonus_pasangan($user);
 			// Master Bonus untuk histori bonus dan nama bonusnya, systemnya insert terus
 			// master Saldo untuk jumlah saldo yang dimiliki, systemnya insert dan update

@@ -54,7 +54,71 @@ class Androidmodel extends CI_Model {
 
     return true;
   
-}
+  }
+
+  function sendPushWeb($fcm_token = null, $message = 'Isi Pesan', $is_admin = 'false') {  
+     
+    $url = "https://fcm.googleapis.com/fcm/send";  
+    $server_key = " AAAATYc0lpo:APA91bFMyWBwHQeUyCIStE4ogx5bmcWzCuPRZHABRiqIb5fO8bXuQkq_AGVh2iSLSg-l0JM2sbdTCGIBwOcrfP79jWub3j9OP2qo3ofjTtmB_7-8B9KwlmtEXix1hsQHclocENoWfNVj";          
+    $header = [
+      'authorization: key='.$server_key,
+      'content-type: application/json'
+    ];    
+    $data_id = random_int(10000, 99999);
+    
+    //data" yang dikirim di hp ada disini
+    $notification = [
+      'title' => 'IWS UNITED',
+      'body' => $message,
+      'id_notification' => $data_id
+    ];
+ 
+    if ($is_admin == 'admin'){
+      $fcm_token = '';
+      $this->db->where('karyawan_tokenweb !=', '');
+      $karyawan = $this->db->get('master_karyawan');
+      $NO = 0;
+      foreach ($karyawan->result() as $data) {
+        $fcmNotification[$NO] = [
+          'to'        => $data->karyawan_tokenweb,
+          'notification' => $notification
+        ];
+        $NO++;
+     
+        // $ch = curl_init();
+        // curl_setopt($ch, CURLOPT_URL, $url);
+        // curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+        // curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
+        // curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+        // curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($fcmNotification));
+        // curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
+     
+        // $result = curl_exec($ch);    
+        // curl_close($ch);
+      }
+    }else{
+
+      $fcmNotification = [
+          'to'        => $fcm_token,
+          'notification' => $notification
+      ];
+
+    }
+   
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
+    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($fcmNotification));
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
+ 
+    $result = curl_exec($ch);    
+    curl_close($ch);
+
+    // echo json_encode($result);
+    return true;
+  }
 
 }
 
