@@ -183,6 +183,17 @@ class Adminmodel extends CI_Model {
 				$get_bv = 0;
 				foreach (json_decode($user->sale_datapembelian) as $item) {
 					$get_bv += $item->bv * $item->qty;
+					// kurangi stok produk
+					$produk = $this->db->get_where('master_produk', ['produk_id' => $item->id])->row();
+					$stok['produk_stock'] = $produk->produk_stock - $item->qty;
+					$this->db->where('produk_id', $item->id);
+					$this->db->update('master_produk', $stok);
+					if ($stok['produk_stock'] <= option('produk_min_stock')){
+						$this->smsmodel->send_wa(option('wa_server'),'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock'));
+						$token = 'token_admin';
+						$this->androidmodel->sendPushNotif('Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock'),'admin');
+						$this->androidmodel->sendPushWeb($token, 'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock'),'admin');
+					}
 				}
 				// check apabila member baru
 				if ($user->secure_serial == 'no_serial'){
@@ -689,6 +700,41 @@ class Adminmodel extends CI_Model {
 				$return['type'] = 'error';
 				$return['message'] = 'Rekening Ditolak';
 			}
+		}
+	
+		return $return;
+	}
+
+	public function produk_cat($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+
+		$this->form_validation->set_rules('produkcat_name', 'Nama Kategori', 'trim|required');
+		$this->form_validation->set_rules('produkcat_desc', 'Deskripsi Kategori', 'trim');
+		
+		if ($this->form_validation->run() == false) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}
+	
+		if ($return['status']){
+
+			$dataaaa['produkcategory_name'] = post('produkcat_name');
+			$dataaaa['produkcategory_desc'] = post('produkcat_desc');
+			if (post('produkcat_id') != ''){
+				$this->db->where('produkcategory_id', post('produkcat_id'));
+				$this->db->update('master_produkcategory', $dataaaa);
+				$content = 'Update';
+			}else{
+				$this->db->insert('master_produkcategory', $dataaaa);
+				$content = 'Simpan';
+			}
+
+			$return['type'] = 'success';
+			$return['message'] = 'Sukses '.$content.' Data';
 		}
 	
 		return $return;

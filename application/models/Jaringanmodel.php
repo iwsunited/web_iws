@@ -63,32 +63,13 @@ class Jaringanmodel extends CI_Model {
 				`secure_paket`,
 				`secure_status`,
 				`secure_tokenweb`,
-				`secure_token`
+				`secure_token`,
+				`member_wa`
 			FROM(SELECT	* FROM master_secure 
 			ORDER BY `secure_id`,`secure_upline`) tb_users_sorted, (SELECT @pv := '.$userid.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
 			AND @pv := concat(@pv, ",", `secure_upline`) ORDER BY secure_id DESC
 		');
 		return $get->result();
-	}
-
-	public function get_sponsor_keatas( $user_id = null)
-	{
-
-		$userid = ( $user_id == null ) ? userid() : $user_id ;
-
-		$get = $this->db->query('
-			SELECT
-				`secure_id`,
-				`secure_username`,
-				`secure_sponsor`,
-				`secure_posisi`
-			FROM(SELECT	* FROM master_secure 
-			ORDER BY `secure_id`,`secure_sponsor`) tb_users_sorted, (SELECT @pv := '.$userid.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
-			AND @pv := concat(@pv, ",", `secure_sponsor`) ORDER BY secure_id DESC
-		');
-
-		return $get->result();
-
 	}
 
 	function getJenisPacket($id = '1') {

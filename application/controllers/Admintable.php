@@ -586,6 +586,122 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   } 
+
+  function kategori_produk(){
+
+    $list = $this->admintablemodel->get_kategori_produk();
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->produkcategory_name;
+      $row[] = $view->produkcategory_desc;
+      $this->allow_update = $this->accessmodel->CheckHakAccess('edit');
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Edit Kategori Produk" 
+          data-href="'.site_url('adminmodal/produk_cat?id='.$view->produkcategory_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>' : '';
+
+
+      $this->allow_delete = $this->accessmodel->CheckHakAccess('delete');
+      $hapus = ($this->allow_delete)? '<a href="javascript:void(0);" onclick="hapus_data('.$view->produkcategory_id.', \'produkcategory\' )" title="Hapus" class="btn btn-danger btn-sm ml-1" data-id="'.$view->produkcategory_id.'"><i class="fas fa-trash"></i></a>' : '';
+      $row[] = $edit.' '.$hapus;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_kategori_produk(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_kategori_produk(),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function produk(){
+
+    $list = $this->admintablemodel->get_produk();
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $status = ($view->produk_status == 'T')? 'checked' : '';
+      $switch = '<div class="material-switch">
+                    <input id="access_view'.$view->produk_id.'" name="access_view" '.$status.' type="checkbox"/>
+                    <label for="access_view'.$view->produk_id.'" title="'.humanize($view->produk_status).'" data-status="'.$view->produk_status.'" data-id="'.$view->produk_id.'" class="label-success access_view'.$view->produk_id.'"></label>
+                </div>';
+      
+      $script = "
+        <script>
+        $('.access_view".$view->produk_id."').click(function(event){
+          id = $(this).data('id');
+          status = $(this).data('status');
+          event.preventDefault();
+          $.ajax({
+            url: '".site_url('admindata/update_status')."' ,
+            data: 'table=produk&status=' + status +'&id=' + id,
+            type: 'get',
+            success: function(data){
+              $('#data_table').DataTable().ajax.reload();
+            }
+          }); 
+        })  
+        </script>
+      ";
+      $row[] = $switch.' '.$script;
+      $row[] = $view->produk_name;
+      $exp = explode(',', $view->produk_cat);
+      $cat = '';
+      for ($i=0; $i < count($exp); $i++) { 
+        if ($exp[$i] != '1'){
+          $this->db->where('produkcategory_id', $exp[$i]);
+          $produk_cat = $this->db->get('master_produkcategory')->row();
+          $cat .= $produk_cat->produkcategory_name;
+          if ($i < (count($exp) -1)){
+            $cat .= ',';
+          }
+        }
+      }
+      $row[] = $cat;
+      $row[] = $view->produk_stock;
+      $row[] = $view->produk_bv;
+      $row[] = date('d F Y H:i:s', strtotime($view->produk_created));
+
+      $this->allow_update = $this->accessmodel->CheckHakAccess('edit');
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Edit Produk" 
+          data-href="'.site_url('adminmodal/produk?id='.$view->produk_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>' : '';
+
+
+      $this->allow_delete = $this->accessmodel->CheckHakAccess('delete');
+      $hapus = ($this->allow_delete)? '<a href="javascript:void(0);" onclick="hapus_data('.$view->produk_id.', \'produk\' )" title="Hapus" class="btn btn-danger btn-sm ml-1" data-id="'.$view->produk_id.'"><i class="fas fa-trash"></i></a>' : '';
+      $row[] = $edit.' '.$hapus;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_produk(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_produk(),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
 }
 
 /* End of file  */
