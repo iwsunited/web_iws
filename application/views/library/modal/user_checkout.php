@@ -299,9 +299,9 @@
 				<button class="btn btn-success input-group-text" style="cursor: pointer;" type="button" id="check_voucher">Check !</button>
       </div>
       <div class="row">
-      	<div class="col-6 pull-left" style="opacity: 0">
+      	<div class="col-6 pull-left">
 	      	<a class="text-muted text-success" data-toggle="modal" data-title="Voucher Saya" 
-	          data-href="<?=site_url('user/modal/voucher')?>" href="javascript:void(0)" data-target="#modal_voucher">lihat voucher saya</a>
+	          data-href="<?=site_url('user/modal/user_voucher')?>" href="javascript:void(0)" data-target="#modal_voucher">lihat voucher saya</a>
 	      </div>
       	<div class="col-6 float-right text-right">
       		<span style="display: none" id="thevoucher">
