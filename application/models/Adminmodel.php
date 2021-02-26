@@ -179,6 +179,9 @@ class Adminmodel extends CI_Model {
 				if ($token != ''){
 					$this->androidmodel->sendPushWeb($token, 'Selamat Pembelian Anda telah dikonfirmasi Oleh Admin');
 				}
+				// if ($user->member_wa != ''){
+				// 	$this->smsmodel->send_wa($user->member_wa, "Selamat Pembelian Anda telah dikonfirmasi Oleh Admin");
+				// }
 
 				$get_bv = 0;
 				foreach (json_decode($user->sale_datapembelian) as $item) {
@@ -277,17 +280,32 @@ class Adminmodel extends CI_Model {
 
 			$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
 			$this->db->where('bonus_secureid', $secureid);
+			$this->db->join('master_member', 'member_id = bonus_secureid', 'left');
+			$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
+			$this->db->where('bonus_secureid', $secureid);
 			$get = $this->db->get('master_bonus');
+			$nomer_wa = '';
+			$nominal = 0;
+			$pinmember = '';
+
 			foreach ($get->result() as $data_trf) {
 				if ($mode == 'terkirim'){
 					$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
 					$return['message'] = 'Sukses Transfer';
+					$nomer_wa = $data_trf->member_wa;
+					$nominal += $data_trf->bonus_amount;
+					$pinmember = $data_trf->secure_username;
 				}else if($mode == 'pending'){
 					$return['message'] = 'Sukses Antrikan';
 					$this->bonusmodel->antrikan($data_trf->bonus_id,$data_trf->bonus_secureid);
 				}else if($mode == 'arsip'){
 					$return['message'] = 'Bonus Di Arsipkan';
 					$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
+				}
+			}
+			if ($mode == 'terkirim'){
+				if ($nomer_wa != ''){
+					$this->smsmodel->send_wa($nomer_wa, "Selamat ".$pinmember." bonus Anda sudah ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda");
 				}
 			}
 			$return['type'] = 'success';
@@ -311,18 +329,31 @@ class Adminmodel extends CI_Model {
 				$secureid = explode('|', $dataID[0])[1];
 				$mode = get('mode');
 				$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
+				$this->db->join('master_member', 'member_id = bonus_secureid', 'left');
+				$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
 				$this->db->where('bonus_secureid', $secureid);
 				$get = $this->db->get('master_bonus');
+				$nomer_wa = '';
+				$nominal = 0;
+				$pinmember = '';
 				foreach ($get->result() as $data_trf) {
 					if ($mode == 'terkirim'){
 						$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
 						$return['message'] = 'Sukses Transfer';
+						$nomer_wa = $data_trf->member_wa;
+						$nominal += $data_trf->bonus_amount;
+						$pinmember = $data_trf->secure_username;
 					}else if($mode == 'pending'){
 						$return['message'] = 'Sukses Antrikan';
 						$this->bonusmodel->antrikan($data_trf->bonus_id,$data_trf->bonus_secureid);
 					}else if($mode == 'arsip'){
 						$return['message'] = 'Bonus Di Arsipkan';
 						$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
+					}
+				}
+				if ($mode == 'terkirim'){
+					if ($nomer_wa != ''){
+						$this->smsmodel->send_wa($nomer_wa, "Selamat ".$pinmember." bonus Anda sudah ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda");
 					}
 				}
 			}
