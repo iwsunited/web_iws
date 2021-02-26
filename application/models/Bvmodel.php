@@ -106,8 +106,10 @@ class Bvmodel extends CI_Model {
 								if ($data->secure_tokenweb != ''){
 									$this->androidmodel->sendPushWeb($data->secure_tokenweb, $text);
 								}
-								if ($data->member_wa != ''){
-									$this->smsmodel->send_wa($data->member_wa, $text);
+								$this->db->where('member_id', $data->secure_member_id);
+								$data_phone = $this->db->get('master_member')->row();
+								if ($data_phone->member_wa != ''){
+									$this->smsmodel->send_wa($data_phone->member_wa, $text);
 								}
 							}
 						}else{
@@ -147,10 +149,10 @@ class Bvmodel extends CI_Model {
 		$this->db->where('secure_id', $memberid);
 		$update_member['secure_paket'] = $paket;
 		$this->db->update('master_secure', $update_member);
-		$this->db->join('master_member', 'memebr_id = secure_member_id', 'left');
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$member_naik = $this->db->get_where('master_secure', ['secure_id' => $memberid])->row();
 		$text = "Selamat status Anda Naik menjadi Member ".$nama;
-		if ($token != ''){
+		if ($member_naik->secure_tokenweb != ''){
 			$this->androidmodel->sendPushWeb($member_naik->secure_tokenweb, $text);
 		}
 		if ($member_naik->member_wa != ''){
