@@ -347,6 +347,43 @@ class Admintablemodel extends CI_Model {
   ////////////////////////////////////////
 
 	////////////////////////////////////////
+	// ALL REPORT PENGAMBILAN
+	  function get_report_pengambilan()
+	  {
+  		$this->db->where('take_status', 'Y');
+  		$this->db->group_by('take_no');
+	  	$this->db->join('master_secure', 'take_from = secure_username', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->select('*');
+
+	  	$this->db->select('GROUP_CONCAT((take_serial) SEPARATOR "," ) as take_serial');
+	  	$this->db->select('COUNT(take_serial) as jml');
+
+	    $this->_get_datatables_query(['master_take', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_report_pengambilan()
+	  {	
+  		$this->db->where('take_status', 'Y');	
+  		$this->db->group_by('take_no');  	
+	  	$this->db->join('master_secure', 'take_from = secure_username', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->select('*');
+
+	  	$this->db->select('GROUP_CONCAT((take_serial) SEPARATOR "," ) as take_serial');
+	  	$this->db->select('COUNT(take_serial) as jml');
+
+	    $this->_get_datatables_query(['master_take', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
 	// DAILY BONUS
 	  function get_bonus($datemin = '', $datemax = '', $status = '', $bank = '')
 	  {
