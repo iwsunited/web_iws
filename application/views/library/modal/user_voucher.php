@@ -2,7 +2,7 @@
 <div class="card">
   <ul class="list-group list-group-flush">
   	<?php 
-			foreach($this->db->get_where('master_voucher', ['voucher_userid' => secureid()])->result() as $data){
+			foreach($this->db->get_where('master_voucher', ['voucher_userid' => secureid(), 'voucher_status' => 'T'])->result() as $data){
 		?>
     	<li class="list-group-item">
     		<?=$data->voucher_code?> <br>
