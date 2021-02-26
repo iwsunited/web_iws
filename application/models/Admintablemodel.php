@@ -379,6 +379,7 @@ class Admintablemodel extends CI_Model {
 	  	}
 	  	$this->db->group_by('secure_id');
 	  	$this->db->group_by('date(bonus_date)');
+	  	$this->db->group_by('bonus_status');
 	  	$this->db->select('bonus_secureid,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id,bank_nama,member_nama_rekening,member_no_rekening');
 
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
@@ -421,6 +422,7 @@ class Admintablemodel extends CI_Model {
 	  	}
 	  	$this->db->group_by('secure_id');
 	  	$this->db->group_by('date(bonus_date)');
+	  	$this->db->group_by('bonus_status');
 	  	$this->db->select('bonus_secureid,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id,bank_nama,member_nama_rekening,member_no_rekening');
 
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
@@ -548,6 +550,46 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 	    $this->_get_datatables_query(['master_bonus', 'master_bank', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// REPORT BONUS PENDING
+	  function get_kategori_produk()
+	  {
+	  	$this->db->where('produkcategory_id >', '2');
+	    $this->_get_datatables_query(['master_produkcategory']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_kategori_produk()
+	  {	
+	  	$this->db->where('produkcategory_id >', '2');
+	  	$this->_get_datatables_query(['master_produkcategory']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// REPORT BONUS PENDING
+	  function get_produk()
+	  {
+	    $this->_get_datatables_query(['master_produk']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_produk()
+	  {	
+	  	$this->_get_datatables_query(['master_produk']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }

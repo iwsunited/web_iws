@@ -302,7 +302,7 @@ class Usermodel extends CI_Model {
 			$secure_data['secure_paket'] = '0';
 			$secure_data['secure_last_login'] = date('Y-m-d H:i:s');
 			$this->db->insert('master_secure', $secure_data);
-
+			$this->smsmodel->add_contact(post('name'), post('wa'));
 			$return['type'] = 'success';
 			$return['message'] = 'Pendaftaran Berhasil!'."\n".'Silahkan login untuk mengaktifkan akun Anda';
 			// update master pin
@@ -386,7 +386,7 @@ class Usermodel extends CI_Model {
 			$this->historymodel->insert($perubahan);
 			$this->db->where('member_id', post('user_id'));
 			$this->db->update('master_member', $member_data);
-
+			$this->smsmodel->add_contact(post('nama'), post('wa'));
 
 			if ($userdata->secure_nickname != post('nickname')){
 				$secure_data['secure_nickname'] = post('nickname');
@@ -493,7 +493,7 @@ class Usermodel extends CI_Model {
 					$cek_email = $this->db->get_where('master_forget', ['forget_userid' => $userdata->secure_id, 'forget_status' => 'F', 'forget_date >=' => date('Y-m-d H:i:s', strtotime('-12 Hours'))]);
 					if ($cek_email->num_rows() > 0){
 						$return['status'] = false;
-						$return['message'] = 'Mohon menunggu, kami telah mengirimkan E-Mail kepada Anda, apabila tidak menerima, Anda dapat melakukan konfirmasi ke Admin dalam 1x24 Jam';
+						$return['message'] = 'Mohon menunggu, kami telah mengirimkan E-Mail dan WA kepada Anda, apabila tidak menerima, Anda dapat melakukan konfirmasi ke Admin dalam 1x24 Jam';
 					}
 				}
 			}
@@ -508,10 +508,13 @@ class Usermodel extends CI_Model {
 
 			$data_email['content'] = 'forgot';
 			$data_email['additional']['pin_forget'] = $pin;
-			
-			// $this->mainmodel->kirimEmail($userdata->member_email, 'Forget Password', $this->load->view('app_email', $data_email, TRUE));
+			$this->mainmodel->send_email($userdata->member_email, 'Forget Password', $this->load->view('app_email', $data_email, TRUE));
+			$text = "Hallo, ". $userdata->member_nama." Anda baru saja melupakan password IWS Anda, tenang saja kami akan membantu Anda \nUntuk memastikan akun email ini adalah milikmu, silahkan masukkan kode ini di halaman reset password IWS : \n *".$pin."*\nJika informasi ini dirasa tidak tepat, silakan hubungi kami dalam waktu 48 jam (sejak email ini dikirimkan) untuk meluruskan kesalahan atau mengakses platform yang diberikan untuk meluruskan data pribadi anda. Jika kami tidak menerima informasi dari anda setelah 48 jam, perubahan kontak akan diproses seperti biasa.\n\nSalam hangat,\nTim IWS";
+			if ($userdata->member_wa != ''){
+				$this->smsmodel->send_wa($userdata->member_wa, $text);
+			}
 
-			$return['message'] = 'Mohon menunggu, kami telah mengirimkan E-Mail kepada Anda, silahkan cek inbox E-Mail Anda, Terima Kasih';
+			$return['message'] = 'Mohon menunggu, kami telah mengirimkan E-Mail dan WA apabila Anda sudah mengisi nomer WA di profil Anda, silahkan cek inbox E-Mail Anda dan juga WA Anda, Terima Kasih';
 			$return['type'] = 'success';
 
 		}

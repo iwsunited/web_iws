@@ -3,25 +3,39 @@
 class Smsmodel extends CI_Model {
 
 	public $variable;
+	
+	public $userkey = '7v7922egcy4zko6zisgg';
+	public $passkey = 'vzw371iyvhew1up5hdjq';
+	public $telepon = '+6281331254440';
+	public $instance = '231887';
+	public $url = 'http://iwsunited.zenziva.co.id/api/';
 
 	public function __construct()
 	{
 		parent::__construct();
-		
 	}
 
 	public function cekBalance(){
-		return json_decode(json_decode(json_encode(file_get_contents('https://gsm.zenziva.net/api/balance/?userkey=20t1ni&passkey=f506661d6e034134bf97b137'))));
+		// return json_decode(json_decode(json_encode(file_get_contents('https://gsm.zenziva.net/api/balance/?userkey=20t1ni&passkey=f506661d6e034134bf97b137'))));
+		return json_decode(json_decode(json_encode(file_get_contents($this->url.'balance/?userkey='.$this->userkey.'&passkey='.$this->passkey))));
 	}
 
-	public function send_wa($to='', $mail = '')
+	public function send_wa($telepon='', $message = '')
 	{
-		$userkey = '20t1ni';
-		$passkey = 'f506661d6e034134bf97b137';
-		$telepon = $to;
-		$message = $mail;
-		$url = 'https://gsm.zenziva.net/api/sendWA/';
-		$curlHandle = curl_init();
+		// $this->smsmodel->send_wa($phone, $text);
+		$url = 	$this->url.'WAsendMsg/';
+		$this->the_curl($url,['userkey' => $this->userkey,'passkey' => $this->passkey,'instance' => $this->instance,'nohp' => '0'.$telepon,'pesan' => $message]);
+  }
+
+  public function add_contact($nama='', $noHp='')
+  {
+		$url = 	$this->url.'addkontak/';
+		$this->the_curl($url,['userkey' => $this->userkey,'passkey' => $this->passkey,'nama' => $nama,'nohp' => $noHp]);
+  }
+
+  public function the_curl($url,$payloads)
+  {
+  	$curlHandle = curl_init();
 		curl_setopt($curlHandle, CURLOPT_URL, $url);
 		curl_setopt($curlHandle, CURLOPT_HEADER, 0);
 		curl_setopt($curlHandle, CURLOPT_RETURNTRANSFER, 1);
@@ -29,12 +43,7 @@ class Smsmodel extends CI_Model {
 		curl_setopt($curlHandle, CURLOPT_SSL_VERIFYPEER, 0);
 		curl_setopt($curlHandle, CURLOPT_TIMEOUT,30);
 		curl_setopt($curlHandle, CURLOPT_POST, 1);
-		curl_setopt($curlHandle, CURLOPT_POSTFIELDS, array(
-		    'userkey' => $userkey,
-		    'passkey' => $passkey,
-		    'nohp' => $telepon,
-		    'pesan' => $message
-		));
+		curl_setopt($curlHandle, CURLOPT_POSTFIELDS, $payloads);
 		$results = json_decode(curl_exec($curlHandle), true);
 		curl_close($curlHandle);
   }

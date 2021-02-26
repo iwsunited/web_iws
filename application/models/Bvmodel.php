@@ -101,17 +101,19 @@ class Bvmodel extends CI_Model {
 						if ( $flashout == TRUE ) {
 							if ($data->secure_status == 'aktif'){
 								$this->bonusmodel->insert_pasangan( $data->secure_id, $presentase_bonus);
-								makeNotif('Selamat Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru,$data->secure_id);
-								$token = $data->secure_tokenweb;
-								if ($token != ''){
-									$this->androidmodel->sendPushWeb($token, 'Selamat Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru);
+								$text = 'Selamat Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru;
+								makeNotif($text,$data->secure_id);
+								if ($data->secure_tokenweb != ''){
+									$this->androidmodel->sendPushWeb($data->secure_tokenweb, $text);
+								}
+								if ($data->member_wa != ''){
+									$this->smsmodel->send_wa($data->member_wa, $text);
 								}
 							}
 						}else{
 							if ($get_paket->paket_reward != ''){
 								if ($data->secure_status == 'aktif'){
 									$this->bonusmodel->insert_reward($data->secure_id, $get_paket->paket_reward);
-									// makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$pin_member_baru,$data->secure_id);
 								}
 							}
 						}
@@ -145,11 +147,16 @@ class Bvmodel extends CI_Model {
 		$this->db->where('secure_id', $memberid);
 		$update_member['secure_paket'] = $paket;
 		$this->db->update('master_secure', $update_member);
-		$token = $this->db->get_where('master_secure', ['secure_id' => $memberid])->row()->secure_tokenweb;
+		$this->db->join('master_member', 'memebr_id = secure_member_id', 'left');
+		$member_naik = $this->db->get_where('master_secure', ['secure_id' => $memberid])->row();
+		$text = "Selamat status Anda Naik menjadi Member ".$nama;
 		if ($token != ''){
-			$this->androidmodel->sendPushWeb($token, "Selamat status Anda Naik menjadi Member ".$nama);
+			$this->androidmodel->sendPushWeb($member_naik->secure_tokenweb, $text);
 		}
-		makeNotif('Selamat status Anda Naik menjadi Member '.$nama, $memberid);
+		if ($member_naik->member_wa != ''){
+			$this->smsmodel->send_wa($member_naik->member_wa, $text);
+		}
+		makeNotif($text, $memberid);
 	}
 }
 
