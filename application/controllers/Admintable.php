@@ -512,6 +512,34 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function report_pengambilan(){
+
+    $list = $this->admintablemodel->get_report_pengambilan();
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = 'NO-BASTP-'.bastp($view->take_no);
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama.' ('.$view->secure_username.')';
+      $row[] = date('d F Y H:i:s', strtotime($view->take_date));
+      $row[] = $view->jml;
+      $row[] = $view->take_serial;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_report_pengambilan(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_report_pengambilan(),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
   function report_sale(){
 
     $list = $this->admintablemodel->get_report_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') );
