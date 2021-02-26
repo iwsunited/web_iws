@@ -179,9 +179,9 @@ class Adminmodel extends CI_Model {
 				if ($token != ''){
 					$this->androidmodel->sendPushWeb($token, 'Selamat Pembelian Anda telah dikonfirmasi Oleh Admin');
 				}
-				// if ($user->member_wa != ''){
-				// 	$this->smsmodel->send_wa($user->member_wa, "Selamat Pembelian Anda telah dikonfirmasi Oleh Admin");
-				// }
+				if ($user->member_wa != ''){
+					$this->smsmodel->send_wa($user->member_wa, "Selamat Pembelian Anda telah dikonfirmasi Oleh Admin");
+				}
 
 				$get_bv = 0;
 				foreach (json_decode($user->sale_datapembelian) as $item) {

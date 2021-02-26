@@ -299,7 +299,7 @@
 				<button class="btn btn-success input-group-text" style="cursor: pointer;" type="button" id="check_voucher">Check !</button>
       </div>
       <div class="row">
-      	<div class="col-6 pull-left">
+      	<div class="col-6 pull-left" style="opacity: 0">
 	      	<a class="text-muted text-success" data-toggle="modal" data-title="Voucher Saya" 
 	          data-href="<?=site_url('user/modal/voucher')?>" href="javascript:void(0)" data-target="#modal_voucher">lihat voucher saya</a>
 	      </div>
@@ -324,7 +324,7 @@
     		event.preventDefault(); 
     		if ($('#voucher').val() != ''){
 	    		$.ajax({
-	    			url: '<?=base_url('user/apis/usermodel/check_voucher')?>',
+	    			url: '<?=base_url('shopdata/check_voucher')?>',
 	    			type: 'get',
 	    			dataType: 'json',
 	    			data: {code: $('#voucher').val(),model_kirim},
@@ -332,11 +332,17 @@
 	    		.done(function(data) {
 	    			if (data.status){
 	  		    	$('#nominal_voucher').html(data.message);
-	  		    	$('#hasil_voucher').val(data.text);
+	  		    	$('#hasil_voucher').val(data.value);
+	  		    	$('#model_voucher').html(data.text);
 	  		    	$('#vourchernya').show();
+	  		    	$('#thevoucher').show();
+	  		    }else{
+	  		    	$('#nominal_voucher').html('');
+	  		    	$('#hasil_voucher').val('');
+	  		    	$('#model_voucher').html('');
+	  		    	$('#vourchernya').hide();
+	  		    	$('#thevoucher').hide();
 	  		    }
-	  		    $('#thevoucher').show();
-	    			
 	    		})
 	    	}
     	});
@@ -352,7 +358,7 @@
 		</div>
 		<div id="vourchernya" style="display: none">
 			<input type="hidden" id="hasil_voucher" name="hasil_voucher" value="0" style="display:none">
-			<h4>Potongan Ongkir  <span class="font-20 float-right" id="nominal_voucher"></span></h4>
+			<h4><span id="model_voucher"></span>  <span class="font-20 float-right" id="nominal_voucher"></span></h4>
 		</div>
 		<hr>
 

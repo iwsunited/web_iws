@@ -172,9 +172,11 @@ class Shopmodel extends CI_Model {
 		}
 
 		if (post('voucher')){
-			if ($this->check_voucher(post('voucher'),post('pengiriman'))['text'] == 0){
+			if ($this->check_voucher(post('voucher'),post('pengiriman'))['status'] == 0){
 				$return['status'] = false;
 				$return['message'] = 'Kode Voucher Tidak Valid';
+			}else{
+				$this->update_voucher(post('voucher'));
 			}
 		}
 
@@ -192,7 +194,7 @@ class Shopmodel extends CI_Model {
 			$object['sale_image']					= 'white.png';
 			$object['sale_method']				= 'manual';
 			$object['sale_datapembelian'] = json_encode($this->cart->contents());
-			$object['sale_discount']			= $this->check_voucher(post('voucher'),post('pengiriman'))['text']; 
+			$object['sale_discount']			= $this->check_voucher(post('voucher'),post('pengiriman'))['value']; 
 			if (post('pengiriman') == 2){
 				$sale_datamember['member_name']  			= post('penerima');
 				$sale_datamember['member_alamat']  		= post('alamat');
@@ -239,6 +241,26 @@ class Shopmodel extends CI_Model {
 		return $return;
 	}
 
+	public function voucher_name($name='')
+	{
+		if ($name == 'free_ongkir'){
+			$ret = 'Potongan Ongkir';
+		}else if ($name == 'minus_sale'){
+			$ret = 'Potongan Harga';
+		}else{
+			$ret = '';
+		}
+
+		return $ret;
+	}
+
+	public function update_voucher($voucher='')
+	{
+		$this->db->where('voucher_code', $voucher);
+		$upt['voucher_status'] = 'F';
+		$cek = $this->db->update('master_voucher', $upt);
+	}
+
 
 	public function check_voucher($voucher = '', $mode = '')
 	{
@@ -248,22 +270,31 @@ class Shopmodel extends CI_Model {
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 		$vouchers = ($voucher != '')? $voucher : get('code');
 		$this->db->where('voucher_code', $vouchers);
+		$this->db->where('voucher_status', 'T');
 		$cek = $this->db->get('master_voucher');
 		
 		if ($cek->num_rows() == 0){
 			$return['message'] = '0';
-			$return['text'] = 0;
+			$return['value'] = 0;
+			$return['text'] = '';
 			$return['status'] = false;
 		}else{
 			$voucher = $cek->row();
 			$return['message'] = '-'.uang($voucher->voucher_value).',00';
-			$return['text'] = $voucher->voucher_value;
+			$return['value'] = $voucher->voucher_value;
+			$return['text'] = $this->voucher_name($voucher->voucher_type);
+			$return['status'] = true;
+			if ($voucher->voucher_type == 'free_ongkir'){
+				$modes = ($mode != '')? $mode : get('model_kirim');
+				if ($modes != 2){
+					$return['status'] = false;
+					$return['message'] = '0';
+					$return['value'] = 0;
+					$return['text'] = '';
+				}
+			}
 		}
-		$modes = ($mode != '')? $mode : get('model_kirim');
-		if ($modes != 2){
-			$return['message'] = '0';
-			$return['text'] = 0;
-		}
+		
 	
 		return $return;
 	}
