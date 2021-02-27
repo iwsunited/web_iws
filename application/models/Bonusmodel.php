@@ -326,6 +326,57 @@ class Bonusmodel extends CI_Model {
 		}
 	}
 
+	function bonus_terbentuk($userid, $tanggal = 'all') {
+		$get_user = $this->db->get_where('tb_anggota', array(
+			'id' => $userid
+		));
+		if ($get_user->num_rows() == 1) {
+			$userdata    = $get_user->row();
+			//get all bonus from user ID
+			$total_bonus = 0;
+			if ($tanggal != 'all') {
+				$this->db->where('tgl', date('Y-m-d'));
+			}
+			$get_bonus = $this->db->get_where('tb_bonus', array(
+				'id' => $userid
+			));
+			if ($get_bonus->num_rows() == 0) {
+				$total_bonus = 0;
+			} else {
+				foreach ($get_bonus->result_array() as $bonus) {
+					$total_bonus = $total_bonus + $bonus['cash'];
+				}
+			}
+			
+			return $total_bonus;
+		}
+	}
+
+	public function nominal_bonus_transfer($userid = 'null', $status)
+	{
+		$this->db->where('id', $userid);
+		$this->db->where('status', $status);
+		$query 		= $this->db->get('tb_saldo');
+		$jumlah 	= 0;
+		foreach ($query->result_array() as $bonus_transfer) {
+			$jumlah = $jumlah + $bonus_transfer['saldo_last'];
+		}
+
+		return $jumlah;
+	}
+
+	public function bonus_pending($userid = null)
+	{
+		
+		$user_id 	= ( $userid == null )? secureid() : $userid;
+
+		$this->db->select('*, SUM(saldo_last) as jumlah_pending');
+		$this->db->where('id', $user_id);
+		$this->db->where('status', 2);
+		$query 	= $this->db->get('tb_saldo');
+		return $query->row();
+	}
+
 }
 
 /* End of file  */

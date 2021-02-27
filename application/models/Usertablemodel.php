@@ -75,6 +75,39 @@ class Usertablemodel extends CI_Model {
 	  }
   ////////////////////////////////////////
 
+	////////////////////////////////////////
+	// DAILY BONUS OLD
+		function get_table_bonus_daily_old($mindate = '', $maxdate = 'today')
+	  {
+	  	if($mindate != ''){
+		   	$this->db->where('date(tgl) >=', date("Y-m-d", strtotime($mindate)) );
+			}
+			if($maxdate != 'today'){
+			  $this->db->where('date(tgl) <=', date("Y-m-d", strtotime($maxdate)) );
+			}
+	  	$this->db->where('id', userid());
+	    $this->_get_datatables_query(['tb_bonus']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_bonus_daily_old($mindate = '', $maxdate = 'today')
+	  {
+	  	if($mindate != ''){
+		   	$this->db->where('date(tgl) >=', date("Y-m-d", strtotime($mindate)) );
+			}
+			if($maxdate != 'today'){
+			  $this->db->where('date(tgl) <=', date("Y-m-d", strtotime($maxdate)) );
+			}
+			$this->db->where('id', userid());
+	    $this->_get_datatables_query(['tb_bonus']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+	////////////////////////////////////////
+	  
   ////////////////////////////////////////
 	// DAILY STATEMENT BANK
 	  function get_statement_bank($datemin = '', $datemax = '')
