@@ -33,6 +33,32 @@ class Usertable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function get_bonus_harian_old(){
+
+    $list = $this->usertablemodel->get_table_bonus_daily_old(get('mindate'), get('maxdate'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $field) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $field->nama;
+      $row[] = $field->tgl;
+      $row[] = uang($field->cash);
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->usertablemodel->count_filtered_bonus_daily_old(get('mindate'), get('maxdate')),
+      "recordsFiltered" => $this->usertablemodel->count_filtered_bonus_daily_old(get('mindate'), get('maxdate')),
+      "data" => $data,
+    );
+    //output dalam format JSON
+    echo json_encode($output);
+  } 
+
   function get_statement_bank(){
 
     $list = $this->usertablemodel->get_statement_bank(get('mindate'),get('maxdate'));

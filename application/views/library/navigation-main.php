@@ -62,8 +62,13 @@
 							<ul aria-expanded="false" class="collapse  first-level">';
 								foreach ($cek_submenu->result() as $submenu) {
 									if ($submenu->amenu_read == 1){
-										$active = (get_active() == $submenu->menu_id)? 'active' : '';
-										echo '<li class="sidebar-item '.$active.'"><a href="'.site_url($submenu->menu_link).'" class="sidebar-link"><i class="mdi '.$submenu->menu_icon.'"></i><span class="hide-menu"> '.$submenu->menu_name.' </span></a></li>';
+										// untuk bonus old saja
+
+										if (($submenu->menu_link == 'page/daily_bonus_old') && (secureid() >= 45670)){
+										}else{
+											$active = (get_active() == $submenu->menu_id)? 'active' : '';
+											echo '<li class="sidebar-item '.$active.'"><a href="'.site_url($submenu->menu_link).'" class="sidebar-link"><i class="mdi '.$submenu->menu_icon.'"></i><span class="hide-menu"> '.$submenu->menu_name.' </span></a></li>';
+										}
 									}
 								}
 						echo '
