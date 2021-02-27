@@ -327,29 +327,24 @@ class Bonusmodel extends CI_Model {
 	}
 
 	function bonus_terbentuk($userid, $tanggal = 'all') {
-		$get_user = $this->db->get_where('tb_anggota', array(
+		
+		$total_bonus = 0;
+		if ($tanggal != 'all') {
+			$this->db->where('tgl', date('Y-m-d'));
+		}
+		$get_bonus = $this->db->get_where('tb_bonus', array(
 			'id' => $userid
 		));
-		if ($get_user->num_rows() == 1) {
-			$userdata    = $get_user->row();
-			//get all bonus from user ID
+		if ($get_bonus->num_rows() == 0) {
 			$total_bonus = 0;
-			if ($tanggal != 'all') {
-				$this->db->where('tgl', date('Y-m-d'));
+		} else {
+			foreach ($get_bonus->result_array() as $bonus) {
+				$total_bonus = $total_bonus + $bonus['cash'];
 			}
-			$get_bonus = $this->db->get_where('tb_bonus', array(
-				'id' => $userid
-			));
-			if ($get_bonus->num_rows() == 0) {
-				$total_bonus = 0;
-			} else {
-				foreach ($get_bonus->result_array() as $bonus) {
-					$total_bonus = $total_bonus + $bonus['cash'];
-				}
-			}
-			
-			return $total_bonus;
 		}
+		
+		return $total_bonus;
+
 	}
 
 	public function nominal_bonus_transfer($userid = 'null', $status)
