@@ -84,9 +84,11 @@
     $('.pickadate').pickadate({
       format: 'yyyy-mm-dd',
       selectYears: 8,
+      min: [2021, 1, 14],
       max: [<?=date('Y')?>, <?=date('m')-1?>, <?=date('d')?>]
     });
     $('.pickadate-datelimits').pickadate({
+      min: [2021, 1, 14],
       max: [<?=date('Y')?>, <?=date('m')?>, <?=date('d')?>]
     });
   </script>
