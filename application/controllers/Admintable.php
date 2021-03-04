@@ -699,10 +699,42 @@ class Admintable extends CI_Controller {
           }
         }
       }
+
+      $script_add = '<script type="text/javascript">
+          $(".add-stok'.$view->produk_id.'").click(function(event) {
+            id_produk = $(this).data("id");
+            name = $(this).data("name");
+            Swal.fire({
+              title: "Tambahkan Stok",
+              html: "<b>"+name+"</b>",
+              input: "number",
+              inputAttributes: {
+                autocapitalize: "off"
+              },
+              showCancelButton: true,
+              showLoaderOnConfirm: true,
+              preConfirm: (login) => {
+                $.ajax({
+                  url: "'.site_url('admindata/add_stok').'",
+                  type: "get",
+                  dataType: "json",
+                  data: {id_produk, jumlah:login},
+                })
+                .done(function(result) {
+                  if (result.status) {
+                    $("#data_table").DataTable().ajax.reload();
+                  }
+                })
+                
+              },
+              allowOutsideClick: () => !Swal.isLoading()
+            })
+          });
+        </script>';
       $row[] = $cat;
-      $row[] = $view->produk_stock;
+      $row[] = '<label style="width:80px; text-align:right">'.angka($view->produk_stock).'</label> <button data-id="'.$view->produk_id.'" data-name="'.$view->produk_name.'" class="add-stok'.$view->produk_id.' btn btn-xs btn-success"><i class="mdi mdi-plus"></i></button>'.$script_add;
       $row[] = $view->produk_bv;
-      $row[] = date('d F Y H:i:s', strtotime($view->produk_created));
+      $row[] = date('d F Y', strtotime($view->produk_created));
 
       $this->allow_update = $this->accessmodel->CheckHakAccess('edit');
       $edit = ($this->allow_update)? '<button 

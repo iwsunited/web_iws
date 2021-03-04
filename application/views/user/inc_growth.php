@@ -62,6 +62,22 @@
                   <td><?=angka($get_growbv->jml_bvhistori_left).' : '.angka($get_growbv->bv_left).' BV'?></td>
                   <td><?=angka($get_growbv2->jml_bvhistori_right).' : '.angka($get_growbv2->bv_right).' BV'?></td>
                 </tr>
+                <tr>
+                  <?php 
+                    $kaki_kiri = 0;
+                    $kaki_knan = 0;
+                    $this->db->where('kaki_userid', secureid());
+                    $getKaki = $this->db->get('master_kaki');
+                    if ($getKaki->num_rows() > 0){
+                      $datakaki = $getKaki->row();
+                      $kaki_kiri = $datakaki->kaki_kiri;
+                      $kaki_knan = $datakaki->kaki_kanan;
+                    }
+                  ?>
+                  <td>Sisa BV</td>
+                  <td><?=angka($kaki_kiri).' BV'?></td>
+                  <td><?=angka($kaki_knan).' BV'?></td>
+                </tr>
               </tbody>
             </table>
           </div> 

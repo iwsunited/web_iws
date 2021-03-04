@@ -24,11 +24,11 @@
 	          <thead>
 	            <tr> 
 	              <th width="5%">NO.</th>
-	              <th width="5%">STATUS.</th>
+	              <th width="5%">STATUS</th>
 	              <th width="15%">NAMA PRODUK</th>
-	              <th width="20%">KATEGORI PRODUK</th>
+	              <th width="10%">KATEGORI PRODUK</th>
 	              <th width="10%">STOCK</th>
-	              <th width="10%">BV</th>
+	              <th width="5%">BV</th>
 	              <th width="10%">TGL PUBLISH</th>
 	              <th width="5%">OPSI</th>
 	            </tr>
@@ -100,3 +100,4 @@
 
   });
 </script>
+
