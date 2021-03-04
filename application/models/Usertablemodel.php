@@ -44,9 +44,13 @@ class Usertablemodel extends CI_Model {
 
   ////////////////////////////////////////
 	// DAILY BONUS
-	  function get_daily_bonus($datemin = '', $datemax = '')
+	  function get_daily_bonus($datemin = '', $datemax = '', $id_member='')
 	  {
-	  	$this->db->where('bonus_secureid', secureid());
+	  	if ($id_member != ''){
+	  		$this->db->where('bonus_secureid', $id_member);
+	  	}else{
+	  		$this->db->where('bonus_secureid', secureid());
+	  	}
 	  	if ($datemin != ''){
 	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
 	  	}
@@ -60,9 +64,13 @@ class Usertablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_daily_bonus($datemin = '', $datemax = '')
+	  function count_filtered_daily_bonus($datemin = '', $datemax = '', $id_member='')
 	  {	
-	  	$this->db->where('bonus_secureid', secureid());
+	  	if ($id_member != ''){
+	  		$this->db->where('bonus_secureid', $id_member);
+	  	}else{
+	  		$this->db->where('bonus_secureid', secureid());
+	  	}
 	  	if ($datemin != ''){
 	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
 	  	}

@@ -12,6 +12,27 @@ class Adminmodel extends CI_Model {
 		}
 	}
 
+	public function blacklist($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		if ($return['status']){
+			
+			$updt['secure_status'] = (post('mode') == 'black') ? 'pasif' : 'aktif';
+			
+			$this->db->where('secure_id', post('id'));
+			$this->db->update('master_secure', $updt);
+
+			$return['type'] = 'success';
+			$return['message'] = 'Sukses';
+		}
+	
+		return $return;
+	}
+
 	public function add_stok()
 	{
 		$jumlah_sekarang = 0;
