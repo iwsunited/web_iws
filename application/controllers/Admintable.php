@@ -162,8 +162,15 @@ class Admintable extends CI_Controller {
       $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
       $jaringan = '<a href="'.base_url('networktree/'.$view->secure_id).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="fas fa-sitemap"></i></a>';
 
-      $coba_notif = '<button onclick="kirim()"> NOTIF</button>';
-      $row[] = $edit.' '.$jaringan.' '.$coba_notif;
+      $coba_notif = "<button title='Check Bonus' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".site_url('adminmodal/lihat_bonus?id=').$view->secure_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-briefcase-check'></i></button>";
+
+      if ($view->secure_status == 'aktif'){
+        $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blacklist" class="btn btn-danger btn-sm ml-1" data-id="'.$view->secure_id.'"><i class="mdi mdi-account-remove"></i></a>';
+      }else{
+        $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\',\'unblack\')" title="Hilangkan Blacklist" class="btn btn-success btn-sm ml-1" data-id="'.$view->secure_id.'"><i class="mdi mdi-account-check"></i></a>';
+      }
+
+      $row[] = $edit.' '.$jaringan.' '.$coba_notif.' '.$hapus;
 
       $data[] = $row;
     }
