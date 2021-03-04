@@ -12,6 +12,43 @@ class Adminmodel extends CI_Model {
 		}
 	}
 
+	public function add_stok()
+	{
+		$jumlah_sekarang = 0;
+		$message = '';
+		$status = true;
+		if ($this->input->get('jumlah') < 1){
+			$status = false;
+			$message = 'Jumlah harus lebih dari 0';
+		}
+
+		$get = $this->db->get_where('master_produk', ['produk_id' => $this->input->get('id_produk')]);
+		if ($get->num_rows() == 0){
+			$status = false;
+			$message = 'Produk Tidak Ditemukan';	
+		}else{
+			$jumlah_sekarang = $get->row()->produk_stock;
+		}
+
+		if ($status){
+			$insert_add['produkadd_idproduk'] = $this->input->get('id_produk');
+			$insert_add['produkadd_qty'] = $this->input->get('jumlah');
+			$insert_add['produkadd_by'] = secureid();
+			$insert_add['produkadd_date'] = date('Y-m-d H:i:s');
+			$insert_add['produkadd_kwitansi'] = ''.random_int(0, 9999);
+
+			$this->db->insert('master_produkadd', $insert_add);
+
+			$this->db->where('produk_id', $this->input->get('id_produk'));
+			$this->db->update('master_produk', ['produk_stock' => ($this->input->get('jumlah') + $jumlah_sekarang)]);
+			$message  = $insert_add;
+			// iwslog('insert', 'Menambahkan '.$this->input->get('jumlah').' pcs stok baru untuk produk "'.$get->row()->produk_nama.'"');
+		}
+
+		$return['status'] = $status;
+		$return['message'] = $message;
+		return $return;
+	}
 
 	public function update_status()
 	{
