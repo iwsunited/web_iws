@@ -151,14 +151,15 @@ class Bvmodel extends CI_Model {
 		$this->db->update('master_secure', $update_member);
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$member_naik = $this->db->get_where('master_secure', ['secure_id' => $memberid])->row();
-		$text = "Selamat status Anda Naik menjadi Member ".$nama;
-		if ($member_naik->secure_tokenweb != ''){
-			$this->androidmodel->sendPushWeb($member_naik->secure_tokenweb, $text);
-		}
-		if ($member_naik->member_wa != ''){
-			$this->smsmodel->send_wa($member_naik->member_wa, $text);
-		}
-		makeNotif($text, $memberid);
+		
+		// $text = "Selamat status Anda Naik menjadi Member ".$nama;
+		// if ($member_naik->secure_tokenweb != ''){
+		// 	$this->androidmodel->sendPushWeb($member_naik->secure_tokenweb, $text);
+		// }
+		// if ($member_naik->member_wa != ''){
+		// 	$this->smsmodel->send_wa($member_naik->member_wa, $text);
+		// }
+		// makeNotif($text, $memberid);
 	}
 }
 
