@@ -66,6 +66,10 @@ class Chatmodel extends CI_Model {
 			$this->db->insert('master_tiket', $insert);
 			$return['type'] = 'success';
 			$return['id'] = $this->db->insert_id();
+
+			$text = 'User '.userdata()->secure_username.' Membuat tiket baru dengan judul : "'.post('judul').'"';
+			$this->androidmodel->sendPushNotif($text);
+			$this->androidmodel->sendPushWeb('token_admin', $text);
 		}
 	
 		return $return;
