@@ -79,7 +79,7 @@
 									<div class="col-md-6 col-lg-6">
 										<div class="form-group">
 											<label>Nomor Serial :</label>
-											<input type="text" class="form-control text-uppercase" value="<?=($user->secure_serial == 'no_serial')? 'LAKUKAN PEMBELIAN PODUK' : $user->secure_serial?>" required="required" readonly disabled>
+											<input type="text" class="form-control text-uppercase" value="<?=($user->secure_serial == 'no_serial')? 'LAKUKAN PEMBELIAN PRODUK' : $user->secure_serial?>" required="required" readonly disabled>
 										</div>
 									</div>
 								</div>
