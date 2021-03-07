@@ -1,0 +1,198 @@
+<style type="text/css">
+	.chat{
+		border: 1px solid #ebebeb;
+		padding: 10px;
+		margin: 2px;
+		width: 90%;
+		display: block;
+		float: left;
+	}
+	.date{
+		text-align: right;
+		font-size: 12px
+	}
+	.from_user{
+		float: right;
+		border-radius: 20px 5px 5px 20px;
+	}
+	.from_admin{
+		border-radius: 5px 20px 20px 5px;
+	}
+	.mailbox-read-message{
+		height: calc(100vh - 15rem);
+		overflow: scroll;
+	}
+</style>
+<div class="card-body">
+  <div class="table-responsive ">
+    <?php 
+    	$get_detail = get('detail_id');
+    	if (get('detail_id') != ''){
+	    	$this->db->where('tiket_id', $get_detail);
+	    	if ($this->session->userdata('type') != 'admin'){
+	    		$this->db->where('tiket_userid', secureid());
+	    	}
+	    	$this->db->join('master_topik', 'topik_id = tiket_topik', 'left');
+	    	$get_topik = $this->db->get('master_tiket');
+	    	if ($get_topik->num_rows() == 0){
+	    		redirect('page/tiket','301');
+	    	}
+	    	$tiket = $get_topik->row();
+	    }
+    ?>
+
+    <div class="col-md-12">
+      <div class="card card-primary card-outline" style="border: 1px solid #ebebeb">
+        <div class="card-header">
+        	<div class="row">
+          	<div class="mr-2">
+          		<a href="<?=base_url( ($this->session->userdata('type') == 'admin')? 'adminpage/tiketadmin' : 'page/tiket' )?>" class="btn btn-primary mb-3"><i class="fas fa-chevron-left"></i></a>
+          	</div>
+          	<div class="col-11">
+          		<h5 class="card-title"> <?=$tiket->tiket_judul?> <span style="float: right; font-size: 13px" class="text-muted"><?=date('d F Y h:i A', strtotime($tiket->tiket_created))?></span></h5>
+           		<h5><?=$tiket->topik_name?></h5>
+          	</div>
+          </div>
+          
+        </div>
+        <!-- /.card-header -->
+        <div class="card-body p-0">
+          <!-- /.mailbox-controls -->
+          <div class="mailbox-read-message" id="isi_chat">
+          	<?php 
+          		$this->db->where('chat_tiketid', get('detail_id'));
+          		$this->db->select('*, max(chat_created) as the_date');
+          		$this->db->select('GROUP_CONCAT((chat_text) SEPARATOR "<br>" ) as chat_text');
+          		$this->db->group_by('UNIX_TIMESTAMP(chat_created) DIV 20, chat_from');
+          		$get = $this->db->get('master_chat');
+          		foreach ($get->result() as $data) {
+          		?>
+		          	<div class="chat <?=($data->chat_from == 'admin')? 'from_admin' : 'from_user'?>">
+		            	<?=$data->chat_text?>
+		            	<div class="date text-muted"><?=date('d F Y H:i:s A', strtotime($data->the_date))?></div>
+		            </div>
+	          <?php } ?>
+          </div>
+          <!-- /.mailbox-read-message -->
+        </div>
+
+        <div class="card-footer">
+        	<?php 
+        		if ($tiket->tiket_status == 'open'){
+        	?>
+		      <?= form_open('', ['id' => 'form_chat', 'class' => 'form-inline']); ?>
+          	<div class="form-group" style="width: 100%">
+			        <div class="input-group" style="width: 100%">
+		        		<input type="hidden" name="tiket_id" value="<?=get('detail_id')?>">
+			        	<textarea name="message" required="" id="message" style="border-radius: 10px 0 0 10px; resize: none;" class="form-control p-3"></textarea>
+								<button type="submit" class="input-group-text"  style="border-radius: 0 10px 10px 0" id="submit">Kirim!</button>
+		        	</div>
+		      	</div>
+					<?=form_close(); }?>
+          <div class="float-left mt-2">
+          	<?php if ($tiket->tiket_status == 'open'){ ?>
+	            <button type="button" class="btn btn-default close_tiket"><i class="fa fa-lock"></i> Close Tiket</button>
+	          <?php }else{ ?>
+	          	<?='Tiket Close : '.date('d F Y H:i:s A', strtotime($tiket->tiket_close_date))?>
+	          <?php } ?>
+          </div>
+        </div>
+        <!-- /.card-footer -->
+      </div>
+      <!-- /.card -->
+    </div>
+
+	</div>
+</div>
+<script type="text/javascript">
+	function scrollToBottom () {
+		$("#isi_chat").animate({ scrollTop: $(document).height() }, 200);
+	}
+	
+	window.onload=function () {
+		scrollToBottom();
+		setInterval(check_new_message, 5000);
+	}
+
+	function check_new_message() {
+		$.ajax({
+		  url: '<?=base_url('chatdata/check_new_message') ?>',
+		  type: 'post',
+		  dataType: 'json',
+		  data: {detail_id:<?=get('detail_id')?>},
+		})
+		.done(function( data ) {
+		  reload_message();
+		})
+	}
+
+	const ele = document.getElementById('message');
+	ele.addEventListener('keydown', function(e) {
+    const keyCode = e.which || e.keyCode;
+    if (keyCode === 13 && !e.shiftKey) {
+      e.preventDefault();
+      $('#submit').click();
+    }
+	});
+
+	function reload_message() {
+		// $('#isi_chat').loading();
+		$('#isi_chat').load(" #isi_chat > *");
+		scrollToBottom();
+		// $('#isi_chat').loading('stop');
+	}
+
+	$('#form_chat').submit(function(event) {
+		event.preventDefault();
+		$('#isi_chat').loading();
+		$.ajax({
+		  url: '<?=base_url('chatdata/send_message') ?>',
+		  type: 'post',
+		  dataType: 'json',
+		  data: $('#form_chat').serialize(),
+		})
+		.done(function( data ) {
+		  if (data.status) {
+	    	reload_message();
+	    	$('#form_chat').trigger("reset");
+	    	$('#isi_chat').loading('stop');
+	    }
+		})
+	});
+
+	$('.close_tiket').click(function(event) {
+		event.preventDefault();
+		Swal.fire({
+      title: 'Close Tiket ?',
+      text: "",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya',
+      cancelButtonText: 'Tidak'
+    }).then((result) => {
+      if (result.value) {
+      	$('body').loading();
+        $.ajax({
+				  url: '<?=base_url('chatdata/close') ?>',
+				  type: 'post',
+				  dataType: 'json',
+				  data: {tiket_id:<?=get('detail_id')?>},
+				})
+				.done(function( data ) {
+				  Swal.fire({
+				    title: data.heading,
+				    html: data.message,
+				    icon: data.type
+				  }).then(function(){
+				    if (data.status) {location.reload();}
+				  })
+				})
+				.always(function(){
+				  $('body').loading('stop');
+				}); 
+      }
+    })
+	});
+</script>

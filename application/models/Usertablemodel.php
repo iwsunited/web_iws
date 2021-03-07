@@ -213,6 +213,33 @@ class Usertablemodel extends CI_Model {
 	  }
   ////////////////////////////////////////
 
+	////////////////////////////////////////
+	// TIKET
+	  function get_tiket($status = '')
+	  {
+	  	if ($this->session->userdata('type') != 'admin'){
+	  		$this->db->where('tiket_userid', secureid());
+	  	}
+	  	$this->db->join('master_topik', 'topik_id = tiket_topik', 'left');
+	    $this->_get_datatables_query(['master_tiket', 'master_topik']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_tiket($status = '')
+	  {	
+	  	if ($this->session->userdata('type') != 'admin'){
+	  		$this->db->where('tiket_userid', secureid());
+	  	}
+	  	$this->db->join('master_topik', 'topik_id = tiket_topik', 'left');
+	    $this->_get_datatables_query(['master_tiket', 'master_topik']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
 }
 
 /* End of file  */

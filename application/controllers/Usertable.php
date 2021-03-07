@@ -188,6 +188,63 @@ class Usertable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  public function warna($status='')
+  {
+    if ($status != 'open'){
+      return '<span class="text-success"><i class="fa fa-lock"></i> '.humanize($status).'</span>';
+    }else{
+      return '<span class="text-danger"><i class="fa fa-lock-open"></i> '.humanize($status).'</span>';
+    }
+  }
+
+  function get_tiket(){
+
+    $list = $this->usertablemodel->get_tiket();
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $this->warna($view->tiket_status);
+      $row[] = date('d F Y H:i:s', strtotime($view->tiket_created));
+      if ($this->session->userdata('type') == 'admin'){
+        $this->db->where('secure_id', $view->tiket_userid);
+        $this->db->join('master_member', 'member_id = secure_member_id', 'left');
+        $user = $this->db->get('master_secure')->row();
+        $row[] = $user->secure_username;
+        $row[] = $user->member_nama;  
+      }
+      $row[] = $view->topik_name;
+      $row[] = $view->tiket_judul;
+      $edit = '<button 
+          type="button" 
+          class="btn btn-success show_tiket'.$view->tiket_id.'" data-id="'.$view->tiket_id.'">
+          <i class="fa fa-eye"></i> Lihat
+        </button>';
+
+      $script = "
+        <script>
+        $('.show_tiket$view->tiket_id').click(function(event) {
+          detail_id = $(this).data('id');
+          location.href='?todo=show_detail&detail_id='+detail_id;
+        });
+        </script>
+      ";
+
+      $row[] = $edit.' '.$script;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->usertablemodel->count_filtered_tiket(),
+      "recordsFiltered" => $this->usertablemodel->count_filtered_tiket(),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
 }
 
 /* End of file  */

@@ -223,70 +223,80 @@ class Adminmodel extends CI_Model {
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 	
 		if ($return['status']){
-			$object['sale_status'] = post('status_pembelian');
-			if (post('status_pembelian') == 'sukses'){
-				$object['sale_faktur'] = option('no_faktur');
-				option_update('no_faktur', option('no_faktur') + 1);
 
-				$this->db->where('sale_id', post('sale_id'));
-				$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
-				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-				$user = $this->db->get('master_sale')->row();
-
-				$token = $user->secure_tokenweb;
-				if ($token != ''){
-					$this->androidmodel->sendPushWeb($token, 'Selamat Pembelian Anda telah dikonfirmasi Oleh Admin');
-				}
-				if ($user->member_wa != ''){
-					$this->smsmodel->send_wa($user->member_wa, "Selamat Pembelian Anda telah dikonfirmasi Oleh Admin");
-				}
-
-				$get_bv = 0;
-				foreach (json_decode($user->sale_datapembelian) as $item) {
-					$get_bv += $item->bv * $item->qty;
-					// kurangi stok produk
-					$produk = $this->db->get_where('master_produk', ['produk_id' => $item->id])->row();
-					$stok['produk_stock'] = $produk->produk_stock - $item->qty;
-					$this->db->where('produk_id', $item->id);
-					$this->db->update('master_produk', $stok);
-					if ($stok['produk_stock'] <= option('produk_min_stock')){
-						$this->smsmodel->send_wa(option('wa_server'),'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock'));
-						$token = 'token_admin';
-						$this->androidmodel->sendPushNotif('Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock'),'admin');
-						$this->androidmodel->sendPushWeb($token, 'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock'),'admin');
-					}
-				}
-				// check apabila member baru
-				if ($user->secure_serial == 'no_serial'){
-					// aktifkan serial member
-					$this->aktifkan_member($user, $get_bv);
-					$bv_insert['bvjaringan_left'] = 0;
-					$bv_insert['bvjaringan_right'] = 0;
-					$bv_insert['bvjaringan_userid'] = $user->secure_id;
-					$this->db->insert('master_bvjaringan', $bv_insert);
-
-					$insert_kaki['kaki_kiri'] = '0';
-					$insert_kaki['kaki_kanan'] = '0';
-					$insert_kaki['kaki_userid'] = $user->secure_id;
-					$this->db->insert('master_kaki', $insert_kaki);
-					// Insert BV sekaligus Bonus Pasangan
-					$this->bvmodel->insertBv($get_bv, $user->secure_id,'no');
-					// kirim bonus sponsor
-					$this->bonusmodel->add_bonus($user);
-					$object['sale_type'] = 'Aktivasi';
-				}else{
-					// kirim bv
-					$this->bvmodel->insertBv($get_bv, $user->secure_id);
-					$object['sale_type'] = 'Repeat Order';
-					// ubah master_sale kalau ini adalah Repeat Order
-				}
-					
-			}
 			$this->db->where('sale_id', post('sale_id'));
-			$this->db->update('master_sale', $object);
+			$cek_statusnya = $this->db->get('master_sale');
 
-			$return['type'] = 'success';
-			$return['message'] = 'Status Berubah '.humanize(post('status_pembelian'));
+			if ($cek_statusnya->row()->sale_status != 'sukses'){
+
+				$object['sale_status'] = post('status_pembelian');
+				if (post('status_pembelian') == 'sukses'){
+					$object['sale_faktur'] = option('no_faktur');
+					option_update('no_faktur', option('no_faktur') + 1);
+
+					$this->db->where('sale_id', post('sale_id'));
+					$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+					$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+					$user = $this->db->get('master_sale')->row();
+
+					$token = $user->secure_tokenweb;
+					if ($token != ''){
+						$this->androidmodel->sendPushWeb($token, 'Selamat Pembelian Anda telah dikonfirmasi Oleh Admin');
+					}
+					if ($user->member_wa != ''){
+						$this->smsmodel->send_wa($user->member_wa, "Selamat Pembelian Anda telah dikonfirmasi Oleh Admin");
+					}
+
+					$get_bv = 0;
+					foreach (json_decode($user->sale_datapembelian) as $item) {
+						$get_bv += $item->bv * $item->qty;
+						// kurangi stok produk
+						$produk = $this->db->get_where('master_produk', ['produk_id' => $item->id])->row();
+						$stok['produk_stock'] = $produk->produk_stock - $item->qty;
+						$this->db->where('produk_id', $item->id);
+						$this->db->update('master_produk', $stok);
+						if ($stok['produk_stock'] <= option('produk_min_stock')){
+							$this->smsmodel->send_wa(option('wa_server'),'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock'));
+							$token = 'token_admin';
+							$this->androidmodel->sendPushNotif('Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock'),'admin');
+							$this->androidmodel->sendPushWeb($token, 'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock'),'admin');
+						}
+					}
+					// check apabila member baru
+					if ($user->secure_serial == 'no_serial'){
+						// aktifkan serial member
+						$this->aktifkan_member($user, $get_bv);
+						$bv_insert['bvjaringan_left'] = 0;
+						$bv_insert['bvjaringan_right'] = 0;
+						$bv_insert['bvjaringan_userid'] = $user->secure_id;
+						$this->db->insert('master_bvjaringan', $bv_insert);
+
+						$insert_kaki['kaki_kiri'] = '0';
+						$insert_kaki['kaki_kanan'] = '0';
+						$insert_kaki['kaki_userid'] = $user->secure_id;
+						$this->db->insert('master_kaki', $insert_kaki);
+						// Insert BV sekaligus Bonus Pasangan
+						$this->bvmodel->insertBv($get_bv, $user->secure_id,'no');
+						// kirim bonus sponsor
+						$this->bonusmodel->add_bonus($user);
+						$object['sale_type'] = 'Aktivasi';
+					}else{
+						// kirim bv
+						$this->bvmodel->insertBv($get_bv, $user->secure_id);
+						$object['sale_type'] = 'Repeat Order';
+						// ubah master_sale kalau ini adalah Repeat Order
+					}
+						
+				}
+				$this->db->where('sale_id', post('sale_id'));
+				$this->db->update('master_sale', $object);
+
+				$return['type'] = 'success';
+				$return['message'] = 'Status Berubah '.humanize(post('status_pembelian'));
+			}else{
+				$return['type'] = 'error';
+				$return['message'] = 'Pembelian sudah di konfirmasi sukses sebelumnya';
+			}
 		}
 	
 		return $return;
