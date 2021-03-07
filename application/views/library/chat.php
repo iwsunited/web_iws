@@ -29,8 +29,11 @@
     	$get_detail = get('detail_id');
     	if (get('detail_id') != ''){
 	    	$this->db->where('tiket_id', $get_detail);
-	    	if ($this->session->userdata('type') != 'admin'){
+	    	if ($this->session->userdata('type') == 'member'){
 	    		$this->db->where('tiket_userid', secureid());
+	    	}else{
+	    		$this->db->join('master_secure', 'secure_id = tiket_userid', 'left');
+	    		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
 	    	}
 	    	$this->db->join('master_topik', 'topik_id = tiket_topik', 'left');
 	    	$get_topik = $this->db->get('master_tiket');
@@ -46,10 +49,20 @@
         <div class="card-header">
         	<div class="row">
           	<div class="mr-2">
-          		<a href="<?=base_url( ($this->session->userdata('type') == 'admin')? 'adminpage/tiketadmin' : 'page/tiket' )?>" class="btn btn-primary mb-3"><i class="fas fa-chevron-left"></i></a>
+          		<a href="<?=base_url( ($this->session->userdata('type') != 'member')? 'adminpage/tiketadmin' : 'page/tiket' )?>" class="btn btn-primary mb-3"><i class="fas fa-chevron-left"></i></a>
           	</div>
           	<div class="col-11">
-          		<h5 class="card-title"> <?=$tiket->tiket_judul?> <span style="float: right; font-size: 13px" class="text-muted"><?=date('d F Y h:i A', strtotime($tiket->tiket_created))?></span></h5>
+          		<h5 class="card-title"> <?=$tiket->tiket_judul?> 
+          			<span style="float: right; font-size: 11px" class="text-muted">
+          				<?=date('d F Y h:i A', strtotime($tiket->tiket_created))?>
+          				<?php 
+		            		if ($this->session->userdata('type') == 'admin'){
+		            			echo '<br>('.$tiket->secure_username.') '. $tiket->member_nama;
+		            			echo '<br>0'.$tiket->member_telf;
+		            		}
+		            	 ?>
+          			</span>
+          		</h5>
            		<h5><?=$tiket->topik_name?></h5>
           	</div>
           </div>
@@ -64,11 +77,12 @@
           		$this->db->select('*, max(chat_created) as the_date');
           		$this->db->select('GROUP_CONCAT((chat_text) SEPARATOR "<br>" ) as chat_text');
           		$this->db->group_by('UNIX_TIMESTAMP(chat_created) DIV 20, chat_from');
+          		$this->db->join('master_karyawan', 'karyawan_id = chat_from', 'left');
           		$get = $this->db->get('master_chat');
           		foreach ($get->result() as $data) {
           		?>
-		          	<div class="chat <?=($data->chat_from == 'admin')? 'from_admin' : 'from_user'?>">
-		            	<?=$data->chat_text?>
+		          	<div class="chat <?=($data->chat_from != 'member')? 'from_admin' : 'from_user'?>">
+		            	<?=($data->chat_from != 'member')? '<span class="text-muted">'.$data->karyawan_nama.' : </span><br>' : '' ?><?=$data->chat_text?>
 		            	<div class="date text-muted"><?=date('d F Y H:i:s A', strtotime($data->the_date))?></div>
 		            </div>
 	          <?php } ?>
@@ -97,9 +111,7 @@
 	          <?php } ?>
           </div>
         </div>
-        <!-- /.card-footer -->
       </div>
-      <!-- /.card -->
     </div>
 
 	</div>

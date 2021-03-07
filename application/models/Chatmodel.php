@@ -66,6 +66,10 @@ class Chatmodel extends CI_Model {
 			$this->db->insert('master_tiket', $insert);
 			$return['type'] = 'success';
 			$return['id'] = $this->db->insert_id();
+
+			$text = 'User '.userdata()->secure_username.' Membuat tiket baru dengan judul : "'.post('judul').'"';
+			$this->androidmodel->sendPushNotif($text);
+			$this->androidmodel->sendPushWeb('token_admin', $text);
 		}
 	
 		return $return;
@@ -80,7 +84,7 @@ class Chatmodel extends CI_Model {
 	
 		if ($return['status']){
 			$return['type'] = 'success';
-			$object['chat_from'] = $this->session->userdata('type');
+			$object['chat_from'] = ($this->session->userdata('type') == 'member')? 'member' : $this->session->userdata('member_id');
 			$object['chat_tiketid'] = post('tiket_id');
 			$object['chat_text'] = post('message');
 			$this->db->insert('master_chat', $object);
