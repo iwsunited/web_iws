@@ -217,11 +217,17 @@ class Usertablemodel extends CI_Model {
 	// TIKET
 	  function get_tiket($status = '')
 	  {
+	  	$this->db->join('master_topik', 'topik_id = tiket_topik', 'left');
 	  	if ($this->session->userdata('type') != 'admin'){
 	  		$this->db->where('tiket_userid', secureid());
+	  		$this->_get_datatables_query(['master_tiket', 'master_topik']);
+	  	}else{
+	  		$this->db->join('master_chat', 'chat_tiketid = tiket_id', 'left');
+	  		$this->db->join('master_karyawan', 'karyawan_id = chat_from', 'left');
+	  		$this->db->select('*');
+	  		$this->db->select('GROUP_CONCAT((karyawan_nama) SEPARATOR "," ) as karyawan_nama');
+	  		$this->_get_datatables_query(['master_tiket', 'master_topik','master_karyawan']);
 	  	}
-	  	$this->db->join('master_topik', 'topik_id = tiket_topik', 'left');
-	    $this->_get_datatables_query(['master_tiket', 'master_topik']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
 	    $query = $this->db->get();
@@ -230,11 +236,17 @@ class Usertablemodel extends CI_Model {
 
 	  function count_filtered_tiket($status = '')
 	  {	
+	  	$this->db->join('master_topik', 'topik_id = tiket_topik', 'left');
 	  	if ($this->session->userdata('type') != 'admin'){
 	  		$this->db->where('tiket_userid', secureid());
+	  		$this->_get_datatables_query(['master_tiket', 'master_topik']);
+	  	}else{
+	  		$this->db->join('master_chat', 'chat_tiketid = tiket_id', 'left');
+	  		$this->db->join('master_karyawan', 'karyawan_id = chat_from', 'left');
+	  		$this->db->select('*');
+	  		$this->db->select('GROUP_CONCAT((karyawan_nama) SEPARATOR "," ) as karyawan_nama');
+	  		$this->_get_datatables_query(['master_tiket', 'master_topik','master_karyawan']);
 	  	}
-	  	$this->db->join('master_topik', 'topik_id = tiket_topik', 'left');
-	    $this->_get_datatables_query(['master_tiket', 'master_topik']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }

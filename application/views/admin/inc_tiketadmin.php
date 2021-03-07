@@ -22,12 +22,13 @@
           <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('usertable/get_tiket')?>">
             <thead>
               <tr> 
-                <th width="10%">STATUS</th> 
-                <th width="20%">TANGGAL</th> 
-                <th width="20%">PIN</th> 
+                <th width="5%">STATUS</th> 
+                <th width="10%">TANGGAL</th> 
+                <th width="10%">PIN</th> 
                 <th width="20%">NAMA</th> 
-                <th width="30%">TOPIK</th>
+                <th width="20%">TOPIK</th>
                 <th width="30%">JUDUL</th>
+                <th width="20%">HANDLE BY</th>
                 <th width="10%">OPSI</th> 
               </tr>
             </thead>

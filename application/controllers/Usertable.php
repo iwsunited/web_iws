@@ -207,7 +207,7 @@ class Usertable extends CI_Controller {
       $row = array();
       $row[] = $this->warna($view->tiket_status);
       $row[] = date('d F Y H:i:s', strtotime($view->tiket_created));
-      if ($this->session->userdata('type') == 'admin'){
+      if ($this->session->userdata('type') == 'admin'){ 
         $this->db->where('secure_id', $view->tiket_userid);
         $this->db->join('master_member', 'member_id = secure_member_id', 'left');
         $user = $this->db->get('master_secure')->row();
@@ -216,6 +216,14 @@ class Usertable extends CI_Controller {
       }
       $row[] = $view->topik_name;
       $row[] = $view->tiket_judul;
+      if ($this->session->userdata('type') == 'admin'){
+        $explode = explode(', ', $view->karyawan_nama);
+        $isi = '';
+        foreach (array_count_values($explode) as $key => $value) {
+          $isi .= $key.', ';
+        }
+        $row[] = substr($isi, 0, -2);
+      }
       $edit = '<button 
           type="button" 
           class="btn btn-success show_tiket'.$view->tiket_id.'" data-id="'.$view->tiket_id.'">
