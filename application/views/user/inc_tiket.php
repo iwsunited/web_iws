@@ -1,3 +1,8 @@
+<style type="text/css">
+  .not-allowed{
+    cursor: not-allowed !important;
+  }
+</style>
 <div class="page-breadcrumb">
   <div class="row">
     <div class="col-5 align-self-center">
@@ -66,13 +71,29 @@
             "action": function ( e, dt, node, config ) {
               $('#data_table').DataTable().ajax.reload();  
             }
-          },{
+          },
+          <?php 
+            $this->db->where('tiket_status', 'open');
+            $this->db->where('tiket_userid', secureid());
+            $cek = $this->db->get('master_tiket')->num_rows();
+            if ($cek == 0){
+          ?>
+          {
             "text": '<i class="fa fa-plus" title="Open Tiket"></i> Tiket Baru',
             "className": 'btn btn-warning float-right ml-1',
             "action": function ( e, dt, node, config ) {
                 $('#button_add').click();
             }
           }
+        <?php }else{ ?>
+          {
+            "text": '<i class="fa fa-plus" title="Open Tiket"></i> Tiket Baru',
+            "className": 'btn btn-warning float-right ml-1 disabled not-allowed',
+            "action": function ( e, dt, node, config ) {
+                
+            }
+          },
+        <?php } ?>
         ],
             
     }); 
