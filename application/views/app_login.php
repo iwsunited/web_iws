@@ -389,19 +389,25 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
                 html: data.message,  
                 icon: data.type
               }).then(function(){
-                if (data.status) {location.reload();}
+                if (data.status) {
+                  location.reload();
+                }
               })
             }
           }else{
             Swal.fire({
               position: 'top-end',
-              type: 'success',
               icon: 'success',
               title: data.message,
               showConfirmButton: false,
               timer: 1500
             });
-            location.reload();
+            console.log(data.redirect);
+            if (data.redirect != ''){
+              window.location.href = '<?=base_url('page/shop')?>';
+            }else{
+              location.reload();
+            }
           }
 
         })
