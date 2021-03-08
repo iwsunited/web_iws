@@ -74,16 +74,13 @@
           <div class="mailbox-read-message" id="isi_chat">
           	<?php 
           		$this->db->where('chat_tiketid', get('detail_id'));
-          		$this->db->select('*, max(chat_created) as the_date');
-          		$this->db->select('GROUP_CONCAT((chat_text) SEPARATOR "<br>" ) as chat_text');
-          		$this->db->group_by('UNIX_TIMESTAMP(chat_created) DIV 20, chat_from');
           		$this->db->join('master_karyawan', 'karyawan_id = chat_from', 'left');
           		$get = $this->db->get('master_chat');
           		foreach ($get->result() as $data) {
           		?>
 		          	<div class="chat <?=($data->chat_from != 'member')? 'from_admin' : 'from_user'?>">
 		            	<?=($data->chat_from != 'member')? '<span class="text-muted">'.$data->karyawan_nama.' : </span><br>' : '' ?><?=$data->chat_text?>
-		            	<div class="date text-muted"><?=date('d F Y H:i:s A', strtotime($data->the_date))?></div>
+		            	<div class="date text-muted"><?=date('d F Y H:i:s A', strtotime($data->chat_created))?></div>
 		            </div>
 	          <?php } ?>
           </div>
@@ -123,7 +120,7 @@
 	
 	window.onload=function () {
 		scrollToBottom();
-		setInterval(check_new_message, 5000);
+		setInterval(check_new_message, 2000);
 	}
 
 	function check_new_message() {
@@ -134,7 +131,10 @@
 		  data: {detail_id:<?=get('detail_id')?>}
 		})
 		.done(function( data ) {
-		  reload_message();
+			var numItems = $('.chat').length;
+			if (data.count > numItems){
+		  	reload_message();
+		  }
 		})
 	}
 
@@ -148,10 +148,10 @@
 	});
 
 	function reload_message() {
-		// $('#isi_chat').loading();
+		$('#isi_chat').loading();
 		$('#isi_chat').load(" #isi_chat > *");
 		scrollToBottom();
-		// $('#isi_chat').loading('stop');
+		$('#isi_chat').loading('stop');
 	}
 
 	$('#form_chat').submit(function(event) {
