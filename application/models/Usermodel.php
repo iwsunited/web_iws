@@ -87,6 +87,7 @@ class Usermodel extends CI_Model {
 		$return['message'] 		= 'Login Berhasil';
 		$return['type'] 			= 'error';
 		$data['type_user']		= 'member';
+		$return['redirect'] 		= '';
 
 		$explode 	= explode('IWS', strtoupper($username)) ;
 		if (count( $explode ) == 2 ) {
@@ -155,6 +156,9 @@ class Usermodel extends CI_Model {
 						$data['member_pass']  = $user->secure_password;
 						$data['access_id'] 		= $user->secure_access;
 						$data['allowed_bank'] = '';
+						if (get('user') == ''){
+							$return['redirect'] 		= ($user->secure_paket == 0)? 'page_shop' : '';
+						}
 
 						if ($data['type_user'] == 'member'){
 							$update_lastlogin['secure_last_login'] = date('Y-m-d H:i:s');
@@ -479,7 +483,7 @@ class Usermodel extends CI_Model {
 
 			$pin = random_int(100000, 999999);
 			$user_id = '';
-			$explode 	= explode('IWS', post('username')) ;
+			$explode 	= explode('IWS', strtoupper(post('username'))) ;
 			if (count( $explode ) < 2 ) {
 				$return['status'] = false;
 				$return['message'] = 'Maaf PIN salah';
