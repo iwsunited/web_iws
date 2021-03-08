@@ -10,14 +10,14 @@ class Bonusmodel extends CI_Model {
 	
 	}
 
-	public function arsipkan_bonus_kemarin($value='')
+	public function antrikan_bonus_kemarin($value='')
 	{
 		$this->db->where('bonus_status', 'pending');
 		$this->db->where('date(bonus_date)', date('Y-m-d', strtotime('-1 Day')));
 		$get = $this->db->get('master_bonus');
 		if ($get->num_rows() > 0){
 			foreach ($get->result() as $data_trf) {
-				$this->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
+				$this->antrikan($data_trf->bonus_id,$data_trf->bonus_secureid);
 			}
 		}
 	}
@@ -38,19 +38,13 @@ class Bonusmodel extends CI_Model {
 
 	public function antrikan($bonusid='',$secureid='')
 	{
-		$bonus_update['bonus_status'] = 'pending';
-		$this->db->where('bonus_id', $bonusid);
-		$this->db->update('master_bonus', $bonus_update);
-	}
-
-	public function arsipkan($bonusid='',$secureid='')
-	{
 		if ($bonusid != 'ALL'){
 			$this->db->where('bonus_id', $bonusid);
 		}else{
-			$this->db->where(['bonus_secureid' => $secureid, 'bonus_status !=' => 'terkirim']);
+			$this->db->where(['bonus_secureid' => $secureid]);
+			$this->db->where('bonus_status', 'pending');
 		}
-		$bonus_update['bonus_status'] = 'arsip';
+		$bonus_update['bonus_status'] = 'antri';
 		$this->db->update('master_bonus', $bonus_update);
 	}
 
@@ -58,6 +52,7 @@ class Bonusmodel extends CI_Model {
 	{
 		if ($user->secure_status == 'aktif'){
 			$this->bonus_sponsor($user->secure_sponsor);
+
 			makeNotif('Selamat Anda mendapatkan Bonus Sponsor dari pendaftaran member '.$user->secure_username, $user->secure_sponsor);
 
 			$token = $user->secure_tokenweb;
@@ -73,10 +68,14 @@ class Bonusmodel extends CI_Model {
 	public function bonus_sponsor($sponsor_id = '')
 	{
 		$this->db->join('master_paket', 'paket_id = secure_paket', 'left');
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$this->db->where('secure_id', $sponsor_id);
 		$paket_sponsor = $this->db->get('master_secure')->row();
 		
 		$data_bonus['bonus_name'] = 'SPONSOR';
+		if ($paket_sponsor->member_bank == 0){
+			$data_bonus['bonus_status'] = 'arsip';
+		}
 		$data_bonus['bonus_secureid'] = $sponsor_id;
 		$data_bonus['bonus_amount'] = $paket_sponsor->paket_sponsor;
 		$this->db->insert('master_bonus', $data_bonus);
@@ -250,13 +249,12 @@ class Bonusmodel extends CI_Model {
 
 	public function insert_pasangan($secure_id='', $nominal='')
 	{
-		$data_bonus['bonus_name'] = 'PASANGAN';
-		$data_bonus['bonus_secureid'] = $secure_id;
-		$data_bonus['bonus_amount'] = $nominal;
-		$this->db->insert('master_bonus', $data_bonus);
-
+		
+		$this->db->join('master_secure', 'secure_id = saldo_secureid', 'left');
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$this->db->where('saldo_secureid', $secure_id);
 		$saldo = $this->db->get('master_saldo');
+
 		if ($saldo->num_rows() != 0){
 			$data_saldo = $saldo->row();
 			$update['saldo_masuk'] = $nominal + $data_saldo->saldo_masuk;
@@ -267,6 +265,14 @@ class Bonusmodel extends CI_Model {
 			$insert['saldo_masuk'] = $nominal;
 			$this->db->insert('master_saldo', $insert);
 		}
+
+		if ($saldo->row()->member_bank == 0){
+			$data_bonus['bonus_status'] = 'arsip';
+		}
+		$data_bonus['bonus_name'] = 'PASANGAN';
+		$data_bonus['bonus_secureid'] = $secure_id;
+		$data_bonus['bonus_amount'] = $nominal;
+		$this->db->insert('master_bonus', $data_bonus);
 	}
 
 	public function get_bonus($type='',$secureid='')

@@ -38,6 +38,7 @@
             		<option value="pending" selected="">Pending</option>
             		<option value="terkirim">Terkirim</option>
                 <option value="arsip">Arsip</option>
+                <option value="antri">Antrian</option>
             	</select>
             </div>&nbsp;
 
