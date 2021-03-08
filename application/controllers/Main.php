@@ -117,10 +117,14 @@ class Main extends CI_Controller {
 		
 	}
 
-	public function logout(){
+	public function logout($user=''){
 	
 		$this->session->sess_destroy();
-		redirect('', 301);
+		if ($user != ''){
+			redirect('page/edit_profile?user='.$user, 301);
+		}else{
+			redirect('', 301);
+		}
 	}
 
 

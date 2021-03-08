@@ -37,6 +37,7 @@
 	    'pin_posisi' => $posisi,
 	    'pin_memberid' => $this->session->userdata('secure_id')
 	  ]);
+	  $this->db->order_by('pin_id', 'desc');
   	$data_pin = $this->db->get('master_pin')->row();
   	$data_user = userdata();
 ?>
@@ -445,7 +446,7 @@
 		          html: data.message,
 		          icon: data.type
 		        }).then(function(){
-		          if (data.status) {window.location.href = '<?=base_url('networktree')?>';}
+		          if (data.status) {window.location.href = '<?=base_url('main/logout/')?>'+data.username;}
 		        })
 
 		      })

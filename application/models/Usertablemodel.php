@@ -226,6 +226,7 @@ class Usertablemodel extends CI_Model {
 	  		$this->db->join('master_karyawan', 'karyawan_id = chat_from', 'left');
 	  		$this->db->select('*');
 	  		$this->db->select('GROUP_CONCAT((karyawan_nama) SEPARATOR "," ) as karyawan_nama');
+	  		$this->db->group_by('tiket_no');
 	  		$this->_get_datatables_query(['master_tiket', 'master_topik','master_karyawan']);
 	  	}
 	    if($_GET['length'] != -1)
@@ -245,6 +246,7 @@ class Usertablemodel extends CI_Model {
 	  		$this->db->join('master_karyawan', 'karyawan_id = chat_from', 'left');
 	  		$this->db->select('*');
 	  		$this->db->select('GROUP_CONCAT((karyawan_nama) SEPARATOR "," ) as karyawan_nama');
+	  		$this->db->group_by('tiket_no');
 	  		$this->_get_datatables_query(['master_tiket', 'master_topik','master_karyawan']);
 	  	}
 	    $query = $this->db->get();

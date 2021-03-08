@@ -63,6 +63,14 @@ class Notifmodel extends CI_Model {
 		$subject = 'Pemberitahuan Kesalahan Data Bank';
 		$this->mainmodel->send_email($member->member_email, $message, $subject);
 
+		$token = $member->secure_tokenweb;
+		if ($token != ''){
+			$this->androidmodel->sendPushWeb($token, 'Nomer Rekening Anda Salah, silahkan lakukan perubahan data Rekening');
+		}
+		if ($member->member_wa != ''){
+			$this->smsmodel->send_wa($member->member_wa, "Nomer Rekening Anda Salah, silahkan lakukan perubahan data Rekening");
+		}
+
 		// $this->mainmodel->notifMessage($member->id,$subject, $message);
 	}
 

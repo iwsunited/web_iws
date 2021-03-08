@@ -184,7 +184,7 @@
                       <p>Selamat Datang di IWS United</p>
                       <div class="form-group">
                         <label for="exampleInputEmail1" class="text-uppercase">ID. Member</label>
-                        <input type="text" name="username" required="" class="form-control text-uppercase" placeholder="">
+                        <input type="text" name="username" value="<?=get('user')?>" required="" class="form-control text-uppercase" placeholder="">
                       </div>
                       <div class="form-group">
                         <label for="exampleInputPassword1" class="text-uppercase">Sandi</label>
