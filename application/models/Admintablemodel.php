@@ -405,15 +405,16 @@ class Admintablemodel extends CI_Model {
 	  		}
 	  	}
 
-	  	if ($datemin != ''){
+	  	if (($datemin != '') && ($status != 'antri')){
 	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
 	  	}
-	  	if ($datemax != ''){
+	  	if (($datemax != '') && ($status != 'antri')){
 	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
 	  	}
 			if ($status != ''){
 	  		$this->db->where('bonus_status', $status);
 	  	}
+
 	  	$this->db->group_by('secure_id');
 	  	$this->db->group_by('date(bonus_date)');
 	  	$this->db->group_by('bonus_status');

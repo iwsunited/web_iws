@@ -355,23 +355,34 @@ class Adminmodel extends CI_Model {
 			$nomer_wa = '';
 			$nominal = 0;
 			$pinmember = '';
-
+			$kirim_wa = false;
 			foreach ($get->result() as $data_trf) {
 				if ($mode == 'terkirim'){
-					$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
-					$return['message'] = 'Sukses Transfer';
-					$nomer_wa = $data_trf->member_wa;
-					$nominal += $data_trf->bonus_amount;
-					$pinmember = $data_trf->secure_username;
-				}else if($mode == 'pending'){
+					if ($data_trf->bonus_status == 'antri'){
+						$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
+						$return['message'] = 'Sukses Transfer';
+						$nomer_wa = $data_trf->member_wa;
+						$nominal += $data_trf->bonus_amount;
+						$pinmember = $data_trf->secure_username;
+						$kirim_wa = true;
+					}else{
+						$return['status'] = false;
+						$return['message'] = 'Transfer Gagal';
+					}
+				}else if($mode == 'antri'){
 					$return['message'] = 'Sukses Antrikan';
-					$this->bonusmodel->antrikan($data_trf->bonus_id,$data_trf->bonus_secureid);
+					$bonus_update['bonus_status'] = 'antri';
+
+					$this->db->where('bonus_status', 'arsip');
+					$this->db->where('bonus_id', $data_trf->bonus_id);
+					$this->db->where('bonus_secureid', $data_trf->bonus_secureid);
+					$this->db->update('master_bonus', $bonus_update);
 				}else if($mode == 'arsip'){
 					$return['message'] = 'Bonus Di Arsipkan';
 					$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
 				}
 			}
-			if ($mode == 'terkirim'){
+			if ($kirim_wa){
 				if ($nomer_wa != ''){
 					$this->smsmodel->send_wa($nomer_wa, "Selamat ".$pinmember." bonus Anda sudah ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda");
 				}
@@ -404,19 +415,33 @@ class Adminmodel extends CI_Model {
 				$nomer_wa = '';
 				$nominal = 0;
 				$pinmember = '';
+				$return['type'] = 'success';
 				foreach ($get->result() as $data_trf) {
 					if ($mode == 'terkirim'){
-						$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
-						$return['message'] = 'Sukses Transfer';
-						$nomer_wa = $data_trf->member_wa;
-						$nominal += $data_trf->bonus_amount;
-						$pinmember = $data_trf->secure_username;
-					}else if($mode == 'pending'){
+						if ($data_trf->bonus_status == 'antri'){
+							$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
+							$return['message'] = 'Sukses Transfer';
+							$nomer_wa = $data_trf->member_wa;
+							$nominal += $data_trf->bonus_amount;
+							$pinmember = $data_trf->secure_username;
+						}else{
+							$return['status'] = false;
+							$return['message'] = 'Transfer Gagal';
+							$return['type'] = 'error';
+						}
+					}else if($mode == 'antri'){
 						$return['message'] = 'Sukses Antrikan';
-						$this->bonusmodel->antrikan($data_trf->bonus_id,$data_trf->bonus_secureid);
+						$bonus_update['bonus_status'] = 'antri';
+
+						$this->db->where('bonus_status', 'arsip');
+						$this->db->where('bonus_id', $data_trf->bonus_id);
+						$this->db->where('bonus_secureid', $data_trf->bonus_secureid);
+						$this->db->update('master_bonus', $bonus_update);
 					}else if($mode == 'arsip'){
-						$return['message'] = 'Bonus Di Arsipkan';
-						$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
+						if ($data_trf->bonus_status != 'terkirim'){
+							$return['message'] = 'Bonus Di Arsipkan';
+							$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
+						}
 					}
 				}
 				if ($mode == 'terkirim'){
@@ -426,7 +451,6 @@ class Adminmodel extends CI_Model {
 				}
 			}
 
-			$return['type'] = 'success';
 		}
 	
 		return $return;
@@ -785,6 +809,15 @@ class Adminmodel extends CI_Model {
 	
 		if ($return['status']){
 			if (post('rekening_status') != ''){
+				$userdata = userdata(['secure_id' => secureid()]);
+				$ins_histori['rekening_confirmdate'] = date('Y-m-d H:i:s');
+				$ins_histori['rekening_userid'] = secureid();
+				$ins_histori['rekening_nomer'] = json_encode(['old' => $userdata->member_no_rekening, 'new' => post('nomer_rekening')]);
+				$ins_histori['rekening_name'] = json_encode(['old' => $userdata->member_nama_rekening, 'new' => post('nama_rekening')]);
+				$ins_histori['rekening_bank'] = json_encode(['old' => $userdata->member_bank, 'new' => post('bank_id')]);
+				$this->db->insert('master_rekening_histori', $ins_histori);
+
+
 				$object['member_bank'] = post('bank_id');
 				$object['member_nama_rekening'] = post('nama_rekening');
 				$object['member_no_rekening'] = post('nomer_rekening');

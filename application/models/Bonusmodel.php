@@ -41,10 +41,22 @@ class Bonusmodel extends CI_Model {
 		if ($bonusid != 'ALL'){
 			$this->db->where('bonus_id', $bonusid);
 		}else{
+			$this->db->where('date(bonus_date) <', date('Y-m-d'));
 			$this->db->where(['bonus_secureid' => $secureid]);
-			$this->db->where('bonus_status', 'pending');
+			$this->db->where('bonus_status !=', 'terkirim');
 		}
 		$bonus_update['bonus_status'] = 'antri';
+		$this->db->update('master_bonus', $bonus_update);
+	}
+
+	public function arsipkan($bonusid='',$secureid='')
+	{
+		if ($bonusid != 'ALL'){
+			$this->db->where('bonus_id', $bonusid);
+		}else{
+			$this->db->where(['bonus_secureid' => $secureid, 'bonus_status !=' => 'terkirim']);
+		}
+		$bonus_update['bonus_status'] = 'arsip';
 		$this->db->update('master_bonus', $bonus_update);
 	}
 

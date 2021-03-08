@@ -338,7 +338,7 @@ class Admintable extends CI_Controller {
       $row[] = humanize($view->bonus_status);
       $transfer = '';
       $kirim_notif = '';
-      if ($view->bonus_status == 'pending'){
+      if ($view->bonus_status == 'antri'){
         $transfer = '<button 
             type="button" 
             data-mode="terkirim";
@@ -360,7 +360,7 @@ class Admintable extends CI_Controller {
       }else if ($view->bonus_status == 'arsip'){
         $transfer = '<button 
             type="button" 
-            data-mode="pending";
+            data-mode="antri";
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-primary ml-1 transfer'.$no.'">Antrikan</button>';
