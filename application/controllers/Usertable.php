@@ -206,6 +206,7 @@ class Usertable extends CI_Controller {
       $no++;
       $row = array();
       $row[] = $this->warna($view->tiket_status);
+      $row[] = $view->tiket_no;
       $row[] = date('d F Y H:i:s', strtotime($view->tiket_created));
       if ($this->session->userdata('type') == 'admin'){ 
         $this->db->where('secure_id', $view->tiket_userid);

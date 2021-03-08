@@ -59,8 +59,12 @@ class Chatmodel extends CI_Model {
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 	
 		if ($return['status']){
+			$no_tiket = option('tiket_no');
+			option_update('tiket_no', $no_tiket+1);
+
 			$insert['tiket_topik'] = post('topik');
 			$insert['tiket_judul'] = post('judul');
+			$insert['tiket_no'] = 'GA-'.$no_tiket;
 			$insert['tiket_status'] = 'open';
 			$insert['tiket_userid'] = secureid();
 			$this->db->insert('master_tiket', $insert);

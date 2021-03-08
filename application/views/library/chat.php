@@ -27,6 +27,7 @@
   <div class="table-responsive ">
     <?php 
     	$get_detail = get('detail_id');
+    	$tiket = [];
     	if (get('detail_id') != ''){
 	    	$this->db->where('tiket_id', $get_detail);
 	    	if ($this->session->userdata('type') == 'member'){
@@ -41,7 +42,6 @@
 	    		redirect('page/tiket','301');
 	    	}
 	    	$tiket = $get_topik->row();
-	    }
     ?>
 
     <div class="col-md-12">
@@ -113,7 +113,7 @@
         </div>
       </div>
     </div>
-
+  <?php } ?>
 	</div>
 </div>
 <script type="text/javascript">
@@ -131,7 +131,7 @@
 		  url: '<?=base_url('chatdata/check_new_message') ?>',
 		  type: 'post',
 		  dataType: 'json',
-		  data: {detail_id:<?=get('detail_id')?>},
+		  data: {detail_id:<?=get('detail_id')?>}
 		})
 		.done(function( data ) {
 		  reload_message();
@@ -207,4 +207,7 @@
       }
     })
 	});
+
+
+	
 </script>
