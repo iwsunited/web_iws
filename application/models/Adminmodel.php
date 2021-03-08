@@ -797,7 +797,7 @@ class Adminmodel extends CI_Model {
 				$this->db->where('rekening_id', post('id_rek'));
 				$this->db->update('master_rekening', $updae);
 				// arsipkan bonus
-				$this->bonusmodel->arsipkan('ALL', post('secure_id'));
+				$this->bonusmodel->antrikan('ALL', post('secure_id'));
 
 				makeNotif('Pembaruan Rekening Anda disetujui oleh Admin. Silahkan cek pada menu profil Anda. Terima Kasih', post('secure_id'));
 			}else{
@@ -845,6 +845,25 @@ class Adminmodel extends CI_Model {
 
 			$return['type'] = 'success';
 			$return['message'] = 'Sukses '.$content.' Data';
+		}
+	
+		return $return;
+	}
+
+	public function antrikan($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		if ($return['status']){
+			$update['bonus_status'] = 'antri';
+			$this->db->where('bonus_status', 'arsip');
+			$this->db->where('bonus_secureid', secureid());
+			$this->db->update('master_bonus', $update);
+			$return['type'] = 'success';
+			$return['message'] = 'Sukses Antrikan Bonus';
 		}
 	
 		return $return;

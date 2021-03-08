@@ -8,7 +8,7 @@ class Main extends CI_Controller {
 		// Proses cek posisi pembelian
 		$this->mainmodel->checkRegisterJaringan();
 		// Proses arsip bonus kemarin
-		$this->bonusmodel->arsipkan_bonus_kemarin();
+		$this->bonusmodel->antrikan_bonus_kemarin();
 	}
 
 	function check_login($value='')

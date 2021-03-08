@@ -23,8 +23,10 @@ class Smsmodel extends CI_Model {
 	public function send_wa($telepon='', $message = '')
 	{
 		// $this->smsmodel->send_wa($phone, $text);
-		$url = 	$this->url.'WAsendMsg/';
-		$this->the_curl($url,['userkey' => $this->userkey,'passkey' => $this->passkey,'instance' => $this->instance,'nohp' => '0'.$telepon,'pesan' => $message]);
+		if ($_SERVER['HTTP_HOST'] == 'localhost'){
+			$url = 	$this->url.'WAsendMsg/';
+			$this->the_curl($url,['userkey' => $this->userkey,'passkey' => $this->passkey,'instance' => $this->instance,'nohp' => '0'.$telepon,'pesan' => $message]);
+		}
   }
 
   public function add_contact($nama='', $noHp='')
