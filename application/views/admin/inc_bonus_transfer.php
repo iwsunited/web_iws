@@ -35,10 +35,10 @@
             <div class="form-group">
             	<select class="form-control" name="filter_status" id="filter_status">
             		<option value="">Semua</option>
-            		<option value="pending" selected="">Pending</option>
+            		<option value="pending">Pending</option>
             		<option value="terkirim">Terkirim</option>
                 <option value="arsip">Arsip</option>
-                <option value="antri">Antrian</option>
+                <option value="antri" selected="">Antrian</option>
             	</select>
             </div>&nbsp;
 
@@ -108,7 +108,7 @@
 
 <script type="text/javascript">
   var table;
-  //var status = 'pending';
+  var status = 'antri';
   $(document).ready(function() {
     //datatables
     var selectedIds = '';
@@ -216,7 +216,7 @@
                 url: '<?=base_url('admindata/masiv_bonus')?>',
                 type: 'get',
                 dataType: 'json',
-                data: {selectedIds,mode:'pending'},
+                data: {selectedIds,mode:'antri'},
               })
               .done(function(data) {
                 Swal.fire({
