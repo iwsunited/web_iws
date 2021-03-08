@@ -52,7 +52,7 @@
 		        <label for="nomor-pin" >Nomor PIN / Username :</label>
 		        <div class="input-group">
 							<span class="input-group-text" id="basic-addon1">IWS</span>
-							<input type="text" name="pin" value="<?=$data_pin->pin_id?>" id="nomor-pin" class="form-control text-uppercase" placeholder="XXXXXXX" required="required">
+							<input type="text" name="pin" value="<?=$data_pin->pin_id?>" id="nomor-pin" class="form-control text-uppercase" placeholder="X5XXXXX" required="required">
 						</div>
 		      </div>
 
