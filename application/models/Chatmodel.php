@@ -41,11 +41,8 @@ class Chatmodel extends CI_Model {
 	
 		if ($return['status']){
 			$this->db->where('chat_tiketid', post('detail_id'));
-  		$this->db->select('chat_tiketid,chat_text,chat_created,chat_from,count(chat_id) as jml');
-  		$this->db->select('GROUP_CONCAT((chat_text) SEPARATOR "<br>" ) as chat_text');
-  		$this->db->group_by('UNIX_TIMESTAMP(chat_created) DIV 20, chat_from');
   		$get = $this->db->get('master_chat');
-			$return['count'] = $get->row()->jml;
+			$return['count'] = $get->num_rows();
 		}
 	
 		return $return;
