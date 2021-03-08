@@ -304,7 +304,8 @@ class Usermodel extends CI_Model {
 			$this->db->insert('master_secure', $secure_data);
 			$this->smsmodel->add_contact(post('name'), post('wa'));
 			$return['type'] = 'success';
-			$return['message'] = 'Pendaftaran Berhasil!'."\n".'Silahkan login untuk mengaktifkan akun Anda';
+			$return['username'] = 'IWS'.post('pin');
+			$return['message'] = 'Pendaftaran Berhasil!'."\n".'Silahkan login dan lengkapi info profil Anda';
 			// update master pin
 			$this->db->where('pin_id', post('pin'));
 			$update['pin_status'] = 'no_serial_active';
@@ -313,7 +314,7 @@ class Usermodel extends CI_Model {
 			$this->db->where('secure_username', 'IWS'.post('pin'));
 			$get_secure_id_last = $this->db->get('master_secure')->row()->secure_id;
 
-			// $this->bvmodel->insertBv(option('nilai_bv_register'), $get_secure_id_last);
+			
 			
 		}
 	
