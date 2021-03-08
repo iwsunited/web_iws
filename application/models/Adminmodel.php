@@ -466,15 +466,26 @@ class Adminmodel extends CI_Model {
 		$return['message'] = '';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 
-
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 		$this->db->where('secure_id', get('secure_id'));
 		$member = $this->db->get('master_secure')->row();	
+
+		// $this->notifmodel->send($member);
+
+		$bonus['bonus_status'] = 'arsip';
+		$this->db->where('bonus_status', 'pending');
+		$this->db->where('bonus_secureid', get('secure_id'));
+		$this->db->update('master_bonus', $bonus);
+
+		$object['member_bank'] = '0';
+		$object['member_no_rekening'] = '';
+		$object['member_nama_rekening'] = '';
+		$this->db->where('member_id', $member->secure_member_id);
+		$this->db->update('master_member', $object);
 		
-		$this->notifmodel->send($member);
 		$return['type'] = 'success';
-		$return['message'] = 'Sukses Kirim Notif';
+		$return['message'] = 'Sukses Kirim Notif, Bonus diarsipkan';
 		return $return;
 	}
 
