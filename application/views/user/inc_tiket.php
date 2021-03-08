@@ -24,6 +24,7 @@
             <thead>
               <tr> 
                 <th width="10%">STATUS</th> 
+                <th width="10%">NO</th> 
                 <th width="20%">TANGGAL</th> 
                 <th width="30%">TOPIK</th>
                 <th width="30%">JUDUL</th>

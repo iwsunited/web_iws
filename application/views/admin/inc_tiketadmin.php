@@ -23,6 +23,7 @@
             <thead>
               <tr> 
                 <th width="5%">STATUS</th> 
+                <th width="10%">NO</th> 
                 <th width="10%">TANGGAL</th> 
                 <th width="10%">PIN</th> 
                 <th width="20%">NAMA</th> 
