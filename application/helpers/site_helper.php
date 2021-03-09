@@ -238,7 +238,7 @@
 	  }
 	}
 
-	if ( ! function_exists( 'add_message' ) ) {
+	if ( ! function_exists( 'sendNotifMessage' ) ) {
 		function sendNotifMessage($to='', $title='' , $message = '', $pin='', $mode='')
 		{
 			$CI 	=& get_instance();

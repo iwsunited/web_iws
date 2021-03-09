@@ -63,7 +63,7 @@
                 		$pembelian = $this->db->get('master_sale');
                 		echo angka($pembelian->num_rows());
                 	?></h3>
-                <span class="text-white op-5">Produk Terjual</span>
+                <span class="text-white op-5">Total Penjualan</span>
               </div>
             </div>
           </div> 
@@ -108,10 +108,10 @@
           <table id="zero_config" class="table table-hover table-sm" style="margin-bottom: 20px">
             <thead>
               <tr>
-                <th>No</th>
-                <th class="text-uppercase"><strong>Tanggal</strong></th>
-                <th class="text-uppercase"><strong>Text</strong></th>
-                <th class="text-uppercase"><strong>Opsi</strong></th>
+                <th width="5%">No</th>
+                <th class="text-uppercase" width="30%"><strong>Tanggal</strong></th>
+                <th class="text-uppercase" width="50%"><strong>Text</strong></th>
+                <th class="text-uppercase" width="15%"><strong>Opsi</strong></th>
               </tr>
             </thead>
             <tbody id="all_notif">
@@ -130,10 +130,10 @@
                       <td style="font-size:12px">'.nice_date($notif->notif_created, 'd-m-Y H:i:s').'</td>
                       <td style="font-size:12px">'.$notif->notif_text.'</td>
                       <td style="font-size:12px">
-                        <button class="btn btn-sm btn-default" data-toggle="modal" data-title="Notifikasi Admin" data-href="'.site_url('user/modal/notifikasi?id=').$notif->notif_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
+                        <button class="btn btn-xs btn-default" data-toggle="modal" data-title="Notifikasi Admin" data-href="'.site_url('user/modal/notifikasi?id=').$notif->notif_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
                         ';
                         if($notif->notif_url != ''){
-                          echo '<a class="btn btn-sm btn-default ml-1" href="'.site_url($notif->notif_url).'"><i class="mdi mdi-link"></i></a>';
+                          echo '<a class="btn btn-xs btn-default ml-1" href="'.site_url($notif->notif_url).'"><i class="mdi mdi-link"></i></a>';
                         }
                         echo '
                       </td>
@@ -166,29 +166,35 @@
           <table id="zero_config2" class="table table-hover table-sm" style="margin-bottom: 20px">
             <thead>
               <tr>
-                <th>No</th>
-                <th class="text-uppercase"><strong>Tanggal</strong></th>
-                <th class="text-uppercase"><strong>Judul</strong></th>
-                <th class="text-uppercase"><strong>Opsi</strong></th>
+                <th width="5%">No</th>
+                <th class="text-uppercase" width="30%"><strong>Tanggal</strong></th>
+                <th class="text-uppercase" width="50%"><strong>Judul</strong></th>
+                <th class="text-uppercase" width="15%"><strong>Opsi</strong></th>
               </tr>
             </thead>
             <tbody id="pembelian">
               <?php 
-                $this->db->order_by('message_id', 'desc');
-                $this->db->order_by('message_status', 'asc');
-                $this->db->where('message_to', '0');
-                $this->db->where('message_mode', 'notif_pembelian');
-                $get_message = $this->db->get('master_message'); 
+                $this->db->order_by('notif_statusadmin', 'asc');
+                $this->db->order_by('notif_id', 'desc');
+                $this->db->where('notif_url', 'adminpage/sale_produk');
+                $this->db->where('notif_adminid', '1');
+                $this->db->or_where('notif_adminid', $this->session->userdata('member_id'));
+                $get_notif = $this->db->get('master_notif'); 
                 $no = 1;
-                foreach ($get_message->result() as $data_message) {
-                  $warna = ($data_message->message_status == 1)? option('notif_read') : option('notif_unread');
+                foreach ($get_notif->result() as $notif) {
+                  $warna = ($notif->notif_statusadmin != 'unread')? option('notif_read') : option('notif_unread');  
                   echo '
                     <tr style="color:'.$warna.'">
                       <td>'.$no++.'</td>
-                      <td style="font-size:12px">'.nice_date($data_message->message_created, 'd-m-Y H:i:s').'</td>
-                      <td style="font-size:12px">'.$data_message->message_judul.'</td>
+                      <td style="font-size:12px">'.nice_date($notif->notif_created, 'd-m-Y H:i:s').'</td>
+                      <td style="font-size:12px">'.$notif->notif_text.'</td>
                       <td style="font-size:12px">
-                        <button class="btn btn-sm btn-default" data-toggle="modal" data-title="'.$data_message->message_judul.'" data-href="'.site_url('user/modal/message_modal?id=').$data_message->message_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
+                        <button class="btn btn-xs btn-default" data-toggle="modal" data-title="Notifikasi Admin" data-href="'.site_url('user/modal/notifikasi?id=').$notif->notif_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
+                        ';
+                        if($notif->notif_url != ''){
+                          echo '<a class="btn btn-xs btn-default ml-1" href="'.site_url($notif->notif_url).'"><i class="mdi mdi-link"></i></a>';
+                        }
+                        echo '
                       </td>
                     </tr>
                   ';
