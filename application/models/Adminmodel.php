@@ -12,6 +12,24 @@ class Adminmodel extends CI_Model {
 		}
 	}
 
+	public function status_view_notif()
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+	
+		if ($return['status']){
+			$this->db->where('notif_id', get('id'));
+			$status = (get('view') == 'unread')? 'done' : 'unread';
+			$object['notif_statusadmin'] = $status;
+			$this->db->update('master_notif', $object);
+			$return['type'] = 'success';
+			$return['message'] = '';
+		}
+	
+		return $return;
+	}
+
 	public function read_notif($value='')
 	{
 		$return['status'] = true;

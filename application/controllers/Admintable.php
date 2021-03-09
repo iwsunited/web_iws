@@ -793,7 +793,7 @@ class Admintable extends CI_Controller {
           view = $(this).data('view');
           event.preventDefault();
           $.ajax({
-            url: '".site_url('userdata/status_view_notif')."' ,
+            url: '".site_url('admindata/status_view_notif')."' ,
             data: 'submit=true&view=' + view +'&id=' + id,
             type: 'get',
             success: function(data){
