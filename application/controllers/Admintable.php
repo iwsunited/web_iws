@@ -798,6 +798,7 @@ class Admintable extends CI_Controller {
             type: 'get',
             success: function(data){
               $('#data_table_notif').DataTable().ajax.reload();  
+              $('.notifikasi').load(' .notifikasi > *');
             }
           }); 
         })  
