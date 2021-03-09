@@ -57,7 +57,7 @@
           				<?=date('d F Y h:i A', strtotime($tiket->tiket_created))?>
           				<?php 
 		            		if ($this->session->userdata('type') == 'admin'){
-		            			echo '<br>('.$tiket->secure_username.') '. $tiket->member_nama;
+		            			echo '<br><a target="_blank" href="'.base_url('adminpage/edit_user/'.$tiket->secure_id).'">('.$tiket->secure_username.')</a> '. $tiket->member_nama;
 		            			echo '<br>0'.$tiket->member_telf;
 		            		}
 		            	 ?>
