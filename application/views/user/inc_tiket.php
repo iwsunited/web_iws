@@ -97,8 +97,4 @@
         ],
             
     }); 
-
-    table.buttons().container().appendTo( $('.placing', table.table().container() ) );
-
-    });
   </script>

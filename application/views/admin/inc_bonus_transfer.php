@@ -169,7 +169,7 @@
                   showConfirmButton: false,
                   timer: 1500
                 }).then(function(){
-                  $('#data_table').DataTable().ajax.reload();
+                  $('#data_table').DataTable().ajax.reload(null, false);
                 })
               })
               .always(function() {
@@ -198,7 +198,7 @@
                   showConfirmButton: false,
                   timer: 1500
                 }).then(function(){
-                  $('#data_table').DataTable().ajax.reload();
+                  $('#data_table').DataTable().ajax.reload(null, false);
                 })
               })
               .always(function() {
@@ -227,7 +227,7 @@
                   showConfirmButton: false,
                   timer: 1500
                 }).then(function(){
-                  $('#data_table').DataTable().ajax.reload();
+                  $('#data_table').DataTable().ajax.reload(null, false);
                 })
               })
               .always(function() {
@@ -256,7 +256,7 @@
                   showConfirmButton: false,
                   timer: 1500
                 }).then(function(){
-                  $('#data_table').DataTable().ajax.reload();
+                  $('#data_table').DataTable().ajax.reload(null, false);
                 })
               })
               .always(function() {

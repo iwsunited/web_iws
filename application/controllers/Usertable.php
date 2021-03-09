@@ -117,7 +117,7 @@ class Usertable extends CI_Controller {
             data: 'submit=true&view=' + view +'&id=' + id,
             type: 'get',
             success: function(data){
-              $('#data_table_notif').DataTable().ajax.reload();  
+              $('#data_table_notif').DataTable().ajax.reload(null, false);  
             }
           }); 
         })  

@@ -121,7 +121,7 @@
                 data: {selectedIds,mode:'done'},
               })
               .done(function(data) {
-                $('#data_table_notif').DataTable().ajax.reload();
+                $('#data_table_notif').DataTable().ajax.reload(null, false);
               })
             }
           },{ 
@@ -137,7 +137,7 @@
                 data: {selectedIds,mode:'unread'},
               })
               .done(function(data) {
-                $('#data_table_notif').DataTable().ajax.reload();
+                $('#data_table_notif').DataTable().ajax.reload(null, false);
               })
             }
           },{

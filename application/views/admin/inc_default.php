@@ -103,7 +103,7 @@
                     data: {for: 'event'},
                   })
                   .done(function(data) {
-                    $('#data_table').DataTable().ajax.reload();
+                    $('#data_table').DataTable().ajax.reload(null, false);
                   })
                   .always(function() {
                     $('body').loading('stop');
