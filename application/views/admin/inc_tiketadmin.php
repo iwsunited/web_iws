@@ -18,6 +18,7 @@
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
     <div class="card" style="display: <?=(get('todo') == 'show_detail')? 'none' : ''?>">
       <div class="card-body">
+        Filter Status
         <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
             <div class="form-group">
               <select class="form-control" name="filter_status" id="filter_status">
@@ -65,7 +66,9 @@
         "ajax": {
           "url": $('#data_table').data('url'),
           "type": "GET",
-          "data": {filter_status:$('#filter_status').val()}
+          "data": function(data){
+              data.filter_status       = $('#filter_status').val();
+          }
         },
 
         "bFilter": true,
