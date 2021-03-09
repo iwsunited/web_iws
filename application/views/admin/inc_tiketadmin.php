@@ -18,6 +18,15 @@
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
     <div class="card" style="display: <?=(get('todo') == 'show_detail')? 'none' : ''?>">
       <div class="card-body">
+        <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
+            <div class="form-group">
+              <select class="form-control" name="filter_status" id="filter_status">
+                <option value="">Semua</option>
+                <option value="open" selected="">Open</option>
+                <option value="close">Close</option>
+              </select>
+            </div>
+          <?= form_close(); ?>
         <div class="table-responsive ">
           <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('usertable/get_tiket')?>">
             <thead>
@@ -45,7 +54,7 @@
 
 
 <script type="text/javascript">
-
+  var filter_status = $('#filter_status').val();
   var table;
   $(document).ready(function() {
     //datatables
@@ -57,6 +66,7 @@
         "ajax": {
           "url": $('#data_table').data('url'),
           "type": "GET",
+          "data": {filter_status}
         },
 
         "bFilter": true,
@@ -75,5 +85,9 @@
 
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
+    });
+
+    $('#filter_status').change(function(event) {
+      $('#data_table').DataTable().ajax.reload();  
     });
   </script>
