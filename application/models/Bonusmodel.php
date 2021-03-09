@@ -71,9 +71,6 @@ class Bonusmodel extends CI_Model {
 			if ($token != ''){
 				$this->androidmodel->sendPushWeb($token, 'Selamat Anda mendapatkan Bonus Sponsor dari pendaftaran member '.$user->secure_username);
 			}
-			// $this->bonus_pasangan($user);
-			// Master Bonus untuk histori bonus dan nama bonusnya, systemnya insert terus
-			// master Saldo untuk jumlah saldo yang dimiliki, systemnya insert dan update
 		}
 	}
 
@@ -104,141 +101,6 @@ class Bonusmodel extends CI_Model {
 			$insert['saldo_masuk'] = $paket_sponsor->paket_sponsor;
 			$this->db->insert('master_saldo', $insert);
 		}
-	}
-
-	public function bonus_pasangan_sudah_tidak_digunakan($user)
-	{
-		//$pin, $serial, $produk, $dataPaket, $sponsor, $telfon
-		
-		/*==========================================================================
-		=            membuat variabel untuk mengambil data user terakhir            =
-		==========================================================================*/
-		$last_user_data 	= $user;
-		$hari_ini 				= date('Y-m-d');
-		
-		/*=====  End of insert ke tb pembelian baru  ======*/
-
-		/*==========================================================
-		=            data modal user yang baru register            =
-		==========================================================*/
-		$this->db->where('paket_id', $user->secure_paket);
-		$get_paket	= $this->db->get('master_paket')->row();
-		/*=====  End of data modal user yang baru register  ======*/
-
-		$id_upline 	= $last_user_data->secure_upline;
-		$kaki_yang_diupdate			= null;
-
-		for ($i=$last_user_data->secure_id; $i>=1 ; $i--) { 
-
-			
-			if ( ($i == $id_upline) || ($i == $last_user_data->secure_id) ) {
-				
-				$this->db->where('secure_id', $i);
-				$get_user_data 	= $this->db->get('master_secure');
-				if ( $get_user_data->num_rows() == 1 ) {
-					
-					$user_data 	= $get_user_data->row();
-
-					$kaki_ki_awal = $user_data->secure_jmlkiri;
-					$kaki_ka_awal = $user_data->secure_jmlkanan;
-
-
-					if ( $kaki_yang_diupdate != null ) {
-						$kolom_kaki 		= ( $kaki_yang_diupdate == 1 )? 'secure_jmlkiri' : 'secure_jmlkanan';
-						$jumlah_kaki 		= $user_data->$kolom_kaki + 1;
-
-						$this->db->update('master_secure', array( $kolom_kaki => $jumlah_kaki ), array('secure_id' => $user_data->secure_id) );
-
-						$kakiGrowth = ( $kaki_yang_diupdate == 1 )? 'growth_left' : 'growth_right';
-						$this->db->insert('master_growth', [$kakiGrowth => '1', 'growth_userid' => $user_data->secure_id]);
-
-						$this->db->where('secure_id', $user_data->secure_id);
-						$new = $this->db->get('master_secure')->row();
-						// $this->load->model('pasanganmodel');
-						// $this->pasanganmodel->add($user_data->secure_id,$kaki_yang_diupdate,$dataPaket);
-
-						$kaki_ki_new = $new->secure_jmlkiri;
-						$kaki_ka_new = $new->secure_jmlkanan;
-
-
-						if ($kaki_ki_new <= $kaki_ka_new){
-							if ($kaki_ka_awal == $kaki_ka_new){
-								if($kaki_ki_awal < $kaki_ka_awal){
-									$this->db->where('paket_id', $new->secure_paket);
-									$get_paket	= $this->db->get('master_paket')->row();
-									$presentase_bonus 	= $get_paket->paket_pasangan;
-									$flashout 					= $this->cek_flashout($new->secure_id, $get_paket->paket_flashout);
-									$posisi = 'kiri';
-									if ( $flashout == TRUE ) {
-										$this->insert_pasangan( $user_data->secure_id, $presentase_bonus);
-										makeNotif('Selamat Anda mendapat Bonus Pasangan dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
-									}else{
-										$this->insert_reward($user_data->secure_id, $get_paket->paket_reward);
-										makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
-									}
-								}
-							}else {
-								if ($kaki_ka_awal < $kaki_ki_awal){
-									$this->db->where('paket_id', $new->secure_paket);
-									$get_paket	= $this->db->get('master_paket')->row();
-									$presentase_bonus 	= $get_paket->paket_pasangan;
-									$flashout 					= $this->cek_flashout($new->secure_id, $get_paket->paket_flashout);
-									$posisi = 'kanan';
-									if ( $flashout == TRUE ) {
-										$this->insert_pasangan( $user_data->secure_id, $presentase_bonus);
-										makeNotif('Selamat Anda mendapat Bonus Pasangan dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
-									}else{
-										$this->insert_reward($user_data->secure_id, $get_paket->paket_reward);
-										makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
-									}
-								}
-							}
-						}else{
-							if ($kaki_ki_awal == $kaki_ki_new){
-								if($kaki_ka_awal < $kaki_ki_awal){
-									$this->db->where('paket_id', $new->secure_paket);
-									$get_paket	= $this->db->get('master_paket')->row();
-									$presentase_bonus 	= $get_paket->paket_pasangan;
-									$flashout 					= $this->cek_flashout($new->secure_id, $get_paket->paket_flashout);
-									$posisi = 'kanan';
-									if ( $flashout == TRUE ) {
-										$this->insert_pasangan( $user_data->secure_id, $presentase_bonus);
-										makeNotif('Selamat Anda mendapat Bonus Pasangan dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
-									}else{
-										$this->insert_reward($user_data->secure_id, $get_paket->paket_reward);
-										makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
-									}
-								}
-							}else{
-								if ($kaki_ki_awal < $kaki_ka_awal){
-									$this->db->where('paket_id', $new->secure_paket);
-									$get_paket	= $this->db->get('master_paket')->row();
-									$presentase_bonus 	= $get_paket->paket_pasangan;
-									$flashout 					= $this->cek_flashout($new->secure_id, $get_paket->paket_flashout);
-									$posisi = 'kiri';
-									if ( $flashout == TRUE ) {
-										$this->insert_pasangan( $user_data->secure_id, $presentase_bonus);
-										makeNotif('Selamat Anda mendapat Bonus Pasangan dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
-									}else{
-										$this->insert_reward($user_data->secure_id, $get_paket->paket_reward);
-										makeNotif('Selamat Anda mendapat Bonus Reward dari pendaftaran member '.$user->secure_username,$user_data->secure_id);
-									}
-								}
-							}
-						}
-					}
-					$kaki_yang_diupdate 	= $user_data->secure_posisi;
-				}
-				$id_upline 	= $user_data->secure_upline;
-			}
-		}
-		
-		/*============================================
-		=            kirim sms ke id baru            =
-		============================================*/
-		// $sms_message 	= 'Selamat bergabung di IWS United. Nomor ID: IWS Kunjungi iwsunited.co.id/member "Bulatkan Niat dan Tekad. Mari bersama IWS United wujudkan impian".';
-		//$this->smsmodel->kirim('+62'.$telfon, $sms_message);
-		/*=====  End of kirim sms ke id baru  ======*/
 	}
 
 	public function cek_flashout($secure_id='', $limit='')
@@ -342,52 +204,6 @@ class Bonusmodel extends CI_Model {
 			$insert_reward['reward_data'] = json_encode($thereward); 
 			$this->db->insert('master_reward', $insert_reward);
 		}
-	}
-
-	function bonus_terbentuk($userid, $tanggal = 'all') {
-		
-		$total_bonus = 0;
-		if ($tanggal != 'all') {
-			$this->db->where('tgl', date('Y-m-d'));
-		}
-		$get_bonus = $this->db->get_where('tb_bonus', array(
-			'id' => $userid
-		));
-		if ($get_bonus->num_rows() == 0) {
-			$total_bonus = 0;
-		} else {
-			foreach ($get_bonus->result_array() as $bonus) {
-				$total_bonus = $total_bonus + $bonus['cash'];
-			}
-		}
-		
-		return $total_bonus;
-
-	}
-
-	public function nominal_bonus_transfer($userid = 'null', $status)
-	{
-		$this->db->where('id', $userid);
-		$this->db->where('status', $status);
-		$query 		= $this->db->get('tb_saldo');
-		$jumlah 	= 0;
-		foreach ($query->result_array() as $bonus_transfer) {
-			$jumlah = $jumlah + $bonus_transfer['saldo_last'];
-		}
-
-		return $jumlah;
-	}
-
-	public function bonus_pending($userid = null)
-	{
-		
-		$user_id 	= ( $userid == null )? secureid() : $userid;
-
-		$this->db->select('*, SUM(saldo_last) as jumlah_pending');
-		$this->db->where('id', $user_id);
-		$this->db->where('status', 2);
-		$query 	= $this->db->get('tb_saldo');
-		return $query->row();
 	}
 
 }

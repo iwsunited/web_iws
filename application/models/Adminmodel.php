@@ -283,11 +283,12 @@ class Adminmodel extends CI_Model {
 					$user = $this->db->get('master_sale')->row();
 
 					$token = $user->secure_tokenweb;
+					$text_wa = 'Selamat Pembelian Anda telah dikonfirmasi Oleh Admin';
 					if ($token != ''){
-						$this->androidmodel->sendPushWeb($token, 'Selamat Pembelian Anda telah dikonfirmasi Oleh Admin');
+						$this->androidmodel->sendPushWeb($token, $text_wa);
 					}
 					if ($user->member_wa != ''){
-						$this->smsmodel->send_wa($user->member_wa, "Selamat Pembelian Anda telah dikonfirmasi Oleh Admin");
+						$this->smsmodel->send_wa($user->member_wa, $text_wa);
 					}
 
 					$get_bv = 0;
@@ -299,10 +300,11 @@ class Adminmodel extends CI_Model {
 						$this->db->where('produk_id', $item->id);
 						$this->db->update('master_produk', $stok);
 						if ($stok['produk_stock'] <= option('produk_min_stock')){
-							$this->smsmodel->send_wa(option('wa_server'),'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock'));
+							$text_wa = 'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock');
+							$this->smsmodel->send_wa(option('wa_server'), $text_wa);
 							$token = 'token_admin';
-							$this->androidmodel->sendPushNotif('Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock'),'admin');
-							$this->androidmodel->sendPushWeb($token, 'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock'),'admin');
+							$this->androidmodel->sendPushNotif($text_wa,'admin');
+							$this->androidmodel->sendPushWeb($token, $text_wa,'admin');
 						}
 					}
 					// check apabila member baru
@@ -852,9 +854,9 @@ class Adminmodel extends CI_Model {
 	
 		if ($return['status']){
 			if (post('rekening_status') != ''){
-				$userdata = userdata(['secure_id' => secureid()]);
+				$userdata = userdata(['member_id' => post('member_id')]);
 				$ins_histori['rekening_confirmdate'] = date('Y-m-d H:i:s');
-				$ins_histori['rekening_userid'] = secureid();
+				$ins_histori['rekening_userid'] = post('member_id');
 				$ins_histori['rekening_nomer'] = json_encode(['old' => $userdata->member_no_rekening, 'new' => post('nomer_rekening')]);
 				$ins_histori['rekening_name'] = json_encode(['old' => $userdata->member_nama_rekening, 'new' => post('nama_rekening')]);
 				$ins_histori['rekening_bank'] = json_encode(['old' => $userdata->member_bank, 'new' => post('bank_id')]);
