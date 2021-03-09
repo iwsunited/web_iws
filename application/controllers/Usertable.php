@@ -199,7 +199,7 @@ class Usertable extends CI_Controller {
 
   function get_tiket(){
 
-    $list = $this->usertablemodel->get_tiket();
+    $list = $this->usertablemodel->get_tiket(get('filter_status'));
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -247,8 +247,8 @@ class Usertable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->usertablemodel->count_filtered_tiket(),
-      "recordsFiltered" => $this->usertablemodel->count_filtered_tiket(),
+      "recordsTotal" => $this->usertablemodel->count_filtered_tiket(get('filter_status')),
+      "recordsFiltered" => $this->usertablemodel->count_filtered_tiket(get('filter_status')),
       "data" => $data,
     );
     echo json_encode($output);

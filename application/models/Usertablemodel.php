@@ -220,6 +220,9 @@ class Usertablemodel extends CI_Model {
 	  	$this->db->join('master_topik', 'topik_id = tiket_topik', 'left');
 	  	if ($this->session->userdata('type') != 'admin'){
 	  		$this->db->where('tiket_userid', secureid());
+	  		if ($status != ''){
+	  			$this->db->where('tiket_status', $status);
+	  		}
 	  		$this->_get_datatables_query(['master_tiket', 'master_topik']);
 	  	}else{
 	  		$this->db->join('master_chat', 'chat_tiketid = tiket_id', 'left');
@@ -240,6 +243,9 @@ class Usertablemodel extends CI_Model {
 	  	$this->db->join('master_topik', 'topik_id = tiket_topik', 'left');
 	  	if ($this->session->userdata('type') != 'admin'){
 	  		$this->db->where('tiket_userid', secureid());
+	  		if ($status != ''){
+	  			$this->db->where('tiket_status', $status);
+	  		}
 	  		$this->_get_datatables_query(['master_tiket', 'master_topik']);
 	  	}else{
 	  		$this->db->join('master_chat', 'chat_tiketid = tiket_id', 'left');
