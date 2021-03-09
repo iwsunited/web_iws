@@ -632,6 +632,27 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// NOTIFIKASI
+	  function get_notifikasi($datemin = '', $datemax = '')
+	  {
+	  	$this->db->where('notif_adminid', '1');
+	    $this->_get_datatables_query(['master_notif']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_notifikasi($datemin = '', $datemax = '')
+	  {	
+	  	$this->db->where('notif_adminid', '1');
+	    $this->_get_datatables_query(['master_notif']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 /* End of file Admintablemodel.php */
