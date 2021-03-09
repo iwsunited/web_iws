@@ -352,7 +352,7 @@
 					<div class="form-group">
 		        <label for="norekening" >No Rekening :</label>
 		        <div class="input-group">
-		        	<input type="text" name="norekening" disabled="" id="norekening" class="form-control text-uppercase">
+		        	<input type="text" name="norekening" disabled="" minlength="6" id="norekening" class="form-control text-uppercase">
 		        </div>
 		      </div>
 

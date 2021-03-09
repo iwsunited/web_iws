@@ -300,7 +300,7 @@
 									<div class="col-md-6 col-lg-6">
 										<div class="form-group">
 											<label>Nomor Rekening :</label>
-											<input type="text" name="<?=($disabled == false)? 'norekening' : 'rek'?>"  class="form-control text-uppercase" required value="<?=$user->member_no_rekening?>" <?=$disabled?> >
+											<input type="text" name="<?=($disabled == false)? 'norekening' : 'rek'?>"  class="form-control text-uppercase" required value="<?=$user->member_no_rekening?>" minlength="6" <?=$disabled?> >
 											<?php if ($this->accessmodel->CheckHakAccess('edit') == false){ ?>
 												<div class="text-right"><label><a data-toggle="modal" data-modalsize="modal-md" data-title="Edit Data Rekening" data-href="<?=site_url('user/modal/ubah_rekening')?>" class="" data-target="#ajax-modal" href="javascript:void(0)">Ubah Data Rekening ?</a></label></div>
 											<?php } ?>
