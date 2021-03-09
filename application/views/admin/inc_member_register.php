@@ -26,7 +26,7 @@
         </div>
         <i class="mdi mdi-dots-vertical"></i>
         <div class="form-group">
-            <input type="text" name="nama" id="nama" value="" class="form-control pickadate" placeholder="By Nama" >
+            <input type="text" name="nama" id="nama" value="" class="form-control" placeholder="By Nama" >
         </div>
       <?php echo form_close(); ?> 
 

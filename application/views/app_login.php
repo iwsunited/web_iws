@@ -30,11 +30,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.2.2/css/swiper.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.2.2/js/swiper.min.js"></script>
     <!-- <script src="<?=MIDTRANS_SNAP?>" data-client-key="<?=MIDTRANS_CLIENT_KEY?>"></script> -->
-
-    <link rel="stylesheet" type="text/css" href="<?=base_url('assets/libs/pickadate/lib/themes/default.css')?>">
-    <link rel="stylesheet" type="text/css" href="<?=base_url('assets/libs/pickadate/lib/themes/default.date.css')?>">
-    <link rel="stylesheet" type="text/css" href="<?=base_url('assets/libs/pickadate/lib/themes/default.time.css')?>">
-
     <style type="text/css">
       @media (min-width: 992px){
         .dk-lg-block {
@@ -168,7 +163,7 @@
                       </div>
                       <div class="form-group">
                         <label for="exampleInputPassword1">Tanggal Lahir</label>
-                        <input type="text" required="" name="tanggal" style="background-color:#fff" class="form-control pickadate" placeholder="">
+                        <input type="date" required="" name="tanggal" style="background-color:#fff" class="form-control" placeholder="">
                       </div>
                       <div class="form-group">
                         <label for="exampleInputPassword1">Nama Ibu Kandung</label>
@@ -434,20 +429,6 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
         prevEl: '.swiper-button-prev',
       },
     });
-    </script>
-
-    <script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.js')?>"></script>
-    <script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.date.js')?>"></script>
-    <script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.time.js')?>"></script>
-    <script src="<?=base_url('assets/libs/pickadate/lib/compressed/legacy.js')?>"></script>
-    <script src="<?=base_url('assets/libs/moment/moment.js')?>"></script>
-    <script src="<?=base_url('assets/libs/daterangepicker/daterangepicker.js')?>"></script>
-    <script>
-      $('.pickadate').pickadate({
-        format: 'yyyy-mm-dd',
-        selectYears: 100,
-        max: [<?=date('Y')?>, <?=date('m')-1?>, <?=date('d')?>]
-      });
     </script>
   </body>
 </html>

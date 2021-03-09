@@ -1,7 +1,3 @@
-<link rel="stylesheet" type="text/css" href="<?=base_url('assets/libs/pickadate/lib/themes/default.css')?>">
-<link rel="stylesheet" type="text/css" href="<?=base_url('assets/libs/pickadate/lib/themes/default.date.css')?>">
-<link rel="stylesheet" type="text/css" href="<?=base_url('assets/libs/pickadate/lib/themes/default.time.css')?>">
-
 <link href="<?=base_url('assets/')?>libs/select2/select2.min.css" rel="stylesheet" type="text/css" >
 
 <?php 
@@ -96,7 +92,7 @@
 									<div class="col-md-6 col-lg-6">
 		              	<div class="form-group">
 											<label>Tanggal Lahir :</label>
-											<input type="text" name="tgllahir" class="form-control pickadate" data-format='yy-mm-dd' value="<?=(date('Y-m-d', strtotime($user->member_tanggallahir)) == '1970-01-01')? '' : date('Y-m-d', strtotime($user->member_tanggallahir)) ?>" >		
+											<input type="date" name="tgllahir" class="form-control" data-format='yy-mm-dd' value="<?=(date('Y-m-d', strtotime($user->member_tanggallahir)) == '1970-01-01')? '' : date('Y-m-d', strtotime($user->member_tanggallahir)) ?>" >		
 										</div>
 									</div>
 								</div>
@@ -535,22 +531,9 @@
 
 <?php } ?>
 
-<script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.js')?>"></script>
-<script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.date.js')?>"></script>
-<script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.time.js')?>"></script>
-<script src="<?=base_url('assets/libs/pickadate/lib/compressed/legacy.js')?>"></script>
-<script src="<?=base_url('assets/libs/moment/moment.js')?>"></script>
-<script src="<?=base_url('assets/libs/daterangepicker/daterangepicker.js')?>"></script>
 <script src="<?=base_url('assets/')?>libs/select2/select2.min.js"></script> 
 <script type="text/javascript">
 	var ss = $(".select2").select2({
     tags: false,
 	});
-</script>
-<script>
-  $('.pickadate').pickadate({
-    format: 'yyyy-mm-dd',
-    selectYears: 100,
-    max: [<?=date('Y')?>, <?=date('m')-1?>, <?=date('d')?>]
-  });
 </script>
