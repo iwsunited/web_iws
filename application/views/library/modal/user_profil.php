@@ -35,7 +35,7 @@
 					<div class="col-3"><label>Sandi</label></div>
 					<div class="col-9"><?php for ($i=0; $i < 6; $i++) { 
 						echo '<i class="mdi mdi-close"></i>';
-					} ?> ( <a href="<?=base_url('user/edit_profil')?>">Ubah Sandi )</a></div>
+					} ?> ( <a href="<?=base_url('page/edit_profile')?>">Ubah Sandi )</a></div>
 				</div><hr>
 				<div class="row">
 					<div class="col-3"><label>Login Terakhir</label></div>
