@@ -204,12 +204,13 @@
 	}
 
 	if ( ! function_exists( 'makeNotif' ) ) {
-		function makeNotif($text='',$to = '0', $from = 'admin')
+		function makeNotif($text='',$to = '1', $from = 'admin', $url='')
 	  {
 	  	$field = ($from == 'admin')? 'notif_secureid' : 'notif_adminid';
 	  	$CI =& get_instance();
 	  	$obje['notif_text'] = $text;
 	  	$obje[$field] = $to;
+	  	$obje['notif_url'] = $url;
 	  	$CI->db->insert('master_notif', $obje);
 	  }
 	}
