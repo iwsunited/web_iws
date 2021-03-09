@@ -1,8 +1,4 @@
 
-  <link rel="stylesheet" type="text/css" href="<?=base_url('assets/libs/pickadate/lib/themes/default.css')?>">
-  <link rel="stylesheet" type="text/css" href="<?=base_url('assets/libs/pickadate/lib/themes/default.date.css')?>">
-  <link rel="stylesheet" type="text/css" href="<?=base_url('assets/libs/pickadate/lib/themes/default.time.css')?>">
-
   <div class="page-breadcrumb">
     <div class="row">
       <div class="col-5 align-self-center">
@@ -24,17 +20,6 @@
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
         <div class="card">
           <div class="card-body">
-          Filter Tanggal 
-          <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
-            <div class="form-group">
-              <input type="text" name="dari_tanggal" id="min" value="<?php echo date('Y-m-d', strtotime('-1 day')) ?>" class="form-control pickadate" placeholder="Dari tanggal" >
-            </div>&nbsp;<i class="mdi mdi-minus"></i>&nbsp;
-            <div class="form-group">
-              <input type="text" name="sampai_tanggal" id="max" value="<?php echo date('Y-m-d') ?>" class="form-control pickadate pickadate-datelimits" placeholder="Sampai tanggal" >
-            </div>
-          <?= form_close(); ?>
-          
-          
           
           <div class="table-responsive ">
             <table id="data_table_notif" class="display" style="width:100%" data-url="<?=base_url('usertable/get_notifikasi')?>">
@@ -52,23 +37,6 @@
       	</div>
     	</div>
     </div>
-  
-  <script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.js')?>"></script>
-  <script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.date.js')?>"></script>
-  <script src="<?=base_url('assets/libs/pickadate/lib/compressed/picker.time.js')?>"></script>
-  <script src="<?=base_url('assets/libs/pickadate/lib/compressed/legacy.js')?>"></script>
-  <script src="<?=base_url('assets/libs/moment/moment.js')?>"></script>
-  <script src="<?=base_url('assets/libs/daterangepicker/daterangepicker.js')?>"></script>
-  <script>
-    $('.pickadate').pickadate({
-      format: 'yyyy-mm-dd',
-      selectYears: 8,
-      max: [<?=date('Y')?>, <?=date('m')-1?>, <?=date('d')?>]
-    });
-    $('.pickadate-datelimits').pickadate({
-      max: [<?=date('Y')?>, <?=date('m')?>, <?=date('d')?>]
-    });
-  </script>
 
 <script type="text/javascript">
   var table;
