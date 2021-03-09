@@ -91,7 +91,7 @@
                 </div>
               </nav>
               <div class="tab-content" id="nav-tabContent">
-                <div class="tab-pane fade <?=(get('type') == '2')? 'show active' : ''?>" id="nav-unpaid" role="tabpanel" aria-labelledby="nav-unpaid-tab">
+                <div class="tab-pane fade <?=((get('type') == '') || (get('type') == '2'))? 'show active' : ''?>" id="nav-unpaid" role="tabpanel" aria-labelledby="nav-unpaid-tab">
                   <?php 
                     foreach ($unpaid as $data_unpaid) :
                   ?>

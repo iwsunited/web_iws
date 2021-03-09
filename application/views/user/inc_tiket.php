@@ -47,7 +47,45 @@
   </div>
 
 
+
 <script type="text/javascript">
+  // var table;
+  // $(document).ready(function() {
+  //   //datatables
+  //   var selectedIds = '';
+  //   table = $('#data_table').DataTable({ 
+  //       "processing": true, 
+  //       "serverSide": true, 
+  //       "order": [[1, 'desc']], 
+  //       "ajax": {
+  //         "url": $('#data_table').data('url'),
+  //         "type": "GET",
+  //         "data": function(data){
+  //             data.filter_status       = $('#filter_status').val();
+  //         }
+  //       },
+
+  //       "bFilter": true,
+  //       "dom": 'lBfrtip', //lBfrtip
+  //       "buttons": [
+  //         {
+  //           "text": '<i class="fa fa-retweet" title="Reload"></i>',
+  //           "className": 'btn btn-success float-right ml-1',
+  //           "action": function ( e, dt, node, config ) {
+  //             $('#data_table').DataTable().ajax.reload();  
+  //           }
+  //         }
+  //       ],
+            
+  //   }); 
+
+  //   table.buttons().container().appendTo( $('.placing', table.table().container() ) );
+
+  //   });
+
+  //   $('#filter_status').change(function(event) {
+  //     $('#data_table').DataTable().ajax.reload();  
+  //   });
 
   var table;
   $(document).ready(function() {
@@ -61,7 +99,6 @@
           "url": $('#data_table').data('url'),
           "type": "GET",
         },
-
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [
@@ -95,6 +132,10 @@
           },
         <?php } ?>
         ],
-            
+       
+    } );
+
+    table.buttons().container().appendTo( $('.placing', table.table().container() ) );
+
     }); 
   </script>
