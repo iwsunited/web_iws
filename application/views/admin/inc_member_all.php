@@ -22,7 +22,7 @@
       Pencarian 
         <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
         <div class="form-group">
-            <input type="text" name="pin" id="pin" value="" class="form-control" placeholder="By PIN">
+            <input type="text" name="pin" id="pin" value="<?=get('pin')?>" class="form-control" placeholder="By PIN">
         </div>
         <i class="mdi mdi-dots-vertical"></i>
         <div class="form-group">
