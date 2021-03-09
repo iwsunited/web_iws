@@ -244,7 +244,7 @@
             <a href="<?=base_url('page/shopcart')?>" ><i class="fa fa-shopping-cart"></i> Checkout</a>
           </div>
           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-right">
-            Total <b class="text-danger"><?=$total_produk?></b> dari <b><?=$total_semua_produk?></b> produk kami
+            Total <b class="text-danger"><?=$total_produk?></b> dari <b><?=$total_semua_produk?></b> produk
           </div>
         </div>
         <div class="row">

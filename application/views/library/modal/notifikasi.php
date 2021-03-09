@@ -19,5 +19,5 @@
 
 <script type="text/javascript">
 	$(".notifikasi").load(" .notifikasi > *");
-	$('#data_table_notif').DataTable().ajax.reload();
+	$('#data_table_notif').DataTable().ajax.reload(null, false);
 </script>

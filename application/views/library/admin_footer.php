@@ -37,7 +37,7 @@
             showConfirmButton: false,
             timer: 1500
           }).then(function(){
-            if (data.status){$('#data_table').DataTable().ajax.reload();}
+            if (data.status){$('#data_table').DataTable().ajax.reload(null, false);}
           });
           
         })
@@ -77,7 +77,7 @@
             showConfirmButton: false,
             timer: 1500
           }).then(function(){
-            if (data.status){$('#data_table').DataTable().ajax.reload();}
+            if (data.status){$('#data_table').DataTable().ajax.reload(null, false);}
           });
           
         })

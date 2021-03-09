@@ -106,7 +106,7 @@
                     data: {access_name},
                   })
                   .done(function(result) {
-                    $('#data_table').DataTable().ajax.reload();
+                    $('#data_table').DataTable().ajax.reload(null, false);
                     
                   })
                 },

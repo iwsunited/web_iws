@@ -38,7 +38,7 @@ class Admintable extends CI_Controller {
             data: 'table=access&status=' + status +'&id=' + id,
             type: 'get',
             success: function(data){
-              $('#data_table').DataTable().ajax.reload();
+              $('#data_table').DataTable().ajax.reload(null, false);
             }
           }); 
         })  
@@ -395,7 +395,7 @@ class Admintable extends CI_Controller {
                   showConfirmButton: false,
                   timer: 1500
                 }).then(function(){
-                  $('#data_table').DataTable().ajax.reload();
+                  $('#data_table').DataTable().ajax.reload(null, false);
                 })
                 $('body').loading('stop');
               }
@@ -419,7 +419,7 @@ class Admintable extends CI_Controller {
                   showConfirmButton: false,
                   timer: 1500
                 }).then(function(){
-                  $('#data_table').DataTable().ajax.reload();
+                  $('#data_table').DataTable().ajax.reload(null, false);
                 })
                 $('body').loading('stop');
               }
@@ -686,7 +686,7 @@ class Admintable extends CI_Controller {
             data: 'table=produk&status=' + status +'&id=' + id,
             type: 'get',
             success: function(data){
-              $('#data_table').DataTable().ajax.reload();
+              $('#data_table').DataTable().ajax.reload(null, false);
             }
           }); 
         })  
@@ -729,7 +729,7 @@ class Admintable extends CI_Controller {
                 })
                 .done(function(result) {
                   if (result.status) {
-                    $("#data_table").DataTable().ajax.reload();
+                    $("#data_table").DataTable().ajax.reload(null, false);
                   }
                 })
                 
@@ -797,7 +797,7 @@ class Admintable extends CI_Controller {
             data: 'submit=true&view=' + view +'&id=' + id,
             type: 'get',
             success: function(data){
-              $('#data_table_notif').DataTable().ajax.reload();  
+              $('#data_table_notif').DataTable().ajax.reload(null, false);  
               $('.notifikasi').load(' .notifikasi > *');
             }
           }); 
