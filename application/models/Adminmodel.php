@@ -12,6 +12,31 @@ class Adminmodel extends CI_Model {
 		}
 	}
 
+	public function read_notif($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		if ($return['status']){
+			if (get('selectedIds')){
+				foreach (get('selectedIds') as $key => $value) {
+					$explode1 = explode('<input value="', $value);
+					$dataID = explode('" type="hidden">', $explode1[1]);
+					$object['notif_statusadmin'] = get('mode');
+					$this->db->where('notif_id', $dataID[0]);
+					$this->db->update('master_notif', $object);
+				}
+			}else{
+				$object['notif_statusadmin'] = (get('view') == 'done')? 'unread' : 'done';
+				$this->db->where('notif_id', get('id'));
+				$this->db->update('master_notif', $object);
+			}
+			$return['type'] = 'success';
+			$return['message'] = $object['notif_statusadmin'];
+		}
+		return $return;
+	}
+
 	public function blacklist($value='')
 	{
 		$return['status'] = true;
