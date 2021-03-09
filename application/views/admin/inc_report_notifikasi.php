@@ -89,6 +89,7 @@
               })
               .done(function(data) {
                 $('#data_table_notif').DataTable().ajax.reload();
+                $('.notifikasi').load(' .notifikasi > *');
               })
             }
           },{ 
@@ -111,7 +112,8 @@
             "text": '<i class="fa fa-retweet" title="Reload"></i>',
             "className": 'btn btn-success float-right ml-1',
             "action": function ( e, dt, node, config ) {
-              $('#data_table_notif').DataTable().ajax.reload();  
+              $('#data_table_notif').DataTable().ajax.reload(); 
+              $('.notifikasi').load(' .notifikasi > *'); 
             }
           }
         ],
@@ -121,7 +123,7 @@
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
     $('#min, #max').change( function() {
-        $('#data_table_notif').DataTable().ajax.reload();  
+        $('#data_table_notif').DataTable().ajax.reload();
     } );
 
     });
