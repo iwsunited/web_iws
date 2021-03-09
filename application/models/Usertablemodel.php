@@ -157,15 +157,9 @@ class Usertablemodel extends CI_Model {
 
 	////////////////////////////////////////
 	// NOTIFIKASI
-	  function get_notifikasi($datemin = '', $datemax = '')
+	  function get_notifikasi()
 	  {
 	  	$this->db->where('notif_secureid', secureid());
-	  	if ($datemin != ''){
-	  		$this->db->where('DATE(notif_created) >= ', date('Y-m-d', strtotime($datemin)));
-	  	}
-	  	if ($datemax != ''){
-	  		$this->db->where('DATE(notif_created) <= ', date('Y-m-d', strtotime($datemax)));
-	  	}
 	    $this->_get_datatables_query(['master_notif']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -173,15 +167,9 @@ class Usertablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_notifikasi($datemin = '', $datemax = '')
+	  function count_filtered_notifikasi()
 	  {	
 	  	$this->db->where('notif_secureid', secureid());
-	  	if ($datemin != ''){
-	  		$this->db->where('DATE(notif_created) >= ', date('Y-m-d', strtotime($datemin)));
-	  	}
-	  	if ($datemax != ''){
-	  		$this->db->where('DATE(notif_created) <= ', date('Y-m-d', strtotime($datemax)));
-	  	}
 	    $this->_get_datatables_query(['master_notif']);
 	    $query = $this->db->get();
 	    return $query->num_rows();

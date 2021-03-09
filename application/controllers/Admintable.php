@@ -772,7 +772,7 @@ class Admintable extends CI_Controller {
 
   function get_notifikasi(){
 
-    $list = $this->admintablemodel->get_notifikasi(get('mindate'),get('maxdate'));
+    $list = $this->admintablemodel->get_notifikasi();
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -825,8 +825,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_notifikasi(get('mindate'),get('maxdate')),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_notifikasi(get('mindate'),get('maxdate')),
+      "recordsTotal" => $this->admintablemodel->count_filtered_notifikasi(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_notifikasi(),
       "data" => $data,
     );
     echo json_encode($output);
