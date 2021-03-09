@@ -54,7 +54,6 @@
 
 
 <script type="text/javascript">
-  var filter_status = $('#filter_status').val();
   var table;
   $(document).ready(function() {
     //datatables
@@ -66,7 +65,7 @@
         "ajax": {
           "url": $('#data_table').data('url'),
           "type": "GET",
-          "data": {filter_status}
+          "data": {filter_status:$('#filter_status').val()}
         },
 
         "bFilter": true,
