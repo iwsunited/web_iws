@@ -84,56 +84,6 @@
   }
 </style>
 
-<!-- <div class="row pt-3 mb-3" style="background: #ebebeb">
-  <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
-  <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
-    <div class="row">
-      <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-        <div class="row">
-          <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
-            <i class="mdi mdi-ferry" style="font-size: 38px"></i>
-          </div>
-          <div class="col-xs-10 col-sm-10 col-md-10 col-lg-10">
-            <div class="info-box-content">
-              <h4>SHIPPING</h4>
-              <p>Tersedia Pengiriman Paket Sesuai dengan Alamat Anda.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-        <div class="row">
-          <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
-            <i class="mdi mdi-currency-usd" style="font-size: 38px"></i>
-          </div>
-          <div class="col-xs-10 col-sm-10 col-md-10 col-lg-10">
-            <div class="info-box-content">
-              <h4>ORIGINAL PRODUCT</h4>
-              <p>Produk 100% Original IWS.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-        <div class="row">
-          <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
-            <i class="mdi mdi-phone" style="font-size: 38px"></i>
-          </div>
-          <div class="col-xs-10 col-sm-10 col-md-10 col-lg-10">
-            <div class="info-box-content">
-              <h4>ONLINE AND OFFLINE SUPPORT</h4>
-              <p>Kami Akan Selalu Mensupport Anda</p>
-            </div>
-          </div>
-        </div>
-      </div>
-     </div>
-   </div> 
-  <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
-</div> -->
-
 <div class="row pt-1 ">
   <!-- SLIDE -->
     <div class="col-12 mb-3 owl-carousel owl-carousel-lazy owl-theme owl-theme-light">
@@ -262,23 +212,7 @@
                     <img class="promo_banner" alt="Trending" src="<?=base_url('assets/img/buy1get1.png')?>">
                   <?php } ?>
                   <img class="pic-1" src="<?=base_url('assets/uploads/produk/'.$produk->produk_image)?>">
-                   <!-- <?php 
-                    $subimage = 'img-default.png';
-                    if ($produk->produk_subimage != ''){
-                      $sub = explode(',', $produk->produk_subimage);
-                      $subimage = (isset($sub[0]))? $sub[0] : $produk->produk_subimage; 
-                    }
-                  ?>
-                  <img class="pic-2" src="<?=base_url('assets/uploads/produk/'.$subimage)?>"> --> 
                 </a>
-                <ul class="social">
-                  <!-- <li><button type="button" data-tip="Lihat Detail"><i class="fa fa-eye"></i></button></li> -->
-                  <!-- <?php // if ($jumlah > 1){ ?>
-                    <li><button type="button" data-tip="Masukkan Keranjang" onclick="buyItem('<?=$produk->produk_id?>')"><i class="fa fa-shopping-cart"></i></button></li>
-                  <?php // }else{ ?>
-                    <li><button type="button" data-tip="Stok Kosong" style="cursor: not-allowed;" ><i class="fa fa-shopping-cart"></i></button></li>
-                  <?php // } ?> -->
-                </ul>
                 <?php if ($jumlah > 0){ ?>
                   <button type="button" style="cursor: pointer;" class="add-to-cart btn" onclick="buyItem('<?=$produk->produk_id?>')">Masukkan Keranjang</button>
                 <?php }else{ ?>
@@ -322,7 +256,6 @@
     .always(function() {
       $('body').loading('stop');
     });
-    
   }
 
   var owl = $('.owl-carousel');
@@ -336,8 +269,8 @@
       autoplayHoverPause:true
   });
 
-    $('label.tree-toggler').click(function () {
-        $(this).parent().children('ul.tree').toggle(300);
-    });
+  $('label.tree-toggler').click(function () {
+      $(this).parent().children('ul.tree').toggle(300);
+  });
 
 </script>
