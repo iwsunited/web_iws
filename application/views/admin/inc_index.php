@@ -118,7 +118,7 @@
               <?php 
                 $this->db->order_by('notif_statusadmin', 'asc');
                 $this->db->order_by('notif_id', 'desc');
-                $this->db->where('notif_adminid', '1');
+                $this->db->where('notif_adminid !=', '1');
                 $this->db->where('notif_url !=', 'adminpage/sale_produk');
                 $get_notif = $this->db->get('master_notif'); 
                 $no = 1;

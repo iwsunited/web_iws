@@ -635,7 +635,7 @@ class Admintablemodel extends CI_Model {
 
 	////////////////////////////////////////
 	// NOTIFIKASI
-	  function get_notifikasi($datemin = '', $datemax = '')
+	  function get_notifikasi()
 	  {
 	  	$this->db->where('notif_adminid', '1');
 	    $this->_get_datatables_query(['master_notif']);
@@ -645,7 +645,7 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_notifikasi($datemin = '', $datemax = '')
+	  function count_filtered_notifikasi()
 	  {	
 	  	$this->db->where('notif_adminid', '1');
 	    $this->_get_datatables_query(['master_notif']);

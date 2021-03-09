@@ -45,12 +45,15 @@
     table = $('#data_table_notif').DataTable({ 
         "processing": true, 
         "serverSide": true, 
-        "order": [[2, 'desc']], 
-        "columnDefs": [ {
+        "aaSorting": [[2, 'desc']], 
+        
+        "columnDefs": [ 
+          {
             "orderable": false,
             "className": 'select-checkbox',
             "targets":   0
-        } ],
+          }
+        ],
         "select": {
             "style":    'form-control',
             "selector": 'td:first-child'

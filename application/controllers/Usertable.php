@@ -92,7 +92,7 @@ class Usertable extends CI_Controller {
 
   function get_notifikasi(){
 
-    $list = $this->usertablemodel->get_notifikasi(get('mindate'),get('maxdate'));
+    $list = $this->usertablemodel->get_notifikasi();
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -144,8 +144,8 @@ class Usertable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->usertablemodel->count_filtered_notifikasi(get('mindate'),get('maxdate')),
-      "recordsFiltered" => $this->usertablemodel->count_filtered_notifikasi(get('mindate'),get('maxdate')),
+      "recordsTotal" => $this->usertablemodel->count_filtered_notifikasi(),
+      "recordsFiltered" => $this->usertablemodel->count_filtered_notifikasi(),
       "data" => $data,
     );
     echo json_encode($output);
