@@ -131,6 +131,11 @@
                       <td style="font-size:12px">'.$notif->notif_text.'</td>
                       <td style="font-size:12px">
                         <button class="btn btn-sm btn-default" data-toggle="modal" data-title="Notifikasi Admin" data-href="'.site_url('user/modal/notifikasi?id=').$notif->notif_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
+                        ';
+                        if($notif->notif_url != ''){
+                          echo '<a class="btn btn-sm btn-default" href="'.site_url($notif->notif_url).'"><i class="mdi mdi-link"></i></a>';
+                        }
+                        echo '
                       </td>
                     </tr>
                   ';
