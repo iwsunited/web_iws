@@ -468,7 +468,7 @@ class Admintable extends CI_Controller {
       }else if ($view->sale_statuskurir == 'on_transit'){
         $button = "<center><button type='button' onclick=input_resi(".$view->sale_id.",'".$view->sale_orderid."','".$view->sale_resi."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button> <button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak?id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-eye'> Lacak</i></button></center>";
       }else if ($view->sale_statuskurir == 'sukses'){
-        $button = "<center><button type='button' data-toggle='modal' data-title='Shop Detail' data-href='".site_url('adminmodal/detailpembelian?id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-delete'></i></button></center>";
+        $button = "<center><button type='button' data-toggle='modal' data-title='Shop Detail' data-href='".site_url('adminmodal/detailpembelian?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button></center>";
       }
       $row[] = $button;
 
