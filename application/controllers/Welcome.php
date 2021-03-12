@@ -21,7 +21,7 @@ class Welcome extends CI_Controller {
 
 	public function update_phone($value='')
 	{ 
-		$this->db->limit(1000);
+
 		$this->db->like('member_telf', '+62', 'after');
 		$get = $this->db->get('master_member');
 		foreach ($get->result() as $data) {
@@ -35,7 +35,7 @@ class Welcome extends CI_Controller {
 
 	public function update_wa($value='')
 	{ 
-		$this->db->limit(1000);
+
 		$this->db->like('member_wa', '+62', 'after');
 		$get = $this->db->get('master_member');
 		foreach ($get->result() as $data) {
