@@ -141,45 +141,6 @@
       <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
         <div class="card">
           <div class="card-body">
-            <div class="row"> 
-              <h3>Notifikasi</h3>
-            </div>
-            <div class="table-responsive">
-              <table id="zero_config" class="table table-hover table-sm" style="margin-bottom: 20px">
-                <thead>
-                  <tr>
-                    <th>No</th>
-                    <th class="text-uppercase"><strong>Tanggal</strong></th>
-                    <th class="text-uppercase"><strong>Judul</strong></th>
-                    <th class="text-uppercase"><strong>Opsi</strong></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <?php 
-                    $this->db->limit(25);
-                    $this->db->order_by('notif_statusmember', 'asc');
-                    $this->db->order_by('notif_id', 'desc');
-                    $get_message = $this->db->get_where('master_notif', ['notif_secureid' => secureid()]); 
-                    $no = 1;
-                    foreach ($get_message->result() as $data_message) {
-                      $text = (strlen($data_message->notif_text) > 80 )? substr($data_message->notif_text, 0, 80).'...' : $data_message->notif_text;
-                      $warna = ($data_message->notif_statusmember == 'unread')? option('notif_read') : option('notif_unread');
-                      echo '
-                        <tr style="color:'.$warna.'">
-                          <td>'.$no++.'</td>
-                          <td style="font-size:12px">'.nice_date($data_message->notif_created, 'd-m-Y H:i:s').'</td>
-                          <td style="font-size:12px">'.$text.'</td>
-                          <td style="font-size:12px">
-                            <button class="btn btn-sm btn-default" data-toggle="modal" data-title="Notifikasi" data-href="'.site_url('user/modal/notifikasi?id=').$data_message->notif_id.'" data-target="#ajax-modal"><i class="mdi mdi-magnify"></i></button>
-                          </td>
-                        </tr>
-                      ';
-                    }
-                  ?>
-                </tbody>
-              </table>
-            </div>
-            <hr>
             <h3>Bonus Hari Ini</h3>
             <div class="table-responsive">
               <table id="zero_config2" class="table table-hover table-sm" style="margin-bottom: 20px">
