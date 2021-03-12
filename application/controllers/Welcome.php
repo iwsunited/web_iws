@@ -19,27 +19,28 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function coba($pesan= 'Ini Pesan Percobaan')
-	{
-		$pesans = (get('pesan') != '')? get('pesan') : $pesan;
-		$this->db->where('karyawan_id', '10');
-		$karyawan = $this->db->get('master_karyawan')->row();
-		$token = $karyawan->karyawan_token;
-		$this->load->model('androidmodel');
-		$this->androidmodel->sendPushNotification($token, $pesans);
+	public function update_phone($value='')
+	{ 
+		$this->db->limit(1000);
+		$this->db->like('member_telf', '+62', 'after');
+		$get = $this->db->get('master_member');
+		foreach ($get->result() as $data) {
+			echo $data->member_id.' - '.explode('+62', $data->member_telf)[1];
+			echo '<br>';
+			$update['member_telf'] = explode('+62', $data->member_telf)[1];
+			$this->db->where('member_id', $data->member_id);
+			$this->db->update('master_member', $update);
+		}
 	}
 
-	public function lihat_token($value='')
+	public function coba_web($value='')
 	{
-		$this->db->where('karyawan_id', '10');
-		$karyawan = $this->db->get('master_karyawan');
-		echo "<pre>";
-		print_r ($karyawan->row());
-		echo "</pre>";
+		$token = 'dpflyQeSQasdasasdkzKJrmIqwOaXD:APA91bFo0ZEnFInsNrRA1ex7UtQfgsYN1uo4bOoysqNKw9eT5KAqIaScVnTPvxRy0XM0TDRFAYvG1m9Mcm2qBy8Rs_D20vOZ4GgxBmzx-CaxdNX9XvNgraY71h1R0DWtarXsw2dLehf1';
+    // $this->sendPushNotification($token, $pesans);
+		$this->androidmodel->sendPushWeb($token,"Ini Pesan ".random_int(10000, 99999));
 	}
 
 	
-
 	public function test_email($value='')
 	{
 		$userdata = userdata(['secure_id' => '1']);
@@ -321,7 +322,7 @@ class Welcome extends CI_Controller {
 	public function jaringan($value='11')
 	{
 		echo "<pre>";
-		print_r ($this->jaringanmodel->get_upline_keatas_mode_baru($value));
+		print_r ($this->jaringanmodel->get_upline_keatas($value));
 		echo "</pre>";
 
 	}
