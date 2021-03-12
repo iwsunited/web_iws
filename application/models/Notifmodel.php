@@ -12,6 +12,7 @@ class Notifmodel extends CI_Model {
 
 	public function count($is_admin = 'F', $secureid='')
 	{
+		$is_admin = ($this->session->userdata('type') != 'admin')? 'F' : 'T';
 		$secureid = ($secureid == '')? secureid() : $secureid;
 		if ($is_admin == 'T'){
 			$this->db->where('notif_adminid', $secureid);

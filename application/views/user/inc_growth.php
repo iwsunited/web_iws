@@ -192,9 +192,9 @@
           "lengthMenu": [[31, 10, -1], [31, 10, "All"]],
           "bFilter": true,
           <?php if($this->session->userdata('type') == 'admin'){ ?>
-            "dom": 'lBfrtip', //lBfrtip
+            "dom": 'Brt', //lBfrtip
           <?php }else{ ?>
-            "dom": 'lfrtip', //lBfrtip
+            "dom": 'rt', //lBfrtip
           <?php } ?>
           "buttons": [
             {
