@@ -33,6 +33,20 @@ class Welcome extends CI_Controller {
 		}
 	}
 
+	public function update_wa($value='')
+	{ 
+		$this->db->limit(1000);
+		$this->db->like('member_wa', '+62', 'after');
+		$get = $this->db->get('master_member');
+		foreach ($get->result() as $data) {
+			echo $data->member_id.' - '.explode('+62', $data->member_wa)[1];
+			echo '<br>';
+			$update['member_wa'] = explode('+62', $data->member_wa)[1];
+			$this->db->where('member_id', $data->member_id);
+			$this->db->update('master_member', $update);
+		}
+	}
+
 	public function coba_web($value='')
 	{
 		$token = 'dpflyQeSQasdasasdkzKJrmIqwOaXD:APA91bFo0ZEnFInsNrRA1ex7UtQfgsYN1uo4bOoysqNKw9eT5KAqIaScVnTPvxRy0XM0TDRFAYvG1m9Mcm2qBy8Rs_D20vOZ4GgxBmzx-CaxdNX9XvNgraY71h1R0DWtarXsw2dLehf1';
