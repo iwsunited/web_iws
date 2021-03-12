@@ -260,7 +260,7 @@
 							        <label for="telp" >Nomor Telepon :</label>
 							        <div class="input-group">
 												<span class="input-group-text" id="basic-addon1">+62</span>
-							        	<input type="text" name="tlf" data-name="<?=($disabled != false)? 'tlf' : 'telepon'?>" id="telp" value="<?php $ltrim1 = ltrim($user->member_telf, '0'); $ltrim2 = ltrim($ltrim1, '+62'); echo $ltrim2?>" required class="form-control">
+							        	<input type="text" name="tlf" minlength="8" data-name="<?=($disabled != false)? 'tlf' : 'telepon'?>" id="telp" value="<?php $ltrim1 = ltrim($user->member_telf, '0'); $ltrim2 = ltrim($ltrim1, '+62'); echo $ltrim2?>" required class="form-control">
 							        </div>
 							      </div>
 									</div>
@@ -269,7 +269,7 @@
 							        <label for="wa" >Nomor Whatsapp :</label>
 							        <div class="input-group">
 												<span class="input-group-text" id="basic-addon1">+62</span>
-							        	<input type="text" name="wa" data-name="<?=($disabled != false)? 'wa' : 'whatsapp'?>" id="wa" value="<?php $ltrim1 = ltrim($user->member_wa, '0'); $ltrim2 = ltrim($ltrim1, '+62'); echo $ltrim2?>" required class="form-control">
+							        	<input type="text" name="wa" minlength="8" data-name="<?=($disabled != false)? 'wa' : 'whatsapp'?>" id="wa" value="<?php $ltrim1 = ltrim($user->member_wa, '0'); $ltrim2 = ltrim($ltrim1, '+62'); echo $ltrim2?>" required class="form-control">
 							        </div>
 							      </div>
 									</div>
