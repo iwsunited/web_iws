@@ -39,7 +39,7 @@
 				</div><hr>
 				<div class="row">
 					<div class="col-3"><label>Login Terakhir</label></div>
-					<div class="col-9"><?=date('d-m-Y H:i:s', strtotime($userdata->secure_last_login))?></div>
+					<div class="col-9"><?=date('d F Y H:i:s', strtotime($userdata->secure_last_login))?></div>
 				</div>
 			</div>
 		</div>
