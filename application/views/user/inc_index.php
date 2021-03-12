@@ -162,7 +162,7 @@
                     $get_message = $this->db->get_where('master_notif', ['notif_secureid' => secureid()]); 
                     $no = 1;
                     foreach ($get_message->result() as $data_message) {
-                      $text = (strlen($data_message->notif_text) > 80 )? substr($data_message->notif_text, 0, 80).'...' : $data_message->notif_text;
+                      $text = (strlen($data_message->notif_text) > 19 )? substr($data_message->notif_text, 0, 19).'...' : $data_message->notif_text;
                       $warna = ($data_message->notif_statusmember == 'unread')? option('notif_read') : option('notif_unread');
                       echo '
                         <tr style="color:'.$warna.'">
