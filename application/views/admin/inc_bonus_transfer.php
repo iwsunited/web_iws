@@ -157,35 +157,6 @@
             }
           },{ 
             "extend": 'selected',
-            "text": 'Arsipkan Sekaligus',
-            "className": 'btn btn-warning float-left ml-1',
-            action: function ( e, dt, button, config ) {
-              selectedIds = dt.rows( { selected: true } ).data().pluck(0).toArray();
-              $('body').loading();
-              $.ajax({
-                url: '<?=base_url('admindata/masiv_bonus')?>',
-                type: 'get',
-                dataType: 'json',
-                data: {selectedIds,mode:'arsip'},
-              })
-              .done(function(data) {
-                Swal.fire({
-                  position: 'top-end',
-                  type: data.type,
-                  icon: data.type,
-                  title: data.message,
-                  showConfirmButton: false,
-                  timer: 1500
-                }).then(function(){
-                  $('#data_table').DataTable().ajax.reload(null, false);
-                })
-              })
-              .always(function() {
-                $('body').loading('stop');
-              });
-            }
-          },{ 
-            "extend": 'selected',
             "text": 'Antrikan Sekaligus',
             "className": 'btn btn-primary float-left ml-1',
             action: function ( e, dt, button, config ) {
@@ -249,6 +220,37 @@
               $('#data_table').DataTable().ajax.reload();  
             }
           }
+
+          // ,{ 
+          //   "extend": 'selected',
+          //   "text": 'Arsipkan Sekaligus',
+          //   "className": 'btn btn-warning float-left ml-1',
+          //   action: function ( e, dt, button, config ) {
+          //     selectedIds = dt.rows( { selected: true } ).data().pluck(0).toArray();
+          //     $('body').loading();
+          //     $.ajax({
+          //       url: '<?=base_url('admindata/masiv_bonus')?>',
+          //       type: 'get',
+          //       dataType: 'json',
+          //       data: {selectedIds,mode:'arsip'},
+          //     })
+          //     .done(function(data) {
+          //       Swal.fire({
+          //         position: 'top-end',
+          //         type: data.type,
+          //         icon: data.type,
+          //         title: data.message,
+          //         showConfirmButton: false,
+          //         timer: 1500
+          //       }).then(function(){
+          //         $('#data_table').DataTable().ajax.reload(null, false);
+          //       })
+          //     })
+          //     .always(function() {
+          //       $('body').loading('stop');
+          //     });
+          //   }
+          // }
         ],
             
     }); 
