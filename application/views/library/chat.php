@@ -58,7 +58,7 @@
           				<?php 
 		            		if ($this->session->userdata('type') == 'admin'){
 		            			echo '<br><a target="_blank" href="'.base_url('adminpage/member_all?pin='.$tiket->secure_username).'">('.$tiket->secure_username.')</a> '. $tiket->member_nama;
-		            			echo '<br>0'.$tiket->member_telf;
+		            			echo '<br>0'.$tiket->member_telf.' - '.$tiket->secure_serial;
 		            		}
 		            	 ?>
           			</span>
