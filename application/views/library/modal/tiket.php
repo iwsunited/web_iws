@@ -16,7 +16,7 @@
 			</div>
 			<div class="form-group">
 				<label>Judul:</label>
-				<input type="text" class="form-control"  name="judul" required="required" >
+				<input type="text" class="form-control" maxlength="100" name="judul" required="required" >
 			</div>
 
 			<button type="submit" class="btn btn-warning">Buat Tiket</button>
