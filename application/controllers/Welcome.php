@@ -23,7 +23,7 @@ class Welcome extends CI_Controller {
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
-		$client_id = $client_ids;
+		$client_id = '16003';
 		$secret_key = 'db07e1e477f4f54035783b55ae6ceb51';
 		$url = 'https://apibeta.bni-ecollection.com/';
 
