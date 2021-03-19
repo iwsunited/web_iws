@@ -19,7 +19,7 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function create_va($client_ids='988-16003')
+	public function create_va($client_ids='16003')
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
@@ -28,6 +28,7 @@ class Welcome extends CI_Controller {
 		$url = 'https://apibeta.bni-ecollection.com/';
 
 		$data_asli = array(
+			'type' => 'createbilling',
 			'client_id' => $client_id,
 			'trx_id' => mt_rand(), 
 			'trx_amount' => 10000,
