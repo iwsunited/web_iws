@@ -19,7 +19,16 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function create_va($va='9881600300000002')
+	public function cek_json($value='')
+	{
+		$json = '{"trx_id":"shop-1235821891","virtual_account":"9881600300000002","customer_name":"Mr. Andreas","trx_amount":"2000000","payment_amount":"2000000","cumulative_payment_amount":"2000000","payment_ntb":"590946","datetime_payment":"2021-03-19 09:53:15","datetime_payment_iso8601":"2021-03-19T09:53:15+07:00"}';
+
+		echo "<pre>";
+		print_r (json_decode($json)->trx_id);
+		echo "</pre>";
+	}
+
+	public function create_va($type='createbilling',$va='9881600300000002')
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
