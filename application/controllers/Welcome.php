@@ -19,11 +19,11 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function create_va($value='')
+	public function create_va($client_ids='988-16003')
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
-		$client_id = '988';
+		$client_id = $client_ids;
 		$secret_key = 'db07e1e477f4f54035783b55ae6ceb51';
 		$url = 'https://apibeta.bni-ecollection.com/';
 
