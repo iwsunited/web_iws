@@ -28,7 +28,7 @@ class Payment extends CI_Controller {
 
 		if (!$data_json) {
 			// handling orang iseng
-			echo '{"status":"999","message":"jangan iseng :D"}';
+			echo '{"status":"000","message":"Permision Denied :D"}';
 		}
 		else {
 			if ($data_json['client_id'] === $client_id) {
@@ -40,12 +40,11 @@ class Payment extends CI_Controller {
 
 				if (!$data_asli) {
 					// handling jika waktu server salah/tdk sesuai atau secret key salah
-					echo '{"status":"999","message":"waktu server tidak sesuai NTP atau secret key salah."}';
+					echo '{"status":"000","message":"waktu server tidak sesuai NTP atau secret key salah."}';
 				}
 				else {
 					// insert data asli ke db
-					$decode_json = json_decode($data_asli);
-					 $data_aslixx = array(
+					$data_aslixx = array(
 						'bni_trx_id' => $data_asli['trx_id'],
 						'bni_virtual_account' => $data_asli['virtual_account'],
 						'bni_customer_name' => $data_asli['customer_name'],
