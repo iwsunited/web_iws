@@ -28,7 +28,55 @@ class Welcome extends CI_Controller {
 		echo "</pre>";
 	}
 
-	public function create_va($type='createbilling',$va='9881600300000002')
+	public function cek_va($trx_id='shop-1838344142')
+	{
+		
+		include_once APPPATH."/libraries/BniEnc.php";
+		$client_id = '16003';
+		$secret_key = 'db07e1e477f4f54035783b55ae6ceb51';
+		$url = 'https://apibeta.bni-ecollection.com/';
+
+		$data_asli = array(
+			'type' => 'inquirybilling',
+			'client_id' => $client_id,
+			'trx_id' => $trx_id, 
+		);
+
+		$hashed_string = BniEnc::encrypt(
+			$data_asli,
+			$client_id,
+			$secret_key
+		);
+
+		$data = array(
+			'client_id' => $client_id,
+			'data' => $hashed_string,
+		);
+
+		$response = $this->get_content($url, json_encode($data));
+		$response_json = json_decode($response, true);
+
+		if ($response_json['status'] !== '000') {
+			// handling jika gagal
+			echo "<pre>";
+			print_r ($response_json);
+			echo "</pre>";
+		}
+		else {
+			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
+			// $data_response will contains something like this: 
+			// array(
+			// 	'virtual_account' => 'xxxxx',
+			// 	'trx_id' => 'xxx',
+			// );
+			echo "<pre>";
+			print_r ($data_response);
+			echo "</pre>";
+		}
+
+	}
+
+	public function create_va($type='inquirybilling',$va='9881600300000002')
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
