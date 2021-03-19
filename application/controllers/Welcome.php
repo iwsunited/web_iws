@@ -19,7 +19,7 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function create_va($client_ids='16003')
+	public function create_va($va='9881600300000002')
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
@@ -30,11 +30,11 @@ class Welcome extends CI_Controller {
 		$data_asli = array(
 			'type' => 'createbilling',
 			'client_id' => $client_id,
-			'trx_id' => mt_rand(), 
-			'trx_amount' => 10000,
+			'trx_id' => 'shop-'.mt_rand(), 
+			'trx_amount' => 2000000,
 			'billing_type' => 'c',
 			'datetime_expired' => date('c', time() + 2 * 3600), // billing will be expired in 2 hours
-			'virtual_account' => '',
+			'virtual_account' => $va,
 			'customer_name' => 'Mr. Andreas',
 			'customer_email' => '',
 			'customer_phone' => '',
