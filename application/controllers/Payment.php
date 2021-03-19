@@ -44,17 +44,17 @@ class Payment extends CI_Controller {
 				}
 				else {
 					// insert data asli ke db
-					 $data_asli = array(
-						'trx_id' => '', // silakan gunakan parameter berikut sebagai acuan nomor tagihan
-						'virtual_account' => '',
-						'customer_name' => '',
-						'trx_amount' => '',
-						'payment_amount' => '',
-						'cumulative_payment_amount' => '',
-						'payment_ntb' => '',
-						'datetime_payment' => '',
-						'datetime_payment_iso8601' => '',
-					); 
+					//  $data_asli = array(
+					// 	'trx_id' => $data_json['data']['trx_id'], // silakan gunakan parameter berikut sebagai acuan nomor tagihan
+					// 	'virtual_account' => '',
+					// 	'customer_name' => '',
+					// 	'trx_amount' => '',
+					// 	'payment_amount' => '',
+					// 	'cumulative_payment_amount' => '',
+					// 	'payment_ntb' => '',
+					// 	'datetime_payment' => '',
+					// 	'datetime_payment_iso8601' => '',
+					// ); 
 
 					 $contoh = ['data' => json_encode($data_asli)];
 
