@@ -21,17 +21,19 @@ class Welcome extends CI_Controller {
 
 	public function create_va($value='')
 	{
-		$client_id = '16003';
+		
+		include_once APPPATH."/libraries/BniEnc.php";
+		$client_id = '988';
 		$secret_key = 'db07e1e477f4f54035783b55ae6ceb51';
 		$url = 'https://apibeta.bni-ecollection.com/';
 
 		$data_asli = array(
 			'client_id' => $client_id,
-			'trx_id' => 'shop-'.mt_rand(), 
+			'trx_id' => mt_rand(), 
 			'trx_amount' => 10000,
 			'billing_type' => 'c',
 			'datetime_expired' => date('c', time() + 2 * 3600), // billing will be expired in 2 hours
-			'virtual_account' => '123450000002789',
+			'virtual_account' => '',
 			'customer_name' => 'Mr. Andreas',
 			'customer_email' => '',
 			'customer_phone' => '',
@@ -53,7 +55,9 @@ class Welcome extends CI_Controller {
 
 		if ($response_json['status'] !== '000') {
 			// handling jika gagal
-			var_dump($response_json);
+			echo "<pre>";
+			print_r ($response_json);
+			echo "</pre>";
 		}
 		else {
 			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
@@ -62,7 +66,9 @@ class Welcome extends CI_Controller {
 			// 	'virtual_account' => 'xxxxx',
 			// 	'trx_id' => 'xxx',
 			// );
-			var_dump($data_response);
+			echo "<pre>";
+			print_r ($data_response);
+			echo "</pre>";
 		}
 
 	}
