@@ -44,21 +44,19 @@ class Payment extends CI_Controller {
 				}
 				else {
 					// insert data asli ke db
-					//  $data_asli = array(
-					// 	'trx_id' => $data_json['data']['trx_id'], // silakan gunakan parameter berikut sebagai acuan nomor tagihan
-					// 	'virtual_account' => '',
-					// 	'customer_name' => '',
-					// 	'trx_amount' => '',
-					// 	'payment_amount' => '',
-					// 	'cumulative_payment_amount' => '',
-					// 	'payment_ntb' => '',
-					// 	'datetime_payment' => '',
-					// 	'datetime_payment_iso8601' => '',
-					// ); 
+					$decode_json = json_decode($data_asli);
+					 $data_asli = array(
+						'bni_trx_id' => $decode_json->trx_id
+						'bni_virtual_account' => $decode_json->virtual_account,
+						'bni_customer_name' => $decode_json->customer_name,
+						'bni_trx_amount' => $decode_json->trx_amount,
+						'bni_payment_amount' => $decode_json->payment_amount,
+						'bni_cumulative_payment_amount' => $decode_json->cumulative_payment_amount,
+						'bni_payment_ntb' => $decode_json->payment_ntb,
+						'bni_datetime_payment' => $decode_json->datetime_payment
+					); 
 
-					 $contoh = ['data' => json_encode($data_asli)];
-
-					$this->db->insert('master_callback_bni', $contoh);
+					$this->db->insert('master_callback_bni', $data_asli);
 					echo '{"status":"000"}';
 					exit;
 				}
