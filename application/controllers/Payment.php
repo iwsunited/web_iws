@@ -44,16 +44,16 @@ class Payment extends CI_Controller {
 				}
 				else {
 					// insert data asli ke db
-					// $decode_json = json_decode($data_asli);
+					$decode_json = json_decode($data_asli);
 					 $data_aslixx = array(
-						'bni_trx_id' => $data_asli->trx_id
-						'bni_virtual_account' => $data_asli->virtual_account,
-						'bni_customer_name' => $data_asli->customer_name,
-						'bni_trx_amount' => $data_asli->trx_amount,
-						'bni_payment_amount' => $data_asli->payment_amount,
-						'bni_cumulative_payment_amount' => $data_asli->cumulative_payment_amount,
-						'bni_payment_ntb' => $data_asli->payment_ntb,
-						'bni_datetime_payment' => $data_asli->datetime_payment
+						'bni_trx_id' => $decode_json->trx_id,
+						'bni_virtual_account' => $decode_json->virtual_account,
+						'bni_customer_name' => $decode_json->customer_name,
+						'bni_trx_amount' => $decode_json->trx_amount,
+						'bni_payment_amount' => $decode_json->payment_amount,
+						'bni_cumulative_payment_amount' => $decode_json->cumulative_payment_amount,
+						'bni_payment_ntb' => $decode_json->payment_ntb,
+						'bni_datetime_payment' => $decode_json->datetime_payment
 					); 
 
 					$this->db->insert('master_callback_bni', $data_aslixx);
