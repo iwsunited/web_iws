@@ -19,7 +19,7 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function create_va($client_ids='988-16003')
+	public function create_va($client_ids='16003')
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
