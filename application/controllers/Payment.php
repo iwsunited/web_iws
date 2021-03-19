@@ -56,7 +56,7 @@ class Payment extends CI_Controller {
 						'datetime_payment_iso8601' => '',
 					); 
 
-					 $contoh = ['data' => $data_json];
+					 $contoh = ['data' => json_encode($data_asli)];
 
 					$this->db->insert('master_callback_bni', $contoh);
 					echo '{"status":"000"}';
