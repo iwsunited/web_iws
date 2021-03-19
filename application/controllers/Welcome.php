@@ -28,6 +28,7 @@ class Welcome extends CI_Controller {
 		$url = 'https://apibeta.bni-ecollection.com/';
 
 		$data_asli = array(
+			'type' => 'createbilling',
 			'client_id' => $client_id,
 			'trx_id' => mt_rand(), 
 			'trx_amount' => 10000,
