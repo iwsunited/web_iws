@@ -7,6 +7,12 @@ class Paymentapi extends CI_Controller {
 		parent::__construct();
 	}
 
+	public function choose($value='')
+	{
+		$data['price'] = uang(post('price'));
+		echo json_encode($data);
+	}
+
 	public function BNI_CEK_VA($trx_id='shop-1838344142')
 	{	
 		include_once APPPATH."/libraries/BniEnc.php";

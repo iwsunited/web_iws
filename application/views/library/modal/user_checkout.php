@@ -350,7 +350,7 @@
 
 		<hr>
 		Rincian Pembelian : <br>
-		<input type="hidden" name="" id="total_belanja" value="<?=uang($total_belanja).',00';?>">
+		<input type="hidden" name="" id="total_belanja" value="<?=$total_belanja?>">
 		<h4>Sub Total  <span class="font-20 float-right"><?=uang($total_belanja).',00';?></span></h4>
 		<div id="ongkirnya" style="display: none">
 			<input type="hidden" id="hasil_ongkir" name="hasil_ongkir" value="0" style="display:none">
@@ -413,6 +413,7 @@
 		</script>
 
 		<input type="hidden" id="method" value="manual">
+		<a style="display: none; opacity: 0" id="payment_modals" data-modalsize="modal-sm" data-toggle="modal" data-title="IWS Payment Channel" data-href="<?=site_url('user/modal/payment')?>" href="javascript:void(0)" data-target="#modal_voucher"></a>
 		<button type="submit" class="btn btn-success"><i class="mdi mdi-credit-card"></i> Simpan dan Bayar</button>
 		<?php echo form_close(); ?>
 	</div>
@@ -468,8 +469,7 @@
 			});
 			
 		}else{
-			$('body').loading();
-			
+			$('#payment_modals').click();
 		}
 	});
 
