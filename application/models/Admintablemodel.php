@@ -227,7 +227,6 @@ class Admintablemodel extends CI_Model {
 	  {
 	  	if ($this->accessmodel->CheckHakAccess() == false){
 	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
-	  		$this->db->where('Field / comparison', $Value);
 	  	}
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
@@ -255,7 +254,6 @@ class Admintablemodel extends CI_Model {
 	  {	
 	  	if ($this->accessmodel->CheckHakAccess() == false){
 	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
-	  		$this->db->where('Field / comparison', $Value);
 	  	}
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));

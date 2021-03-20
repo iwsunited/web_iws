@@ -397,7 +397,7 @@
 	      </div>
     <?php } ?>
     <label><i>Metode pembayaran dengan konfirmasi otomatis system</i></label>
-    		<label id="auto_pay" class="text-danger" style="display: none"><i>- BCA Online 24 Jam, selain BCA ikut jam kerja <br> - Mohon maaf saat untuk ini pembayaran otomatis belum tersedia, silahkan hubungi admin kami +621331254440 / indo.wijaya.adm@gmail.com</i></label>
+    		<label id="auto_pay" class="text-danger" style="display: none"></label>
 		</div>
 		<hr>
 
@@ -469,70 +469,7 @@
 			
 		}else{
 			$('body').loading();
-			$.ajax({
-				url: '<?=base_url('shopdata/checkout')?>', 
-				type: 'post',
-				dataType: 'json',
-				data: $('#formShipping').serialize(),
-			})
-			.done(function(data) {
-				function pembayaran(result_data, status){
-					$('body').loading('stop');
-					destroyCart = 'true';
-	  			$.ajax({
-	  				url: '<?=base_url('paymentdata/handling')?>',
-	  				type: 'get',
-	  				dataType: 'json',
-	  				data: {result_data, status, destroyCart},
-	  			})
-	  			.done(function(dataPembayaran) {
-	  				$('input[name=csrf_iws]').val( dataPembayaran.csrf_data );
-	  				Swal.fire({
-			        title: dataPembayaran.heading,
-			        html: dataPembayaran.message,
-			        icon: dataPembayaran.type
-			      }).then(function(){
-			      	if (data.status){
-				        location.replace("<?=base_url('page/shop_history?type=2')?>");
-				      }
-			      });
-	  			})
-	  			.always(function() {
-						$('body').loading('stop');
-					});
-	  		}
-
-	  		if (data.status){
-					snap.pay(data.snap, {
-			      onSuccess: function(result){
-			        pembayaran(result, 'success');
-			      },
-			      onPending: function(result){
-			        pembayaran(result, 'pending');
-			      },
-			      onError: function(result){
-			        pembayaran(result, 'failed');
-			      }
-			    });
-				}else{
-					Swal.fire({
-		        title: 'Pembayaran',
-		        html: data.message,
-		        icon: data.type
-		      }).then(function(){
-	        	location.replace("<?=base_url('shop')?>");
-		      });
-				}
-				$('input[name=csrf_iws]').val( data.csrf_data );
-				$('body').loading('stop');
-			})
-			.fail(function() {
-				console.log('error');
-				location.reload();
-			})
-			.always(function() {
-				$('body').loading('stop');
-			});
+			
 		}
 	});
 
