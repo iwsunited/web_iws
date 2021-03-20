@@ -350,7 +350,7 @@
 
 		<hr>
 		Rincian Pembelian : <br>
-		<input type="hidden" name="" id="total_belanja" value="<?=uang($total_belanja).',00';?>">
+		<input type="hidden" name="" id="total_belanja" value="<?=$total_belanja?>">
 		<h4>Sub Total  <span class="font-20 float-right"><?=uang($total_belanja).',00';?></span></h4>
 		<div id="ongkirnya" style="display: none">
 			<input type="hidden" id="hasil_ongkir" name="hasil_ongkir" value="0" style="display:none">
@@ -397,7 +397,7 @@
 	      </div>
     <?php } ?>
     <label><i>Metode pembayaran dengan konfirmasi otomatis system</i></label>
-    		<label id="auto_pay" class="text-danger" style="display: none"><i>- BCA Online 24 Jam, selain BCA ikut jam kerja <br> - Mohon maaf saat untuk ini pembayaran otomatis belum tersedia, silahkan hubungi admin kami +621331254440 / indo.wijaya.adm@gmail.com</i></label>
+    		<label id="auto_pay" class="text-danger" style="display: none"></label>
 		</div>
 		<hr>
 
@@ -413,6 +413,7 @@
 		</script>
 
 		<input type="hidden" id="method" value="manual">
+		<a style="display: none; opacity: 0" id="payment_modals" data-modalsize="modal-sm" data-toggle="modal" data-title="IWS Payment Channel" data-href="<?=site_url('user/modal/payment')?>" href="javascript:void(0)" data-target="#modal_voucher"></a>
 		<button type="submit" class="btn btn-success"><i class="mdi mdi-credit-card"></i> Simpan dan Bayar</button>
 		<?php echo form_close(); ?>
 	</div>
@@ -468,71 +469,7 @@
 			});
 			
 		}else{
-			$('body').loading();
-			$.ajax({
-				url: '<?=base_url('shopdata/checkout')?>', 
-				type: 'post',
-				dataType: 'json',
-				data: $('#formShipping').serialize(),
-			})
-			.done(function(data) {
-				function pembayaran(result_data, status){
-					$('body').loading('stop');
-					destroyCart = 'true';
-	  			$.ajax({
-	  				url: '<?=base_url('paymentdata/handling')?>',
-	  				type: 'get',
-	  				dataType: 'json',
-	  				data: {result_data, status, destroyCart},
-	  			})
-	  			.done(function(dataPembayaran) {
-	  				$('input[name=csrf_iws]').val( dataPembayaran.csrf_data );
-	  				Swal.fire({
-			        title: dataPembayaran.heading,
-			        html: dataPembayaran.message,
-			        icon: dataPembayaran.type
-			      }).then(function(){
-			      	if (data.status){
-				        location.replace("<?=base_url('page/shop_history?type=2')?>");
-				      }
-			      });
-	  			})
-	  			.always(function() {
-						$('body').loading('stop');
-					});
-	  		}
-
-	  		if (data.status){
-					snap.pay(data.snap, {
-			      onSuccess: function(result){
-			        pembayaran(result, 'success');
-			      },
-			      onPending: function(result){
-			        pembayaran(result, 'pending');
-			      },
-			      onError: function(result){
-			        pembayaran(result, 'failed');
-			      }
-			    });
-				}else{
-					Swal.fire({
-		        title: 'Pembayaran',
-		        html: data.message,
-		        icon: data.type
-		      }).then(function(){
-	        	location.replace("<?=base_url('shop')?>");
-		      });
-				}
-				$('input[name=csrf_iws]').val( data.csrf_data );
-				$('body').loading('stop');
-			})
-			.fail(function() {
-				console.log('error');
-				location.reload();
-			})
-			.always(function() {
-				$('body').loading('stop');
-			});
+			$('#payment_modals').click();
 		}
 	});
 
