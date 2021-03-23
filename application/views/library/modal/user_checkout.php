@@ -2,7 +2,6 @@
 	$total_belanja = $this->cart->total();
 ?>
 <div class="row">
-
 	<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
 		Pengiriman : <br>
 	<?php echo form_open('', ['id' => 'formShipping']); ?>
@@ -361,59 +360,7 @@
 			<h4><span id="model_voucher"></span>  <span class="font-20 float-right" id="nominal_voucher"></span></h4>
 		</div>
 		<hr>
-
-		Metode Pembayaran : <br>
-		<div class="row">
-    	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-    		<?php 
-	  			if (option('payment_manual') == 'enable'){
-	  		?>
-	    		<div class="custom-control custom-radio">
-		        <input type="radio" id="manual"  required="" name="metode" value="manual" class="custom-control-input metode_bayar">
-		        <label class="custom-control-label" for="manual">Manual</label>
-		      </div>
-		   <?php }else{ ?>
-		   		<div class="custom-control custom-radio">
-		        <input type="radio" id="manual_pay" disabled="" required="" value="manual" class="custom-control-input metode_bayar">
-		        <label class="custom-control-label" for="manual">Manual</label>
-		      </div>
-		   <?php } ?>
-		   		<label><i>Metode pembayaran ini harus mengunggah bukti pembayaran yang sah. Nominal harus sesuai dengan jumlah order Anda.</i></label>
-		   		<label id="manual_pay" class="text-danger" style="display: none"><i>Silahkan klik order lalu transfer uang ke <br> - BCA <br> - 0333816706 <br> - PT. Indonesia Wijaya Sejahtera </i><br></label>
-    	</div>
-    	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-  		<?php 
-  			if (option('payment_otomatis') == 'enable'){
-  		?>
-    	
-    		<div class="custom-control custom-radio">
-	        <input type="radio" id="otomatis" required="" name="metode" value="otomatis" class="custom-control-input metode_bayar">
-	        <label class="custom-control-label" for="otomatis">Otomatis</label>
-	      </div>
-    <?php }else{ ?>
-    		<div class="custom-control custom-radio">
-	        <input type="radio" id="otomatic" disabled="" title="Disable During Holiday" required="" name="metods" value="otomatic" class="custom-control-input">
-	        <label class="custom-control-label" for="otomatis">Otomatis</label>
-	      </div>
-    <?php } ?>
-    <label><i>Metode pembayaran dengan konfirmasi otomatis system</i></label>
-    		<label id="auto_pay" class="text-danger" style="display: none"></label>
-		</div>
-		<hr>
-
-		<script type="text/javascript">
-			$('#otomatis').change(function(event) {
-				$('#auto_pay').show();
-				$('#manual_pay').hide();
-			});
-			$('#manual').change(function(event) {
-				$('#manual_pay').show();
-				$('#auto_pay').hide();
-			});
-		</script>
-
-		<input type="hidden" id="method" value="manual">
-		<a style="display: none; opacity: 0" id="payment_modals" data-modalsize="modal-sm" data-toggle="modal" data-title="IWS Payment Channel" data-href="<?=site_url('user/modal/payment')?>" href="javascript:void(0)" data-target="#modal_voucher"></a>
+		<a style="display: none; opacity: 0" id="payment_modals" data-orderid="" data-modalsize="modal-md" data-toggle="modal" data-title="IWS Payment Channel" data-href="<?=site_url('user/modal/payment')?>" href="javascript:void(0)" data-target="#modal_voucher"></a>
 		<button type="submit" class="btn btn-success"><i class="mdi mdi-credit-card"></i> Simpan dan Bayar</button>
 		<?php echo form_close(); ?>
 	</div>
@@ -426,51 +373,44 @@
 		}
 	});
 
-	$('.metode_bayar').change(function(event) {
-		$('#method').val($(this).val());
-	});
-
 	$('#formShipping').submit(function(event) {
 		event.preventDefault();
-		if ($('#method').val() == 'manual'){
 
-		$('body').loading();
-			$.ajax({
-				url: '<?=base_url('shopdata/manual_checkout')?>',
-				type: 'post',
-				dataType: 'json',
-				data: $('#formShipping').serialize(),
-			})
-			.done(function(data) {
-				$('input[name=csrf_iws]').val( data.csrf_data );
-				if (data.status){
-					Swal.fire({
-		        title: 'Pembayaran',
-		        html: data.message,
-		        icon: data.type
-		      }).then(function(){
-		      	if (data.status){
-		        	location.replace("<?=base_url('page/shop_history?type=2')?>");
-		        }
-		      });
-		    }else{
-		    	Swal.fire({
-		        title: data.heading,
-		        html: data.message,
-		        icon: data.type
-		      })
-		    }
-			})
-			.fail(function() {
-				console.log("error");
-			})
-			.always(function() {
-				$('body').loading('stop');
-			});
-			
-		}else{
-			$('#payment_modals').click();
-		}
+		Swal.fire({
+      title: 'Lanjutkan ke proses Pembayaran ?',
+      text: "",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya !',
+      cancelButtonText: 'Tidak'
+    }).then((result) => {
+      if (result.value) {
+      	$('body').loading();
+        $.ajax({
+					url: '<?=base_url('shopdata/checkout')?>',
+					type: 'post',
+					dataType: 'json',
+					data: $('#formShipping').serialize(),
+				})
+				.done(function(data) {
+					if (data.status){
+						location.replace("<?=base_url('page/shop_history?type=2')?>");
+			    }else{
+			    	Swal.fire({
+			        title: data.heading,
+			        html: data.message,
+			        icon: data.type
+			      })
+			    }
+				})
+				.always(function() {
+					$('body').loading('stop');
+				});
+      }
+    })
 	});
+
 
 </script>

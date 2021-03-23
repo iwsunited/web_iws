@@ -9,7 +9,37 @@ class Paymentapi extends CI_Controller {
 
 	public function choose($value='')
 	{
-		$data['price'] = uang(post('price'));
+		$this->db->order_by('sale_id', 'desc');
+		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		$sale = $this->db->get_where('master_sale', ['sale_orderid' => post('orderid')])->row();
+		$date_limit = date('H:i:s', strtotime("+6 Hours"));
+
+		$this->db->where('sale_orderid', post('orderid'));
+		$this->db->update('master_sale', ['sale_datelimit' => $date_limit]);
+
+		$this->db->where('payment_id', post('payment'));
+		$payment = $this->db->get('master_payment')->row();
+
+		$data['price'] = uang($sale->sale_price+$sale->sale_ongkir+$sale->sale_biayalain-$sale->sale_discount);
+		$data['mode'] = ($payment->payment_mode == 'o')? 'mode_va' : 'mode_manual';
+		$decode = json_decode($payment->payment_code);
+		$data['nomer_va'] = $decode->no.explode('IWS',$sale->secure_username)[1];
+		$data['nomer_rekening'] = $decode->no;
+		$data['atas_nama'] = $decode->nama;
+		$data['date_limit'] = $date_limit;
+		$data['bank'] = base_url('assets/uploads/payment/'.$payment->payment_icon);
+
+		$this->db->where('sale_orderid', post('orderid'));
+		$object['sale_datelimit'] = date('Y-m-d H:i:s', strtotime("+6 Hours"));
+		$object['sale_payment'] = post('payment');
+		$object['sale_method'] = ($payment->payment_mode == 'o')? 'otomatis' : 'manual';
+		$this->db->update('master_sale', $object);
+
+		if (post('payment') == '1'){
+			$this->BNI_CREATE_VA(explode('IWS',$sale->secure_username)[1], $sale->member_nama, $data['price']);
+		}
+
 		echo json_encode($data);
 	}
 
@@ -18,7 +48,7 @@ class Paymentapi extends CI_Controller {
 		include_once APPPATH."/libraries/BniEnc.php";
 		$client_id = '16003';
 		$secret_key = 'db07e1e477f4f54035783b55ae6ceb51';
-		$url = 'https://apibeta.bni-ecollection.com/';
+		$url = 'https://api.bni-ecollection.com/';
 
 		$data_asli = array(
 			'type' => 'inquirybilling',
@@ -42,20 +72,16 @@ class Paymentapi extends CI_Controller {
 
 		if ($response_json['status'] !== '000') {
 			// handling jika gagal
-			echo "<pre>";
-			print_r ($response_json);
-			echo "</pre>";
+			return false;
 		}
 		else {
 			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
-			echo "<pre>";
-			print_r ($data_response);
-			echo "</pre>";
+			return true;
 		}
 
 	}
 
-	public function BNI_CREATE_VA($type='inquirybilling',$va='9881600300000002')
+	public function BNI_CREATE_VA($va,$name,$price)
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
@@ -67,13 +93,11 @@ class Paymentapi extends CI_Controller {
 			'type' => 'createbilling',
 			'client_id' => $client_id,
 			'trx_id' => 'shop-'.mt_rand(), 
-			'trx_amount' => 2000000,
+			'trx_amount' => $price,
 			'billing_type' => 'c',
-			'datetime_expired' => date('c', time() + 2 * 3600), // billing will be expired in 2 hours
-			'virtual_account' => $va,
-			'customer_name' => 'Mr. Andreas',
-			'customer_email' => '',
-			'customer_phone' => '',
+			'datetime_expired' => date('c', time() + 6 * 3600), // billing will be expired in 2 hours
+			'virtual_account' => '988160030'.$va,
+			'customer_name' => $name,
 		);
 
 		$hashed_string = BniEnc::encrypt(
@@ -92,20 +116,11 @@ class Paymentapi extends CI_Controller {
 
 		if ($response_json['status'] !== '000') {
 			// handling jika gagal
-			echo "<pre>";
-			print_r ($response_json);
-			echo "</pre>";
+			return false;
 		}
 		else {
 			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
-			// $data_response will contains something like this: 
-			// array(
-			// 	'virtual_account' => 'xxxxx',
-			// 	'trx_id' => 'xxx',
-			// );
-			echo "<pre>";
-			print_r ($data_response);
-			echo "</pre>";
+			return true;
 		}
 
 	}

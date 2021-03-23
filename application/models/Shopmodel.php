@@ -137,7 +137,7 @@ class Shopmodel extends CI_Model {
 		return $return;
 	}
 
-	public function manual_checkout($value='')
+	public function checkout($value='')
 	{
 		$return['status'] = true;
 		$return['type'] = 'error';
@@ -210,6 +210,10 @@ class Shopmodel extends CI_Model {
 				$object['sale_datamember'] 			= json_encode($sale_datamember);
 				$object['sale_datapengiriman'] 	= json_encode($sale_datapengiriman);
 				$object['sale_ongkir']					= post('hasil_ongkir');
+			}else{
+				$object['sale_datamember'] 			= '';
+				$object['sale_datapengiriman'] 	= '';
+				$object['sale_ongkir']					= '';
 			}
 		
 			$this->db->insert('master_sale', $object);
@@ -217,27 +221,22 @@ class Shopmodel extends CI_Model {
 			$return['csrf_data'] = $this->security->get_csrf_hash(); 
 			$return['type'] = 'success';
 
-
-			$return['message'] = 'Silahkan check status pembayaran Anda pada menu shop history, konfirmasi dengan menambahkan '.$nomer_order.' pada notes pembayaran untuk mempercepat konfirmasi pembelian Anda';
-
-			// $data_email['content'] = 'invoice';
-			// $data_email['additional']['shop_cart'] = json_encode($this->cart->contents());
-			// $data_email['additional']['shop_ship_mode'] = $pengiriman;
-			// if ($pengiriman == 'kirim'){
-			// 	$data_pengiriman['ongkir_by'] 		= post('kurir');
-			// 	$data_pengiriman['ongkir_mode']  	= explode('-', post('service'))[0];
-			// 	$data_pengiriman['ongkir_harga']  = post('hasil_ongkir');
-			// 	$data_pengiriman['ongkir_alamat']  = $alamat_pengiriman;
-			// 	$data_email['additional']['shop_shipping'] = $data_pengiriman;
-			// }
-
-			// $this->mainmodel->kirimEmail(userdata()->email, 'Invoice Pembelian', $this->load->view('app_email', $data_email, TRUE));
-
-			// add_message(userid(), 'Pembelian Produk' , 'Pembelian dengan nomer order '.$nomer_order.' sukses silahkan melakukan konfirmasi pembayaran kepada kami, dengan menyertakan nomer order dalam notes transfer agar lebih mudah untuk kami konfirmasi', $nomer_order, 'notif');
-
+			$return['orderid'] = $nomer_order;
 			$this->cart->destroy();
 		}
 	
+		return $return;
+	}
+
+	public function update_keranjang($value='')
+	{
+		$object['sale_method']				= 'manual';
+		
+		$this->db->where('sale_orderid', post('orderid'));
+		$this->db->update('master_sale', $object);
+
+		$return['status'] = true;
+		$return['orderid'] = post('orderid');
 		return $return;
 	}
 
