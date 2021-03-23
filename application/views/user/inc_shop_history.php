@@ -134,7 +134,6 @@
                             <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lakukan Pembayaran" data-href="<?=site_url('user/modal/modal_pembayaran?id='.$data_unpaid->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_unpaid->sale_id?>">Bayar Sekarang</button>
                             <button type="button" class="btn btn-dark detail" data-id="<?=$data_unpaid->sale_id?>">Lihat Rincian</button>
                             <button type="button" class="btn btn-danger batal" data-id="<?=$data_unpaid->sale_id?>">Batalkan Pesanan</button>
-                            <button type="button" class="btn btn-warning ubah" data-id="<?=$data_unpaid->sale_id?>">Ubah Cara Pembayaran</button>
                           </div>
                         </div>
                       </div>
