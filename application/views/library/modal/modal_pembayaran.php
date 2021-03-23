@@ -188,17 +188,17 @@
                 <img class="img-fluid" id="image_bank" src="<?=base_url('assets/uploads/payment/'.$sale->payment_icon)?>" /> 
               </div>
               
-              <div class="col-12 mode_va" style="display: none;<?=$mode_va?>">
+              <div class="col-12 mode_va" style="<?=$mode_va?>">
                 <div class="text-center"> 
                   Nomer Virtual Akun <br>
                   <input type="text" id="nomer_va" class="nomer_va" value="<?=$no.explode('IWS',userdata()->secure_username)[1]?>">
                 </div>
-                <div class="text-center" style="display: none;<?=$mode_va?>">
+                <div class="text-center" style="<?=$mode_va?>">
                   <span onclick="copy_text('nomer_va')" class="copy">COPY</span>
                 </div>
               </div>
 
-              <div class="col-12 mode_manual" style="display: none;<?=$mode_manual?>">
+              <div class="col-12 mode_manual" style="<?=$mode_manual?>">
                 <div class="text-center">Nomer Rekening : <span class="nomer_rekening"><?=$no?></span></div>
                 <div class="text-center">Atas Nama : <span class="atas_nama"><?=$nama?></span></div>
               </div>
