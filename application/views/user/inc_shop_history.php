@@ -519,10 +519,10 @@
       showCloseButton: true,
       showCancelButton: true,
       focusConfirm: true,
-      confirmButtonText: 'Tidak!',
-      cancelButtonText: 'Batal'
+      confirmButtonText: 'Ya!',
+      cancelButtonText: 'Tidak'
     }).then((result) => {
-      if (!result.value) {
+      if (result.value) {
         $('body').loading();
         $.ajax({
           url: '<?=site_url('shopdata/batal_beli')?>',
