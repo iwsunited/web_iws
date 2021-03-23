@@ -55,6 +55,13 @@ class Payment extends CI_Controller {
 						'bni_datetime_payment' => $data_asli['datetime_payment']
 					); 
 
+					$object['']
+					$this->db->where('sale_orderid', $data_asli['trx_id']);
+					$sale = $this->db->get('master_sale')->row();
+					$this->load->model('adminmodel');
+					$this->adminmodel->konfirmasi_pembelian($sale->sale_id, 'sukses');
+
+
 					$this->db->insert('master_callback_bni', $data_aslixx);
 					echo '{"status":"000"}';
 					exit;

@@ -131,7 +131,7 @@
                         </div>
                         <div class="row m-2">
                           <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
-                            <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lakukan Pembayaran" data-href="<?=site_url('user/modal/modal_pembayaran?id='.$data_unpaid->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_unpaid->sale_id?>">Bayar Sekarang</button>
+                            <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lakukan Pembayaran" data-href="<?=site_url('user/modal/modal_pembayaran?id='.$data_unpaid->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#payment_modal" data-id="<?=$data_unpaid->sale_id?>">Bayar Sekarang</button>
                             <button type="button" class="btn btn-dark detail" data-id="<?=$data_unpaid->sale_id?>">Lihat Rincian</button>
                             <button type="button" class="btn btn-danger batal" data-id="<?=$data_unpaid->sale_id?>">Batalkan Pesanan</button>
                           </div>

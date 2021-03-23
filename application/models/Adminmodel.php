@@ -7,9 +7,9 @@ class Adminmodel extends CI_Model {
 	public function __construct()
 	{
 		parent::__construct();
-		if ($this->session->userdata('type') != 'admin') {
-			redirect('main/empatkosongempat','refresh');
-		}
+		// if ($this->session->userdata('type') != 'admin') {
+		// 	redirect('main/empatkosongempat','refresh');
+		// }
 	}
 
 	public function status_view_notif()
@@ -258,7 +258,7 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
-	public function konfirmasi_pembelian($value='')
+	public function konfirmasi_pembelian($get_saleid='', $get_status = '')
 	{
 		$return['status'] = true;
 		$return['type'] = 'error';
@@ -267,17 +267,20 @@ class Adminmodel extends CI_Model {
 	
 		if ($return['status']){
 
-			$this->db->where('sale_id', post('sale_id'));
+			$sale_id = ($get_saleid != '')? $get_saleid : post('sale_id');
+			$status = ($get_status != '')? $get_status : post('status_pembelian');
+
+			$this->db->where('sale_id', $sale_id);
 			$cek_statusnya = $this->db->get('master_sale');
 
 			if ($cek_statusnya->row()->sale_status != 'sukses'){
 
-				$object['sale_status'] = post('status_pembelian');
-				if (post('status_pembelian') == 'sukses'){
+				$object['sale_status'] = $status;
+				if ($status == 'sukses'){
 					$object['sale_faktur'] = option('no_faktur');
 					option_update('no_faktur', option('no_faktur') + 1);
 
-					$this->db->where('sale_id', post('sale_id'));
+					$this->db->where('sale_id', $sale_id);
 					$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
 					$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 					$user = $this->db->get('master_sale')->row();
@@ -333,11 +336,11 @@ class Adminmodel extends CI_Model {
 					}
 						
 				}
-				$this->db->where('sale_id', post('sale_id'));
+				$this->db->where('sale_id', $sale_id);
 				$this->db->update('master_sale', $object);
 
 				$return['type'] = 'success';
-				$return['message'] = 'Status Berubah '.humanize(post('status_pembelian'));
+				$return['message'] = 'Status Berubah '.humanize($status);
 			}else{
 				$return['type'] = 'error';
 				$return['message'] = 'Pembelian sudah di konfirmasi sukses sebelumnya';

@@ -241,6 +241,7 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->where('sale_status', $filter_status);
 	  	}
 	  	
+	  	$this->db->join('master_payment', 'payment_id = sale_payment', 'left');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
@@ -268,6 +269,7 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->where('sale_status', $filter_status);
 	  	}
 	  	
+	  	$this->db->join('master_payment', 'payment_id = sale_payment', 'left');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);

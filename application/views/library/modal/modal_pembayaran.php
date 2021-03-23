@@ -1,81 +1,291 @@
+<style type="text/css">
+  .back{
+    margin: -8px !important;
+  }
+  .payment{
+    cursor: pointer;
+    margin-top: -0.6rem;
+  }
+  .text-actionable-bold{
+    font-weight: 700;
+    font-size: 1em;
+    color: #666666;
+    margin: 0;
+    line-height: 1;
+  }
+  .text-actionable-caption{
+    font-weight: 400;
+    font-size: 0.6em;
+    color: #666666;
+    margin: 0;
+    line-height: 1;
+  }
+  .text-price{
+    font-size: 20px;
+    font-weight: bold;
+    color: yellowgreen;
+  }
+  .order-id{
+    font-size: 0.4em;
+  }
+  .desc{
+    background-color: #f9f9f9;
+    margin: 0.01em;
+    border: 1px solid green;
+  }
+  .row-1 {
+    border: 1px solid rgba(0, 0, 0, 0.137);
+    padding: 0.5rem;
+    outline: none;
+    width: 100%;
+    min-width: unset;
+    border-radius: 5px;
+    background-color: rgba(221, 228, 236, 0.301);
+    border-color: rgba(221, 228, 236, 0.459);
+    margin: 2vh 0;
+    overflow: hidden
+  }
+  .nomer_va{
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-decoration: underline;
+    font-family: monospace;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    border-color: transparent;
+    text-align: center;
+  }
+  .copy{
+    cursor: pointer;
+    font-weight: 700;
+    font-family: sans-serif;
+    font-size: smaller;
+  }
+  .header-title{
+    font-weight: bold;
+    font-family: sans-serif;
+  }
+  .desc-title{
+    font-size: 0.2rem;
+    font-family: sans-serif;
+    font-weight: 500;
+  }
+  .nomer_rekening, .atas_nama, .date_limit{
+    font-weight: bold;
+  }
+  .date_limit{
+    font-size: 20px;
+  }
+  #back:hover{
+    text-decoration: underline;
+  }
+</style>
 <?php
-	$shop = $this->db->get_where('master_sale', ['sale_id' => get('id')])->row();
+  $this->db->join('master_payment', 'payment_id = sale_payment', 'left');
+  $sale = $this->db->get_where('master_sale', ['sale_id' => get('id')])->row();
+  if ($sale->sale_payment != ''){
+    $show_chanel = ($sale->sale_payment == '')? 'show active' : '';
+    $show_pay = ($sale->sale_payment != '')? 'show active' : '';
+    $mode_va = ($sale->payment_mode != 'o')? 'display : none' : '';
+    $mode_manual = ($sale->payment_mode == 'o')? 'display : none' : '';
+    $konfirmasi = ($mode_manual != '')? 'display : none' : '';
+    $uang = uang($sale->sale_price+$sale->sale_ongkir+$sale->sale_biayalain-$sale->sale_discount);
+    $no = json_decode($sale->payment_code)->no;
+    $nama = json_decode($sale->payment_code)->nama;
+  }else{
+    $show_chanel = 'show active';
+    $show_pay = '';
+    $mode_va = '';
+    $mode_manual = '';
+    $konfirmasi = 'display : none';
+    $uang = '';
+    $no = '';
+    $nama = '';
+  }
 ?>
-<br>
+<div class="back">
+  <section id="tabs" class="data_payment">
+    <div class="row">
+      <div class="col-md-12">
+        <nav style="display: none; opacity: 0">
+          <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+            <a data-id="1" class="nav-item nav-link type active" id="nav-channel-tab" data-toggle="tab" href="#nav-channel" role="tab" aria-controls="nav-channel" aria-selected="false"></a>
+            <a data-id="2" class="nav-item nav-link type" id="nav-show-tab" data-toggle="tab" href="#nav-show" role="tab" aria-controls="nav-show" aria-selected="false"></a>
+          </div>
+        </nav>
+        <div class="tab-content" id="nav-tabContent">
+          <div class="tab-pane fade <?=$show_chanel?>" id="nav-channel" role="tabpanel" aria-labelledby="nav-channel-tab">
+            <div class="row">
+              <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="border-right: 1px solid #ebebeb">
+              <span class="header-title">Automatic Payment </span><br>
+              <span class="desc-title">Pembayaran akan dicek secara otomatis oleh system</span>
+                <?php 
+                  $this->db->where('payment_status', 'T');
+                  $this->db->where('payment_mode', 'o');
+                  $het = $this->db->get('master_payment');
+                  if ($het->num_rows() == 0){ echo '<br><br><center>Belum Tersedia</center>'; }
+                  foreach ($het->result() as $data) {
+                ?>
+                  <div class="payment" data-id='<?=$data->payment_id?>'>
+                    <div class="row row-1">
+                      <div class="col-3">
+                        <img class="img-fluid" src="<?=base_url('assets/uploads/payment/').$data->payment_icon?>" />
+                      </div>
+                      <div class="col-9 "> 
+                        <span class="text-actionable-bold"><?=$data->payment_name?></span> <br>
+                        <span class="text-actionable-caption"><?=$data->payment_desc?></span>
+                      </div>
+                    </div>
+                    
+                  </div>
+                <?php } ?>
+              </div>
+              <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+                <span class="header-title">Manual Payment </span><br>
+                <span class="desc-title">Anda harus melakukan konfirmasi pembayaran</span>
+                <?php 
+                  $this->db->where('payment_status', 'T');
+                  $this->db->where('payment_mode', 'm');
+                  $het = $this->db->get('master_payment');
+                  foreach ($het->result() as $data) {
+                ?>
+                  <div class="payment" data-id='<?=$data->payment_id?>'>
+                    <div class="row row-1">
+                      <div class="col-3">
+                        <img class="img-fluid" src="<?=base_url('assets/uploads/payment/').$data->payment_icon?>" />
+                      </div>
+                      <div class="col-9 "> 
+                        <span class="text-actionable-bold"><?=$data->payment_name?></span> <br>
+                        <span class="text-actionable-caption"><?=$data->payment_desc?></span>
+                      </div>
+                    </div>
+                    
+                  </div>
+                <?php } ?>
+              </div>
+            </div>
+          </div>
 
-<?php echo form_open('', array('enctype' => 'multipart/form-data', 'id' => 'konfirm_bayar'), null); ?>
-  <input type="hidden" name="sale_id" value="<?=get('id')?>">
-	<div class="row">
-	  <div class="form-group col-6">
-	    <label for="rekening" >Nomer Rekening Pembayaran Anda</label>
-	    <div class="input-group">
-	      <input type="text" name="rekening" value="<?=($shop->sale_rekening != '')? $shop->sale_rekening : ''?>" id="rekening" required class="form-control">
-	    </div>
-	  </div>
-	  <div class="form-group col-6">
-	    <label for="tanggal" >Tanggal Transfer</label>
-	    <div class="input-group">
-	      <span class="input-group-text" id="basic-addon1"><i class="mdi mdi-calendar"></i></span>
-	      <input type="text" name="tanggal" value="<?=($shop->sale_datetrf != '')? date('Y-m-d', strtotime($shop->sale_datetrf)) : ''?>" id="tanggal" required class="form-control datepicker" data-format='yy-mm-dd'>
-	    </div>
-	  </div>
-	</div>
-  <div class="form-group text-center">
-    <label for="tanggal" >Foto Bukti Pembayaran</label> 
-    <div class="img-container">
-      <img id="blah" src="<?=base_url('assets/uploads/confirm/'.$shop->sale_image)?>" alt="Upload Here" style="padding: 3px; border: 1px solid #ebebeb; cursor: pointer;" width="136" height="136" onClick="$('#upload_file').click()">
+
+
+          <div class="tab-pane fade <?=$show_pay?>" id="nav-show" role="tabpanel" aria-labelledby="nav-show-tab">
+            <div class="row row-1" >
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="row order-id">
+                  <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
+                    Order ID : 
+                  </div>
+                  <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
+                    <span class="order_id_text"><?=$sale->sale_orderid?></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <hr>
+            <div class="row">
+              <div class="col-12 text-center">
+                <img class="img-fluid" id="image_bank" src="<?=base_url('assets/uploads/payment/'.$sale->payment_icon)?>" /> 
+              </div>
+              
+              <div class="col-12 mode_va" style="display: none;<?=$mode_va?>">
+                <div class="text-center"> 
+                  Nomer Virtual Akun <br>
+                  <input type="text" id="nomer_va" class="nomer_va" value="<?=$no.explode('IWS',userdata()->secure_username)[1]?>">
+                </div>
+                <div class="text-center" style="display: none;<?=$mode_va?>">
+                  <span onclick="copy_text('nomer_va')" class="copy">COPY</span>
+                </div>
+              </div>
+
+              <div class="col-12 mode_manual" style="display: none;<?=$mode_manual?>">
+                <div class="text-center">Nomer Rekening : <span class="nomer_rekening"><?=$no?></span></div>
+                <div class="text-center">Atas Nama : <span class="atas_nama"><?=$nama?></span></div>
+              </div>
+
+              <div class="col-12 text-center">
+                Total Pembayaran <br>
+                <span class="text-right text-price" id="payment_total_price"><?=$uang?></span>
+              </div>
+              <div class="col-12 text-center mt-2">
+                Silahkan lakukan pembayaran sebelum jam<br>
+                <span class="date_limit"><?=date('H:i:s', strtotime($sale->sale_datelimit));?></span>
+              </div>
+              <div class="col-12 text-center">
+                <a href="javascript:void(0)" id="back" class="text-muted">Ubah Cara Pembayaran</a>
+              </div>
+            </div>
+
+            <div class="mode_manual row row-1" style="<?=$konfirmasi?>">
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <label>Konfirmasi Pembayaran</label>
+                <?=$this->load->view('library/modal/confirm_payment', $data, true); ?>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <p style="font-size: 10px">Klik untuk mengubah foto</p>
-    <input type="file" name="userfile" id="upload_file" class="" onchange="readURL(this);" style="display: none">
-  </div>
-  <input type="hidden" name="shop_id" value="<?=get('id')?>">
-
-  <button type="submit" class="btn btn-success float-right">SIMPAN</button>
-<?php echo form_close(); ?>
+  </section>
+</div>
 
 <script type="text/javascript">
-  function readURL(input) {
-    if (input.files && input.files[0]) {
-      var reader = new FileReader();
+  $('.type').click(function(event) {
+    data = $(this).data('id');
+    window.history.replaceState(null, null, "?type="+data);
+  });
 
-      reader.onload = function (e) {
-          $('#blah').attr('src', e.target.result);
-      };
-
-      reader.readAsDataURL(input.files[0]);
-    }
-  }
-
-  $( ".datepicker" ).datepicker({
-      changeMonth: true,
-      changeYear: true,
-      dateFormat: $('.datepicker').data('format')
-    });
-
-  $('#konfirm_bayar').on('submit',(function(e) {
-    e.preventDefault();
-    var formData = new FormData(this);
-    $('body').loading();
-    $.ajax({
-      type:'POST',
-      url: '<?=base_url('shopdata/user_confirm')?>',
-      data:formData,
-      cache:false,
-      contentType: false,
-      processData: false
+  $('#back').click(function(event) {
+    Swal.fire({
+      title: '<strong>Ubah Cara Pembayaran ?</strong>',
+      icon: 'question',
+      html: '',
+      showCloseButton: true,
+      showCancelButton: true,
+      focusConfirm: true,
+      confirmButtonText: 'Ya!',
+      cancelButtonText: 'Tidak'
+    }).then((result) => {
+      if (result.value) {
+        $('#nav-show').removeClass('show active');
+        $('#nav-channel').addClass('show active');
+        }
     })
-    .done(function(data) {
-      $('input[name=csrf_iws]').val( data.csrf_data );
-      Swal.fire({
-        title: data.heading,
-        html: data.message,
-        icon: data.type
-      }).then(function(){
-        if (data.status){location.href='<?=base_url('page/shop_history?type=3')?>';}
-      });
+  });
+
+  function click_payment(payment) {
+    $('#nav-show').addClass('show active');
+    $('#nav-channel').removeClass('show active');
+    $('.nav-show').loading();
+    orderid = '<?=$sale->sale_orderid?>';
+    $.ajax({
+      url: '<?=base_url('paymentapi/choose') ?>',
+      type: 'post',
+      dataType: 'json',
+      data: {payment,orderid},
+    })
+    .done(function( data ) {
+      $('#payment_total_price').html(data.price);
+      $('#image_bank').attr('src', data.bank);
+      $('.date_limit').html(data.date_limit);
+      if (data.mode == 'mode_va'){
+        $('.mode_va').show();
+        $('.mode_manual').hide();
+        $('#nomer_va').val(data.nomer_va);
+      }else{
+        $('.mode_va').hide();
+        $('.mode_manual').show();
+        $('.nomer_rekening').html(data.nomer_rekening);
+        $('.atas_nama').html(data.atas_nama);
+      }
     })
     .always(function(){
-      $('body').loading('stop');
+      $('.nav-show').loading('stop');
     });
-  }));
+  }
+
+  $('.payment').click(function(event) {
+    event.preventDefault();
+    click_payment($(this).data('id'));
+  });
 </script>
