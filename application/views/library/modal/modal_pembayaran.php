@@ -284,6 +284,10 @@
     });
   }
 
+  $("#payment_modal").on("hide.bs.modal", function(e) {
+    location.reload();
+  })
+
   $('.payment').click(function(event) {
     event.preventDefault();
     click_payment($(this).data('id'));

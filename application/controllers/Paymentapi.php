@@ -2,6 +2,8 @@
 
 class Paymentapi extends CI_Controller {
 
+	public $url_bni = 'https://apibeta.bni-ecollection.com/';
+
 	public function __construct()
 	{
 		parent::__construct();
@@ -21,7 +23,8 @@ class Paymentapi extends CI_Controller {
 		$this->db->where('payment_id', post('payment'));
 		$payment = $this->db->get('master_payment')->row();
 
-		$data['price'] = uang($sale->sale_price+$sale->sale_ongkir+$sale->sale_biayalain-$sale->sale_discount);
+		$harga_total = $sale->sale_price+$sale->sale_ongkir+$sale->sale_biayalain-$sale->sale_discount;
+		$data['price'] = uang($harga_total);
 		$data['mode'] = ($payment->payment_mode == 'o')? 'mode_va' : 'mode_manual';
 		$decode = json_decode($payment->payment_code);
 		$data['nomer_va'] = $decode->no.explode('IWS',$sale->secure_username)[1];
@@ -37,7 +40,7 @@ class Paymentapi extends CI_Controller {
 		$this->db->update('master_sale', $object);
 
 		if (post('payment') == '1'){
-			$this->BNI_CREATE_VA(explode('IWS',$sale->secure_username)[1], $sale->member_nama, $data['price']);
+			$this->BNI_CREATE_VA(explode('IWS',$sale->secure_username)[1], $sale->member_nama, $harga_total, post('orderid'));
 		}
 
 		echo json_encode($data);
@@ -48,7 +51,7 @@ class Paymentapi extends CI_Controller {
 		include_once APPPATH."/libraries/BniEnc.php";
 		$client_id = '16003';
 		$secret_key = 'db07e1e477f4f54035783b55ae6ceb51';
-		$url = 'https://api.bni-ecollection.com/';
+		$url = $this->url_bni;
 
 		$data_asli = array(
 			'type' => 'inquirybilling',
@@ -81,18 +84,18 @@ class Paymentapi extends CI_Controller {
 
 	}
 
-	public function BNI_CREATE_VA($va,$name,$price)
+	public function BNI_CREATE_VA($va,$name,$price, $orderid)
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
 		$client_id = '16003';
 		$secret_key = 'db07e1e477f4f54035783b55ae6ceb51';
-		$url = 'https://apibeta.bni-ecollection.com/';
+		$url = $this->url_bni;
 
 		$data_asli = array(
 			'type' => 'createbilling',
 			'client_id' => $client_id,
-			'trx_id' => 'shop-'.mt_rand(), 
+			'trx_id' => $orderid, 
 			'trx_amount' => $price,
 			'billing_type' => 'c',
 			'datetime_expired' => date('c', time() + 6 * 3600), // billing will be expired in 2 hours
