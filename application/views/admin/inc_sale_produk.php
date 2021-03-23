@@ -54,6 +54,7 @@
                 <th>Status Pembayaran</th>
                 <th>Metode Pembayaran</th>
                 <th>Pengiriman</th>
+                <th>Produk</th>
                 <th>Option</th>
               </tr>
             </thead>

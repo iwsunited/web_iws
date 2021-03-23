@@ -296,7 +296,11 @@ class Admintable extends CI_Controller {
       }
       $row[] = humanize($view->sale_method)." (".$bank.')';
       $row[] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
-      
+      $isi_produk = '';
+      foreach (json_decode($view->sale_datapembelian) as $key => $value) {
+        $isi_produk .= $value->name.' ('.$value->qty.')<br>';
+      }
+      $row[] = $isi_produk;
       $edit = ($this->allow_update)? '<button 
           type="button" 
           data-toggle="modal" 
@@ -307,7 +311,7 @@ class Admintable extends CI_Controller {
           <i class="fa fa-info"></i>
         </button>' : '';
       $row[] = $edit;
-
+      
       $data[] = $row;
     }
 
