@@ -289,7 +289,12 @@ class Admintable extends CI_Controller {
       $sale_biayalain = $view->sale_biayalain;
       $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
       $row[] = strtoupper(humanize($view->sale_status));
-      $row[] = humanize($view->sale_method);
+      if ($view->sale_payment == ''){
+        $bank = 'BCA';
+      }else{
+        $bank = $view->payment_name;
+      }
+      $row[] = humanize($view->sale_method)." (".$bank.')';
       $row[] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
       
       $edit = ($this->allow_update)? '<button 
