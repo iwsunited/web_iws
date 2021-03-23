@@ -213,7 +213,7 @@ class Shopmodel extends CI_Model {
 			}else{
 				$object['sale_datamember'] 			= '';
 				$object['sale_datapengiriman'] 	= '';
-				$object['sale_ongkir']					= '';
+				$object['sale_ongkir']					= '0';
 			}
 		
 			$this->db->insert('master_sale', $object);

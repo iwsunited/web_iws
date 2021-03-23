@@ -124,6 +124,7 @@
                   $this->db->where('payment_status', 'T');
                   $this->db->where('payment_mode', 'o');
                   $het = $this->db->get('master_payment');
+                  if ($het->num_rows() == 0){ echo '<br><br><center>Belum Tersedia</center>'; }
                   foreach ($het->result() as $data) {
                 ?>
                   <div class="payment" data-id='<?=$data->payment_id?>'>
