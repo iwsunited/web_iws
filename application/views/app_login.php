@@ -170,7 +170,7 @@
                         <input type="text" required="" name="ibu_kandung" class="form-control text-uppercase" placeholder="">
                       </div>
                       <div class="form-check mt-2">
-                        <button type="submit" class="btn btn-login float-right">AKTIVASI ULANG</button>
+                        <button type="submit" class="btn btn-login float-right">VERIFIKASI ULANG</button>
                       </div>
                     <?php echo form_close(); ?>
                   <?php }else{ ?>
