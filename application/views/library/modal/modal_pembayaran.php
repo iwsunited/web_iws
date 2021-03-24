@@ -252,6 +252,7 @@
         }
     })
   });
+  
 
   function click_payment(payment) {
     $('#nav-show').addClass('show active');
