@@ -458,8 +458,11 @@ class Usermodel extends CI_Model {
 		}
 	
 		if ($return['status']){
+			$username = userdata()->secure_username;
 			$return['type'] = 'success';
 			$return['message'] = 'Rekening Dalam Tahap Validasi, mohon menunggu';
+			makeNotif('User '.$username.' Melakukan Perubahan nomer rekening','1','2','adminpage/rekening');
+			$this->smsmodel->send_wa(option('wa_server'),'User *'.$username.'* Melakukan Perubahan nomer rekening');
 		}
 	
 		return $return;
