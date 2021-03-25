@@ -72,6 +72,7 @@ class Chatmodel extends CI_Model {
 			makeNotif($text,'1','2','adminpage/tiketadmin'); // Notif Ke admin
 			$this->androidmodel->sendPushNotif($text);
 			$this->androidmodel->sendPushWeb('token_admin', $text);
+			
 		}
 	
 		return $return;
