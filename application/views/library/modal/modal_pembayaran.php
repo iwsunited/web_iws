@@ -121,7 +121,9 @@
               <span class="header-title">Automatic Payment </span><br>
               <span class="desc-title">Pembayaran akan dicek secara otomatis oleh system</span>
                 <?php 
-                  $this->db->where('payment_status', 'T');
+                  if ($this->session->userdata('member_id') != '2'){ 
+                    $this->db->where('payment_status', 'T');
+                  }
                   $this->db->where('payment_mode', 'o');
                   $het = $this->db->get('master_payment');
                   if ($het->num_rows() == 0){ echo '<br><br><center>Belum Tersedia</center>'; }
@@ -236,6 +238,7 @@
   });
 
   $('#back').click(function(event) {
+    orderid = '<?=$sale->sale_orderid?>';
     Swal.fire({
       title: '<strong>Ubah Cara Pembayaran ?</strong>',
       icon: 'question',
@@ -247,17 +250,28 @@
       cancelButtonText: 'Tidak'
     }).then((result) => {
       if (result.value) {
-        $('#nav-show').removeClass('show active');
-        $('#nav-channel').addClass('show active');
-        }
+        event.preventDefault();
+        $('body').loading();
+        $.ajax({
+          url: '<?=base_url('paymentapi/change_method') ?>',
+          type: 'post',
+          dataType: 'json',
+          data: {orderid},
+        })
+        .done(function( data ) {
+          if (data.status) {$('#nav-show').removeClass('show active');
+        $('#nav-channel').addClass('show active');}else{location.reload();}
+        })
+        .always(function(){
+          $('body').loading('stop');
+        });
+        
+      }
     })
   });
   
 
   function click_payment(payment) {
-    $('#nav-show').addClass('show active');
-    $('#nav-channel').removeClass('show active');
-    $('.nav-show').loading();
     orderid = '<?=$sale->sale_orderid?>';
     $.ajax({
       url: '<?=base_url('paymentapi/choose') ?>',
@@ -266,18 +280,31 @@
       data: {payment,orderid},
     })
     .done(function( data ) {
-      $('#payment_total_price').html(data.price);
-      $('#image_bank').attr('src', data.bank);
-      $('.date_limit').html(data.date_limit);
-      if (data.mode == 'mode_va'){
-        $('.mode_va').show();
-        $('.mode_manual').hide();
-        $('#nomer_va').val(data.nomer_va);
+      if (data.status){
+        $('#payment_total_price').html(data.price);
+        $('#image_bank').attr('src', data.bank);
+        $('.date_limit').html(data.date_limit);
+        if (data.mode == 'mode_va'){
+          $('.mode_va').show();
+          $('.mode_manual').hide();
+          $('#nomer_va').val(data.nomer_va);
+        }else{
+          $('.mode_va').hide();
+          $('.mode_manual').show();
+          $('.nomer_rekening').html(data.nomer_rekening);
+          $('.atas_nama').html(data.atas_nama);
+        }
+        $('#nav-show').addClass('show active');
+        $('#nav-channel').removeClass('show active');
+        $('.nav-show').loading();
       }else{
-        $('.mode_va').hide();
-        $('.mode_manual').show();
-        $('.nomer_rekening').html(data.nomer_rekening);
-        $('.atas_nama').html(data.atas_nama);
+        Swal.fire({
+          title: 'Pembelian',
+          html: 'Mohon selesaikan pembayaran Anda sebelumnya',
+          icon: data.type
+        }).then(function(){
+          location.reload();
+        })
       }
     })
     .always(function(){

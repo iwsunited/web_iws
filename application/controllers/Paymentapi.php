@@ -2,11 +2,42 @@
 
 class Paymentapi extends CI_Controller {
 
+	public $sandbox_url_bni = 'https://apibeta.bni-ecollection.com/';
+	public $sandbox_CID_bni = '16003';
+	public $sandbox_secret_bni = 'db07e1e477f4f54035783b55ae6ceb51';
+
+	// Production
 	public $url_bni = 'https://apibeta.bni-ecollection.com/';
+	public $CID_bni = '58596';
+	public $secret_bni = '0f2c9e6a5b267fc07d59f50bd8810dc1';
 
 	public function __construct()
 	{
 		parent::__construct();
+	}
+
+	public function change_method($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		if ($return['status']){
+			$return['type'] = 'success';
+			$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+			$sale = $this->db->get_where('master_sale', ['sale_orderid' => post('orderid')])->row();
+			$harga_total = $sale->sale_price+$sale->sale_ongkir+$sale->sale_biayalain-$sale->sale_discount;
+
+			if ($sale->sale_payment == '1'){
+				$this->BNI_UPDATE_VA($sale->member_nama, $harga_total, post('orderid'));
+			}
+			$this->db->where('sale_orderid', post('orderid'));
+			$this->db->update('master_sale', ['sale_payment' => '']);
+		}
+	
+		echo json_encode($return);
 	}
 
 	public function choose($value='')
@@ -16,31 +47,49 @@ class Paymentapi extends CI_Controller {
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$sale = $this->db->get_where('master_sale', ['sale_orderid' => post('orderid')])->row();
 		$date_limit = date('H:i:s', strtotime("+6 Hours"));
-
-		$this->db->where('sale_orderid', post('orderid'));
-		$this->db->update('master_sale', ['sale_datelimit' => $date_limit]);
-
+		$data['status'] = true;
 		$this->db->where('payment_id', post('payment'));
 		$payment = $this->db->get('master_payment')->row();
 
 		$harga_total = $sale->sale_price+$sale->sale_ongkir+$sale->sale_biayalain-$sale->sale_discount;
 		$data['price'] = uang($harga_total);
-		$data['mode'] = ($payment->payment_mode == 'o')? 'mode_va' : 'mode_manual';
-		$decode = json_decode($payment->payment_code);
-		$data['nomer_va'] = $decode->no.explode('IWS',$sale->secure_username)[1];
-		$data['nomer_rekening'] = $decode->no;
-		$data['atas_nama'] = $decode->nama;
 		$data['date_limit'] = $date_limit;
 		$data['bank'] = base_url('assets/uploads/payment/'.$payment->payment_icon);
 
-		$this->db->where('sale_orderid', post('orderid'));
-		$object['sale_datelimit'] = date('Y-m-d H:i:s', strtotime("+6 Hours"));
-		$object['sale_payment'] = post('payment');
-		$object['sale_method'] = ($payment->payment_mode == 'o')? 'otomatis' : 'manual';
-		$this->db->update('master_sale', $object);
+		if ($payment->payment_mode = 'o'){
+			$data['mode'] = 'mode_va';
+			if (post('payment') == '1'){
+				if ($this->BNI_CREATE_VA(explode('IWS',$sale->secure_username)[1], $sale->member_nama, $harga_total, post('orderid'))){
+					$decode = json_decode($payment->payment_code);
+					$data['nomer_va'] = $decode->no.explode('IWS',$sale->secure_username)[1];
+					$data['status'] = true;
+				}else{
+					$cek_inquiry = $this->BNI_CEK_VA(post('orderid'));
+					if ($cek_inquiry['status']){
+						$decode = json_decode($payment->payment_code);
+						$data['nomer_va'] = $cek_inquiry['virtual_account'];
+						$data['date_limit'] = $cek_inquiry['datetime_expired'];
+						$data['status'] = true;
+					}else{
+						$data['status'] = false;
+					}
+				}
+			}
+		}else{
+			$data['mode'] = 'mode_manual';
+			$decode = json_decode($payment->payment_code);
+			$data['nomer_va'] = $decode->no.explode('IWS',$sale->secure_username)[1];
+			$data['nomer_rekening'] = $decode->no;
+			$data['atas_nama'] = $decode->nama;
+			$data['status'] = true;
+		}
 
-		if (post('payment') == '1'){
-			$this->BNI_CREATE_VA(explode('IWS',$sale->secure_username)[1], $sale->member_nama, $harga_total, post('orderid'));
+		if ($data['status']){
+			$this->db->where('sale_orderid', post('orderid'));
+			$object['sale_datelimit'] = date('Y-m-d H:i:s', strtotime("+6 Hours"));
+			$object['sale_payment'] = post('payment');
+			$object['sale_method'] = ($payment->payment_mode == 'o')? 'otomatis' : 'manual';
+			$this->db->update('master_sale', $object);
 		}
 
 		echo json_encode($data);
@@ -49,8 +98,8 @@ class Paymentapi extends CI_Controller {
 	public function BNI_CEK_VA($trx_id='shop-1838344142')
 	{	
 		include_once APPPATH."/libraries/BniEnc.php";
-		$client_id = '16003';
-		$secret_key = 'db07e1e477f4f54035783b55ae6ceb51';
+		$client_id = $this->cid;
+		$secret_key = $this->secret_bni;
 		$url = $this->url_bni;
 
 		$data_asli = array(
@@ -74,22 +123,24 @@ class Paymentapi extends CI_Controller {
 		$response_json = json_decode($response, true);
 
 		if ($response_json['status'] !== '000') {
-			// handling jika gagal
-			return false;
+			$ret['status'] = false;
+			
 		}
 		else {
 			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
-			return true;
+			$ret['status'] = true;
+			$ret['virtual_account'] = $data_response['virtual_account'];
+			$ret['datetime_expired'] = $data_response['datetime_expired'];
 		}
-
+		return $ret;
 	}
 
 	public function BNI_CREATE_VA($va,$name,$price, $orderid)
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
-		$client_id = '16003';
-		$secret_key = 'db07e1e477f4f54035783b55ae6ceb51';
+		$client_id = $this->cid;
+		$secret_key = $this->secret_bni;
 		$url = $this->url_bni;
 
 		$data_asli = array(
@@ -98,8 +149,8 @@ class Paymentapi extends CI_Controller {
 			'trx_id' => $orderid, 
 			'trx_amount' => $price,
 			'billing_type' => 'c',
-			'datetime_expired' => date('c', time() + 6 * 3600), // billing will be expired in 2 hours
-			'virtual_account' => '988160030'.$va,
+			'datetime_expired' => date('c', time() + 6 * 3600), 
+			'virtual_account' => '988'.$client_id.$va,
 			'customer_name' => $name,
 		);
 
@@ -118,7 +169,46 @@ class Paymentapi extends CI_Controller {
 		$response_json = json_decode($response, true);
 
 		if ($response_json['status'] !== '000') {
-			// handling jika gagal
+			return false;
+		}
+		else {
+			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
+			return true;
+		}
+	}
+
+	public function BNI_UPDATE_VA($name,$price, $orderid)
+	{
+		
+		include_once APPPATH."/libraries/BniEnc.php";
+		$client_id = $this->cid;
+		$secret_key = $this->secret_bni;
+		$url = $this->url_bni;
+
+		$data_asli = array(
+			'type' => 'updatebilling',
+			'client_id' => $client_id,
+			'trx_id' => $orderid, 
+			'trx_amount' => $price,
+			'datetime_expired' => date('c', time() + 6 * 3600), // billing will be expired in 2 hours
+			'customer_name' => $name,
+		);
+
+		$hashed_string = BniEnc::encrypt(
+			$data_asli,
+			$client_id,
+			$secret_key
+		);
+
+		$data = array(
+			'client_id' => $client_id,
+			'data' => $hashed_string,
+		);
+
+		$response = $this->BNI_CURL($url, json_encode($data));
+		$response_json = json_decode($response, true);
+
+		if ($response_json['status'] !== '000') {
 			return false;
 		}
 		else {
