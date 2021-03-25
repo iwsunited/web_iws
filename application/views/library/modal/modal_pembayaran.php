@@ -80,6 +80,12 @@
   #back:hover{
     text-decoration: underline;
   }
+  .tab {overflow: hidden; border: 1px solid #ccc; background-color: #f1f1f1;}
+  .tabcontent {display: none; padding: 6px 12px; border: 1px solid #ccc;border-top: none;}
+  .tab button {background-color: inherit; border: none;outline: none; cursor: pointer; padding: 14px 16px; transition: 0.3s;}
+  .tab button:hover {background-color: #ddd;}
+  .tab .active {background-color: #ccc;}
+  .tabcontent {display: none; padding: 6px 12px;}
 </style>
 <?php
   $this->db->join('master_payment', 'payment_id = sale_payment', 'left');
@@ -162,7 +168,6 @@
                         <span class="text-actionable-caption"><?=$data->payment_desc?></span>
                       </div>
                     </div>
-                    
                   </div>
                 <?php } ?>
               </div>
@@ -187,7 +192,7 @@
             <hr>
             <div class="row">
               <div class="col-12 text-center">
-                <img class="img-fluid" id="image_bank" src="<?=base_url('assets/uploads/payment/'.$sale->payment_icon)?>" /> 
+                <img class="img-fluid image_bank" src="<?=base_url('assets/uploads/payment/'.$sale->payment_icon)?>" /> 
               </div>
               
               <div class="col-12 mode_va" style="<?=$mode_va?>">
@@ -224,6 +229,29 @@
                 <?=$this->load->view('library/modal/confirm_payment', $data, true); ?>
               </div>
             </div>
+            <div class="mode_va row row-1" style="<?=$mode_va?>">
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <label>Tata Cara Pembayaran</label>
+                <div class="row">
+                  <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <div class="tab text-center">
+                      <button class="tablinks active" onclick="openTabs(event, 'atm')">ATM BNI</button>
+                      <button class="tablinks" onclick="openTabs(event, 'mobile')">BNI Mobile</button>
+                      <button class="tablinks" onclick="openTabs(event, 'lain')">Cara Lain</button>
+                    </div>
+                    <div id="atm" class="tabcontent active text-center" style="display: block">
+                      <img class="img-fluid" src="<?=base_url('assets/uploads/payment/BNI_ATM.png')?>" />
+                    </div>
+                    <div id="mobile" class="tabcontent text-center">
+                      <img class="img-fluid" src="<?=base_url('assets/uploads/payment/BNI_mobile.png')?>" />
+                    </div>
+                    <div id="lain" class="tabcontent text-center">
+                      <img class="img-fluid" src="<?=base_url('assets/uploads/payment/BNI_lain.png')?>" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -236,6 +264,22 @@
     data = $(this).data('id');
     window.history.replaceState(null, null, "?type="+data);
   });
+
+  function openTabs(evt, cityName) {
+    var i, tabcontent, tablinks;
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+      tabcontent[i].style.display = "none";
+    }
+          
+    tablinks = document.getElementsByClassName("tablinks");
+    for (i = 0; i < tablinks.length; i++) {
+      tablinks[i].className = tablinks[i].className.replace("active", "");
+    }
+
+    document.getElementById(cityName).style.display = "block";
+    evt.currentTarget.className += " active";
+  }
 
   $('#back').click(function(event) {
     orderid = '<?=$sale->sale_orderid?>';
@@ -282,7 +326,7 @@
     .done(function( data ) {
       if (data.status){
         $('#payment_total_price').html(data.price);
-        $('#image_bank').attr('src', data.bank);
+        $('.image_bank').attr('src', data.bank);
         $('.date_limit').html(data.date_limit);
         if (data.mode == 'mode_va'){
           $('.mode_va').show();
