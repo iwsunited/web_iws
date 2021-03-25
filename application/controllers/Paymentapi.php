@@ -7,7 +7,7 @@ class Paymentapi extends CI_Controller {
 	public $sandbox_secret_bni = 'db07e1e477f4f54035783b55ae6ceb51';
 
 	// Production
-	public $url_bni = 'https://apibeta.bni-ecollection.com/';
+	public $url_bni = 'https://api.bni-ecollection.com/';
 	public $cid_bni = '58596';
 	public $secret_bni = '0f2c9e6a5b267fc07d59f50bd8810dc1';
 
