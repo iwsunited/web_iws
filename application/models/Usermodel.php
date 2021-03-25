@@ -461,7 +461,11 @@ class Usermodel extends CI_Model {
 			$username = userdata()->secure_username;
 			$return['type'] = 'success';
 			$return['message'] = 'Rekening Dalam Tahap Validasi, mohon menunggu';
-			makeNotif('User '.$username.' Melakukan Perubahan nomer rekening','1','2','adminpage/rekening');
+			
+			$text = 'User '.$username.' Melakukan Perubahan nomer rekening';
+			makeNotif($text,'1','2','adminpage/rekening');
+			$this->androidmodel->sendPushNotif($text);
+			$this->androidmodel->sendPushWeb('token_admin', $text,'admin');
 			$this->smsmodel->send_wa(option('wa_server'),'User *'.$username.'* Melakukan Perubahan nomer rekening');
 		}
 	
