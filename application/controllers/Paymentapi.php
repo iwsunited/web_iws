@@ -48,6 +48,8 @@ class Paymentapi extends CI_Controller {
 		$sale = $this->db->get_where('master_sale', ['sale_orderid' => post('orderid')])->row();
 		$date_limit = date('H:i:s', strtotime("+6 Hours"));
 		$data['status'] = true;
+
+
 		$this->db->where('payment_id', post('payment'));
 		$payment = $this->db->get('master_payment')->row();
 
@@ -56,7 +58,7 @@ class Paymentapi extends CI_Controller {
 		$data['date_limit'] = $date_limit;
 		$data['bank'] = base_url('assets/uploads/payment/'.$payment->payment_icon);
 
-		if ($payment->payment_mode = 'o'){
+		if ($payment->payment_mode == 'o'){
 			$data['mode'] = 'mode_va';
 			if (post('payment') == '1'){
 				if ($this->BNI_CREATE_VA(explode('IWS',$sale->secure_username)[1], $sale->member_nama, $harga_total, post('orderid'))){
