@@ -133,6 +133,10 @@ class Paymentapi extends CI_Controller {
 			$ret['datetime_expired'] = $data_response['datetime_expired'];
 		}
 		return $ret;
+
+		echo "<pre>";
+		print_r ($ret);
+		echo "</pre>";
 	}
 
 	public function BNI_CREATE_VA($va,$name,$price, $orderid)
@@ -169,12 +173,17 @@ class Paymentapi extends CI_Controller {
 		$response_json = json_decode($response, true);
 
 		if ($response_json['status'] !== '000') {
+			$data_response = $response_json;
 			return false;
 		}
 		else {
 			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
 			return true;
 		}
+
+		echo "<pre>";
+		print_r ($data_response);
+		echo "</pre>";
 	}
 
 	public function BNI_UPDATE_VA($name,$price, $orderid)
