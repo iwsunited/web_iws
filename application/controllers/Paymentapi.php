@@ -174,11 +174,11 @@ class Paymentapi extends CI_Controller {
 
 		if ($response_json['status'] !== '000') {
 			$data_response = $response_json;
-			return false;
+			// return false;
 		}
 		else {
 			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
-			return true;
+			// return true;
 		}
 
 		echo "<pre>";
