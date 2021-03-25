@@ -158,6 +158,10 @@ class Paymentapi extends CI_Controller {
 			'customer_name' => $name,
 		);
 
+		echo "<pre>";
+		print_r ($data_asli);
+		echo "</pre>";
+
 		$hashed_string = BniEnc::encrypt(
 			$data_asli,
 			$client_id,
