@@ -98,7 +98,7 @@ class Paymentapi extends CI_Controller {
 	public function BNI_CEK_VA($trx_id='shop-1838344142')
 	{	
 		include_once APPPATH."/libraries/BniEnc.php";
-		$client_id = $this->cid;
+		$client_id = $this->cid_bni;
 		$secret_key = $this->secret_bni;
 		$url = $this->url_bni;
 
@@ -139,7 +139,7 @@ class Paymentapi extends CI_Controller {
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
-		$client_id = $this->cid;
+		$client_id = $this->cid_bni;
 		$secret_key = $this->secret_bni;
 		$url = $this->url_bni;
 
@@ -181,7 +181,7 @@ class Paymentapi extends CI_Controller {
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
-		$client_id = $this->cid;
+		$client_id = $this->cid_bni;
 		$secret_key = $this->secret_bni;
 		$url = $this->url_bni;
 
