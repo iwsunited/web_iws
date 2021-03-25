@@ -154,13 +154,9 @@ class Paymentapi extends CI_Controller {
 			'trx_amount' => $price,
 			'billing_type' => 'c',
 			'datetime_expired' => date('c', time() + 6 * 3600), 
-			'virtual_account' => '988'.$client_id.$va,
+			'virtual_account' => '988'.$client_id.'0'.$va,
 			'customer_name' => $name,
 		);
-
-		echo "<pre>";
-		print_r ($data_asli);
-		echo "</pre>";
 
 		$hashed_string = BniEnc::encrypt(
 			$data_asli,
@@ -178,16 +174,12 @@ class Paymentapi extends CI_Controller {
 
 		if ($response_json['status'] !== '000') {
 			$data_response = $response_json;
-			// return false;
+			return false;
 		}
 		else {
 			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
-			// return true;
+			return true;
 		}
-
-		echo "<pre>";
-		print_r ($data_response);
-		echo "</pre>";
 	}
 
 	public function BNI_UPDATE_VA($name,$price, $orderid)
