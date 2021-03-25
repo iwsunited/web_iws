@@ -154,7 +154,7 @@ class Paymentapi extends CI_Controller {
 			'trx_amount' => $price,
 			'billing_type' => 'c',
 			'datetime_expired' => date('c', time() + 6 * 3600), 
-			'virtual_account' => '988'.$client_id.$va,
+			'virtual_account' => '988'.$client_id.'0'.$va,
 			'customer_name' => $name,
 		);
 
