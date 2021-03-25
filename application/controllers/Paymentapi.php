@@ -128,15 +128,14 @@ class Paymentapi extends CI_Controller {
 		}
 		else {
 			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
+			echo "<pre>";
+			print_r ($data_response);
+			echo "</pre>";
 			$ret['status'] = true;
 			$ret['virtual_account'] = $data_response['virtual_account'];
 			$ret['datetime_expired'] = $data_response['datetime_expired'];
 		}
 		return $ret;
-
-		echo "<pre>";
-		print_r ($ret);
-		echo "</pre>";
 	}
 
 	public function BNI_CREATE_VA($va,$name,$price, $orderid)
