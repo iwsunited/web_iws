@@ -128,14 +128,52 @@ class Paymentapi extends CI_Controller {
 		}
 		else {
 			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
-			echo "<pre>";
-			print_r ($data_response);
-			echo "</pre>";
 			$ret['status'] = true;
 			$ret['virtual_account'] = $data_response['virtual_account'];
 			$ret['datetime_expired'] = $data_response['datetime_expired'];
 		}
 		return $ret;
+	}
+
+	public function BNI_CEK_VA_sand($trx_id='shop-1838344142')
+	{	
+		include_once APPPATH."/libraries/BniEnc.php";
+		$client_id = $this->cid_bni;
+		$secret_key = $this->secret_bni;
+		$url = $this->url_bni;
+
+		$data_asli = array(
+			'type' => 'inquirybilling',
+			'client_id' => $client_id,
+			'trx_id' => $trx_id, 
+		);
+
+		$hashed_string = BniEnc::encrypt(
+			$data_asli,
+			$client_id,
+			$secret_key
+		);
+
+		$data = array(
+			'client_id' => $client_id,
+			'data' => $hashed_string,
+		);
+
+		$response = $this->BNI_CURL($url, json_encode($data));
+		$response_json = json_decode($response, true);
+
+		if ($response_json['status'] !== '000') {
+			echo "<pre>";
+			print_r ($response_json);
+			echo "</pre>";
+			
+		}
+		else {
+			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
+			echo "<pre>";
+			print_r ($data_response);
+			echo "</pre>";
+		}
 	}
 
 	public function BNI_CREATE_VA($va,$name,$price, $orderid)
