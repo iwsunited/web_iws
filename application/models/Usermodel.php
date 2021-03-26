@@ -108,7 +108,7 @@ class Usermodel extends CI_Model {
 			$data['member_pass']  = $karyawan->karyawan_password;
 			$data['access_id'] 		= $karyawan->karyawan_accessid;
 			
-			$this->db->where('login_userid', $username);
+			$this->db->where('login_userid', strtolower($username));
 			$this->db->delete('master_secure_attemp');
 			
 			$session['admin_userid'] 	= $karyawan->karyawan_id;
@@ -120,18 +120,18 @@ class Usermodel extends CI_Model {
 			$jumlah = 0;
 			if ( $cek_user->num_rows() == 0 ) {
 				$kesempatan = option('login_attemp');
-				$jumlah = $this->db->get_where('master_secure_attemp', ['login_userid' => $username])->num_rows();
+				$jumlah = $this->db->get_where('master_secure_attemp', ['login_userid' => strtolower($username)])->num_rows();
 				$return['status']		= FALSE;
 				if ($kesempatan == $jumlah){
 					$message = 'User Terblokir, silahkan aktivasi ulang';
 					$return['button']		= 'AKTIVASI';
 					$this->db->where('secure_username', $username);					
 					$this->db->update('master_secure', ['secure_status' => 'N']);
-					add_message('0', 'User IWS'.$user_id.' Terblokir','Member IWS'.$user_id.' terblokir <a href="'.base_url('administrator/page/userlist?pin=IWS'.$user_id.'').'">cek disini</a>', $user_id, 'notif');
+					makeNotif('Member '.$username.' terblokir <a href="'.base_url('administrator/adminpage/member_all?pin='.$username.'').'">cek disini</a>','1', '2', 'notif');
 				}else{
 					$message = 'Username atau password salah!';
 					$message .= '<br>Kesempatan : '.($kesempatan-$jumlah);
-					$this->db->insert('master_secure_attemp', ['login_userid' => $username]);
+					$this->db->insert('master_secure_attemp', ['login_userid' => strtolower($username)]);
 				}
 				$return['message'] 		= $message;
 
