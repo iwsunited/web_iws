@@ -2,6 +2,15 @@
 
 class Payment extends CI_Controller {
 
+	public $sandbox_url_bni = 'https://apibeta.bni-ecollection.com/';
+	public $sandbox_CID_bni = '16003';
+	public $sandbox_secret_bni = 'db07e1e477f4f54035783b55ae6ceb51';
+
+	// Production
+	public $url_bni = 'https://api.bni-ecollection.com/';
+	public $cid_bni = '58596';
+	public $secret_bni = '0f2c9e6a5b267fc07d59f50bd8810dc1';
+
 	public function __construct()
 	{
 		parent::__construct();
@@ -20,8 +29,8 @@ class Payment extends CI_Controller {
 	public function Callback_BNI($value='')
 	{
 		include_once APPPATH."/libraries/BniEnc.php";
-		$client_id = '16003';
-		$secret_key = 'db07e1e477f4f54035783b55ae6ceb51';
+		$client_id = $this->cid_bni;
+		$secret_key = $this->secret_bni;
 		$data = file_get_contents('php://input');
 
 		$data_json = json_decode($data, true);
