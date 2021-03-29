@@ -59,7 +59,7 @@
 		<legend>Data Member</legend>
 		<div class="form-group">
 			<label>PIN :</label>
-			<span><?=$data->member_username?></span>
+			<span><?=$data->secure_username?></span>
 		</div> 
 		<div class="form-group">
 			<label>Nama Member :</label>
