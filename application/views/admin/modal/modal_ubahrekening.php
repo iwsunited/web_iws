@@ -55,6 +55,17 @@
 			<p style="font-size: 10px">Buku Rekening Baru</p>
 		</center>
 	</div>
+	<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+		<legend>Data Member</legend>
+		<div class="form-group">
+			<label>PIN :</label>
+			<span><?=$data->member_username?></span>
+		</div> 
+		<div class="form-group">
+			<label>Nama Member :</label>
+			<span><?=$data->member_nama?></span>
+		</div>
+	</div>
 	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 ">
 		<legend>Data Lama</legend>
 		<div class="form-group">
