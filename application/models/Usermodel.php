@@ -425,12 +425,22 @@ class Usermodel extends CI_Model {
 			$return['message'] = validation_errors(' ',' <br>');
 		}	
 
+		$userid = userid();
+
 		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
-		$this->db->where('secure_id', userid());
+		$this->db->where('secure_id', $userid);
 		$cek = $this->db->get('master_secure')->row();
 		if ((post('nama_rekening') == $cek->member_nama_rekening) && (post('nomer_rekening') == $cek->member_no_rekening) && (post('bank_id') == $cek->member_bank)){
 			$return['status'] = false;
 			$return['message'] = 'Anda tidak melakukan perubahan apapun';
+		}
+
+		$this->db->where('rekening_status', 'validasi');
+		$this->db->where('rekening_userid', userid());
+		$cek_validasi = $this->db->get('master_rekening');
+		if ($cek_validasi->num_rows() > 0){
+			$return['status'] = false;
+			$return['message'] = 'Anda sudah melaporkan perubahan rekening sebelumnya dan sedang dalam tahap validasi, jika dirasa Anda tidak melakukan perubahan apapun pada rekening, hubungi Admin melalui Tiket Pelaporan pada menu report. Terima Kasih';
 		}
 
 		$config['upload_path'] = './assets/uploads/user/rekening/';
@@ -444,8 +454,9 @@ class Usermodel extends CI_Model {
 		if ( ! $this->upload->do_upload() ){
 			$return['status'] = false;
 			$return['message'] = $this->upload->display_errors();
-		}else{
-			
+		}
+	
+		if ($return['status']){
 			$upload_data 	=  $this->upload->data();
 			$config['image_library']    =   'gd2';
 			$config['source_image']     =   $_SERVER['DOCUMENT_ROOT'].'/assets/uploads/user/rekening/'. $upload_data['file_name'];
@@ -464,11 +475,8 @@ class Usermodel extends CI_Model {
 			$insert['rekening_nomer_old'] = $cek->member_no_rekening;
 			$insert['rekening_name_old'] 	= $cek->member_nama_rekening;
 			$insert['rekening_bank_old'] 	= $cek->member_bank;
-			$insert['rekening_userid'] 	= userid();
+			$insert['rekening_userid'] 	= $userid;
 			$this->db->insert('master_rekening', $insert);
-		}
-	
-		if ($return['status']){
 			$username = userdata()->secure_username;
 			$return['type'] = 'success';
 			$return['message'] = 'Rekening Dalam Tahap Validasi, mohon menunggu';
