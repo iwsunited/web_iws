@@ -307,10 +307,11 @@
 										<label>Paket :</label>
 										<select name="jenis_paket" class="form-control">
 											<?php 
+												/*$this->db->where('paket_status', 'T');
 												$get = $this->db->get('master_paket');
 												foreach ($get->result() as $paket_data) {
 													$selected = ($user->secure_paket == $paket_data->paket_id)? 'selected' : '';
-													echo '<option '.$selected.' value="'.$paket_data->paket_id.'">'.$paket_data->paket_nama.'</option>';
+													echo '<option '.$selected.' value="'.$paket_data->paket_id.'">'.$paket_data->paket_nama.'</option>'; */
 												}
 											?>
 										</select>
