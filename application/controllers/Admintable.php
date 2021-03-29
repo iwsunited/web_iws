@@ -234,10 +234,17 @@ class Admintable extends CI_Controller {
       $row[] = humanize($view->rekening_status);
       $row[] = date('d F Y H:i:s', strtotime($view->rekening_created));
       $row[] = $view->secure_username.'<br>'.$view->member_nama;
-      $bank = $this->db->get_where('master_bank', ['bank_id' => $view->rekening_bank])->row();
-      $row[] = 'Bank Lama : '.$view->bank_nama.'<br>Bank Baru :'.$bank->bank_nama;
-      $row[] = 'Nama Lama : '.$view->member_nama_rekening.'<br>Nama Baru : '.$view->rekening_name;
-      $row[] = 'Nomor Lama : '.$view->member_no_rekening.'<br>Nomor Baru : '.$view->rekening_nomer;
+      $nama_bank2 = '';
+      $nama_bank = '';
+      if ($view->rekening_bank != ''){
+        $nama_bank = $this->db->get_where('master_bank', ['bank_id' => $view->rekening_bank])->row()->bank_nama;
+      }
+      if ($view->rekening_bank_old != ''){
+        $nama_bank2 = $this->db->get_where('master_bank', ['bank_id' => $view->rekening_bank_old])->row()->bank_nama;
+      }
+      $row[] = 'Bank Lama : '.$nama_bank2.'<br>Bank Baru :'.$nama_bank;
+      $row[] = 'Nama Lama : '.$view->rekening_name_old.'<br>Nama Baru : '.$view->rekening_name;
+      $row[] = 'Nomor Lama : '.$view->rekening_nomer_old.'<br>Nomor Baru : '.$view->rekening_nomer;
       
       $histori = '<button 
           type="button" 

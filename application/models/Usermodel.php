@@ -461,6 +461,9 @@ class Usermodel extends CI_Model {
 			$insert['rekening_nomer'] = post('nomer_rekening');
 			$insert['rekening_name'] 	= post('nama_rekening');
 			$insert['rekening_bank'] 	= post('bank_id');
+			$insert['rekening_nomer_old'] = $cek->member_no_rekening;
+			$insert['rekening_name_old'] 	= $cek->member_nama_rekening;
+			$insert['rekening_bank_old'] 	= $cek->member_bank;
 			$insert['rekening_userid'] 	= userid();
 			$this->db->insert('master_rekening', $insert);
 		}
