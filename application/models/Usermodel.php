@@ -444,8 +444,9 @@ class Usermodel extends CI_Model {
 		if ( ! $this->upload->do_upload() ){
 			$return['status'] = false;
 			$return['message'] = $this->upload->display_errors();
-		}else{
-			
+		}
+	
+		if ($return['status']){
 			$upload_data 	=  $this->upload->data();
 			$config['image_library']    =   'gd2';
 			$config['source_image']     =   $_SERVER['DOCUMENT_ROOT'].'/assets/uploads/user/rekening/'. $upload_data['file_name'];
@@ -466,9 +467,6 @@ class Usermodel extends CI_Model {
 			$insert['rekening_bank_old'] 	= $cek->member_bank;
 			$insert['rekening_userid'] 	= userid();
 			$this->db->insert('master_rekening', $insert);
-		}
-	
-		if ($return['status']){
 			$username = userdata()->secure_username;
 			$return['type'] = 'success';
 			$return['message'] = 'Rekening Dalam Tahap Validasi, mohon menunggu';
