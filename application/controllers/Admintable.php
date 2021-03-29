@@ -250,7 +250,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Lihat Histori Perubahan Rekening" 
-          data-href="'.site_url('adminmodal/historirekening?id='.$view->rekening_id).'" 
+          data-href="'.site_url('adminmodal/historirekening?id='.$view->rekening_userid).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-history"></i>
