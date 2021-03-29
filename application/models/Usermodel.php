@@ -425,6 +425,14 @@ class Usermodel extends CI_Model {
 			$return['message'] = validation_errors(' ',' <br>');
 		}	
 
+		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+		$this->db->where('secure_id', userid());
+		$cek = $this->db->get('master_secure')->row();
+		if ((post('nama_rekening') == $cek->member_nama_rekening) && (post('nomer_rekening') == $cek->member_no_rekening) && (post('bank_id') == $cek->member_bank)){
+			$return['status'] = false;
+			$return['message'] = 'Anda tidak melakukan perubahan apapun';
+		}
+
 		$config['upload_path'] = './assets/uploads/user/rekening/';
 		$config['allowed_types'] = 'gif|jpg|png|jpeg';
 		$config['max_size']  = '1000';
