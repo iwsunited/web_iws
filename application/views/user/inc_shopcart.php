@@ -20,8 +20,7 @@
     <div class="card">
       <div class="card-body">
         <a class="btn btn-success text-white m-2" data-toggle="modal" data-title="Pengiriman" style="float: right;" data-href="<?=site_url('user/modal/user_checkout')?>" data-target="#ajax-modal"><i class="mdi mdi-shopping"></i> Lakukan Pembayaran</a>
-        <div class="table-responsive table-cart">
-
+        <div class="table-responsive table-cart"> 
           <table class="table table-hover">
             <thead>
               <tr>
@@ -41,13 +40,8 @@
                     <img class="img-responsive" style="max-width: 50px" src="<?php echo base_url('assets/uploads/produk/'.$img) ?>">
                   <?php  endif; ?>
                   </td>
-                  <?php if ($items['diskon']){ ?>
-                    <td><h5 class="message-title"><?=$items['name'];?></h5> Discount : <?=$items['diskon'].'%'?></td>
-                    <td><span style="text-decoration: line-through; font-style: italic;"><?=uang($items['price']*$items['qty']+($items['price']*$items['qty']*$items['diskon']/100))?></span><br><?=uang($items['price']*$items['qty'])?></td>
-                  <?php }else{ ?>
-                    <td><h5 class="message-title"><?=$items['name'];?></h5></td>
-                    <td><?=uang($items['price']*$items['qty'])?></td>
-                  <?php } ?>
+                  <td><h5 class="message-title"><?=$items['name'];?></h5></td>
+                  <td><?=uang($items['price']*$items['qty'])?></td>
                   <td>
                     <div class="row">
                       <div class="col-6">
@@ -71,7 +65,7 @@
           <a class="nav-link text-center m-b-5" href="<?=base_url('page/shop')?>"> <strong>Lanjutkan Belanja</strong> <i class="fa fa-angle-right"></i> </a>
 
           <p class="text-center">
-            <input type="checkbox" checked="" disabled="" >
+            <input type="checkbox" checked="" disabled="" required="">
             Dengan ini saya menyatakan untuk setuju dengan 
             <a  
               href="javascript:void(0)" 

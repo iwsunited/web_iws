@@ -12,7 +12,6 @@
   .product-grid2 .product-image2{overflow:hidden;position:relative}
   .product-grid2 .product-image2 a{display:block}
   .product-grid2 .product-image2 img{width:100%;height:240px}
-  
   .product-grid2 .social{padding:0;margin:0;position:absolute;bottom:50px;right:25px;z-index:1}
   .product-grid2 .social li{margin:0 0 10px;display:block;transform:translateX(100px);transition:all .5s}
   .product-grid2:hover .social li{transform:translateX(0)}
@@ -23,7 +22,7 @@
   .product-grid2 .social li button{cursor:pointer;color:#505050;background-color:#fff;font-size:17px;line-height:45px;text-align:center;height:45px;width:45px;border-radius:50%;display:block;transition:all .3s ease 0s}
   .product-grid2 .social li button:hover{color:#fff;background-color:#3498db;box-shadow:0 0 10px rgba(0,0,0,.5)}
   .product-grid2 .social li button:after,.product-grid2 .social li button:before{content:attr(data-tip);color:#fff;background-color:#000;font-size:12px;line-height:22px;border-radius:3px;padding:0 5px;white-space:nowrap;opacity:0;transform:translateX(-50%);position:absolute;left:50%;top:-30px}
-  .product-grid2 .social li button:after{content:'';height:15px;width:15px;border-radius:0;transform:translateX(-50%) rotate(45deg);top:-22px;z-index:-1}
+  .product-grid2 .social li button:after{content:'';height:15px;width:15px;border-radius:0;transform:translateX(50%) rotate(45deg);top:-22px;z-index:-1}
   .product-grid2 .social li button:hover:after,.product-grid2 .social li button:hover:before{opacity:1}
   .product-grid2 .add-to-cart{color:#fff;background-color:#404040;font-size:15px;text-align:center;width:100%;padding:10px 0;display:block;position:absolute;left:0;bottom:-100%;transition:all .3s}
   .product-grid2 .add-to-cart:hover{background-color:#3498db;text-decoration:none}
@@ -183,7 +182,7 @@
           if (get('q')){
             $this->db->like('produk_name', get('q'), 'BOTH');
           }
-          
+          $this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
           $this->db->where('produk_stock >', '0');
           $this->db->where('produk_status', 'T');
           $getDB = $this->db->get('master_produk');
@@ -197,11 +196,14 @@
             Total <b class="text-danger"><?=$total_produk?></b> dari <b><?=$total_semua_produk?></b> produk
           </div>
         </div>
-        <div class="row">
+        <div class="row" id="isine_shop">
           <?php 
             foreach ($getDB->result() as $produk) {
             $title = ''; 
             $banner = false;
+            if (($produk->promo_start <= date('Y-m-d H:i:s')) && ($produk->promo_end >= date('Y-m-d H:i:s'))){
+              $banner = ($produk->promo_promo == 'buy1get1')? true : false;
+            }
             $jumlah = $produk->produk_stock;
           ?>
           <div class="col-md-4 col-sm-6">
@@ -250,6 +252,7 @@
         showConfirmButton: false,
         timer: 1500
       }).then(function(){
+        $('#isine_shop').load(" #isine_shop > *");
         $(".shopping_cart").load(" .shopping_cart > *");
       })
     })
