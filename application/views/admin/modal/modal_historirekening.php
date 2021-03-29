@@ -23,6 +23,7 @@ PIN : <?=$userdata->secure_username?> <br>
   </thead>
 
   <?php 
+  	$this->db->where('rekening_status != ', 'validasi');
   	$this->db->order_by('rekening_id', 'desc');
   	$this->db->join('master_bank', 'bank_id = rekening_bank', 'left');
   	$this->db->where('rekening_userid', get('id'));
