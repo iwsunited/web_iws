@@ -425,12 +425,22 @@ class Usermodel extends CI_Model {
 			$return['message'] = validation_errors(' ',' <br>');
 		}	
 
+		$userid = userid();
+
 		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
-		$this->db->where('secure_id', userid());
+		$this->db->where('secure_id', $userid);
 		$cek = $this->db->get('master_secure')->row();
 		if ((post('nama_rekening') == $cek->member_nama_rekening) && (post('nomer_rekening') == $cek->member_no_rekening) && (post('bank_id') == $cek->member_bank)){
 			$return['status'] = false;
 			$return['message'] = 'Anda tidak melakukan perubahan apapun';
+		}
+
+		$this->db->where('rekening_status', 'validasi');
+		$this->db->where('rekening_userid', userid());
+		$cek_validasi = $this->db->get('master_rekening');
+		if ($cek_validasi->num_rows() > 0){
+			$return['status'] = false;
+			$return['message'] = 'Anda sudah melaporkan perubahan rekening sebelumnya dan sedang dalam tahap validasi, jika dirasa Anda tidak melakukan perubahan apapun pada rekening, hubungi Admin melalui Tiket Pelaporan pada menu report. Terima Kasih';
 		}
 
 		$config['upload_path'] = './assets/uploads/user/rekening/';
@@ -465,7 +475,7 @@ class Usermodel extends CI_Model {
 			$insert['rekening_nomer_old'] = $cek->member_no_rekening;
 			$insert['rekening_name_old'] 	= $cek->member_nama_rekening;
 			$insert['rekening_bank_old'] 	= $cek->member_bank;
-			$insert['rekening_userid'] 	= userid();
+			$insert['rekening_userid'] 	= $userid;
 			$this->db->insert('master_rekening', $insert);
 			$username = userdata()->secure_username;
 			$return['type'] = 'success';
