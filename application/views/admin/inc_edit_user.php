@@ -302,30 +302,6 @@
 									<label>Hubungan Ahli Waris :</label>
 									<input type="text" name="member_hubungan_aw"  class="form-control text-uppercase" value="<?=$user->member_hubungan_aw?>">
 								</div>
-								<?php if (($this->session->userdata('type') == 'admin')){ ?>
-									<!-- <div class="form-group">
-										<label>Paket :</label>
-										<select name="jenis_paket" class="form-control">
-											<?php 
-												/*$this->db->where('paket_status', 'T');
-												$get = $this->db->get('master_paket');
-												foreach ($get->result() as $paket_data) {
-													$selected = ($user->secure_paket == $paket_data->paket_id)? 'selected' : '';
-													echo '<option '.$selected.' value="'.$paket_data->paket_id.'">'.$paket_data->paket_nama.'</option>'; */
-												}
-											?>
-										</select>
-									</div> -->
-
-									<!-- <div class="form-group">
-										<label>Sudah Ambil Produk :</label>
-										<select name="status_produk" class="form-control">
-											<option <?=($user->status_produk == 'Belum')? 'selected' : ''?> value="Belum">BELUM</option>
-											<option <?=($user->status_produk == 'Sudah')? 'selected' : ''?> value="Sudah">SUDAH</option>
-											<option <?=($user->status_produk == 'Proses')? 'selected' : ''?> value="Proses">Proses</option>
-										</select>
-									</div> -->
-								<?php } ?>
 							</div>
 						</div> 
 
@@ -368,8 +344,6 @@
 			<div class="card">
 	      <div class="card-body">
 					<?php 
-						
-					//if ( in_array($this->session->userdata('hak_access'), $allowd_userid) ):
 						if ( $this->input->post('update_pass') ) {
 
 							$this->form_validation->set_rules('new_pass', 'Password', 'trim|required|min_length[5]|max_length[12]');
