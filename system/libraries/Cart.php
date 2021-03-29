@@ -63,7 +63,8 @@ class CI_Cart {
 	 *
 	 * @var string
 	 */
-	public $product_name_rules = '\w \-\.\:';
+	// public $product_name_rules = '\w \-\.\:';
+	public $product_name_rules = '\d\D';
 
 	/**
 	 * only allow safe product names

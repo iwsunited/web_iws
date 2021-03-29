@@ -13,6 +13,7 @@ $route['shopdata/(:any)']				 		= 'user/getmodel/shopmodel/$1';
 $route['ongkirmodel/(:any)']				= 'user/getmodel/ongkirmodel/$1';
 $route['chatdata/(:any)']				 		= 'user/getmodel/chatmodel/$1';
 $route['admindata/(:any)']				 	= 'admin/postdata/adminmodel/$1';
+$route['kode_etik']									= 'main/index/kode_etik/page';
 
 $route['paymentdata/(:any)'] 				= 'payment/apis/paymentsmodel/$1';
 $route['adminmodal/(:any)'] 					= 'admin/modal/$1';

@@ -41,7 +41,7 @@ class Main extends CI_Controller {
 				$filenames = ($filename == 'index')? '' : $filename ;
 				$this->db->where('menu_link', $page.''.$filenames);
 				$cekmenu = $this->db->get('master_menu');
-				$include_uri = array('shopcart','edit_user');
+				$include_uri = array('shopcart','edit_user','kode_etik');
 				$menu = 0;
 
 				if ($filename != 'index'){
