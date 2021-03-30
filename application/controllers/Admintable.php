@@ -239,7 +239,7 @@ class Admintable extends CI_Controller {
       if ($view->rekening_bank != ''){
         $nama_bank = $this->db->get_where('master_bank', ['bank_id' => $view->rekening_bank])->row()->bank_nama;
       }
-      if ($view->rekening_bank_old != ''){
+      if (($view->rekening_bank_old != '') || ($view->rekening_bank_old != '0')){
         $nama_bank2 = $this->db->get_where('master_bank', ['bank_id' => $view->rekening_bank_old])->row()->bank_nama;
       }
       $row[] = 'Bank Lama : '.$nama_bank2.'<br>Bank Baru :'.$nama_bank;
