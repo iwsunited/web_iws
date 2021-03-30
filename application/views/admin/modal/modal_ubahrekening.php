@@ -172,7 +172,7 @@
           icon: results.value.type
         }).then(() => {
           if (results.value.status){
-            location.reload();
+            $('#data_table').DataTable().ajax.reload();
           }
         });
 
@@ -196,7 +196,7 @@
 	      html: data.message,
 	      icon: data.type
 	    }).then(function(){
-	      if (data.status){location.reload();}
+	      if (data.status){$('#data_table').DataTable().ajax.reload();}
 	    });
     })
     .always(function(){
