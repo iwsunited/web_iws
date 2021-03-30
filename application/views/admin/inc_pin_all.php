@@ -26,7 +26,7 @@
           Jenis Paket : &nbsp; <select name="filter_paket" class="form-control" id="filter_paket">
             <option value="all" selected="">Semua</option>
             <?php 
-            $this->db->where('paket_status', 'T');
+            $this->db->where('paket_active', 'T');
             $get_paket = $this->db->get('master_paket');
               foreach ($get_paket->result() as $data_paket) {
                 $selected = (get('filter_paket') == $data_paket->paket_id)? 'selected' : '';
