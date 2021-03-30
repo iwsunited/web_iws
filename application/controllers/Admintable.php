@@ -264,7 +264,7 @@ class Admintable extends CI_Controller {
           data-target="#ajax-modal">
           <i class="fa fa-edit"></i>
         </button>';
-      $row[] = $histori.' '.$lihat;
+      $row[] = $histori.' '.($view->rekening_status == 'validasi')? $lihat : '';
 
       $data[] = $row;
     }
