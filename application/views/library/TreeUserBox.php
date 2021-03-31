@@ -2,6 +2,11 @@
   .img-circle{
     border-radius: 50% !important;
   }
+  .text-responsive{
+    font-size: 0.7vw ;
+    margin-top:0px;
+    text-align: left;
+  }
 </style>
 <?php if (isset($result)) :?>
 
@@ -35,7 +40,11 @@
         ?></p>
       <img class="img-thumbnail img-circle" src="<?php echo $user_picture ?>" width="70px" style="height: 70px !important;"><br><br>
       <?php echo $pin; ?><br>
-      <span style="font-size:9px; margin-top:0px;"><?php echo number_format($leftoffset,0,',','.'). ' BV'; ?></span> | <span style="font-size:9px;"><?php echo number_format($rightoffset,0,',','.'). ' BV'; ?></span>
+
+      <div class="text-responsive" style="width: 88px">
+        <span>Kiri : <?php echo number_format($leftoffset,0,',','.'). ' BV'; ?></span> <br>
+        <span>Kanan : <?php echo number_format($rightoffset,0,',','.'). ' BV'; ?></span>
+      </div>
     </a>
 
     <?php else: ?>
