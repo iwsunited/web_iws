@@ -304,6 +304,7 @@ class Usermodel extends CI_Model {
 			$secure_data['secure_jmlkiri'] = '0';
 			$secure_data['secure_jmlkanan'] = '0';
 			$secure_data['secure_paket'] = '0';
+			$secure_data['secure_paket_old'] = '0';
 			$secure_data['secure_last_login'] = date('Y-m-d H:i:s');
 			$this->db->insert('master_secure', $secure_data);
 			$this->smsmodel->add_contact(post('name'), post('wa'));
