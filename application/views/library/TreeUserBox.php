@@ -40,10 +40,10 @@
         ?></p>
       <img class="img-thumbnail img-circle" src="<?php echo $user_picture ?>" width="70px" style="height: 70px !important;"><br><br>
       <?php echo $pin; ?><br>
-
+      <hr style="margin : 2px">
       <div class="text-responsive" style="width: 88px">
-        <span>Kiri : <?php echo number_format($leftoffset,0,',','.'). ' BV'; ?></span> <br>
-        <span>Kanan : <?php echo number_format($rightoffset,0,',','.'). ' BV'; ?></span>
+        <span><i class="fa fa-arrow-left"></i> : <?php echo number_format($leftoffset,0,',','.'). ' BV'; ?></span> <br>
+        <span><i class="fa fa-arrow-right"></i> : <?php echo number_format($rightoffset,0,',','.'). ' BV'; ?></span>
       </div>
     </a>
 
