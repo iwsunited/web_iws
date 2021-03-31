@@ -373,7 +373,8 @@ class Adminmodel extends CI_Model {
 		}
 		$update_secure['secure_serial'] = $get_serial;
 		$update_secure['secure_access'] = '2';
-		$update_secure['secure_paket'] = $paket;
+		$update_secure['secure_paket'] = '4';
+		$update_secure['secure_paket_old'] = $paket;
 		$this->db->where('secure_id', $user->secure_id);
 		$this->db->update('master_secure', $update_secure);
 		makeNotif('INFO : Selamat User Anda Telah Aktif, berikut data nomer serial Anda<br> No Serial Anda : <b>'.$get_serial.'</b><br>Harap simpan nomer serial ini dengan baik. Karena notifikasi ini akan hilang dalam 24 Jam', $user->secure_id);

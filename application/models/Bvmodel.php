@@ -139,7 +139,7 @@ class Bvmodel extends CI_Model {
 	public function cek_kenaikan_pangkat($memberid='', $nilai_bv='')
 	{
 		$this->db->order_by('paket_id', 'asc');
-		$this->db->where('paket_active', 'T');
+		$this->db->where('paket_id !=', '4');
 		$paket = $this->db->get('master_paket');
 		foreach ($paket->result() as $data) {
 			if ($nilai_bv >= $data->paket_bv){
@@ -148,7 +148,8 @@ class Bvmodel extends CI_Model {
 			}
 		}
 		$this->db->where('secure_id', $memberid);
-		$update_member['secure_paket'] = $paket;
+		// $update_member['secure_paket'] = $paket; // selama masa promo
+		$update_member['secure_paket_old'] = $paket;
 		$this->db->update('master_secure', $update_member);
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$member_naik = $this->db->get_where('master_secure', ['secure_id' => $memberid])->row();
