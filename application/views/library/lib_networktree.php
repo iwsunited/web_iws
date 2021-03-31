@@ -108,17 +108,32 @@
         .line-4 {
             display:none;
         }
+        .text-responsive{
+            font-size: 2.3vw  !important;
+            margin-top:0px !important;
+            text-align: left;
+        }
     }
 
     @media only screen and (max-width: 1126px) {
         .line-4 {
             display:none;
         }
+        .text-responsive{
+            font-size: 2.3vw  !important;
+            margin-top:0px !important;
+            text-align: left;
+        }
     }
 
     @media only screen and (max-width: 821px) {
         .line-3 {
             display:none;
+        }
+        .text-responsive{
+            font-size: 2.3vw  !important;
+            margin-top:0px !important;
+            text-align: left;
         }
     } 
 </style>
