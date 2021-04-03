@@ -27,6 +27,15 @@ class User extends CI_Controller
 
 	} 
 
+	public function agree($value='')
+	{
+
+		$object['secure_webversion'] = get('new_version');
+		$this->db->where('secure_id', userid());
+		$this->db->update('master_secure', $object);
+	
+	}
+
 	// function main( $filename = 'index' )
 	// {
 	// 	if ($filename == 'register'){
