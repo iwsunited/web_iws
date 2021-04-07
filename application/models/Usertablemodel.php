@@ -93,7 +93,7 @@ class Usertablemodel extends CI_Model {
 			if($maxdate != 'today'){
 			  $this->db->where('date(tgl) <=', date("Y-m-d", strtotime($maxdate)) );
 			}
-	  	$this->db->where('id', userid());
+	  	$this->db->where('id', secureid());
 	    $this->_get_datatables_query(['tb_bonus']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -109,7 +109,7 @@ class Usertablemodel extends CI_Model {
 			if($maxdate != 'today'){
 			  $this->db->where('date(tgl) <=', date("Y-m-d", strtotime($maxdate)) );
 			}
-			$this->db->where('id', userid());
+			$this->db->where('id', secureid());
 	    $this->_get_datatables_query(['tb_bonus']);
 	    $query = $this->db->get();
 	    return $query->num_rows();

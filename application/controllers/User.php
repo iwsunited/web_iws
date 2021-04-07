@@ -31,7 +31,7 @@ class User extends CI_Controller
 	{
 
 		$object['secure_webversion'] = get('new_version');
-		$this->db->where('secure_id', userid());
+		$this->db->where('secure_id', secureid());
 		$this->db->update('master_secure', $object);
 	
 	}

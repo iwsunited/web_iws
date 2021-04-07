@@ -426,7 +426,7 @@ class Usermodel extends CI_Model {
 			$return['message'] = validation_errors(' ',' <br>');
 		}	
 
-		$userid = userid();
+		$userid = secureid();
 
 		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
 		$this->db->where('secure_id', $userid);
@@ -437,7 +437,7 @@ class Usermodel extends CI_Model {
 		}
 
 		$this->db->where('rekening_status', 'validasi');
-		$this->db->where('rekening_userid', userid());
+		$this->db->where('rekening_userid', $userid);
 		$cek_validasi = $this->db->get('master_rekening');
 		if ($cek_validasi->num_rows() > 0){
 			$return['status'] = false;
