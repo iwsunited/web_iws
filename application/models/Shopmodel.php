@@ -182,7 +182,7 @@ class Shopmodel extends CI_Model {
 
 		if ($return['status']){
 			$now = strtotime("now");
-			$nomer_order = 'shop-'.userid().$now;
+			$nomer_order = 'shop-'.secureid().$now;
 			$pengiriman = (post('pengiriman') == 2)? 'kirim' : 'ambil';
 
 			$object['sale_orderid'] 			= $nomer_order;
