@@ -233,7 +233,7 @@ class Admintable extends CI_Controller {
       $row[] = $no;
       $row[] = humanize($view->rekening_status);
       $row[] = date('d F Y H:i:s', strtotime($view->rekening_created));
-      $row[] = $view->secure_username.'<br>'.$view->member_nama;
+      $row[] = $view->secure_username.'<br>'.$view->member_nama.'<br>'.$view->secure_id.' - '.$view->secure_member_id;
       $nama_bank2 = '';
       $nama_bank = '';
       if (($view->rekening_bank != '') && ($view->rekening_bank != '0')){
