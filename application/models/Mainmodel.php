@@ -19,39 +19,42 @@ class Mainmodel extends CI_Model {
 				// cek pin apakah sudah aktif
 				$this->db->where('pin_upline', $data->register_upline);
 				$this->db->where('pin_posisi', $data->register_posisi);
-				$pin = $this->db->get('master_pin')->row();
-				if ($pin->pin_status != 'aktif'){
-					$insert_his['register_idpembayaran'] = $data->register_idpembayaran;
-					$insert_his['register_statuspembayaran'] = $data->register_statuspembayaran;
-					$insert_his['register_secureid'] = $data->register_secureid;
-					$insert_his['register_upline'] = $data->register_upline;
-					$insert_his['register_posisi'] = $data->register_posisi;
-					$insert_his['register_price'] = $data->register_price;
-					$insert_his['register_datepembayaran'] = $data->register_datepembayaran;
-					$insert_his['register_va'] = $data->register_va;
-					$insert_his['register_created'] = $data->register_created;
-					$insert_his['register_end'] = $data->register_end;
-					$insert_his['register_updated'] = $data->register_updated;
-					$this->db->insert('master_register_histori', $insert_his);
-					
-					//Hapus data Register dan PIN
-					$cek = $this->db->get_where('master_secure', ['secure_posisi' => $data->register_posisi, 'secure_upline' => $data->register_upline,'secure_serial' => 'no_serial']);
-					if ($cek->num_rows > 0){
-						$data_secure = $cek->row();
-						$this->db->where('member_id', $data_secure->secure_member_id);
-						$this->db->delete('master_member');
+				$pins = $this->db->get('master_pin');
+				if ($pins->num_rows() > 0){ 
+					$pin = $pins->row();
+					if ($pin->pin_status != 'aktif'){
+						$insert_his['register_idpembayaran'] = $data->register_idpembayaran;
+						$insert_his['register_statuspembayaran'] = $data->register_statuspembayaran;
+						$insert_his['register_secureid'] = $data->register_secureid;
+						$insert_his['register_upline'] = $data->register_upline;
+						$insert_his['register_posisi'] = $data->register_posisi;
+						$insert_his['register_price'] = $data->register_price;
+						$insert_his['register_datepembayaran'] = $data->register_datepembayaran;
+						$insert_his['register_va'] = $data->register_va;
+						$insert_his['register_created'] = $data->register_created;
+						$insert_his['register_end'] = $data->register_end;
+						$insert_his['register_updated'] = $data->register_updated;
+						$this->db->insert('master_register_histori', $insert_his);
+						
+						//Hapus data Register dan PIN
+						$cek = $this->db->get_where('master_secure', ['secure_posisi' => $data->register_posisi, 'secure_upline' => $data->register_upline,'secure_serial' => 'no_serial']);
+						if ($cek->num_rows > 0){
+							$data_secure = $cek->row();
+							$this->db->where('member_id', $data_secure->secure_member_id);
+							$this->db->delete('master_member');
 
-						$this->db->where('bv_userid', $data_secure->secure_member_id);
-						$this->db->delete('master_bv');
+							$this->db->where('bv_userid', $data_secure->secure_member_id);
+							$this->db->delete('master_bv');
+						}
+						$this->db->where(['secure_posisi' => $data->register_posisi, 'secure_upline' => $data->register_upline,'secure_serial' => 'no_serial']);
+						$this->db->delete('master_secure');
+
+						$this->db->where('pin_id', $pin->pin_id);
+						
+						$this->db->delete('master_pin');
+						$this->db->where('register_id', $data->register_id);
+						$this->db->delete('master_register');
 					}
-					$this->db->where(['secure_posisi' => $data->register_posisi, 'secure_upline' => $data->register_upline,'secure_serial' => 'no_serial']);
-					$this->db->delete('master_secure');
-
-					$this->db->where('pin_id', $pin->pin_id);
-					
-					$this->db->delete('master_pin');
-					$this->db->where('register_id', $data->register_id);
-					$this->db->delete('master_register');
 				}
 			}
 		}
