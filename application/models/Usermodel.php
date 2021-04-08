@@ -65,10 +65,10 @@ class Usermodel extends CI_Model {
 		if ($return['status']){
 			$return['type'] = 'success';
 			$userid = $get_anggota->row();
-			$this->db->where('secure_id', $userid->id);
+			$this->db->where('secure_id', $userid->secure_id);
 			$this->db->update('master_secure', ['secure_last_login' => date('Y-m-d H:i:s'), 'secure_status' => 'aktif']);
 
-			$this->db->where('login_userid', $userid->pin);
+			$this->db->where('login_userid', post('pin'));
 			$this->db->delete('master_secure_attemp');
 			$return['message'] = 'Data member sudah active kembali, silahkan login ke virtual office Anda';
 		}
