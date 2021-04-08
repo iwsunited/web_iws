@@ -33,6 +33,49 @@ class Usermodel extends CI_Model {
 		}
 	}
 
+	public function do_reactivasi()
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		$this->form_validation->set_rules('pin', 'PIN', 'trim|required|min_length[10]');
+		$this->form_validation->set_rules('serial', 'SERIAL', 'trim|required|min_length[13]');
+		$this->form_validation->set_rules('tanggal', 'Tanggal Lahir', 'trim|required');
+		$this->form_validation->set_rules('ibu_kandung', 'Nama Ibu Kandung', 'trim|required');
+
+		if ($this->form_validation->run() == false) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}
+		
+		$this->db->where('secure_username', post('pin') );
+		$this->db->where('secure_serial', post('serial') );
+		$this->db->where('member_tanggallahir', date('Y-m-d', strtotime(post('tanggal'))) );
+		$this->db->where('UPPER(member_nama_ibu)', strtoupper(post('ibu_kandung')) );
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		$get_anggota = $this->db->get('master_secure');
+
+		if ($get_anggota->num_rows() == 0){
+			$return['status'] = false;
+			$return['message'] = 'Maaf data tidak Sesuai ';
+		}
+
+		if ($return['status']){
+			$return['type'] = 'success';
+			$userid = $get_anggota->row();
+			$this->db->where('secure_id', $userid->id);
+			$this->db->update('master_secure', ['secure_last_login' => date('Y-m-d H:i:s'), 'secure_status' => 'aktif']);
+
+			$this->db->where('login_userid', $userid->pin);
+			$this->db->delete('master_secure_attemp');
+			$return['message'] = 'Data member sudah active kembali, silahkan login ke virtual office Anda';
+		}
+	
+		return $return;
+	}
+
 	public function status_view_notif()
 	{
 		$return['status'] = true;
