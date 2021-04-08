@@ -524,7 +524,7 @@
       if (result.value) {
         $('body').loading();
         $.ajax({
-          url: '<?=site_url('shopdata/batal_beli')?>',
+          url: '<?=base_url('shopdata/batal_beli')?>',
           type: 'post',
           dataType: 'json',
           data: {sale_id},
