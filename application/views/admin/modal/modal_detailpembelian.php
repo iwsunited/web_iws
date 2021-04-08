@@ -166,7 +166,7 @@ Data Pembelian
 					<li> Apabila terjadi perubahan dari menggunakan pengiriman menjadi ambil di kantor, <span class="text-danger">biaya tidak berubah</span> / <span class="text-danger">tidak ada pengembalian dana ongkir</span> </li>
 					<li> Apabila terjadi perubahan dari ambil di kantor menjadi pengiriman ke Alamat rumah, maka <span class="text-danger">pembayaran harus dibatalkan</span>, dan member <span class="text-danger">harus melakukan pembelian ulang</span></li>
 				</ol>
-				<button type="submit" <?=$disabled?> class="btn btn-success float-right">SIMPAN</button>
+				<button type="submit" <?=$disabled?> id="btn_sub" class="btn btn-success float-right">SIMPAN</button>
 			<?php echo form_close(); ?>
 		</div>
 	</div>
@@ -176,6 +176,7 @@ Data Pembelian
 	$('#konfirmasi_pembelian').submit(function(event) {
 		event.preventDefault();
 		$('body').loading();
+		document.getElementById("btn_sub").disabled = true;
 		$.ajax({
 		  url: '<?=base_url('admindata/konfirmasi_pembelian') ?>',
 		  type: 'post',
