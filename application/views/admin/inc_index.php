@@ -1,10 +1,10 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css">
 <div class="card gredient-info-bg m-t-0 mb-0">
-  <div class="card-body card-reload">
-    <button class="btn btn-reload bg-white" style="float: right;"><i class="mdi mdi-reload"></i></button>
+  <div class="card-body card-reload" >
+    <button class="btn btn-reload bg-white" data-reload="reload-div" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
     <h4 class="card-title text-white" style="width: 50%">Welcome Admin</h4>
     <h5 class="card-subtitle text-white op-5">Dashboard</h5>
-    <div class="row m-t-30 m-b-20 reload-div"> 
+    <div class="row m-t-30 m-b-20 reload-div" id="reload-div"> 
       <div class="col-sm-12 col-lg-12">
         <div class="row"> 
           <div class="col-sm-12 col-md-3">
@@ -230,8 +230,8 @@ table.buttons().container().appendTo( $('.placing', table.table().container() ) 
 <script type="text/javascript">
   $('.btn-reload').click(function(event) {
     var theCard = $(this).data('reload');
-    $('#'+theCard).loading();
+    $(this).find('i').addClass('fa-spin');
     $('#'+theCard).load(" #"+theCard+" > *");
-    $('#'+theCard).loading('stop');
+    setTimeout((e) => {$(this).find('i').removeClass('fa-spin');}, 4000);
   });
 </script>
