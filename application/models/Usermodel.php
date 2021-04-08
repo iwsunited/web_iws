@@ -655,7 +655,7 @@ class Usermodel extends CI_Model {
 		return $return;
 	}
 
-	public function save_image_upload(){
+	public function save_image_uploads(){
 		$return['status'] = true;
 		$return['type'] = 'error';
 		$return['message'] = '';
