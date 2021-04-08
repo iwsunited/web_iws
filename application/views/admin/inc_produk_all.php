@@ -14,7 +14,7 @@
     </div>
   </div>
 </div>
-<button style="display: none" id="button_add" data-toggle="modal" data-title="Tambah Produk" data-href="<?=site_url('adminmodal/produk')?>" data-modalsize="modal-lg" data-target="#ajax-modal"><i class="fa fa-info"></i></button>
+<button style="display: none" id="button_add" data-toggle="modal" data-title="Tambah Produk" data-href="<?=base_url('adminmodal/produk')?>" data-modalsize="modal-lg" data-target="#ajax-modal"><i class="fa fa-info"></i></button>
 <div class="row">
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
     <div class="card">

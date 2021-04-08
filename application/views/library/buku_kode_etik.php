@@ -33,7 +33,7 @@
 		</table>
 		</div>
 		<div class="col-md-12 col-lg-12 text-center">
-		<a href="<?=site_url('networktree')?>" class="btn btn-danger" style="min-width:200px; margin: 5px 0;">
+		<a href="<?=base_url('networktree')?>" class="btn btn-danger" style="min-width:200px; margin: 5px 0;">
 			<i class="fa fa-history"></i> Kembali
 		</a>
 		<?php 
@@ -49,7 +49,7 @@
 		        event.preventDefault();
 		        $('body').loading();
 		        $.ajax({
-		          url: '<?php echo site_url('paymentdata/register') ?>',
+		          url: '<?php echo base_url('paymentdata/register') ?>',
 		          type: 'post',
 		          dataType: 'json',
 		          data: $('#form_register').serialize(),
@@ -62,7 +62,7 @@
                   html: data.message,
                   icon: data.type
                 }).then(function(){
-                  location.href = "<?=site_url('register/'.$upline.'/'.$posisi.'?default=true')?>";
+                  location.href = "<?=base_url('register/'.$upline.'/'.$posisi.'?default=true')?>";
                 });
 		          }else{
 			          if (data.status == false) {
@@ -137,10 +137,10 @@
 
 <div class="row " style="margin: 10px 0 35px 0;">
 	<div class="col-md-12 col-lg-12 text-center">
-		<a href="<?=site_url('apps/networktree')?>" class="btn btn-danger" style="min-width:200px; margin: 5px 0;">
+		<a href="<?=base_url('apps/networktree')?>" class="btn btn-danger" style="min-width:200px; margin: 5px 0;">
 			<i class="fa fa-history"></i> Kembali
 		</a>
-		<a href="<?=site_url( uri_string().'?default=true' )?>" class="btn btn-success" style="min-width:200px;">
+		<a href="<?=base_url( uri_string().'?default=true' )?>" class="btn btn-success" style="min-width:200px;">
 			<i class="fa fa-check"></i> Setuju
 		</a>
 	</div>

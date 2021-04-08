@@ -34,7 +34,7 @@ class Paymentsmodel extends CI_Model {
 			}else{
 				if ($data->register_statuspembayaran == 'success'){
 					$re_order = false;
-					redirect(site_url('register/'.$data->register_upline.'/'.$data->register_posisi),'refresh');
+					redirect(base_url('register/'.$data->register_upline.'/'.$data->register_posisi),'refresh');
 				}else{
 					$this->db->where([
 						'register_upline' => post('upline'),
@@ -265,7 +265,7 @@ class Paymentsmodel extends CI_Model {
 					$this->db->where('register_idpembayaran', $order_id);
 					$this->createPinOnly($data_reg->register_secureid,$data_reg->register_upline,$data_reg->register_posisi,'midtrans');
 					$data_reg = $this->db->get('tb_register')->row();
-					redirect(site_url('register/'.$data_reg->register_upline.'/'.$data_reg->register_posisi),'refresh');
+					redirect(base_url('register/'.$data_reg->register_upline.'/'.$data_reg->register_posisi),'refresh');
 				}
 			}else if ($explode[0] == 'register'){
 				// Untuk pembelian PIN diluar

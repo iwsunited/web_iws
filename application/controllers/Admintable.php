@@ -34,7 +34,7 @@ class Admintable extends CI_Controller {
           status = $(this).data('status');
           event.preventDefault();
           $.ajax({
-            url: '".site_url('admindata/update_status')."' ,
+            url: '".base_url('admindata/update_status')."' ,
             data: 'table=access&status=' + status +'&id=' + id,
             type: 'get',
             success: function(data){
@@ -62,7 +62,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Edit Hak Akses" 
-          data-href="'.site_url('adminmodal/hakakses?id='.$view->access_id).'" 
+          data-href="'.base_url('adminmodal/hakakses?id='.$view->access_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-edit"></i>
@@ -104,7 +104,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Edit Hak Akses" 
-          data-href="'.site_url('adminmodal/hakakses?id='.$view->pin_id).'" 
+          data-href="'.base_url('adminmodal/hakakses?id='.$view->pin_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-edit"></i>
@@ -162,7 +162,7 @@ class Admintable extends CI_Controller {
       $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
       $jaringan = '<a href="'.base_url('networktree/'.$view->secure_id).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="fas fa-sitemap"></i></a>';
 
-      $coba_notif = "<button title='Check Bonus' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".site_url('adminmodal/lihat_bonus?id=').$view->secure_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-briefcase-check'></i></button>";
+      $coba_notif = "<button title='Check Bonus' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/lihat_bonus?id=').$view->secure_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-briefcase-check'></i></button>";
 
       if ($view->secure_status == 'aktif'){
         $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blacklist" class="btn btn-danger btn-sm ml-1" data-id="'.$view->secure_id.'"><i class="mdi mdi-account-remove"></i></a>';
@@ -250,7 +250,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Lihat Histori Perubahan Rekening" 
-          data-href="'.site_url('adminmodal/historirekening?id='.$view->rekening_userid).'" 
+          data-href="'.base_url('adminmodal/historirekening?id='.$view->rekening_userid).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-history"></i>
@@ -259,7 +259,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Cek Perubahan Rekening" 
-          data-href="'.site_url('adminmodal/ubahrekening?id='.$view->rekening_id).'" 
+          data-href="'.base_url('adminmodal/ubahrekening?id='.$view->rekening_id).'" 
           class="btn btn-sm btn-warning ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-edit"></i>
@@ -313,7 +313,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Lihat Detail Pembelian" 
-          data-href="'.site_url('adminmodal/detailpembelian?id='.$view->sale_id).'" 
+          data-href="'.base_url('adminmodal/detailpembelian?id='.$view->sale_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-info"></i>
@@ -359,7 +359,7 @@ class Admintable extends CI_Controller {
               type="button" 
               data-toggle="modal" 
               data-title="Lihat Detail Pembelian" 
-              data-href="'.site_url('adminmodal/detailpembelian?id='.$view->sale_id).'" 
+              data-href="'.base_url('adminmodal/detailpembelian?id='.$view->sale_id).'" 
               class="btn btn-sm btn-info ml-1" 
               data-target="#ajax-modal">
               <i class="fa fa-info"></i>
@@ -449,7 +449,7 @@ class Admintable extends CI_Controller {
             status = $(this).data('status');
             event.preventDefault();
             $.ajax({
-              url: '".site_url('admindata/transfer_bonus')."' ,
+              url: '".base_url('admindata/transfer_bonus')."' ,
               data: {tgl,user,mode},
               type: 'post',
               success: function(data){
@@ -473,7 +473,7 @@ class Admintable extends CI_Controller {
             status = $(this).data('status');
             event.preventDefault();
             $.ajax({
-              url: '".site_url('admindata/kirim_notif')."' ,
+              url: '".base_url('admindata/kirim_notif')."' ,
               data: 'secure_id=".$view->bonus_secureid."',
               type: 'get',
               success: function(data){
@@ -528,13 +528,13 @@ class Admintable extends CI_Controller {
       $kurir = json_decode($view->sale_datapengiriman);
       $row[] = strtoupper($kurir->kirim_kurir).' - '.$kurir->kirim_service;
       if ($view->sale_statuskurir == 'cetak'){
-        $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".site_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button> <button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".site_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button></center>";
+        $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button> <button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button></center>";
       }else if ($view->sale_statuskurir == 'resi'){
-        $button = "<center><button title='CETAK ULANG' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".site_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-printer'></i></button> <button type='button' onclick=input_resi('".$view->sale_id."','".$view->sale_orderid."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button></center>";
+        $button = "<center><button title='CETAK ULANG' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-printer'></i></button> <button type='button' onclick=input_resi('".$view->sale_id."','".$view->sale_orderid."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button></center>";
       }else if ($view->sale_statuskurir == 'on_transit'){
         $button = "<center><button type='button' onclick=input_resi(".$view->sale_id.",'".$view->sale_orderid."','".$view->sale_resi."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button> <button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak?id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-eye'> Lacak</i></button></center>";
       }else if ($view->sale_statuskurir == 'sukses'){
-        $button = "<center><button type='button' data-toggle='modal' data-title='Shop Detail' data-href='".site_url('adminmodal/detailpembelian?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button></center>";
+        $button = "<center><button type='button' data-toggle='modal' data-title='Shop Detail' data-href='".base_url('adminmodal/detailpembelian?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button></center>";
       }
       $row[] = $button;
 
@@ -569,7 +569,7 @@ class Admintable extends CI_Controller {
       $sale_biayalain = $view->sale_biayalain;
       $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
 
-      $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".site_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button> <button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".site_url('adminmodal/cetak_pengiriman?create_pengambilan=true&mode_ambil=ambil&id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button></center>";
+      $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button> <button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&mode_ambil=ambil&id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button></center>";
       
       $row[] = $button;
 
@@ -638,7 +638,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Lihat Detail Pembelian" 
-          data-href="'.site_url('adminmodal/detailpembelian?view=bastp&id='.$view->sale_id).'" 
+          data-href="'.base_url('adminmodal/detailpembelian?view=bastp&id='.$view->sale_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-info"></i>
@@ -704,7 +704,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Edit Kategori Produk" 
-          data-href="'.site_url('adminmodal/produk_cat?id='.$view->produkcategory_id).'" 
+          data-href="'.base_url('adminmodal/produk_cat?id='.$view->produkcategory_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-edit"></i>
@@ -748,7 +748,7 @@ class Admintable extends CI_Controller {
           status = $(this).data('status');
           event.preventDefault();
           $.ajax({
-            url: '".site_url('admindata/update_status')."' ,
+            url: '".base_url('admindata/update_status')."' ,
             data: 'table=produk&status=' + status +'&id=' + id,
             type: 'get',
             success: function(data){
@@ -788,7 +788,7 @@ class Admintable extends CI_Controller {
               showLoaderOnConfirm: true,
               preConfirm: (login) => {
                 $.ajax({
-                  url: "'.site_url('admindata/add_stok').'",
+                  url: "'.base_url('admindata/add_stok').'",
                   type: "get",
                   dataType: "json",
                   data: {id_produk, jumlah:login},
@@ -814,7 +814,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Edit Produk" 
-          data-href="'.site_url('adminmodal/produk?id='.$view->produk_id).'" 
+          data-href="'.base_url('adminmodal/produk?id='.$view->produk_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-edit"></i>
@@ -859,7 +859,7 @@ class Admintable extends CI_Controller {
           view = $(this).data('view');
           event.preventDefault();
           $.ajax({
-            url: '".site_url('admindata/status_view_notif')."' ,
+            url: '".base_url('admindata/status_view_notif')."' ,
             data: 'submit=true&view=' + view +'&id=' + id,
             type: 'get',
             success: function(data){
@@ -879,7 +879,7 @@ class Admintable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Lihat Detail" 
-          data-href="'.site_url('user/modal/notifikasi?id='.$view->notif_id).'" 
+          data-href="'.base_url('user/modal/notifikasi?id='.$view->notif_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-window-restore"></i>

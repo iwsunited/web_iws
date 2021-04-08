@@ -169,14 +169,14 @@
 			$('body').loading();
 			mode = "<?=(isset($id))? 'update' : 'insert' ?>";
 			$.ajax({
-				url: '<?=site_url('main/CheckAccess/edit') ?>',
+				url: '<?=base_url('main/CheckAccess/edit') ?>',
 				type: 'get',
 				dataType: 'json',
 			})
 			.done(function(data) {
 				if (data === 1){
 					$.ajax({
-						url: '<?php echo site_url('admindata/edit_hak_access')?>',
+						url: '<?php echo base_url('admindata/edit_hak_access')?>',
 						type: 'post',
 						dataType: 'json',
 						data: $('#accessPrior').serialize() + '&mode=' + mode,

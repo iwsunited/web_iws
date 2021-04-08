@@ -113,7 +113,7 @@ class Usertable extends CI_Controller {
           view = $(this).data('view');
           event.preventDefault();
           $.ajax({
-            url: '".site_url('userdata/status_view_notif')."' ,
+            url: '".base_url('userdata/status_view_notif')."' ,
             data: 'submit=true&view=' + view +'&id=' + id,
             type: 'get',
             success: function(data){
@@ -132,7 +132,7 @@ class Usertable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Lihat Detail" 
-          data-href="'.site_url('user/modal/notifikasi?id='.$view->notif_id).'" 
+          data-href="'.base_url('user/modal/notifikasi?id='.$view->notif_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-window-restore"></i>
@@ -169,7 +169,7 @@ class Usertable extends CI_Controller {
           type="button" 
           data-toggle="modal" 
           data-title="Lihat Detail" 
-          data-href="'.site_url('user/modal/cetak_report?id='.$view->sale_id).'" 
+          data-href="'.base_url('user/modal/cetak_report?id='.$view->sale_id).'" 
           class="btn btn-sm btn-info ml-1" 
           data-target="#ajax-modal">
           <i class="fa fa-print"></i> Cetak

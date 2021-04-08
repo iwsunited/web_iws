@@ -14,7 +14,7 @@
 					  		$active = ($i == 0)? 'active' : '';
 					  		echo '
 					  		<div class="tab-pane '.$active.'" id="pic-'.$i.'">
-					  			<img class="pop" src="'.site_url('assets/uploads/produk/'.$images[$i]).'" />
+					  			<img class="pop" src="'.base_url('assets/uploads/produk/'.$images[$i]).'" />
 					  		</div>';
 					  	}
 					  ?>
@@ -25,7 +25,7 @@
 							echo '
 							<li>
 						  	<a data-target="#pic-'.$i.'" data-toggle="tab">
-						  		<img src="'.site_url('assets/uploads/produk/'.$images[$i]).'" />
+						  		<img src="'.base_url('assets/uploads/produk/'.$images[$i]).'" />
 						  	</a>
 						  </li>';
 						}
@@ -64,7 +64,7 @@
     $('#submit').submit(function(e){
       e.preventDefault();
       $.ajax({
-          url: '<?php site_url('admindata/do_upload_product') ?>',
+          url: '<?php base_url('admindata/do_upload_product') ?>',
           type: 'post',
           dataType: 'json',
           data:new FormData(this),

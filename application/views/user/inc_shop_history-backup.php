@@ -149,14 +149,14 @@
                         <div class="row m-2">
                           <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
                             <?php if ($data_all->sale_status == 'belum_bayar'){ ?>
-                              <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lakukan Pembayaran" data-href="<?=site_url('user/modal/modal_pembayaran?id='.$data_all->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_all->sale_id?>">Bayar Sekarang</button>
+                              <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lakukan Pembayaran" data-href="<?=base_url('user/modal/modal_pembayaran?id='.$data_all->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_all->sale_id?>">Bayar Sekarang</button>
                               <button type="button" class="btn btn-dark detail" data-id="<?=$data_all->sale_id?>">Lihat Rincian</button>
                               <button type="button" class="btn btn-danger batal" data-id="<?=$data_all->sale_id?>">Batalkan Pesanan</button>
                               <button type="button" class="btn btn-warning ubah" data-id="<?=$data_all->sale_id?>">Ubah Cara Pembayaran</button>
                             <?php }else if ($data_all->sale_status == 'proses'){ ?>
                               <button type="button" class="btn btn-dark detail" data-id="<?=$data_all->sale_id?>">Lihat Rincian</button>
                             <?php }else if ($data_all->sale_status == 'kirim'){ ?>
-                              <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lacak Pengiriman" data-href="<?=site_url('user/modal/modal_lacak?id='.$data_all->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_all->sale_id?>">Lacak Kiriman</button>
+                              <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lacak Pengiriman" data-href="<?=base_url('user/modal/modal_lacak?id='.$data_all->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_all->sale_id?>">Lacak Kiriman</button>
                               <button type="button" class="btn btn-dark detail" data-id="<?=$data_all->sale_id?>">Lihat Rincian</button>
                               <button type="button" class="btn btn-success terima" data-id="<?=$data_all->sale_id?>">Konfirmasi Terima</button>
                             <?php }else{ ?>
@@ -208,7 +208,7 @@
                         </div>
                         <div class="row m-2">
                           <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
-                            <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lakukan Pembayaran" data-href="<?=site_url('user/modal/modal_pembayaran?id='.$data_unpaid->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_unpaid->sale_id?>">Bayar Sekarang</button>
+                            <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lakukan Pembayaran" data-href="<?=base_url('user/modal/modal_pembayaran?id='.$data_unpaid->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_unpaid->sale_id?>">Bayar Sekarang</button>
                             <button type="button" class="btn btn-dark detail" data-id="<?=$data_unpaid->sale_id?>">Lihat Rincian</button>
                             <button type="button" class="btn btn-danger batal" data-id="<?=$data_unpaid->sale_id?>">Batalkan Pesanan</button>
                             <button type="button" class="btn btn-warning ubah" data-id="<?=$data_unpaid->sale_id?>">Ubah Cara Pembayaran</button>
@@ -304,7 +304,7 @@
                         </div>
                         <div class="row m-2">
                           <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
-                            <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lacak Pengiriman" data-href="<?=site_url('user/modal/modal_lacak?id='.$data_kirim->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_kirim->sale_id?>">Lacak Kiriman</button>
+                            <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lacak Pengiriman" data-href="<?=base_url('user/modal/modal_lacak?id='.$data_kirim->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_kirim->sale_id?>">Lacak Kiriman</button>
                             <button type="button" class="btn btn-dark detail" data-id="<?=$data_kirim->sale_id?>">Lihat Rincian</button>
                             <button type="button" class="btn btn-success terima" data-id="<?=$data_kirim->sale_id?>">Konfirmasi Terima</button>
                           </div>
@@ -552,7 +552,7 @@
       if (result.value) {
         $('body').loading();
         $.ajax({
-          url: '<?=site_url('shopdata/konfirm_terima')?>',
+          url: '<?=base_url('shopdata/konfirm_terima')?>',
           type: 'post',
           dataType: 'json',
           data: {sale_id},
@@ -588,7 +588,7 @@
       if (!result.value) {
         $('body').loading();
         $.ajax({
-          url: '<?=site_url('shopdata/batal_beli')?>',
+          url: '<?=base_url('shopdata/batal_beli')?>',
           type: 'post',
           dataType: 'json',
           data: {sale_id},

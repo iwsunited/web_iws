@@ -23,13 +23,13 @@
         $seconds = floor(($diff - $years * 365*60*60*24 - $months*30*60*60*24 - $days*60*60*24 - $hours*60*60 - $minutes*60));
         $register_end =  $hours.' Jam '.$minutes.' Menit';
       }else{
-        redirect(site_url('register/'.$upline.'/'.$posisi),'refresh');
+        redirect(base_url('register/'.$upline.'/'.$posisi),'refresh');
       }
     }else{
-      redirect(site_url('networktree','refresh'));
+      redirect(base_url('networktree','refresh'));
     }
   }else{
-    redirect(site_url('register/'.$upline.'/'.$posisi),'refresh');
+    redirect(base_url('register/'.$upline.'/'.$posisi),'refresh');
   }
   if ($show){
   	$this->db->where([
@@ -426,7 +426,7 @@
 	          html: 'Waktu Register dan Pembelian hanya kurang <?=$register_end?>',
 	          icon: 'warning'
 	        }).then(function(){
-	          window.location.href='<?=site_url('networktree')?>'
+	          window.location.href='<?=base_url('networktree')?>'
 	        })
 					
 				}

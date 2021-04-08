@@ -100,7 +100,7 @@
                 showLoaderOnConfirm: true,
                 preConfirm: (access_name) => {
                   $.ajax({
-                    url: '<?=site_url('admindata/insert_hak_akses') ?>',
+                    url: '<?=base_url('admindata/insert_hak_akses') ?>',
                     type: 'get',
                     dataType: 'json',
                     data: {access_name},

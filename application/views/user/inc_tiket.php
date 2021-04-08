@@ -19,7 +19,7 @@
     </div>
   </div>
 </div>
-<button style="display: none" id="button_add" data-toggle="modal" data-title="Open Tiket" data-href="<?=site_url('user/modal/tiket')?>" data-modalsize="modal-lg" data-target="#ajax-modal"><i class="fa fa-info"></i></button>
+<button style="display: none" id="button_add" data-toggle="modal" data-title="Open Tiket" data-href="<?=base_url('user/modal/tiket')?>" data-modalsize="modal-lg" data-target="#ajax-modal"><i class="fa fa-info"></i></button>
 <div class="row">
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
     <div class="card" style="display: <?=(get('todo') == 'show_detail')? 'none' : ''?>">
