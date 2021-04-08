@@ -119,7 +119,7 @@
                       <div class="form-check">
                         <button type="submit" class="btn btn-login float-right">Kirim</button>
                       </div>
-                      <a class="btn btn-default" href="<?=site_url()?>">Login ulang ?</a>
+                      <a class="btn btn-default" href="<?=base_url()?>">Login ulang ?</a>
 
                     <?php echo form_close(); ?>
                   <?php }else if ($this->input->get('forget') == 'done'){ ?>
@@ -223,7 +223,7 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
         event.preventDefault();
         $('body').loading();
         $.ajax({
-          url: '<?php echo site_url('apps/postdata/usermodel/do_belipin') ?>',
+          url: '<?php echo base_url('apps/postdata/usermodel/do_belipin') ?>',
           type: 'post',
           dataType: 'json',
           data: $('#form_beliPin').serialize(),
@@ -280,7 +280,7 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
         event.preventDefault();
         $('body').loading();
         $.ajax({
-          url: '<?php echo site_url('userdata/do_forget') ?>',
+          url: '<?php echo base_url('userdata/do_forget') ?>',
           type: 'post',
           dataType: 'json',
           data: $('#formForget').serialize(),
@@ -306,7 +306,7 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
         event.preventDefault();
         $('body').loading();
         $.ajax({
-          url: '<?php echo site_url('userdata/do_reactivasi') ?>',
+          url: '<?php echo base_url('userdata/do_reactivasi') ?>',
           type: 'post',
           dataType: 'json',
           data: $('#formReActivasi').serialize(),
@@ -332,7 +332,7 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
         event.preventDefault();
         $('body').loading();
         $.ajax({
-          url: '<?php echo site_url('userdata/do_reset') ?>',
+          url: '<?php echo base_url('userdata/do_reset') ?>',
           type: 'post',
           dataType: 'json',
           data: $('#formReset').serialize(),

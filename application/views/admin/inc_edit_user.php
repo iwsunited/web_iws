@@ -280,7 +280,7 @@
 											<label>Nomor Rekening :</label>
 											<input type="text" name="<?=($disabled == false)? 'norekening' : 'rek'?>"  class="form-control text-uppercase"  value="<?=$user->member_no_rekening?>" <?=$disabled?> >
 											<?php if ($this->accessmodel->CheckHakAccess('edit', '28') == false){ ?>
-												<div class="text-right"><label><a data-toggle="modal" data-modalsize="modal-md" data-title="Edit Data Rekening" data-href="<?=site_url('user/modal/ubah_rekening')?>" class="" data-target="#ajax-modal" href="javascript:void(0)">History Perubahan Rekening</a></label></div>
+												<div class="text-right"><label><a data-toggle="modal" data-modalsize="modal-md" data-title="Edit Data Rekening" data-href="<?=base_url('user/modal/ubah_rekening')?>" class="" data-target="#ajax-modal" href="javascript:void(0)">History Perubahan Rekening</a></label></div>
 											<?php } ?>
 										</div>
 
@@ -307,7 +307,7 @@
 
 						<div class="row">
 						 	<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-center" style="margin: 30px 0 30px 0;">
-						 		<a href="<?php echo site_url() ?>" class="btn btn-warning"><i class="fa fa-history"></i> KEMBALI</a>
+						 		<a href="<?php echo base_url() ?>" class="btn btn-warning"><i class="fa fa-history"></i> KEMBALI</a>
 						 		<button type="submit" class="btn btn-success"><i class="fa fa-save"></i> SIMPAN</button>
 						 	</div>
 						</div> 

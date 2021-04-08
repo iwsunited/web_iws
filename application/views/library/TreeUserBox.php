@@ -18,7 +18,7 @@
     
     ?>
 
-    <a href="<?php echo site_url('networktree/'.$userid.'') ?>" style="border: 1px solid #ebebeb;">
+    <a href="<?php echo base_url('networktree/'.$userid.'') ?>" style="border: 1px solid #ebebeb;">
       <p title="<?=$fullname?>"><span class="label" style="background-color: <?=$packet_color?>"><?php echo strtoupper(substr($fullname, 0 , 10).''.$a = (strlen($fullname) > 10)? '...' : ''); ?></span></p>
       <p>
       <?php 
@@ -89,7 +89,7 @@
               if ($data->register_secureid == $this->session->userdata('secure_id')){
                 if ($data->register_statuspembayaran == 'success'){
                   $claimable = true;
-                  $url = site_url('register/'.$data->register_upline.'/'.$data->register_posisi.'?default=true');
+                  $url = base_url('register/'.$data->register_upline.'/'.$data->register_posisi.'?default=true');
                   $text = 'LANJUT DAFTAR';
                   $warna = 'danger';
                   $daftar = true;
@@ -98,7 +98,7 @@
                   $text = 'LANJUT DAFTAR';
                   $warna = 'danger';
                   $daftar = true;
-                  $url = site_url('register/'.$data->register_upline.'/'.$data->register_posisi.'');
+                  $url = base_url('register/'.$data->register_upline.'/'.$data->register_posisi.'');
 
                 }
               }else{
@@ -109,7 +109,7 @@
               $text = 'DAFTAR BARU';
               $daftar = false;
               $warna = 'warning';
-              $url = site_url('register/'.$upline.'/'.$posisi.'');
+              $url = base_url('register/'.$upline.'/'.$posisi.'');
             }
 
           ?>

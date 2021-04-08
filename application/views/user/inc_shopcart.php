@@ -19,7 +19,7 @@
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
     <div class="card">
       <div class="card-body">
-        <a class="btn btn-success text-white m-2" data-toggle="modal" data-title="Pengiriman" style="float: right;" data-href="<?=site_url('user/modal/user_checkout')?>" data-target="#ajax-modal"><i class="mdi mdi-shopping"></i> Lakukan Pembayaran</a>
+        <a class="btn btn-success text-white m-2" data-toggle="modal" data-title="Pengiriman" style="float: right;" data-href="<?=base_url('user/modal/user_checkout')?>" data-target="#ajax-modal"><i class="mdi mdi-shopping"></i> Lakukan Pembayaran</a>
         <div class="table-responsive table-cart"> 
           <table class="table table-hover">
             <thead>
@@ -72,7 +72,7 @@
               data-toggle="modal" 
               data-modalsize="modal-lg"
               data-title="TERM AND CONDITION REFUND POLICY" 
-              data-href="<?=site_url('user/modal/tcrefund')?>"
+              data-href="<?=base_url('user/modal/tcrefund')?>"
               data-target="#ajax-modal"
             >Term and Condition Refund Policy</a> IWS UNITED dan juga 
 

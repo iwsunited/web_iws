@@ -14,7 +14,7 @@
 		$active = ((get_active() == '') || (get_active() == 'index'))? 'active' : '';
 		echo '
 		<li class="sidebar-item '.$active.'"> 
-			<a class="sidebar-link waves-effect waves-dark sidebar-link" href="'.site_url('').'"  aria-expanded="false">
+			<a class="sidebar-link waves-effect waves-dark sidebar-link" href="'.base_url('').'"  aria-expanded="false">
 				<i class="mdi mdi-home"></i><span class="hide-menu">Beranda</span>
 			</a>
 		</li>
@@ -37,7 +37,7 @@
 					$active = (get_active() == $menu->menu_id)? 'active' : '';
 					echo '
 					<li class="sidebar-item '.$active.'"> 
-						<a class="sidebar-link waves-effect waves-dark sidebar-link" href="'.site_url($menu->menu_link).'"  aria-expanded="false">
+						<a class="sidebar-link waves-effect waves-dark sidebar-link" href="'.base_url($menu->menu_link).'"  aria-expanded="false">
 							<i class="mdi '.$menu->menu_icon.'"></i><span class="hide-menu">'.$menu->menu_name.'</span>
 						</a>
 					</li>
@@ -67,7 +67,7 @@
 										if (($submenu->menu_link == 'page/daily_bonus_old') && (secureid() >= 45670)){
 										}else{
 											$active = (get_active() == $submenu->menu_id)? 'active' : '';
-											echo '<li class="sidebar-item '.$active.'"><a href="'.site_url($submenu->menu_link).'" class="sidebar-link"><i class="mdi '.$submenu->menu_icon.'"></i><span class="hide-menu"> '.$submenu->menu_name.' </span></a></li>';
+											echo '<li class="sidebar-item '.$active.'"><a href="'.base_url($submenu->menu_link).'" class="sidebar-link"><i class="mdi '.$submenu->menu_icon.'"></i><span class="hide-menu"> '.$submenu->menu_name.' </span></a></li>';
 										}
 									}
 								}

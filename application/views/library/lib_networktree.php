@@ -213,7 +213,7 @@
                   ID : <?=$upline_id?><br/>
                   <?php if( $link_status == TRUE ): ?>
                   
-                    <a href="<?=site_url('networktree/'.$upline_userid.'')?>">Lihat Jaringan</a>
+                    <a href="<?=base_url('networktree/'.$upline_userid.'')?>">Lihat Jaringan</a>
                   
                   <?php endif; ?>
                 </div>

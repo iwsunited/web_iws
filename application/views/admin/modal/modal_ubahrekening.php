@@ -147,7 +147,7 @@
       showCancelButton: true,
       confirmButtonText: 'SIMPAN',
       preConfirm: (notes) => {
-        return fetch(`<?=site_url('admindata/ubah_rekening_member')?>`, {
+        return fetch(`<?=base_url('admindata/ubah_rekening_member')?>`, {
           method: "POST",
           body: JSON.stringify({notes,rekening_status:'gagal',id_rek})
           

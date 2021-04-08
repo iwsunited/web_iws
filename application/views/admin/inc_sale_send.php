@@ -66,7 +66,7 @@
       showCancelButton: true,
       confirmButtonText: 'SIMPAN',
       preConfirm: (resi) => {
-        return fetch(`<?=site_url('admindata/input_resi')?>`, {
+        return fetch(`<?=base_url('admindata/input_resi')?>`, {
           method: "POST",
           body: JSON.stringify({shopID,resi})
           

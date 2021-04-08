@@ -300,7 +300,7 @@
       <div class="row">
       	<div class="col-6 pull-left">
 	      	<a class="text-muted text-success" data-toggle="modal" data-title="Voucher Saya" 
-	          data-href="<?=site_url('user/modal/user_voucher')?>" href="javascript:void(0)" data-target="#modal_voucher">lihat voucher saya</a>
+	          data-href="<?=base_url('user/modal/user_voucher')?>" href="javascript:void(0)" data-target="#modal_voucher">lihat voucher saya</a>
 	      </div>
       	<div class="col-6 float-right text-right">
       		<span style="display: none" id="thevoucher">
@@ -360,7 +360,7 @@
 			<h4><span id="model_voucher"></span>  <span class="font-20 float-right" id="nominal_voucher"></span></h4>
 		</div>
 		<hr>
-		<a style="display: none; opacity: 0" id="payment_modals" data-orderid="" data-modalsize="modal-md" data-toggle="modal" data-title="IWS Payment Channel" data-href="<?=site_url('user/modal/payment')?>" href="javascript:void(0)" data-target="#modal_voucher"></a>
+		<a style="display: none; opacity: 0" id="payment_modals" data-orderid="" data-modalsize="modal-md" data-toggle="modal" data-title="IWS Payment Channel" data-href="<?=base_url('user/modal/payment')?>" href="javascript:void(0)" data-target="#modal_voucher"></a>
 		<button type="submit" class="btn btn-success"><i class="mdi mdi-credit-card"></i> Simpan dan Bayar</button>
 		<?php echo form_close(); ?>
 	</div>

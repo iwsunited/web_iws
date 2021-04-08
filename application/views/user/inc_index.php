@@ -19,12 +19,12 @@
                     $target = ($data_breaking['breaking_url'] != '')? '_blank' : '';
                     echo '
                       <div class="carousel-item '.$active.'">
-                         <a style="cursor:pointer" data-toggle="modal" data-title="Breaking news IWS" data-href="'.site_url('user/modal/modal_breaking?id='.$data_breaking['breaking_id']).'" data-target="#ajax-modal">
+                         <a style="cursor:pointer" data-toggle="modal" data-title="Breaking news IWS" data-href="'.base_url('user/modal/modal_breaking?id='.$data_breaking['breaking_id']).'" data-target="#ajax-modal">
                             <span class="position-relative mx-2 badge badge-primary rounded-0" style="padding: 6px; margin-right: 10px">
                                '.$data_breaking['breaking_badge'].'
                             </span>
                          </a>
-                         <a class="text-white" data-toggle="modal" data-title="Breaking news IWS" style="cursor:pointer"data-href="'.site_url('user/modal/modal_breaking?id='.$data_breaking['breaking_id']).'" data-target="#ajax-modal">
+                         <a class="text-white" data-toggle="modal" data-title="Breaking news IWS" style="cursor:pointer"data-href="'.base_url('user/modal/modal_breaking?id='.$data_breaking['breaking_id']).'" data-target="#ajax-modal">
                                '.$data_breaking['breaking_news'].'
                          </a>
                       </div>
@@ -118,7 +118,7 @@
                 ?>
                   <div class="col mb-1">
                     <button title="Close Selama Pandemi" disabled="" style="cursor: not-allowed;" class="btn btn-default btn-block btn-md">Order PIN</button>
-                    <?php /* <button data-toggle="modal" data-title="Order PIN" data-href="<?=site_url('user/modal/order_pin')?>" data-target="#ajax-modal" class="btn btn-default btn-block btn-md">Order PIN</button>  */
+                    <?php /* <button data-toggle="modal" data-title="Order PIN" data-href="<?=base_url('user/modal/order_pin')?>" data-target="#ajax-modal" class="btn btn-default btn-block btn-md">Order PIN</button>  */
                     ?>
                   </div>
                   <div class="col mb-1">
@@ -129,7 +129,7 @@
                   </div>
                 <?php }else{ ?>
                   <div class="col mb-1">
-                    <button data-toggle="modal" data-title="Daftar Menjadi Stockis IWS" data-href="<?=site_url('user/modal/daftar_stockis')?>" data-target="#ajax-modal" class="btn btn-info btn-block btn-md">Stockis</button>
+                    <button data-toggle="modal" data-title="Daftar Menjadi Stockis IWS" data-href="<?=base_url('user/modal/daftar_stockis')?>" data-target="#ajax-modal" class="btn btn-info btn-block btn-md">Stockis</button>
                   </div>
                 <?php } ?>
               <?php } ?>
