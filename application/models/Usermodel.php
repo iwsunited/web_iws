@@ -41,7 +41,7 @@ class Usermodel extends CI_Model {
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 	
 		$this->form_validation->set_rules('pin', 'PIN', 'trim|required|min_length[10]');
-		$this->form_validation->set_rules('serial', 'SERIAL', 'trim|required|min_length[13]');
+		$this->form_validation->set_rules('serial', 'SERIAL', 'trim|required|min_length[8]');
 		$this->form_validation->set_rules('tanggal', 'Tanggal Lahir', 'trim|required');
 		$this->form_validation->set_rules('ibu_kandung', 'Nama Ibu Kandung', 'trim|required');
 
