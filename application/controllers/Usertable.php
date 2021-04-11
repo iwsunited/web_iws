@@ -224,23 +224,18 @@ class Usertable extends CI_Controller {
           $isi .= $key.', ';
         }
         $row[] = substr($isi, 0, -2);
-      }
-      $edit = '<a 
-          href="#" target="_blank"
-          class="btn btn-success show_tiket'.$view->tiket_id.'" data-id="'.$view->tiket_id.'">
+
+        $edit = '<a 
+          href="?todo=show_detail&detail_id='.$view->tiket_id.'" target="_blank"
+          class="btn btn-success">
           <i class="fa fa-eye"></i> Lihat
         </a>';
+      }else{
+        $edit = '';
+      }
+      
 
-      $script = "
-        <script>
-        $('.show_tiket$view->tiket_id').click(function(event) {
-          detail_id = $(this).data('id');
-          location.href='?todo=show_detail&detail_id='+detail_id;
-        });
-        </script>
-      ";
-
-      $row[] = $edit.' '.$script;
+      $row[] = $edit;
 
       $data[] = $row;
     }
