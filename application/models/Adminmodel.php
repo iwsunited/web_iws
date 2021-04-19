@@ -547,8 +547,9 @@ class Adminmodel extends CI_Model {
 		// $this->notifmodel->send($member);
 
 		$bonus['bonus_status'] = 'arsip';
-		$this->db->where('bonus_status', 'pending');
 		$this->db->where('bonus_secureid', get('secure_id'));
+		$this->db->where('bonus_status', 'pending');
+		$this->db->or_where('bonus_status', 'antri');
 		$this->db->update('master_bonus', $bonus);
 
 		$object['member_bank'] = '0';
