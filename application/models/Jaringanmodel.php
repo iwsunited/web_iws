@@ -107,9 +107,6 @@ class Jaringanmodel extends CI_Model {
 			$data['mybv']   			= $userdata->bv_amount;
 			$data['leftoffset']   = $userdata->bvjaringan_left;
 			$data['rightoffset']  = $userdata->bvjaringan_right;
-			$data['packet']       = $this->getJenisPacket($userdata->secure_paket . '')->paket_nama;
-			$data['packet_color'] = $this->getJenisPacket($userdata->secure_paket . '')->paket_warna;
-			$data['jenis_paket']  = $userdata->secure_paket;
 			$data['avatar']		    = $member_foto;
 			$data['result']       = '1';
 		} else {
@@ -135,7 +132,6 @@ class Jaringanmodel extends CI_Model {
 			$data['leftoffset']  = '';
 			$data['rightoffset'] = '';
 			$data['packet']      = 'NEW MEMBER';
-			$data['packet']      = '#E55957';
 			$data['result']      = '0';
 			$data['jenis_paket'] = '0';
 		}

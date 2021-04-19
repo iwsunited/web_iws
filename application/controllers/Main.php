@@ -168,7 +168,7 @@ class Main extends CI_Controller {
 			{
 
 				$userdata = $get_user_data->row();
-				$userpacket = $this->db->get_where('master_paket', array( 'paket_id' => $userdata->secure_paket ))->row();
+				// $userpacket = $this->db->get_where('master_paket', array( 'paket_id' => $userdata->secure_paket ))->row();
 
 				//cecking file user avatar
 				if ( file_exists( 'assets/uploads/user/'.$userdata->member_foto ) ) {
@@ -184,8 +184,8 @@ class Main extends CI_Controller {
 				$this->data['main_user']['leftoffset'] = $userdata->bvjaringan_left;
 				$this->data['main_user']['rightoffset'] = $userdata->bvjaringan_right;
 				$this->data['main_user']['member_paket'] = $userdata->secure_paket;
-				$this->data['main_user']['packet'] = $userpacket->paket_nama;
-				$this->data['main_user']['packet_color'] = $userpacket->paket_warna;
+				// $this->data['main_user']['packet'] = $userpacket->paket_nama;
+				// $this->data['main_user']['packet_color'] = $userpacket->paket_warna;
 				$this->data['main_user']['result'] = '1';
 				$this->data['non_responsive']		= TRUE;
 				$this->data['main_user']['avatar'] = $user_avatar;
