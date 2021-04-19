@@ -19,7 +19,7 @@
     ?>
 
     <a href="<?php echo base_url('networktree/'.$userid.'') ?>" style="border: 1px solid #ebebeb;">
-      <p title="<?=$fullname?>"><span class="label" style="background-color: <?=$packet_color?>"><?php echo strtoupper(substr($fullname, 0 , 10).''.$a = (strlen($fullname) > 10)? '...' : ''); ?></span></p>
+      <p title="<?=$fullname?>"><span class="label" style="background-color: #0099ff"><?php echo strtoupper(substr($fullname, 0 , 10).''.$a = (strlen($fullname) > 10)? '...' : ''); ?></span></p>
       <p>
       <?php 
         if (($userid == secureid()) || ($this->session->userdata('type') == 'admin')){
