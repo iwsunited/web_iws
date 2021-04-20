@@ -225,14 +225,14 @@ class Usertable extends CI_Controller {
         }
         $row[] = substr($isi, 0, -2);
 
-        $edit = '<a 
+        
+      }
+
+      $edit = '<a 
           href="?todo=show_detail&detail_id='.$view->tiket_id.'" target="_blank"
           class="btn btn-success">
           <i class="fa fa-eye"></i> Lihat
         </a>';
-      }else{
-        $edit = '';
-      }
       
 
       $row[] = $edit;
