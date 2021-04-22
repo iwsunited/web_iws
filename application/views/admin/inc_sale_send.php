@@ -20,6 +20,16 @@
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
     <div class="card">
       <div class="card-body">
+        Pencarian 
+          <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
+          <div class="form-group">
+              <input type="text" name="pin" id="pin" value="" class="form-control" placeholder="By PIN">
+          </div>
+          <i class="mdi mdi-dots-vertical"></i>
+          <div class="form-group">
+              <input type="text" name="nama" id="nama" value="" class="form-control" placeholder="By Nama" >
+          </div>
+        <?php echo form_close(); ?>
         <div class="table-responsive">
           Status Pengiriman :  <br>
           <button type=" button" class="change_status btn btn-info btn-sm" data-status="cetak">Cetak BASTP</button>
@@ -111,8 +121,8 @@
             "type": "GET",
             "data": function(data){
               data.status_kurir  = status_kurir;
-              data.mindate      = $('#min').val();
-              data.maxdate      = $('#max').val();
+              data.pin      = $('#pin').val();
+              data.nama      = $('#nama').val();
             }
         },
         "columnDefs": [{ 
@@ -158,7 +168,7 @@
       $('#data_table').DataTable().ajax.reload();  
     });
 
-    $('#min, #max').change( function() {
+    $('#pin, #nama').change( function() {
         $('#data_table').DataTable().ajax.reload();  
     } );
 

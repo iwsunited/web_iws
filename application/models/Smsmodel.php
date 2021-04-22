@@ -24,13 +24,15 @@ class Smsmodel extends CI_Model {
 	{
 		// $this->smsmodel->send_wa($phone, $text);
 		if ($_SERVER['HTTP_HOST'] != 'localhost'){
-			$url = 	$this->url.'WAsendMsg/';
-			$this->the_curl($url,['userkey' => $this->userkey,'passkey' => $this->passkey,'instance' => $this->instance,'nohp' => '0'.$telepon,'pesan' => $message]);
+			if (str_word_count($telepon) <= 10){
+				$url = 	$this->url.'WAsendMsg/';
+				$this->the_curl($url,['userkey' => $this->userkey,'passkey' => $this->passkey,'instance' => $this->instance,'nohp' => '0'.$telepon,'pesan' => $message]);
 
-			$isi_wa['wa_nomer'] = '0'.$telepon;
-			$isi_wa['wa_text'] = $message;
-			$isi_wa['wa_created'] = date('Y-m-d H:i:s');
-			$this->db->insert('master_wa', $isi_wa);
+				$isi_wa['wa_nomer'] = '0'.$telepon;
+				$isi_wa['wa_text'] = $message;
+				$isi_wa['wa_created'] = date('Y-m-d H:i:s');
+				$this->db->insert('master_wa', $isi_wa);
+			}
 		}
   }
 

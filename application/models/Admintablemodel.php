@@ -280,8 +280,14 @@ class Admintablemodel extends CI_Model {
 
   ////////////////////////////////////////
 	// ALL PENGIRIMAN
-	  function get_pengiriman($filter_status= 'resi')
+	  function get_pengiriman($filter_status= 'resi', $pin = '', $nama = '') 
 	  {
+	  	if ($pin != ''){
+	  		$this->db->like('secure_username', $pin, 'BOTH');
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
 	  	if ($filter_status != ''){
 	  		$this->db->where('sale_statuskurir', $filter_status);
 	  	}
@@ -297,8 +303,14 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_pengiriman($filter_status= 'resi')
+	  function count_filtered_pengiriman($filter_status= 'resi', $pin = '', $nama = '')
 	  {	
+	  	if ($pin != ''){
+	  		$this->db->like('secure_username', $pin, 'BOTH');
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
 	  	if ($filter_status != ''){
 	  		$this->db->where('sale_statuskurir', $filter_status);
 	  	}
