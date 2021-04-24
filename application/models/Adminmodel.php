@@ -397,8 +397,8 @@ class Adminmodel extends CI_Model {
 
 			$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
 			$this->db->where('bonus_secureid', $secureid);
-			$this->db->join('master_member', 'member_id = bonus_secureid', 'left');
 			$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
+			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 			$this->db->where('bonus_secureid', $secureid);
 			$get = $this->db->get('master_bonus');
 			$nomer_wa = '';
@@ -457,8 +457,8 @@ class Adminmodel extends CI_Model {
 				$secureid = explode('|', $dataID[0])[1];
 				$mode = get('mode');
 				$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
-				$this->db->join('master_member', 'member_id = bonus_secureid', 'left');
 				$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
+				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 				$this->db->where('bonus_secureid', $secureid);
 				$get = $this->db->get('master_bonus');
 				$nomer_wa = '';
