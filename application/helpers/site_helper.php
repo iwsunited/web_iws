@@ -194,6 +194,26 @@
 		}
 	}
 
+	if (! function_exists('bv_number')){
+		function bv_number($n, $precision = 3) {
+	    if ($n < 10000) {
+	    	$n_format = number_format($n,0,',','.');
+	    }else if ($n < 1000000) {
+        // Anything less than a million
+        $n_format = number_format($n/1000,0,',','.').' Rb';
+	    } else if ($n < 1000000000) {
+        // Anything less than a billion
+        $n_format = number_format($n / 1000000, $precision, ',','.') . ' Jt';
+	    } else {
+        // At least a billion
+        $n_format = number_format($n / 1000000000, $precision, ',','.') . ' Mil';
+	    }
+
+	    return $n_format;
+	  }
+	}
+
+
 	if ( ! function_exists( 'angka' ) ) {
 
 		function angka( $nominal = null )
