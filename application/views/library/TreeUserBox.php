@@ -19,7 +19,7 @@
     ?>
 
     <a href="<?php echo base_url('networktree/'.$userid.'') ?>" style="border: 1px solid #ebebeb;">
-      <p title="<?=$fullname?>"><span class="label" style="background-color: #0099ff"><?php echo strtoupper(substr($fullname, 0 , 10).''.$a = (strlen($fullname) > 10)? '...' : ''); ?></span></p>
+      <p title="<?=$fullname?>"><span class="label" style="background-color: #0099ff"><?= character_limiter($fullname, 10); ?></span></p>
       <p>
       <?php 
         if (($userid == secureid()) || ($this->session->userdata('type') == 'admin')){
@@ -42,8 +42,8 @@
       <?php echo $pin; ?><br>
       <hr style="margin : 2px">
       <div class="text-responsive" style="width: 88px">
-        <span><i class="fa fa-arrow-left"></i> : <?php echo number_format($leftoffset,0,',','.'). ' BV'; ?></span> <br>
-        <span><i class="fa fa-arrow-right"></i> : <?php echo number_format($rightoffset,0,',','.'). ' BV'; ?></span>
+        <span><i class="fa fa-arrow-left"></i> : <?php echo bv_number($leftoffset). ' BV'; ?></span> <br>
+        <span><i class="fa fa-arrow-right"></i> : <?php echo bv_number($rightoffset). ' BV'; ?></span>
       </div>
     </a>
 
