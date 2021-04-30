@@ -3,9 +3,11 @@
     border-radius: 50% !important;
   }
   .text-responsive{
-    font-size: 0.7vw ;
+    font-size: 0.8vw ;
     margin-top:0px;
     text-align: left;
+    font-family: arial; 
+    color: #000;
   }
 </style>
 <?php if (isset($result)) :?>
@@ -19,7 +21,7 @@
     ?>
 
     <a href="<?php echo base_url('networktree/'.$userid.'') ?>" style="border: 1px solid #ebebeb;">
-      <p title="<?=$fullname?>"><span class="label" style="background-color: #0099ff"><?= character_limiter($fullname, 10); ?></span></p>
+      <p title="<?=$fullname?>"><span class="label" style="background-color: #0099ff"><?=character_limiter($fullname, 10); ?></span></p>
       <p>
       <?php 
         if (($userid == secureid()) || ($this->session->userdata('type') == 'admin')){
