@@ -73,7 +73,6 @@
   var table;
   $(document).ready(function() { 
     //datatables d F Y H:i:s
-    $.fn.dataTable.moment( 'DD MMMM YYYY HH:mm:ss' );
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true,  
@@ -88,31 +87,12 @@
               data.metode_pembayaran      = $('#metode_pembayaran').val();
             }
         },
-        "columns": [
-            { "data": "no" },
-            { "data": "orderid" },
-            { "data": {
-              "_": "date.view",
-              "sort" : "date.sort"
-            }},
-            { "data": "member" },
-            { "data": {
-              "_": "price.view",
-              "sort" : "price.sort"
-            } },
-            { "data": "status" },
-            { "data": "method" },
-            { "data": "ket" },
-            { "data": "product" },
-            { "data": "option" }
-        ],
         "columnDefs": [
           { 
             "targets": [ 0, 7 ], 
             "orderable": false, 
             "searchable": false,
-          },
-          { "type": 'date', "targets": 2 }
+          }
         ],
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip

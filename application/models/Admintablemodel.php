@@ -244,6 +244,7 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_payment', 'payment_id = sale_payment', 'left');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->order_by('sale_id', 'desc');
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -272,6 +273,7 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_payment', 'payment_id = sale_payment', 'left');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->order_by('sale_id', 'desc');
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
