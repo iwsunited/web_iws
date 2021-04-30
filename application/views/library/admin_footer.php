@@ -6,9 +6,6 @@
 <script type="text/javascript" src="<?=base_url('assets/datatable_manual/')?>vfs_fonts.js"></script>
 <script type="text/javascript" src="<?=base_url('assets/datatable_manual/')?>datatables.min.js"></script>
 <script type="text/javascript" src="https://cdn.datatables.net/datetime/1.0.3/js/dataTables.dateTime.min.js"></script>
-<script type="text/javascript" src="https://cdn.datatables.net/plug-ins/1.10.24/sorting/currency.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
-<script type="text/javascript" src="https://cdn.datatables.net/plug-ins/1.10.19/sorting/datetime-moment.js"></script>
 
 <script type="text/javascript">
 	function hapus_data(id, from){
