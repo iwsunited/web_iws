@@ -78,7 +78,7 @@
         "processing": true, 
         "serverSide": true,  
         "orderMulti": true,
-        "order" : [[2, 'desc']],
+        "order" : [[2, 'asc']],
         "ajax": {
             "url": "<?php echo base_url('admintable/data_sale')?>",
             "type": "GET",
