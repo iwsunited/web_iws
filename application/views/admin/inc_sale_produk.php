@@ -68,17 +68,16 @@
 </div>
 
 
-
 <script type="text/javascript">
   var status_shop = 'proses';
   var table;
   $(document).ready(function() { 
-    //datatables
+    //datatables d F Y H:i:s
+    $.fn.dataTable.moment( 'DD MMMM YYYY HH:mm:ss' );
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true,  
-        "orderMulti": true,
-        "order" : [[2, 'asc']],
+        "order" : [2, 'desc'],
         "ajax": {
             "url": "<?php echo base_url('admintable/data_sale')?>",
             "type": "GET",
@@ -89,11 +88,32 @@
               data.metode_pembayaran      = $('#metode_pembayaran').val();
             }
         },
-        "columnDefs": [{ 
+        "columns": [
+            { "data": "no" },
+            { "data": "orderid" },
+            { "data": {
+              "_": "date.view",
+              "sort" : "date.sort"
+            }},
+            { "data": "member" },
+            { "data": {
+              "_": "price.view",
+              "sort" : "price.sort"
+            } },
+            { "data": "status" },
+            { "data": "method" },
+            { "data": "ket" },
+            { "data": "product" },
+            { "data": "option" }
+        ],
+        "columnDefs": [
+          { 
             "targets": [ 0, 7 ], 
             "orderable": false, 
             "searchable": false,
-        }],
+          },
+          { "type": 'date', "targets": 2 }
+        ],
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [

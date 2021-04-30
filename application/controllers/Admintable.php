@@ -287,28 +287,30 @@ class Admintable extends CI_Controller {
     foreach ($list as $view) {
       $no++;
       $row = array();
-      $row[] = $no;
-      $row[] = $view->sale_orderid;
-      $row[] = date('d F Y H:i:s', strtotime($view->sale_date));
-      $row[] = $view->member_nama.' ('.$view->secure_username.')';
+      $row['no'] = $no;
+      $row['orderid'] = $view->sale_orderid;
+      $row['date']["view"] = date('d F Y H:i:s', strtotime($view->sale_date));
+      $row['date']['sort'] = strtotime($view->sale_date);
+      $row['member'] = $view->member_nama.' ('.$view->secure_username.')';
       $sale_price = $view->sale_price;
       $sale_ongkir = $view->sale_ongkir;
       $sale_discount = $view->sale_discount;
       $sale_biayalain = $view->sale_biayalain;
-      $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
-      $row[] = strtoupper(humanize($view->sale_status));
+      $row['price']['view'] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
+      $row['price']['sort'] = $sale_price + $sale_ongkir + $sale_biayalain - $sale_discount;
+      $row['status'] = strtoupper(humanize($view->sale_status));
       if ($view->sale_payment == ''){
         $bank = 'BCA';
       }else{
         $bank = $view->payment_name;
       }
-      $row[] = humanize($view->sale_method)." (".$bank.')';
-      $row[] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
+      $row['method'] = humanize($view->sale_method)." (".$bank.')';
+      $row['ket'] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
       $isi_produk = '';
       foreach (json_decode($view->sale_datapembelian) as $key => $value) {
         $isi_produk .= $value->name.' ('.$value->qty.')<br>';
       }
-      $row[] = $isi_produk;
+      $row['product'] = $isi_produk;
       $edit = ($this->allow_update)? '<button 
           type="button" 
           data-toggle="modal" 
@@ -318,7 +320,7 @@ class Admintable extends CI_Controller {
           data-target="#ajax-modal">
           <i class="fa fa-info"></i>
         </button>' : '';
-      $row[] = $edit;
+      $row['option'] = $edit;
       
       $data[] = $row;
     }
