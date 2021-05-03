@@ -211,9 +211,15 @@ class Usertable extends CI_Controller {
       if ($this->session->userdata('type') == 'admin'){ 
         $this->db->where('secure_id', $view->tiket_userid);
         $this->db->join('master_member', 'member_id = secure_member_id', 'left');
-        $user = $this->db->get('master_secure')->row();
-        $row[] = (isset($user->secure_username))? $user->secure_username : '';
-        $row[] = $user->member_nama;  
+        $cek = $this->db->get('master_secure');
+        if ($cek->num_rows() == 0){
+          $row[] = '';
+          $row[] = '';
+        }else{
+          $user = $cek->row();
+          $row[] = $user->secure_username;
+          $row[] = $user->member_nama;  
+        }
       }
       $row[] = $view->topik_name;
       $row[] = $view->tiket_judul;
