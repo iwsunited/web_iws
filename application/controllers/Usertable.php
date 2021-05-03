@@ -212,7 +212,7 @@ class Usertable extends CI_Controller {
         $this->db->where('secure_id', $view->tiket_userid);
         $this->db->join('master_member', 'member_id = secure_member_id', 'left');
         $user = $this->db->get('master_secure')->row();
-        $row[] = $user->secure_username;
+        $row[] = (isset($user->secure_username))? $user->secure_username : '';
         $row[] = $user->member_nama;  
       }
       $row[] = $view->topik_name;
