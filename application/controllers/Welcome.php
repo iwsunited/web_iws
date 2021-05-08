@@ -336,52 +336,47 @@ class Welcome extends CI_Controller {
 
 
 
-	public function fix_kaki_ke_atas($min='2', $max = '1000')
+	public function fix_kaki_ke_atasasdasd($min='2', $max = '1000')
 	{
-		$this->db->where('secure_id >=', $min);
-		$this->db->where('secure_id <=', $max);
-		$this->db->select('secure_id');
-		$member = $this->db->get('master_secure');
-
-		foreach ($member->result() as $the_member) {
 		
-			$get = $this->db->query('
-				SELECT
-					`secure_id`,
-					`secure_username`,
-					`secure_upline`,
-					`secure_posisi`,
-					`secure_jmlkiri`,
-					`secure_jmlkanan`
-				FROM(SELECT	* FROM master_secure 
-				ORDER BY `secure_id`,`secure_upline`) tb_users_sorted, (SELECT @pv := '.$the_member->secure_id.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
-				AND @pv := concat(@pv, ",", `secure_upline`) ORDER BY secure_id DESC
-			');
+		
+		$get = $this->db->query('
+			SELECT
+				`secure_id`,
+				`secure_username`,
+				`secure_upline`,
+				`secure_posisi`,
+				`secure_jmlkiri`,
+				`secure_jmlkanan`
+			FROM(SELECT	* FROM master_secure 
+			ORDER BY `secure_id`,`secure_upline`) tb_users_sorted, (SELECT @pv := "49457") initialisation WHERE find_in_set(`secure_id`, @pv) > 0
+			AND @pv := concat(@pv, ",", `secure_upline`) ORDER BY secure_id DESC
+		');
 
-			$no = 0;
-			$datax = [];
-			foreach ($get->result() as $data) {
-				$jml = 0;
-				if ($data->secure_upline != 0){
-					$datax[$no]['secure_id'] = $data->secure_upline;
-					$ini = $this->db->get_where('master_secure', ['secure_id' => $data->secure_upline])->row();
-					if ($data->secure_posisi == 1){
-						$jml = $ini->secure_jmlkiri + 1;
-						$datax[$no]['secure_jmlkiri'] = $jml;
-					}else{
-						$jml = $ini->secure_jmlkanan + 1;
-						$datax[$no]['secure_jmlkanan'] = $jml;
-					}
-					$no++;
+		$no = 0;
+		$datax = [];
+		foreach ($get->result() as $data) {
+			$jml = 0;
+			if ($data->secure_upline != 0){
+				$datax[$no]['secure_id'] = $data->secure_upline;
+				$ini = $this->db->get_where('master_secure', ['secure_id' => $data->secure_upline])->row();
+				if ($data->secure_posisi == 1){
+					$jml = $ini->secure_jmlkiri - 1;
+					$datax[$no]['secure_jmlkiri'] = $jml;
+				}else{
+					$jml = $ini->secure_jmlkanan - 1;
+					$datax[$no]['secure_jmlkanan'] = $jml;
 				}
+				$no++;
 			}
-
-			$this->db->update_batch('master_secure', $datax, 'secure_id');
-
-			echo "<pre>";
-			print_r ($datax);
-			echo "</pre>";
 		}
+
+		// $this->db->update_batch('master_secure', $datax, 'secure_id');
+
+		echo "<pre>";
+		print_r ($datax);
+		echo "</pre>";
+	
 	}
 
 	public function isi_bv($value='')
