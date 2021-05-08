@@ -19,8 +19,82 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function cek_char($telepon='62')
+	{
+		if ($telepon[0] == '+'){
+			echo 'ok';
+		}else{
+			echo 'asd';
+		}
+	}
+
 	
-	
+	public function get_token_bni($value='')
+	{
+
+		$header[] = "Content-Type: application/x-www-form-urlencoded";
+		$header[] = "Authorization: Basic NzBlMGIxYTctY2RkMC00NzYxLThiNzQtMWFmNTEzZWU5NDhiOjE4NWI4NDc3LWUwMWMtNGMwNS05NzM4LTViMTk2ZDEyY2M5ZQ==";
+		
+		$ch = curl_init();
+		curl_setopt($ch, CURLOPT_URL, 'https://apidev.bni.co.id:8067/api/oauth/token');
+		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+		curl_setopt($ch, CURLOPT_HEADER, false);
+		curl_setopt($ch, CURLOPT_VERBOSE, false);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+		curl_setopt($ch, CURLOPT_ENCODING, true);
+		curl_setopt($ch, CURLOPT_AUTOREFERER, true);
+		curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
+		curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2062.120 Safari/537.36");
+		curl_setopt($ch, CURLOPT_POST, true);
+		curl_setopt($ch, CURLOPT_POSTFIELDS, "grant_type=client_credentials");
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+		$rs = curl_exec($ch);
+		curl_close($ch);
+
+		echo "<pre>";
+		print_r (json_decode($rs)->access_token);
+		echo "</pre>";
+		
+	}
+
+	public function asdasd($value='')
+	{
+
+		$header[] = 'Content-Type: application/json';
+		$header[] = "Authorization: Bearer OPeAH0HgAr2OqFixw19W0j4AFhXX";
+		$header[] = "BRI-Signature: KoGSJm/zY06t8Ijt55h7S03Dy+44SggD46eLjx1vMCg=";
+		$header[] = "BRI-Timestamp: 2021-03-24T04:06:50.140Z";
+		$header[] = "Connection: keep-alive";
+		$header[] = "Accept-Language: en-US,en;q=0.8,id;q=0.6";
+
+		$payloads['institutionCode'] = 'J104408';
+		$payloads['brivaNo'] = '77777';
+		$payloads['custCode'] = '2234';
+		$payloads['nama'] = 'rose';
+		$payloads['amount'] = '10000';
+		$payloads['keterangan'] = 'sadsadasdsaasas';
+		$payloads['expiredDate'] = '2019-05-20 09:57:26';
+
+		$ch = curl_init();
+		curl_setopt($ch, CURLOPT_URL, 'https://sandbox.partner.api.bri.co.id/v1/briva/status/j104408/77777/222999800');
+		curl_setopt($ch, CURLOPT_HEADER, 0);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
+		curl_setopt($ch, CURLOPT_TIMEOUT,30);
+		// curl_setopt($ch, CURLOPT_POST, 1);
+		// curl_setopt($ch, CURLOPT_POSTFIELDS, $payloads);
+		$results = json_decode(curl_exec($ch), true);
+		curl_close($ch);
+
+		echo "<pre>";
+		print_r ($results);
+		echo "</pre>";
+		
+	}
 
 
 
@@ -260,14 +334,17 @@ class Welcome extends CI_Controller {
 		
 	}
 
-	public function get_upline_keatas($user_id='11')
-	{
 
-		$userid = $user_id ;
-		$this->db->limit(20);
-		$this->db->order_by('secure_id', 'asc');
+
+	public function fix_kaki_ke_atas($min='2', $max = '1000')
+	{
+		$this->db->where('secure_id >=', $min);
+		$this->db->where('secure_id <=', $max);
+		$this->db->select('secure_id');
 		$member = $this->db->get('master_secure');
-		foreach ($member->result() as $data) {
+
+		foreach ($member->result() as $the_member) {
+		
 			$get = $this->db->query('
 				SELECT
 					`secure_id`,
@@ -277,14 +354,33 @@ class Welcome extends CI_Controller {
 					`secure_jmlkiri`,
 					`secure_jmlkanan`
 				FROM(SELECT	* FROM master_secure 
-				ORDER BY `secure_id`,`secure_upline`) tb_users_sorted, (SELECT @pv := '.$data->secure_id.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
+				ORDER BY `secure_id`,`secure_upline`) tb_users_sorted, (SELECT @pv := '.$the_member->secure_id.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
 				AND @pv := concat(@pv, ",", `secure_upline`) ORDER BY secure_id DESC
 			');
-			foreach ($get->result() as $isi_bv) {
-				
+
+			$no = 0;
+			$datax = [];
+			foreach ($get->result() as $data) {
+				$jml = 0;
+				if ($data->secure_upline != 0){
+					$datax[$no]['secure_id'] = $data->secure_upline;
+					$ini = $this->db->get_where('master_secure', ['secure_id' => $data->secure_upline])->row();
+					if ($data->secure_posisi == 1){
+						$jml = $ini->secure_jmlkiri + 1;
+						$datax[$no]['secure_jmlkiri'] = $jml;
+					}else{
+						$jml = $ini->secure_jmlkanan + 1;
+						$datax[$no]['secure_jmlkanan'] = $jml;
+					}
+					$no++;
+				}
 			}
-			// echo $get->num_rows()-1;
-			echo '<br>';
+
+			$this->db->update_batch('master_secure', $datax, 'secure_id');
+
+			echo "<pre>";
+			print_r ($datax);
+			echo "</pre>";
 		}
 	}
 
