@@ -276,7 +276,10 @@ class Adminmodel extends CI_Model {
 			if ($cek_statusnya->row()->sale_status != 'sukses'){
 
 				$object['sale_status'] = $status;
+				$object['sale_adminid'] = $this->session->userdata('member_id');
+				$object['sale_dateadmin'] = date('Y-m-d H:i:s');
 				if ($status == 'sukses'){
+					$object['sale_datesuccess'] = date('Y-m-d H:i:s');
 					$object['sale_faktur'] = option('no_faktur');
 					option_update('no_faktur', option('no_faktur') + 1);
 
@@ -335,6 +338,8 @@ class Adminmodel extends CI_Model {
 						// ubah master_sale kalau ini adalah Repeat Order
 					}
 						
+				}else{
+					$object['sale_datefailed'] = date('Y-m-d H:i:s');
 				}
 				$this->db->where('sale_id', $sale_id);
 				$this->db->update('master_sale', $object);

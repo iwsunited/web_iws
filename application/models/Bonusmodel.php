@@ -139,9 +139,10 @@ class Bonusmodel extends CI_Model {
 			$insert['saldo_masuk'] = $nominal;
 			$this->db->insert('master_saldo', $insert);
 		}
-
-		if ($saldo->row()->member_bank == 0){
-			$data_bonus['bonus_status'] = 'arsip';
+		if ($saldo->num_rows() != 0){
+			if ($saldo->row()->member_bank == 0){
+				$data_bonus['bonus_status'] = 'arsip';
+			}
 		}
 		$data_bonus['bonus_name'] = 'PASANGAN';
 		$data_bonus['bonus_secureid'] = $secure_id;
