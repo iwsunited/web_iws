@@ -277,7 +277,6 @@ class Adminmodel extends CI_Model {
 
 				$object['sale_status'] = $status;
 				$object['sale_adminid'] = $this->session->userdata('member_id');
-				$object['sale_dateadmin'] = date('Y-m-d H:i:s');
 				if ($status == 'sukses'){
 					$object['sale_datesuccess'] = date('Y-m-d H:i:s');
 					$object['sale_faktur'] = option('no_faktur');
