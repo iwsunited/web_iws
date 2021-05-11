@@ -332,7 +332,11 @@ class Admintablemodel extends CI_Model {
 	  function get_pengambilan($filter_status= 'cetak')
 	  {
 	  	if ($filter_status != ''){
-	  		$this->db->where('sale_statuskurir', $filter_status);
+	  		if ($filter_status == 'sukses'){
+	  			$this->db->where('sale_statuskurir !=', 'sukses');
+	  		}else{
+	  			$this->db->where('sale_statuskurir', $filter_status);
+	  		}
 	  	}
 	  	$this->db->where('sale_status', 'sukses');
 	  	$this->db->where('sale_pengiriman', 'ambil');
@@ -348,7 +352,11 @@ class Admintablemodel extends CI_Model {
 	  function count_filtered_pengambilan($filter_status= 'cetak')
 	  {	
 	  	if ($filter_status != ''){
-	  		$this->db->where('sale_statuskurir', $filter_status);
+	  		if ($filter_status == 'sukses'){
+	  			$this->db->where('sale_statuskurir !=', 'sukses');
+	  		}else{
+	  			$this->db->where('sale_statuskurir', $filter_status);
+	  		}
 	  	}
 	  	$this->db->where('sale_status', 'sukses');
 	  	$this->db->where('sale_pengiriman', 'ambil');
