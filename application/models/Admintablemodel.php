@@ -333,7 +333,7 @@ class Admintablemodel extends CI_Model {
 	  {
 	  	if ($filter_status != ''){
 	  		if ($filter_status == 'sukses'){
-	  			$this->db->where('sale_statuskurir !=', 'sukses');
+	  			$this->db->where('sale_statuskurir !=', 'cetak');
 	  		}else{
 	  			$this->db->where('sale_statuskurir', $filter_status);
 	  		}
@@ -353,7 +353,7 @@ class Admintablemodel extends CI_Model {
 	  {	
 	  	if ($filter_status != ''){
 	  		if ($filter_status == 'sukses'){
-	  			$this->db->where('sale_statuskurir !=', 'sukses');
+	  			$this->db->where('sale_statuskurir !=', 'cetak');
 	  		}else{
 	  			$this->db->where('sale_statuskurir', $filter_status);
 	  		}
