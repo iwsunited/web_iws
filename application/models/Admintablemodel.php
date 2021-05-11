@@ -649,8 +649,11 @@ class Admintablemodel extends CI_Model {
 
 	////////////////////////////////////////
 	// NOTIFIKASI
-	  function get_notifikasi()
+	  function get_notifikasi($status = '')
 	  {
+	  	if ($status != ''){
+	  		$this->db->where('notif_statusadmin', $status);
+	  	}
 	  	$this->db->where('notif_adminid', '1');
 	    $this->_get_datatables_query(['master_notif']);
 	    if($_GET['length'] != -1)
@@ -659,8 +662,11 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_notifikasi()
+	  function count_filtered_notifikasi($status = '')
 	  {	
+	  	if ($status != ''){
+	  		$this->db->where('notif_statusadmin', $status);
+	  	}
 	  	$this->db->where('notif_adminid', '1');
 	    $this->_get_datatables_query(['master_notif']);
 	    $query = $this->db->get();

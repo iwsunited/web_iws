@@ -838,7 +838,7 @@ class Admintable extends CI_Controller {
 
   function get_notifikasi(){
 
-    $list = $this->admintablemodel->get_notifikasi();
+    $list = $this->admintablemodel->get_notifikasi(get('status'));
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -891,8 +891,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_notifikasi(),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_notifikasi(),
+      "recordsTotal" => $this->admintablemodel->count_filtered_notifikasi(get('status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_notifikasi(get('status')),
       "data" => $data,
     );
     echo json_encode($output);
