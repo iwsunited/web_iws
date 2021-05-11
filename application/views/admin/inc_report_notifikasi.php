@@ -21,11 +21,14 @@
       <div class="card">
         <div class="card-body">
           <div class="table-responsive ">
-            <select id="status" class="form-control ml-2" name="status">
-              <option value="">Semua</option> 
-              <option value="done">Terbaca</option>
-              <option value="unread">Baru</option>
-            </select>
+            Filter Status 
+            <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
+              <select id="status" class="form-control ml-2" name="status">
+                <option value="">Semua</option> 
+                <option value="done">Terbaca</option>
+                <option value="unread">Baru</option>
+              </select>
+            <?php echo form_close(); ?>
             <table id="data_table_notif" class="display" style="width:100%" data-url="<?=base_url('admintable/get_notifikasi')?>">
               <thead>
                 <tr> 
