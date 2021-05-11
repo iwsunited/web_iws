@@ -21,6 +21,11 @@
       <div class="card">
         <div class="card-body">
           <div class="table-responsive ">
+            <select id="status" class="form-control ml-2" name="status">
+              <option value="">Semua</option> 
+              <option value="done">Terbaca</option>
+              <option value="unread">Baru</option>
+            </select>
             <table id="data_table_notif" class="display" style="width:100%" data-url="<?=base_url('admintable/get_notifikasi')?>">
               <thead>
                 <tr> 
@@ -62,8 +67,7 @@
             "url": $('#data_table_notif').data('url'),
             "type": "GET",
             "data": function(data){
-              data.mindate = $('#min').val();
-              data.maxdate = $('#max').val();
+              data.status = $('#status').val();
             }
         },
 
@@ -125,7 +129,7 @@
 
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
-    $('#min, #max').change( function() {
+    $('#status').change( function() {
         $('#data_table_notif').DataTable().ajax.reload();
     } );
 
