@@ -284,6 +284,7 @@ class Admintablemodel extends CI_Model {
 	// ALL PENGIRIMAN
 	  function get_pengiriman($filter_status= 'resi', $pin = '', $nama = '') 
 	  {
+	  	$this->db->order_by('sale_id', 'desc');
 	  	if ($pin != ''){
 	  		$this->db->like('secure_username', $pin, 'BOTH');
 	  	}
@@ -307,6 +308,7 @@ class Admintablemodel extends CI_Model {
 
 	  function count_filtered_pengiriman($filter_status= 'resi', $pin = '', $nama = '')
 	  {	
+	  	$this->db->order_by('sale_id', 'desc');
 	  	if ($pin != ''){
 	  		$this->db->like('secure_username', $pin, 'BOTH');
 	  	}
