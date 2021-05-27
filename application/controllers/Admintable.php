@@ -164,13 +164,19 @@ class Admintable extends CI_Controller {
 
       $coba_notif = "<button title='Check Bonus' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/lihat_bonus?id=').$view->secure_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-briefcase-check'></i></button>";
 
-      if ($view->secure_status == 'aktif'){
-        $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blacklist" class="btn btn-danger btn-sm ml-1" data-id="'.$view->secure_id.'"><i class="mdi mdi-account-remove"></i></a>';
+      if (($view->member_nama_rekening == 'Pending by admin') || ($view->secure_access == '20')){
+        $blokir = '<a href="javascript:void(0);" onclick="blokir_sementara('.$view->secure_id.', \''.$view->secure_username.'\',\'unblack\')" title="Hilangkan Blokir Sementara" class="btn btn-warning btn-sm " data-id="'.$view->secure_id.'"><i class="fa fa-user-circle"></i></a>';
       }else{
-        $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\',\'unblack\')" title="Hilangkan Blacklist" class="btn btn-success btn-sm ml-1" data-id="'.$view->secure_id.'"><i class="mdi mdi-account-check"></i></a>';
+        $blokir = '<a href="javascript:void(0);" onclick="blokir_sementara('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blokir Sementara" class="btn btn-default btn-sm " data-id="'.$view->secure_id.'"><i class="fa fa-window-close"></i></a>';
       }
 
-      $row[] = $edit.' '.$jaringan.' '.$coba_notif.' '.$hapus;
+      if ($view->secure_status == 'aktif'){
+        $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blacklist" class="btn btn-danger btn-sm " data-id="'.$view->secure_id.'"><i class="mdi mdi-account-remove"></i></a>';
+      }else{
+        $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\',\'unblack\')" title="Hilangkan Blacklist" class="btn btn-success btn-sm " data-id="'.$view->secure_id.'"><i class="mdi mdi-account-check"></i></a>';
+      }
+
+      $row[] = $edit.' '.$jaringan.' '.$coba_notif.' '.$blokir.' '.$hapus;
 
       $data[] = $row;
     }

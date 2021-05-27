@@ -88,4 +88,44 @@
       }
     })
   }
+
+  function blokir_sementara(id, user, mode='black'){
+    text =  (mode == 'unblack')? 'Hilangkan ' : '';
+    Swal.fire({
+      title: text + 'Blokir Sementara User '+user+' ?',
+      text: "",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya',
+      cancelButtonText: 'Tidak'
+    }).then((result) => {
+      if (result.value) {
+        $('body').loading();
+        $.ajax({
+          url: '<?=base_url('admindata/blokir')?>',
+          type: 'post',
+          dataType: 'json',
+          data: {id,mode},
+        })
+        .done(function(data) { 
+          Swal.fire({
+            title: data.heading,
+            html: data.message,
+            icon: data.type,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 1500
+          }).then(function(){
+            if (data.status){$('#data_table').DataTable().ajax.reload(null, false);}
+          });
+          
+        })
+        .always(function() {
+          $('body').loading('stop');
+        });  
+      }
+    })
+  }
 </script>	

@@ -76,6 +76,37 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function blokir($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		if ($return['status']){
+			
+			$updt['secure_access'] = (post('mode') == 'black') ? '20' : '2';
+			
+			$this->db->where('secure_id', post('id'));
+			$this->db->update('master_secure', $updt);
+
+			$this->db->select('secure_id, secure_member_id');
+			$this->db->where('secure_id', post('id'));
+			$get_member = $this->db->get('master_secure')->row();
+
+			$upd['member_nama_rekening'] = (post('mode') == 'black') ? 'Pending by admin' : '';
+			$upd['member_no_rekening'] = (post('mode') == 'black') ? 'Pending by admin' : '';
+			$upd['member_bank'] = '0';
+			$this->db->where('member_id', $get_member->secure_member_id);
+			$this->db->update('master_member', $upd);
+
+			$return['type'] = 'success';
+			$return['message'] = 'Sukses';
+		}
+	
+		return $return;
+	}
+
 	public function add_stok()
 	{
 		$jumlah_sekarang = 0;
@@ -201,7 +232,9 @@ class Adminmodel extends CI_Model {
 			$no++;
 
 		}
-		$this->db->insert_batch('master_amenu', $dataInsert);
+		if (!empty($dataInsert)){
+			$this->db->insert_batch('master_amenu', $dataInsert);
+		}
 		$top_menu = $this->db->get_where('master_menu', ['menu_headid' => '0']);
 		$nomer_top = 0;
 		foreach ($top_menu->result() as $data_top) {
@@ -213,7 +246,9 @@ class Adminmodel extends CI_Model {
 				$nomer_top++;
 			}
 		}
-		$this->db->insert_batch('master_amenu', $insertDewe);
+		if (!empty($insertDewe)){
+			$this->db->insert_batch('master_amenu', $insertDewe);
+		}
 
 		return $return;
 	}
