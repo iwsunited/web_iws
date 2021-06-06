@@ -6,9 +6,13 @@ class Main extends CI_Controller {
 	{
 		parent::__construct();
 		// Proses cek posisi pembelian
-		$this->mainmodel->checkRegisterJaringan();
-		// Proses arsip bonus kemarin
-		$this->bonusmodel->antrikan_bonus_kemarin();
+		$date = date('Y-m-d');
+		if ($date != option('running_modul')){
+			$this->mainmodel->checkRegisterJaringan();
+			// Proses arsip bonus kemarin
+			$this->bonusmodel->antrikan_bonus_kemarin();
+			option_update('running_modul', $date);
+		}
 	}
 
 	function check_login($value='')
