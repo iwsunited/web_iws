@@ -13,7 +13,7 @@ class Main extends CI_Controller {
 			$this->bonusmodel->antrikan_bonus_kemarin();
 			option_update('running_modul', $date);
 		}else{
-			echo 'modul asdhg';
+			option_update('running_modul', 'blok '. $date);
 		}
 	}
 
