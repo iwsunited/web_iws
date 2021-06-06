@@ -12,8 +12,6 @@ class Main extends CI_Controller {
 			// Proses arsip bonus kemarin
 			$this->bonusmodel->antrikan_bonus_kemarin();
 			option_update('running_modul', $date);
-		}else{
-			option_update('running_modul', 'blok '. $date);
 		}
 	}
 
