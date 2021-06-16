@@ -11,7 +11,7 @@ class Bvmodel extends CI_Model {
 	}
 
 
-	public function insertBv($jumlah_bv, $member_baru, $cek_pangkat='yes')
+	public function insertBv($jumlah_bv='2000', $member_baru='50606', $cek_pangkat='yes')
 	{
 		$pin_member_baru = userdata(['secure_id' => $member_baru])->secure_username;
 
