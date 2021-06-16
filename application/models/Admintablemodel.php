@@ -336,6 +336,7 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_status != ''){
 	  		$this->db->where('sale_statuskurir', $filter_status);
 	  	}
+	  	$this->db->order_by('pengambilan_id', 'desc');
 	  	$this->db->where('sale_status', 'sukses');
 	  	$this->db->where('sale_pengiriman', 'ambil');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
@@ -352,6 +353,7 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_status != ''){
 	  		$this->db->where('sale_statuskurir', $filter_status);
 	  	}
+	  	$this->db->order_by('pengambilan_id', 'desc');
 	  	$this->db->where('sale_status', 'sukses');
 	  	$this->db->where('sale_pengiriman', 'ambil');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
