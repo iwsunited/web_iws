@@ -12,12 +12,6 @@ class Paymentsmodel extends CI_Model {
 
 	public function register($value='')
 	{
-		require_once('Midtrans.php');
-		\Midtrans\Config::$serverKey = MIDTRANS_SERVER_KEY;
-
-		\Midtrans\Config::$isSanitized = true;
-		\Midtrans\Config::$is3ds = true;
-
 		$this->db->where([
 			'register_upline' => post('upline'),
 			'register_posisi' => post('posisi')]
