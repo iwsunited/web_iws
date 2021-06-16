@@ -109,7 +109,7 @@ class Bvmodel extends CI_Model {
 								$this->db->where('member_id', $data->secure_member_id);
 								$data_phone = $this->db->get('master_member')->row();
 								if ($data_phone->member_wa != ''){
-									$this->smsmodel->send_wa($data_phone->member_wa, $text);
+									//$this->smsmodel->send_wa($data_phone->member_wa, $text);
 								}
 							}
 						}else{
