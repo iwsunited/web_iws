@@ -11,7 +11,7 @@ class Bvmodel extends CI_Model {
 	}
 
 
-	public function insertBv($jumlah_bv='2000', $member_baru='50606', $cek_pangkat='yes')
+	public function insertBv($jumlah_bv, $member_baru, $cek_pangkat='yes')
 	{
 		$pin_member_baru = userdata(['secure_id' => $member_baru])->secure_username;
 
@@ -109,7 +109,7 @@ class Bvmodel extends CI_Model {
 								$this->db->where('member_id', $data->secure_member_id);
 								$data_phone = $this->db->get('master_member')->row();
 								if ($data_phone->member_wa != ''){
-									//$this->smsmodel->send_wa($data_phone->member_wa, $text);
+									$this->smsmodel->send_wa($data_phone->member_wa, $text);
 								}
 							}
 						}else{
