@@ -26,7 +26,7 @@
               <select id="status" class="form-control ml-2" name="status">
                 <option value="">Semua</option> 
                 <option value="done">Terbaca</option>
-                <option value="unread">Baru</option>
+                <option value="unread" selected>Baru</option>
               </select>
             <?php echo form_close(); ?>
             <table id="data_table_notif" class="display" style="width:100%" data-url="<?=base_url('admintable/get_notifikasi')?>">
@@ -49,6 +49,7 @@
   var table;
   $(document).ready(function() {
     //datatables
+    status = 'unread';
     var selectedIds = '';
     table = $('#data_table_notif').DataTable({ 
         "processing": true, 
@@ -70,7 +71,7 @@
             "url": $('#data_table_notif').data('url'),
             "type": "GET",
             "data": function(data){
-              data.status = $('#status').val();
+              data.status = status;
             }
         },
 
@@ -133,6 +134,7 @@
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
     $('#status').change( function() {
+        status = $('#status').val();
         $('#data_table_notif').DataTable().ajax.reload();
     } );
 
