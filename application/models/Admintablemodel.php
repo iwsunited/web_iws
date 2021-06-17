@@ -658,6 +658,8 @@ class Admintablemodel extends CI_Model {
 	  	if ($status != ''){
 	  		$this->db->where('notif_statusadmin', $status);
 	  	}
+	  	$this->db->order_by('notif_id', 'desc');
+	  	$this->db->order_by('notif_statusadmin', 'desc');
 	  	$this->db->where('notif_adminid', '1');
 	    $this->_get_datatables_query(['master_notif']);
 	    if($_GET['length'] != -1)
@@ -671,6 +673,8 @@ class Admintablemodel extends CI_Model {
 	  	if ($status != ''){
 	  		$this->db->where('notif_statusadmin', $status);
 	  	}
+	  	$this->db->order_by('notif_id', 'desc');
+	  	$this->db->order_by('notif_statusadmin', 'desc');
 	  	$this->db->where('notif_adminid', '1');
 	    $this->_get_datatables_query(['master_notif']);
 	    $query = $this->db->get();
