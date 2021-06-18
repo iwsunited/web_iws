@@ -139,6 +139,12 @@
                 }
                 $getDB = $this->db->get('master_produk');
                 $total_produk = $getDB->num_rows();
+                $displayCat = true;
+                if (($category->produkcategory_name == 'PROMO') && ($total_produk == 0)){
+                  $displayCat = false;
+                }
+
+                if ($displayCat){
             ?>
               <ul class="lists" style="margin-bottom: -6px;">
                 <h5>
@@ -147,7 +153,7 @@
                   </a>
                 </h5>
               </ul>
-            <?php } ?>
+            <?php }} ?>
           </div>
         </div>
       </div>
