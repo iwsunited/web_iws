@@ -159,6 +159,8 @@
           if ($this->session->userdata('type') == 'member'){
             if (userdata()->secure_serial == 'no_serial'){
               $this->db->where('produk_bv', '2000');
+            }else{
+              $this->db->where('produk_bv !=', '2000');
             }
           } 
           $this->db->where('produk_stock >', '0');
@@ -169,6 +171,8 @@
           if ($this->session->userdata('type') == 'member'){
             if (userdata()->secure_serial == 'no_serial'){
               $this->db->where('produk_bv', '2000');
+            }else{
+              $this->db->where('produk_bv !=', '2000');
             }
           }
           if (get('cat')){
