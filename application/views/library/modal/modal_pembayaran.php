@@ -26,7 +26,7 @@
     color: yellowgreen;
   }
   .order-id{
-    font-size: 0.4em;
+    font-size: 0.7em;
   }
   .desc{
     background-color: #f9f9f9;
@@ -67,7 +67,7 @@
     font-family: sans-serif;
   }
   .desc-title{
-    font-size: 0.2rem;
+    font-size: 0.7rem;
     font-family: sans-serif;
     font-weight: 500;
   }
