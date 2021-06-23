@@ -16,7 +16,7 @@ class User extends CI_Controller
 		echo json_encode( $data );
 	}
 
-	public function send_push($token='', $jenis='VA')
+	public function send_push($token='', $jenis='')
 	{
 		$this->load->model('androidmodel');
 		$data = $this->androidmodel->sendPushNotification($token, 'Pembayaran Berhasil', false, $jenis);
