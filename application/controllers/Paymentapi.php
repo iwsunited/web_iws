@@ -234,7 +234,7 @@ class Paymentapi extends CI_Controller {
 			'client_id' => $client_id,
 			'trx_id' => $orderid, 
 			'trx_amount' => $price,
-			'datetime_expired' => date('c', time() + 6 * 3600), // billing will be expired in 2 hours
+			'datetime_expired' => date('c', time() + 2 * 3), // billing will be expired in 6 Secconds
 			'customer_name' => $name,
 		);
 
