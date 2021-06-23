@@ -78,7 +78,7 @@ class Androidmodel extends CI_Model {
 
     }
 
-    return true;
+    return $result;
   
   }
 
