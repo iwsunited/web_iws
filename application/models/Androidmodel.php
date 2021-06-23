@@ -19,7 +19,7 @@ class Androidmodel extends CI_Model {
     $this->sendPushNotification($token, $pesans);
   }
 
-	function sendPushNotification($fcm_token = null, $message = 'Isi Pesan', $is_admin = 'false') {  
+	function sendPushNotification($fcm_token = null, $message = 'Isi Pesan', $is_admin = 'false', $jenis_pesan = '') {  
      
     $url = "https://fcm.googleapis.com/fcm/send";  
     $server_key = "AAAACx1MOzk:APA91bF3D_A2FBjngFVaIJs9TbUVSPXie-ibM5z0daGXjkACsctOcylaexUiTLl4eehMaa8KPOrmKdWdsqUnBFgfdhcB1wxFD0yZJjpLdBmGU6ZfJzE0SL-u8JjQACLK3xR3V__EbZz4";          
@@ -33,7 +33,8 @@ class Androidmodel extends CI_Model {
     $notification = [
         'title' => 'IWS UNITED',
         'body' => $message,
-        'id_notification' => $data_id
+        'id_notification' => $data_id,
+        'jenis' => $jenis_pesan
     ];
  
     if ($is_admin == 'admin'){
