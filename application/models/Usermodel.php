@@ -257,6 +257,7 @@ class Usermodel extends CI_Model {
 		$this->form_validation->set_rules('alamat', 'Alamat', 'trim|required');
 		$this->form_validation->set_rules('tlf', 'No. Telf', 'trim|required');
 		$this->form_validation->set_rules('email', 'e-Mail', 'trim|required');
+		$this->form_validation->set_rules('wa', 'No. Whatsapp', 'trim|required');
 		$this->form_validation->set_rules('password', 'Password', 'trim|required|min_length[6]');
 		$this->form_validation->set_rules('repassword', 'Ulangi Password', 'trim|required|matches[password]');
 		$this->form_validation->set_rules('namabank', 'Nama Bank', 'trim|required');
@@ -358,9 +359,6 @@ class Usermodel extends CI_Model {
 			$this->db->where('pin_id', post('pin'));
 			$update['pin_status'] = 'no_serial_active';
 			$this->db->update('master_pin', $update);
-
-			$this->db->where('secure_username', 'IWS'.post('pin'));
-			$get_secure_id_last = $this->db->get('master_secure')->row()->secure_id;
 			
 			
 		}
