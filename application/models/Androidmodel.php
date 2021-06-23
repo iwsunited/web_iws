@@ -33,7 +33,8 @@ class Androidmodel extends CI_Model {
     $notification = [
         'title' => 'IWS UNITED',
         'body' => $message,
-        'id_notification' => $data_id
+        'id_notification' => $data_id,
+        'jenis' => $jenis_pesan
     ];
  
     if ($is_admin == 'admin'){
