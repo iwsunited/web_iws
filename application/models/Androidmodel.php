@@ -44,7 +44,7 @@ class Androidmodel extends CI_Model {
       foreach ($karyawan->result() as $data) {
         $fcmNotification = [
           'to'        => $data->karyawan_token,
-          'notification' => $notification
+          'data' => $notification
         ];
      
         $ch = curl_init();
@@ -62,7 +62,7 @@ class Androidmodel extends CI_Model {
 
       $fcmNotification = [
           'to'        => $fcm_token,
-          'notification' => $notification
+          'data' => $notification
       ];
 
       $ch = curl_init();
