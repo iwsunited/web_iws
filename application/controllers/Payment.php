@@ -67,7 +67,12 @@ class Payment extends CI_Controller {
 					$this->load->model('adminmodel');
 					$this->adminmodel->konfirmasi_pembelian($sale->sale_id, 'sukses');
 
-
+					// send notif pembayaran berhasil ke member
+					$data_user = userdata(['secure_id' => $sale->sale_secureid]);
+					if ($data_user->secure_token != ''){
+						$this->load->model('androidmodel');
+						$this->androidmodel->sendPushNotification($token, 'Pembayaran '.$data_asli['trx_id'].' Berhasil', 'false', 'VA');	
+					}
 					$this->db->insert('master_callback_bni', $data_aslixx);
 					echo '{"status":"000"}';
 					exit;
