@@ -236,8 +236,8 @@
 
                 <?php echo form_open('', ['method' => 'get', 'class' => 'text-center']); ?>
                 <div class="row">
-                    <div class="col-lg-2 col-sm-1"></div>
-                    <div class="col-lg-8 col-sm-10">
+                    <div class="col-lg-4 col-sm-1"></div>
+                    <div class="col-lg-4 col-sm-10">
                     <label for="search">Pencarian Berdasar PIN:</label>
                     <div class="input-group">
                         <span class="input-group-text" id="basic-addon1">IWS</span>
@@ -245,7 +245,7 @@
                         <button class="input-group-text btn-success" style="cursor: pointer;" id="basic-addon1">CARI</button>
                     </div>
                     </div>
-                    <div class="col-lg-2 col-sm-1"></div>
+                    <div class="col-lg-4 col-sm-1"></div>
                 </div>
                 <?php echo form_close(); ?>
                 <?php $this->load->model('jaringanmodel'); ?>
