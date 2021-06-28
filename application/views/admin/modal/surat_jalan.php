@@ -56,12 +56,10 @@
 		Barang yang sudah diterima tidak dapat dikembalikan.<br>
 		Barang yang telah diterima / diperiksa tidak dapat dikembalikan kecuali jika ada perjanjian, <br>
 		sebelumnya dan di cantumkan secara tertulis pada tanda penerimaan ini.<br>
-		Keterangan Perjanjian : <br><br>
+		Keterangan Perjanjian : <br>
 		_______________________________________________________________________________________________<br>
 		_______________________________________________________________________________________________<br>
 		_______________________________________________________________________________________________<br>
-		_______________________________________________________________________________________________<br>
-		<br>
 
 		<table width="100%">
 			<tr style="text-align: center">
