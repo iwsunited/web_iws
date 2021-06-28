@@ -27,11 +27,6 @@
 			<?php
 				$this->load->view('admin/modal/stiker_kirim', ['sale_id' => get('id'), 'ambil_id' => $no_pengambilan], FALSE);
 			?>
-				<br>
-				<br>
-			<?php
-				$this->load->view('admin/modal/stiker_kirim', ['sale_id' => get('id'), 'ambil_id' => $no_pengambilan], FALSE);
-			?>
 	<?php } ?>
 	<div style="page-break-before:always;">
 	<?php
