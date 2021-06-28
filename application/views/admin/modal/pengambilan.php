@@ -10,7 +10,7 @@
 	// 	karyawandata(['karyawan_id' => $get_new->row()->take_admin])->karyawan_nama :
 	// 	karyawandata()->karyawan_nama;
 
-	$karyawan = karyawandata(['karyawan_id' => $get_new->row()->take_admin])->karyawan_nama;
+	$karyawan = karyawandata(['karyawan_id' => $this->session->userdata('member_id')])->karyawan_nama;
 	$useradmin = ($karyawan == 'Luki')? 'Hendro Prastiyo' : $karyawan;
 	
 	$userdata_pengambil = userdata(['secure_username' => $get_new->row()->take_from]);
