@@ -6,9 +6,12 @@
 	}
 	$this->db->where('take_no', $id_ambil);
 	$get_new = $this->db->get('master_take');
-	$useradmin = ($get_new->row()->take_admin)?
+	// $useradmin = ($get_new->row()->take_admin)?
 		karyawandata(['karyawan_id' => $get_new->row()->take_admin])->karyawan_nama :
 		karyawandata()->karyawan_nama;
+
+	$karyawan = karyawandata(['karyawan_id' => $get_new->row()->take_admin])->karyawan_nama;
+	$useradmin = ($karyawan == 'Luki')? 'Hendro Prastiyo' : $karyawan;
 	
 	$userdata_pengambil = userdata(['secure_username' => $get_new->row()->take_from]);
 ?>
