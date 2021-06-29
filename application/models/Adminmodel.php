@@ -89,7 +89,7 @@ class Adminmodel extends CI_Model {
 		$return['produk_lain'] = $produk_lain;
 		$return['bonus_sponsor_real'] = angka($omset * 12.5);
 		$return['bonus_pasangan_real'] = angka($omset * 26.25);
-		$return['bonus_over'] = angka((($omset - ($omset * 12.5))+($omset - ($omset * 26.25)))-($bonus_sponsor+$bonus_pasangan));
+		$return['bonus_over'] = angka((($omset - ($omset * 12.5/100))+($omset - ($omset * 26.25/100)))-($bonus_sponsor+$bonus_pasangan));
 		return $return;
 	}
 
