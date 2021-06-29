@@ -40,17 +40,13 @@
                   <td colspan="2">
                     <select name="bulan" class="form-control">
                       <?php 
-                      for ($i=1; $i <= 12; $i++) { 
+                      for ($i=2; $i <= date('m'); $i++) { 
                         echo '<option>'.$i.'</option>'; 
                       }
                       ?>
                     </select>
                     <select name="tahun1" class="form-control">
-                      <?php 
-                      for ($i=2020; $i <= 2021; $i++) { 
-                        echo '<option>'.$i.'</option>'; 
-                      }
-                      ?>
+                      <option>2021</option>
                     </select>
                   </td>
                 </tr>
@@ -58,11 +54,7 @@
                   <td><div class="form-group"><input id="tahun" type="radio" value="tahun" name="pilihan"> <label for="tahun" class="ml-2">Tahun</label></div></td>
                   <td colspan="2">
                     <select name="tahun2" class="form-control">
-                      <?php 
-                      for ($i=2020; $i <= 2021; $i++) { 
-                        echo '<option>'.$i.'</option>'; 
-                      }
-                      ?>
+                      <option>2021</option>
                     </select>
                   </td>
                 </tr>
