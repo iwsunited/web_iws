@@ -11,6 +11,19 @@
 	  z-index: 9999;
 	  position: relative;
 	}
+
+	.envelope {
+    padding: 1em;
+    border: 1em solid transparent;
+    background: linear-gradient(white, white)
+                padding-box,
+                repeating-linear-gradient(-45deg,
+                #f69ec4 0, #f69ec4 12.5%,
+                transparent 0, transparent 25%,
+                #7eb4e2 0, #7eb4e2 37.5%,
+                transparent 0, transparent 50%)
+                0 / 5em 5em;
+}
 </style>
 <?php
 	$sale = $this->db->get_where('master_sale', ['sale_id' => get('id')])->row();
@@ -99,8 +112,7 @@ Data Pembelian
     </div>
   </div>
 
-	<hr class="border-doted">
-	<div class="col-lg-12">
+	<div class="col-lg-12 envelope">
 	  <div><h4>Alamat Pengiriman</h4> </div>
 	  <p class="card-text">
 	    <?php
@@ -117,7 +129,6 @@ Data Pembelian
 	    ?>
 	  </p>
 	</div>
-	<hr class="border-doted">
 	<?php 
 		if (get('view') != 'bastp'){
 	?>
