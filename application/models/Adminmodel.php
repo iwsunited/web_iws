@@ -34,8 +34,8 @@ class Adminmodel extends CI_Model {
 			$this->db->where('date(bonus_date) >=', date('Y-m-d', strtotime($tanggal1)));
 			$this->db->where('date(bonus_date) <=', date('Y-m-d', strtotime($tanggal2)));
 		}else if ($pilihan == 'bulan'){
-			$this->db->where('month(bonus_date)', date('m', strtotime($bulan)));
-			$this->db->where('year(bonus_date)', date('Y', strtotime($tahun1)));
+			$this->db->where('month(bonus_date)', $bulan);
+			$this->db->where('year(bonus_date)', $tahun1);
 		}else{
 			$this->db->where('year(bonus_date)', date('Y', strtotime($tahun2)));
 		}
