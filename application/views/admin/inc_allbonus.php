@@ -93,11 +93,11 @@
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                 Diambil <br>
-                <span id="diambil"></span>
+                Qty : <span id="diambil"></span>
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                 Dikirim <br>
-                <span id="dikirim"></span>
+                Qty : <span id="dikirim"></span>
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                 Total Ongkir <br>
