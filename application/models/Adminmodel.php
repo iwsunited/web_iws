@@ -65,7 +65,7 @@ class Adminmodel extends CI_Model {
 			$omset += $data->sale_price;
 			$ongkir += $data->sale_ongkir;
 			if ($data->sale_pengiriman == 'ambil'){
-				$diambil += 1 
+				$diambil += 1; 
 			}else{
 				$dikirim += 1;
 			}
