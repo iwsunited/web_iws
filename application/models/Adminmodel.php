@@ -26,6 +26,8 @@ class Adminmodel extends CI_Model {
 		$bonus_pasangan = 0;
 		$bonus_sponsor = 0;
 		$ongkir = 0;
+		$diambil = 0;
+		$dikirim = 0;
 		$produk_ep1 = 0;
 		$produk_ep2 = 0;
 		$produk_promo = 0;
@@ -62,6 +64,11 @@ class Adminmodel extends CI_Model {
 		foreach($this->db->get('master_sale')->result() as $data){
 			$omset += $data->sale_price;
 			$ongkir += $data->sale_ongkir;
+			if ($data->sale_pengiriman == 'ambil'){
+				$diambil += 1 
+			}else{
+				$dikirim += 1;
+			}
 			foreach(json_decode($data->sale_datapembelian) as $produk){
 				if ($produk->name == 'Energy Pendant 2'){
 					$produk_ep2 += $produk->qty; 
@@ -87,6 +94,8 @@ class Adminmodel extends CI_Model {
 		$return['produk_ep2'] = $produk_ep2;
 		$return['produk_promo'] = $produk_promo;
 		$return['produk_lain'] = $produk_lain;
+		$return['diambil'] = $diambil;
+		$return['dikirim'] = $dikirim;
 		$return['bonus_sponsor_real'] = angka($omset * 12.5/100);
 		$return['bonus_pasangan_real'] = angka($omset * 26.25/100);
 		$return['bonus_over'] = angka((($omset * 12.5/100)+($omset * 26.25/100))-($bonus_sponsor+$bonus_pasangan));

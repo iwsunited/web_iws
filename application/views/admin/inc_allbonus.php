@@ -92,6 +92,14 @@
                 Qty : <span id="produk_lain"></span>
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Diambil <br>
+                <span id="diambil"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Dikirim <br>
+                <span id="dikirim"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                 Total Ongkir <br>
                 Rp. <span id="ongkir"></span>
               </div>
@@ -150,6 +158,8 @@
       $('#bonus_sponsor_real').html(data.bonus_sponsor_real);
       $('#bonus_pasangan_real').html(data.bonus_pasangan_real);
       $('#bonus_over').html(data.bonus_over);
+      $('#diambil').html(data.diambil);
+      $('#dikirim').html(data.dikirim);
     })
     .always(function(){
       $('body').loading('stop');
