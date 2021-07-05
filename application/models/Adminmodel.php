@@ -868,6 +868,39 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function update_password($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		$this->form_validation->set_rules('new_pass', 'Password Baru', 'required|trim|min_length[6]');
+		$this->form_validation->set_rules('re_pass', 'Ulangi Password', 'required|trim|matches[new_pass]');
+		if ( $this->form_validation->run() == FALSE ) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}
+
+		$karyawan_id = $this->session->userdata('member_id');
+		$get = $this->db->get_where('master_karyawan', ['karyawan_id' => $karyawan_id]);
+		$old_pass = md5($this->input->post('old_pass'));
+		if ($old_pass != $get->row()->karyawan_password){
+			$return['status'] = false;
+			$return['message'] = 'Password Lama Salah';
+		}
+	
+		if ($return['status']){
+			$this->db->where('karyawan_id', $karyawan_id);
+			$object['karyawan_password'] = md5(post('new_pass'));
+			$this->db->update('master_karyawan', $object);
+			$return['type'] = 'success';
+			$return['message'] = 'Password Diubah';
+		}
+	
+		return $return;
+	}
+
 	public function ubah_email_member($value='')
 	{
 		$return['status'] = true;
