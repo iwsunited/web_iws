@@ -12,11 +12,14 @@
     <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
     <![endif]-->
     <link href="<?=base_url('assets/plugin/bootstrap/css/bootstrap.min.css')?>" rel="stylesheet" id="bootstrap-css">
+    <link href="<?=base_url()?>assets/plugin/sweet-alert/sweetalert.css" rel="stylesheet">
+
+    <script src="<?=base_url('assets/js/jquery-ui.js')?>"></script>
+    <script src="<?=base_url('assets/plugin/sweet-alert/sweetalert.min.js')?>"></script>
+    <script src="<?=base_url('assets/plugin/jquery/jquery.min.js')?>"></script> 
+    <script src="<?=base_url('assets/plugin/jquery-loading/jquery.loading.js')?>"></script> 
     <script src="<?=base_url('assets/plugin/bootstrap/js/bootstrap.min.js')?>"></script>
-    <link rel="stylesheet" href="<?=base_url()?>assets/plugin/sweet-alert/sweetalert.css">
-    <script src="<?=base_url()?>assets/plugin/sweet-alert/sweetalert.min.js"></script>
-    <script src="<?=base_url('assets/plugin/jquery/jquery.min.js')?>"></script>
-    <script src="<?=base_url('assets/plugin/jquery-loading/jquery.loading.js')?>"></script>
+
     <?php
       $array_css  = array();
       $array_js   = array();
@@ -170,6 +173,10 @@
                         <label for="exampleInputPassword1">Nama Ibu Kandung</label>
                         <input type="text" required="" name="ibu_kandung" class="form-control text-uppercase" placeholder="">
                       </div>
+                      <div class="div-notice" onClick="showmodalaktivasi()" style="cursor:pointer;">
+                        <b>Pemberitahuan Penting</b> <br>
+                        Apabila anda mengalami kesulitan dalam melakukan aktivasi ulang akun, Anda dapat langsung menghubungi nomer Official Resmi PT di : 08133 409 6660 dengan melampirkan Foto KTP, ID IWS dan Nama Ibu sebagai pelengkap. Terima Kasih
+                      </div>
                       <div class="form-check mt-2">
                         <button type="submit" class="btn btn-login float-right">AKTIVASI ULANG</button>
                       </div>
@@ -193,7 +200,7 @@
                         <button type="submit" class="btn btn-login float-right">Masuk</button>
                       </div>
                       <br>
-                      <div class="div-notice">
+                      <div class="div-notice" onclick="showmodallogin()" style="cursor:pointer;">
                         <b>Pemberitahuan Penting</b> <br>
 Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi atau merusak terhadap konten situs web ini adalah kejahatan serius dan tindakan semacam itu atau upaya Anda untuk melakukannya akan menyebabkan diambilnya tindakan hukum dan tuntutan terhadap Anda. Tindakan hukum tersebut termasuk tuntutan kriminal dan tindakan untuk penggantian kerugian dan kerusakan akibat aktifitas ilegal tersebut
                       </div>
@@ -218,7 +225,44 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
       </div>
     </section>
 
+    <div id="modal_aktivasi" style="margin: 5.75rem auto;" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false">
+      <div class="modal-dialog modal-md" id="modal-size">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title" id="myModalLabel">Pemberitahuan Penting</h4>
+            <button type="button" id='closeModal' class="close" data-dismiss="modal" aria-hidden="true">×</button>
+          </div>
+          <div class="modal-body">
+            Apabila anda mengalami kesulitan dalam melakukan aktivasi ulang akun, Anda dapat langsung menghubungi nomer Official Resmi PT di : 08133 409 6660 dengan melampirkan Foto KTP, ID IWS dan Nama Ibu sebagai pelengkap. Terima Kasih
+          </div>
+
+        </div> 
+      </div> 
+    </div>
+
+    <div id="modal_login" style="margin: 5.75rem auto;" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false">
+      <div class="modal-dialog modal-md" id="modal-size">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title" id="myModalLabel">Pemberitahuan Penting</h4>
+            <button type="button" id='closeModal' class="close" data-dismiss="modal" aria-hidden="true">×</button>
+          </div>
+          <div class="modal-body">
+            Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi atau merusak terhadap konten situs web ini adalah kejahatan serius dan tindakan semacam itu atau upaya Anda untuk melakukannya akan menyebabkan diambilnya tindakan hukum dan tuntutan terhadap Anda. Tindakan hukum tersebut termasuk tuntutan kriminal dan tindakan untuk penggantian kerugian dan kerusakan akibat aktifitas ilegal tersebut
+          </div>
+
+        </div> 
+      </div> 
+    </div>
+
     <script type="text/javascript">
+      function showmodalaktivasi() {
+        $('#modal_aktivasi').modal('show');
+      }
+      function showmodallogin() {
+        $('#modal_login').modal('show');
+      }
+   
       $('#form_beliPin').submit(function(event) {
         event.preventDefault();
         $('body').loading();

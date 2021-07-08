@@ -131,6 +131,7 @@ class Usermodel extends CI_Model {
 		$return['type'] 			= 'error';
 		$data['type_user']		= 'member';
 		$return['redirect'] 		= '';
+		$kesempatan = option('login_attemp');
 
 		$explode 	= explode('IWS', strtoupper($username)) ;
 		if (count( $explode ) == 2 ) {
@@ -162,7 +163,6 @@ class Usermodel extends CI_Model {
 			$cek_user = $this->db->get('master_secure');
 			$jumlah = 0;
 			if ( $cek_user->num_rows() == 0 ) {
-				$kesempatan = option('login_attemp');
 				$jumlah = $this->db->get_where('master_secure_attemp', ['login_userid' => strtolower($username)])->num_rows();
 				$return['status']		= FALSE;
 				if ($kesempatan == $jumlah){
@@ -181,32 +181,41 @@ class Usermodel extends CI_Model {
 			}
 			
 			if ( $cek_user->num_rows() == 1 ) {
-				$user = $cek_user->row();
-				if ($user->secure_status == 'pasif'){
-					$return['message'] 		= 'User Anda Terblokir, Silahkan menghubungi Admin';
+				$jumlah = $this->db->get_where('master_secure_attemp', ['login_userid' => strtolower($username)])->num_rows();
+				if ($kesempatan == $jumlah){
+					$return['message'] 		= 'User Terblokir, silahkan aktivasi ulang';
+					$return['button']		= 'AKTIVASI';
+					$this->db->where('secure_username', $username);					
+					$this->db->update('master_secure', ['secure_status' => 'N']);
 					$return['status']		= FALSE;
 				}else{
-					if (($user->secure_last_login != '0000-00-00 00:00:00') && ( date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-1 year')) )){
-						$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 1th';
+					$user = $cek_user->row();
+					if ($user->secure_status == 'pasif'){
+						$return['message'] 		= 'User Anda Terblokir, Silahkan menghubungi Admin';
 						$return['status']		= FALSE;
-						$return['button']		= 'AKTIVASI';
 					}else{
-						$this->db->where('login_userid', $username);
-						$this->db->delete('master_secure_attemp');
+						if (($user->secure_last_login != '0000-00-00 00:00:00') && ( date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-1 year')) )){
+							$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 1th';
+							$return['status']		= FALSE;
+							$return['button']		= 'AKTIVASI';
+						}else{
+							$this->db->where('login_userid', $username);
+							$this->db->delete('master_secure_attemp');
 
-						$data['secure_id']   	= $user->secure_id;
-						$data['member_id']   	= $user->secure_member_id;
-						$data['member_pass']  = $user->secure_password;
-						$data['access_id'] 		= $user->secure_access;
-						$data['allowed_bank'] = '';
-						if (get('user') == ''){
-							$return['redirect'] 		= ($user->secure_paket == 0)? 'page_shop' : '';
-						}
+							$data['secure_id']   	= $user->secure_id;
+							$data['member_id']   	= $user->secure_member_id;
+							$data['member_pass']  = $user->secure_password;
+							$data['access_id'] 		= $user->secure_access;
+							$data['allowed_bank'] = '';
+							if (get('user') == ''){
+								$return['redirect'] 		= ($user->secure_paket == 0)? 'page_shop' : '';
+							}
 
-						if ($data['type_user'] == 'member'){
-							$update_lastlogin['secure_last_login'] = date('Y-m-d H:i:s');
-							$this->db->where('secure_id', $user->secure_id);
-							$this->db->update('master_secure', $update_lastlogin);
+							if ($data['type_user'] == 'member'){
+								$update_lastlogin['secure_last_login'] = date('Y-m-d H:i:s');
+								$this->db->where('secure_id', $user->secure_id);
+								$this->db->update('master_secure', $update_lastlogin);
+							}
 						}
 					}
 				}
