@@ -75,37 +75,37 @@ class Ongkirmodel extends CI_Model {
 	
 		if ($return['status']){
 			$return['type'] = 'success';
-			$view = '<select name="kecamatan" class="form-control text-uppercase" id="kecamatan">';
-				$view .= '<option value="" selected="" disabled="">PILIH</option>';
-				foreach ($this->ongkir->subdistrict(get('id')) as $subdistrict) {
-					$view .= '<option value="'.$subdistrict->subdistrict_id.'">'.$subdistrict->subdistrict_name.'</option>';
-      	}
-      	$view .= '</select>';
+			// $view = '<select name="kecamatan" class="form-control text-uppercase" id="kecamatan">';
+			// 	$view .= '<option value="" selected="" disabled="">PILIH</option>';
+			// 	foreach ($this->ongkir->subdistrict(get('id')) as $subdistrict) {
+			// 		$view .= '<option value="'.$subdistrict->subdistrict_id.'">'.$subdistrict->subdistrict_name.'</option>';
+   //    	}
+   //    	$view .= '</select>';
 
-      	$view .= "
-      		<script>
-	      		$('#kecamatan').change(function(event) {
-	      			kecamatan = $(this).val();
-					    var xxhtml = '<select class=form-control ><option> - </option>;</select>';
-					    $('#select_kurir').html(xxhtml);
-		    			$('#select_service').html(xxhtml);
-		    			$('#hasil_ongkir').val('');
-					  	$('#nominal_uang').html('');
-	        		$.ajax({
-	        			url: '".base_url('ongkirmodel/getkurir')."',
-	        			type: 'get',
-	        			dataType: 'json',
-	        			data: {kecamatan},
-	        		})
-	        		.done(function(data) {
-	        			$('#select_kurir').html(data.view);
-	        		});
+   //    	$view .= "
+   //    		<script>
+	  //     		$('#kecamatan').change(function(event) {
+	  //     			kecamatan = $(this).val();
+			// 		    var xxhtml = '<select class=form-control ><option> - </option>;</select>';
+			// 		    $('#select_kurir').html(xxhtml);
+		 //    			$('#select_service').html(xxhtml);
+		 //    			$('#hasil_ongkir').val('');
+			// 		  	$('#nominal_uang').html('');
+	  //       		$.ajax({
+	  //       			url: '".base_url('ongkirmodel/getkurir')."',
+	  //       			type: 'get',
+	  //       			dataType: 'json',
+	  //       			data: {kecamatan},
+	  //       		})
+	  //       		.done(function(data) {
+	  //       			$('#select_kurir').html(data.view);
+	  //       		});
 	        		
-	        	});
-		    	</script>
-      	";
-			$return['view'] = $view;
-			//$return['data'] = $this->ongkir->subdistrict(get('id'));
+	  //       	});
+		 //    	</script>
+   //    	";
+			// $return['view'] = $view;
+			$return['data'] = $this->ongkir->subdistrict(get('id'));
 		}
 	
 		return $return;
