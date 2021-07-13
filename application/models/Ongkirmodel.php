@@ -105,6 +105,7 @@ class Ongkirmodel extends CI_Model {
 		    	</script>
       	";
 			$return['view'] = $view;
+			//$return['data'] = $this->ongkir->subdistrict(get('id'));
 		}
 	
 		return $return;
