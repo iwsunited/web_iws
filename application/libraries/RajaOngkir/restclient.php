@@ -65,7 +65,7 @@ class RESTClient {
         $request = curl_exec($curl);
         $return = ($request === FALSE) ? curl_error($curl) : $request;
         curl_close($curl);
-        return json_decode($return)->rajaongkir;
+        return json_decode($return)->rajaongkir->results;
         
     }
 
