@@ -109,6 +109,13 @@
 		    </div>
 
 		    <script type="text/javascript">
+		    	$('#alamat').change(function(event) {
+						$('#provinsi').val('');
+						$('#kota').html('<select class="form-control" ><option value=""> - </option>;</select>');
+						$('#kecamatan').html('<select class="form-control" ><option value=""> - </option>;</select>');
+						$('#kurir').html('<select class="form-control" ><option value=""> - </option>;</select>');
+						$('#service').html('<select class="form-control" ><option value=""> - </option>;</select>');
+					});
 		    	$('#provinsi').change(function(event) {
 		    		$('#kota').html('<select class="form-control" ><option value=""> - </option>;</select>');
 		    		$('#kecamatan').html('<select class="form-control" ><option value=""> - </option>;</select>');
