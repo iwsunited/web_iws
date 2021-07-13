@@ -52,9 +52,16 @@ class Chatmodel extends CI_Model {
 	{
 		$return['status'] = true;
 		$return['type'] = 'error';
-		$return['message'] = '';
+		$return['message'] = 'Tiket Terbentuk';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 	
+		$this->form_validation->set_rules('topik', 'Topik', 'trim|required');
+
+		if ($this->form_validation->run() == false) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}
+
 		if ($return['status']){
 			$no_tiket = option('tiket_no');
 			option_update('tiket_no', $no_tiket+1);
