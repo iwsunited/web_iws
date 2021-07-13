@@ -3,7 +3,7 @@
 		<?=form_open('', ['id' => 'open_tiket']); ?>
 			<div class="form-group">
 				<label>Kategori / Topik :</label>
-				<select class="form-control" required="" name="topik">
+				<select class="form-control" required="required" name="topik" id="topik">
 					<option selected="" disabled="">PILIH</option>
 					<?php 
 						$this->db->where('topik_status', 'T');
@@ -28,6 +28,7 @@
 
 <script type="text/javascript">
 	$('#open_tiket').submit(function(event) {
+		
 		event.preventDefault();
 		$('body').loading();
 		$.ajax({
@@ -37,15 +38,23 @@
 		  data: $('#open_tiket').serialize(),
 		})
 		.done(function( data ) {
-		  Swal.fire({
-		    title: data.heading,
-		    html: data.message,
-		    icon: data.type
-		  }).then(function(){
-		    if (data.status) {
-		    	location.href = 'tiket?todo=show_detail&detail_id='+data.id;
-		    }
-		  })
+			if (data.status){
+			  Swal.fire({
+			    title: data.heading,
+			    html: data.message,
+			    icon: data.type
+			  }).then(function(){
+			    if (data.status) {
+			    	location.href = 'tiket?todo=show_detail&detail_id='+data.id;
+			    }
+			  })
+			}else{
+				Swal.fire({
+			    title: data.heading,
+			    html: data.message,
+			    icon: data.type
+			  })
+			}
 		})
 		.always(function(){
 		  $('body').loading('stop');
