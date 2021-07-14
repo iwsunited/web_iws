@@ -71,9 +71,9 @@ class Bni extends CI_Controller {
 		$url = 'api/oauth/token';
 		$post = "grant_type=client_credentials";
 		$rs = $this->bni_curl($header,$url,$post);
-		// return $rs->access_token;
-		$this->output->set_content_type('application/json');
-		echo json_encode( $rs->access_token );
+		return $rs->access_token;
+		// $this->output->set_content_type('application/json');
+		// echo json_encode( $rs->access_token );
 	}
 
 	public function get_balance()
