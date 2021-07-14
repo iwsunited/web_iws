@@ -33,6 +33,7 @@ class Bni extends CI_Controller {
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$return = curl_exec($ch);
 		curl_close($ch);
+		option_update('counter_bni', option('counter_bni')+1);
 		return json_decode($return);
 	}
 
@@ -72,8 +73,6 @@ class Bni extends CI_Controller {
 		$post = "grant_type=client_credentials";
 		$rs = $this->bni_curl($header,$url,$post);
 		return $rs->access_token;
-		// $this->output->set_content_type('application/json');
-		// echo json_encode( $rs->access_token );
 	}
 
 	public function get_balance()
@@ -146,7 +145,6 @@ class Bni extends CI_Controller {
 		$post = ['signature' => $signature]; 
 		$posts = array_merge($payload,$post);
 		$rs = $this->bni_curl($header, $url, json_encode($posts) );
-		
 		$return = $rs->getInterbankInquiryResponse;
 		if ($return->parameters->responseCode == '001'){
 			$hasil = $return->parameters;
@@ -183,7 +181,6 @@ class Bni extends CI_Controller {
 		$post = ['signature' => $signature]; 
 		$posts = array_merge($payload,$post);
 		$rs = $this->bni_curl($header, $url, json_encode($posts) );
-
 		if (isset($rs->getInHouseInquiryResponse)){
 			$hasil = $rs->getInHouseInquiryResponse->parameters->errorMessage;
 		}else{
@@ -237,7 +234,6 @@ class Bni extends CI_Controller {
 		}else{
 			$hasil = $get_info_rekening;
 		}
-
 		$this->output->set_content_type('application/json');
 		echo json_encode( $hasil );
 	}
@@ -256,7 +252,6 @@ class Bni extends CI_Controller {
 		$post = ['signature' => $signature]; 
 		$posts = array_merge($payload,$post);
 		$rs = $this->bni_curl($header, $url, json_encode($posts) );
-
 		$this->output->set_content_type('application/json');
 		echo json_encode( $rs->getPaymentStatusResponse->parameters );
 	}
