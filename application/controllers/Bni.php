@@ -37,17 +37,6 @@ class Bni extends CI_Controller {
 	}
 
 	public function signature($payloads=''){
-		// $payload = json_encode($payload);
-		// $header = ["Content-Type: application/json"];
-		// $url = 'api/jwtCreator';
-		// $headerPayload = json_encode(['alg' => "HS256", 'typ' => 'JWT']);
-		// $post = '{"header" : '.$headerPayload.',"body" : '.$payload.',"x-api-key" : "'.$this->x_api_key.'"}';
-		// $rs = $this->bni_curl($header,$url,$post);
-		// // return $rs->signature;
-		// $this->output->set_content_type('application/json');
-		// echo json_encode( $rs );
-
-
 		// Create token header as a JSON string
 		$header = json_encode([
 		  'typ' => 'JWT',
@@ -82,9 +71,9 @@ class Bni extends CI_Controller {
 		$url = 'api/oauth/token';
 		$post = "grant_type=client_credentials";
 		$rs = $this->bni_curl($header,$url,$post);
-		return $rs->access_token;
-		// $this->output->set_content_type('application/json');
-		// echo json_encode( $rs );
+		// return $rs->access_token;
+		$this->output->set_content_type('application/json');
+		echo json_encode( $rs->access_token );
 	}
 
 	public function get_balance()
