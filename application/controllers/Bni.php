@@ -34,9 +34,11 @@ class Bni extends CI_Controller {
 		$return = curl_exec($ch);
 		curl_close($ch);
 		option_update('counter_bni', option('counter_bni')+1);
-		echo "<pre>";
-		print_r (json_decode($return));
-		echo "</pre>";
+		// echo "<pre>";
+		// print_r (json_decode($return));
+		// echo "</pre>";
+
+		return json_decode($return);
 	}
 
 	public function signature($payloads=''){
