@@ -60,7 +60,7 @@ class Bni extends CI_Controller {
 		);
 		// Create Signature Hash
 		$signature = hash_hmac(
-		  'sha256', $base64UrlHeader.".".$base64UrlPayload, '(3d6ad0dd-bbbd-470d-9a4d-4b339dc9c5ab)', true
+		  'sha256', $base64UrlHeader.".".$base64UrlPayload, '(9abcc704-0beb-460c-ae8c-d212f9f2b962)', true
 		);
 		// Encode Signature to Base64Url String
 		$base64UrlSignature = str_replace(
