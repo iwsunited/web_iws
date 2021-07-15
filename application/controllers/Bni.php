@@ -2,8 +2,8 @@
 
 class Bni extends CI_Controller {
 
-	public $client_id = "IDBNISVdTVU5JVEVE"; //"IDBNI!d4" //"IDBNIRS1tYWFs"
-	public $nomer_rekening = "8005758596"; //"0115476151";
+	public $client_id = "IDBNISVdTVU5JVEVE"; 
+	public $nomer_rekening = "8005758596"; 
 	public $x_api_key = "3d6ad0dd-bbbd-470d-9a4d-4b339dc9c5ab";
 	public $api_client_id = "4db71d59-526b-4ba0-a5ab-8e4f4b67e3d6";
 	public $api_client_secret = "6a6b60f0-c6b1-4f9f-a174-72678aa7b7e3";
@@ -34,14 +34,16 @@ class Bni extends CI_Controller {
 		$return = curl_exec($ch);
 		curl_close($ch);
 		option_update('counter_bni', option('counter_bni')+1);
-		return json_decode($return);
+		echo "<pre>";
+		print_r (json_decode($return));
+		echo "</pre>";
 	}
 
 	public function signature($payloads=''){
 		// Create token header as a JSON string
 		$header = json_encode([
-		  'typ' => 'JWT',
-		  'alg' => 'HS256'
+		  'alg' => 'HS256',
+		  'typ' => 'JWT'
 		]);
 		$payload = json_encode($payloads);
 
@@ -81,18 +83,27 @@ class Bni extends CI_Controller {
 		
 		$payload = ['clientId' => $this->client_id, "accountNo" => $this->nomer_rekening];
 		$signature = $this->signature($payload);
-		$token = $this->get_token();
+		// $token = $this->get_token();
+		$token = 'Y3KiRw2oIA5faLfCZMme5ekypnKmY895T4CcgRyjwVijN2a10zwdpG';
 		$url = 'H2H/v2/getbalance?access_token='.$token;
 		$post = ['signature' => $signature]; 
 		$posts = array_merge($payload,$post);
 		$rs = $this->bni_curl($header, $url, json_encode($posts) );
+
 		
 		$return = $rs->getBalanceResponse;
 		if ($return->parameters->responseCode == '001'){
 			$hasil = $return->parameters;
+			$insertt['keuangan_bank'] = 'BNI';
+			$insertt['keuangan_saldo'] = '';
+			$insertt['keuangan_'] = '';
+			$insertt['keuangan_'] = '';
+			$insertt['keuangan_'] = '';
+			$this->db->insert('master_keuangan', $insertt);
 		}else{
 			$hasil = $return->parameters->errorMessage;
 		}
+
 		$this->output->set_content_type('application/json');
 		echo json_encode( $rs );
 	}
