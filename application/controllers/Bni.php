@@ -3,6 +3,7 @@
 class Bni extends CI_Controller {
 
 	public $client_id = "IDBNISVdTVU5JVEVE"; 
+	public $url = "https://api.bni.co.id/"; 
 	public $nomer_rekening = "8005758596"; 
 	public $x_api_key = "9abcc704-0beb-460c-ae8c-d212f9f2b962";
 	public $api_client_id = "4db71d59-526b-4ba0-a5ab-8e4f4b67e3d6";
@@ -16,7 +17,7 @@ class Bni extends CI_Controller {
 	public function bni_curl($header='', $url='', $post='', $get='')
 	{
 		$ch = curl_init();
-		curl_setopt($ch, CURLOPT_URL, 'https://api.bni.co.id/'.$url);
+		curl_setopt($ch, CURLOPT_URL, $this->url.''.$url);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
@@ -60,8 +61,9 @@ class Bni extends CI_Controller {
 		);
 		// Create Signature Hash
 		$signature = hash_hmac(
-		  'sha256', $base64UrlHeader.".".$base64UrlPayload, '(9abcc704-0beb-460c-ae8c-d212f9f2b962)', true
+		  'sha256', $base64UrlHeader.".".$base64UrlPayload, $this->x_api_key, true
 		);
+		
 		// Encode Signature to Base64Url String
 		$base64UrlSignature = str_replace(
 		  ['+', '/', '='], ['-', '_', ''], base64_encode($signature)
@@ -84,7 +86,7 @@ class Bni extends CI_Controller {
 	{
 		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
 		
-		$payload = ['clientId' => $this->client_id, "accountNo" => $this->nomer_rekening];
+		$payload = ["clientId" => $this->client_id, "accountNo" => $this->nomer_rekening];
 		$signature = $this->signature($payload);
 		$token = $this->get_token();
 		$url = 'H2H/v2/getbalance?access_token='.$token;
@@ -104,8 +106,17 @@ class Bni extends CI_Controller {
 			$hasil = $return->parameters->errorMessage;
 		}
 
+
+		$out['url'] = $this->url.'H2H/v2/getbalance?access_token='.$token;
+		$out['token'] = $token;
+		$out['signature'] = $signature;
+		$out['x-api-key'] = $this->x_api_key;
+		$out['payload'] = $payload;
+		$out['hasil'] = $return;
+
+
 		$this->output->set_content_type('application/json');
-		echo json_encode( $hasil );
+		echo json_encode( $out );
 	}
 
 	public function cek_nomer_sama($ret='echo', $rekening='')
