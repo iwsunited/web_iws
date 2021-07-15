@@ -4,7 +4,7 @@ class Bni extends CI_Controller {
 
 	public $client_id = "IDBNISVdTVU5JVEVE"; 
 	public $nomer_rekening = "8005758596"; 
-	public $x_api_key = "3d6ad0dd-bbbd-470d-9a4d-4b339dc9c5ab";
+	public $x_api_key = "9abcc704-0beb-460c-ae8c-d212f9f2b962";
 	public $api_client_id = "4db71d59-526b-4ba0-a5ab-8e4f4b67e3d6";
 	public $api_client_secret = "6a6b60f0-c6b1-4f9f-a174-72678aa7b7e3";
 
@@ -85,8 +85,7 @@ class Bni extends CI_Controller {
 		
 		$payload = ['clientId' => $this->client_id, "accountNo" => $this->nomer_rekening];
 		$signature = $this->signature($payload);
-		// $token = $this->get_token();
-		$token = 'Y3KiRw2oIA5faLfCZMme5ekypnKmY895T4CcgRyjwVijN2a10zwdpG';
+		$token = $this->get_token();
 		$url = 'H2H/v2/getbalance?access_token='.$token;
 		$post = ['signature' => $signature]; 
 		$posts = array_merge($payload,$post);
@@ -97,10 +96,8 @@ class Bni extends CI_Controller {
 		if ($return->parameters->responseCode == '001'){
 			$hasil = $return->parameters;
 			$insertt['keuangan_bank'] = 'BNI';
-			$insertt['keuangan_saldo'] = '';
-			$insertt['keuangan_'] = '';
-			$insertt['keuangan_'] = '';
-			$insertt['keuangan_'] = '';
+			$insertt['keuangan_saldo'] = $hasil->accountBalance;
+			$insertt['keuangan_date'] = date('Y-m-d H:i:s');
 			$this->db->insert('master_keuangan', $insertt);
 		}else{
 			$hasil = $return->parameters->errorMessage;
