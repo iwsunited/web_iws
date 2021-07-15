@@ -47,6 +47,7 @@ class Bni extends CI_Controller {
 		  'alg' => 'HS256',
 		  'typ' => 'JWT'
 		]);
+		
 		$payload = json_encode($payloads);
 
 		// Encode Header to Base64Url String
@@ -104,7 +105,7 @@ class Bni extends CI_Controller {
 		}
 
 		$this->output->set_content_type('application/json');
-		echo json_encode( $rs );
+		echo json_encode( $hasil );
 	}
 
 	public function cek_nomer_sama($ret='echo', $rekening='')
