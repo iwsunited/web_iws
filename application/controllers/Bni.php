@@ -6,6 +6,7 @@ class Bni extends CI_Controller {
 	public $url = "https://api.bni.co.id/"; 
 	public $nomer_rekening = "8005758596"; 
 	public $x_api_key = "9abcc704-0beb-460c-ae8c-d212f9f2b962";
+	public $x_api_secret = "3d6ad0dd-bbbd-470d-9a4d-4b339dc9c5ab";
 	public $api_client_id = "4db71d59-526b-4ba0-a5ab-8e4f4b67e3d6";
 	public $api_client_secret = "6a6b60f0-c6b1-4f9f-a174-72678aa7b7e3";
 
@@ -61,7 +62,7 @@ class Bni extends CI_Controller {
 		);
 		// Create Signature Hash
 		$signature = hash_hmac(
-		  'sha256', $base64UrlHeader.".".$base64UrlPayload, $this->x_api_key, true
+		  'sha256', $base64UrlHeader.".".$base64UrlPayload, $this->x_api_secret, true
 		);
 		
 		// Encode Signature to Base64Url String
@@ -105,18 +106,15 @@ class Bni extends CI_Controller {
 		}else{
 			$hasil = $return->parameters->errorMessage;
 		}
-
-
-		$out['url'] = $this->url.'H2H/v2/getbalance?access_token='.$token;
-		$out['token'] = $token;
-		$out['signature'] = $signature;
-		$out['x-api-key'] = $this->x_api_key;
-		$out['payload'] = $payload;
-		$out['hasil'] = $return;
-
+		// $out['url'] = $this->url.'H2H/v2/getbalance?access_token='.$token;
+		// $out['token'] = $token;
+		// $out['signature'] = $signature;
+		// $out['x-api-key'] = $this->x_api_key;
+		// $out['payload'] = $payload;
+		// $out['hasil'] = $return;
 
 		$this->output->set_content_type('application/json');
-		echo json_encode( $out );
+		echo json_encode( $hasil );
 	}
 
 	public function cek_nomer_sama($ret='echo', $rekening='')
