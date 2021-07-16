@@ -106,12 +106,6 @@ class Bni extends CI_Controller {
 		}else{
 			$hasil = $return->parameters->errorMessage;
 		}
-		// $out['url'] = $this->url.'H2H/v2/getbalance?access_token='.$token;
-		// $out['token'] = $token;
-		// $out['signature'] = $signature;
-		// $out['x-api-key'] = $this->x_api_key;
-		// $out['payload'] = $payload;
-		// $out['hasil'] = $return;
 
 		$this->output->set_content_type('application/json');
 		echo json_encode( $hasil );
@@ -208,6 +202,14 @@ class Bni extends CI_Controller {
 			if ($return->parameters->responseCode == '001'){
 				$hasil = $return->parameters;
 				$hasil->customerReferenceNumber = $nomer_ref;
+				$insertt['trbank_bank'] = 'BNI';
+				$insertt['trbank_masuk'] = '0';
+				$insertt['trbank_keluar'] = post('amount');
+				$insertt['trbank_kode'] = $nomer_ref;
+				$insertt['trbank_desc'] = 'Transfer Ke '.post('no_rekening');
+				$insertt['trbank_created'] = date('Y-m-d H:i:s');
+				$insertt['trbank_date'] = date('Y-m-d H:i:s');
+				$this->db->insert('master_trbank', $insertt);
 			}else{
 				$hasil = $return->parameters;
 			}
@@ -272,8 +274,10 @@ class Bni extends CI_Controller {
 		$post = ['signature' => $signature]; 
 		$posts = array_merge($payload,$post);
 		$rs = $this->bni_curl($header, $url, json_encode($posts) );
+		$hasil = $rs->getPaymentStatusResponse->parameters;
+		
 		$this->output->set_content_type('application/json');
-		echo json_encode( $rs->getPaymentStatusResponse->parameters );
+		echo json_encode( $hasil );
 	}
 
 }
