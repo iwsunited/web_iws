@@ -183,7 +183,7 @@ class Usermodel extends CI_Model {
 			if ( $cek_user->num_rows() == 1 ) {
 				$jumlah = $this->db->get_where('master_secure_attemp', ['login_userid' => strtolower($username)])->num_rows();
 				if ($kesempatan == $jumlah){
-					$return['message'] 		= 'User Terblokir, silahkan aktivasi ulang';
+					$return['message'] 	= 'User Terblokir, silahkan aktivasi ulang';
 					$return['button']		= 'AKTIVASI';
 					$this->db->where('secure_username', $username);					
 					$this->db->update('master_secure', ['secure_status' => 'N']);
@@ -328,8 +328,13 @@ class Usermodel extends CI_Model {
 			$member_data['member_tempatlahir'] = post('kota_lahir');
 			$member_data['member_tanggallahir'] = date('Y-m-d', strtotime(post('tahun_lahir').'-'.post('bulan_lahir').'-'.post('tgl_lahir')));
 			$member_data['member_nama_rekening'] = post('name');
-			$member_data['member_no_rekening'] = post('norekening');
-			$member_data['member_bank'] = post('namabank');
+			if (post('namabank') != '0'){
+				$member_data['member_no_rekening'] = post('norekening');
+				$member_data['member_bank'] = post('namabank');
+			}else{
+				$member_data['member_no_rekening'] = '-';
+				$member_data['member_bank'] = '-';
+			}
 			$member_data['member_ktp'] = post('ktp');
 			$member_data['member_npwp'] = post('npwp');
 			$member_data['member_nama_ibu'] = post('waris_nama_ibu');
