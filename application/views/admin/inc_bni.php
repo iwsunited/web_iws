@@ -14,7 +14,7 @@
     <div class="row m-t-30 m-b-20 reload-div"> 
       <div class="col-sm-12 col-lg-12">
         <div class="row"> 
-          <div class="col-sm-12 col-md-3">
+          <div class="col-sm-12 col-md-6">
             <div class="info d-flex align-items-center" id="bni-reload">
               <div class="mr-2">
                 <span class="text-big">BNI</span>
@@ -35,10 +35,38 @@
             </div>
             <div class="row">
               <div class="col-8 text-left text-white">
-                SISA API HIT : <?=uang(1000)?>
+                SISA API HIT : <?=angka(1000 - option('counter_bni'))?>
               </div>
               <div class="col-4 text-right">
                 <button class="btn btn-reload bg-white" data-reload="bni-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
+              </div>
+            </div>
+          </div> 
+          <div class="col-sm-12 col-md-6">
+            <div class="info d-flex align-items-center" id="bca-reload">
+              <div class="mr-2">
+                <span class="text-big">BCA</span>
+              </div>
+              <?php 
+                $this->db->order_by('keuangan_id', 'desc');
+                $this->db->where('keuangan_bank', 'BNI');
+                $get = $this->db->get('master_keuangan')->row();
+              ?>
+              <div>
+                <h3 class="text-white mb-0" title="<?=uang($get->keuangan_saldo)?>">
+                  <?php 
+                    echo uang($get->keuangan_saldo);
+                  ?>
+                </h3>
+                <span class="text-white op-5"><?php echo $get->keuangan_date;?></span> <br>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-8 text-left text-white">
+                SISA API HIT : <?=angka(1000 - option('counter_bni'))?>
+              </div>
+              <div class="col-4 text-right">
+                <button class="btn btn-reload bg-white" data-reload="bca-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
               </div>
             </div>
           </div> 
@@ -52,7 +80,36 @@
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
       <div class="card">
         <div class="card-body">
-          
+          In / Out
+          <div class="table-responsive ">
+            <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
+            <div class="form-group">
+              <input type="date" name="dari_tanggal" id="min" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Dari tanggal" >
+            </div>
+            <i class="mdi mdi-minus"></i>
+            <div class="form-group">
+                <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
+            </div>
+            <div class="form-group">
+              <select class="form-control" name="filter_status" id="filter_status">
+                <option value="">Semua</option>
+                <option value="BNI">BNI</option>
+                <option value="BCA">BCA</option>
+              </select>
+            </div>
+          <?php echo form_close(); ?> 
+            <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/transaksi_bni')?>">
+              <thead>
+                <tr> 
+                  <th width="10%">TANGGAL</th>
+                  <th width="10%">BANK</th>
+                  <th width="15%">UANG MASUK</th>
+                  <th width="10%">UANG KELUAR</th>
+                  <th width="15%">DESKRIPSI</th> 
+                </tr>
+              </thead>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -66,4 +123,66 @@
     $('#'+theCard).load(" #"+theCard+" > *");
     setTimeout((e) => {$(this).find('i').removeClass('fa-spin');}, 4000);
   });
+
+  var table;
+  $(document).ready(function() {
+    //datatables
+
+    table = $('#data_table').DataTable({ 
+        "processing": true, 
+        "serverSide": true, 
+        "order": [[0, 'desc']], 
+        "ajax": {
+            "url": $('#data_table').data('url'),
+            "type": "GET",
+            "data": function(data){
+              data.mindate      = $('#min').val();
+              data.maxdate      = $('#max').val();
+              data.bank         = $('#bank').val();
+            }
+        },
+
+        "bFilter": true,
+        "dom": 'lBfrtip', //lBfrtip
+        "buttons": [
+          {
+            "text": '<i class="fa fa-retweet" title="Reload"></i>',
+            "className": 'btn btn-success float-right ml-1',
+            "action": function ( e, dt, node, config ) {
+              $('#data_table').DataTable().ajax.reload();  
+            }
+          },{
+            "extend": 'print',
+            "className": 'btn btn-primary float-right ml-1 hidden-phone',
+            "exportOptions": {
+              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
+            }
+          },
+          {
+            "extend": 'excel',
+            "className": 'btn btn-primary float-right ml-1 hidden-phone',
+            "exportOptions": {
+              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
+            }
+          },{
+            "extend": 'copy',
+            "className": 'btn btn-primary float-right ml-1 hidden-phone',
+            "exportOptions": {
+              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
+            }
+          },{
+            "extend": 'pdf',
+            "className": 'btn btn-primary float-right ml-1 hidden-phone',
+            "exportOptions": {
+              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
+            }
+          }
+        ],
+            
+    });
+
+    table.buttons().container().appendTo( $('.placing', table.table().container() ) );
+
+  });
+  
 </script>
