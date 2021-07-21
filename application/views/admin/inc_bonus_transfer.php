@@ -98,7 +98,7 @@
           {
             "orderable": false,
             "className": 'select-checkbox',
-            "targets":   []
+            "targets":   [ 0 ]
           },
           {
             "targets": [ 5,8 ], 
