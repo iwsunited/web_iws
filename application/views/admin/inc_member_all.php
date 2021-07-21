@@ -59,7 +59,12 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true, 
-        "columnDefs" : [{"targets":5, "type":"date"}],
+        "orderMulti": false,
+        "columnDefs": [{ 
+            "targets": [ 8 ], 
+            "orderable": false, 
+            "searchable": false,
+        }],
         "order": [[4, 'desc']], 
         "ordering" : true,
         "ajax": {

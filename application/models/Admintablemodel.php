@@ -46,6 +46,24 @@ class Admintablemodel extends CI_Model {
 	// ALL HAK AKSES	
 	  function get_hakakses()
 	  {
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'access_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'access_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'access_created';
+	  			break;
+	  		case '4':
+	  			$ordering = 'access_updated';
+	  			break;
+	  		default:
+	  			$ordering = 'access_updated';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_access']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -55,6 +73,24 @@ class Admintablemodel extends CI_Model {
 
 	  function count_filtered_hakakses()
 	  {	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'access_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'access_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'access_created';
+	  			break;
+	  		case '4':
+	  			$ordering = 'access_updated';
+	  			break;
+	  		default:
+	  			$ordering = 'access_updated';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_access']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -78,7 +114,27 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_paket != 'all'){
 	  		$this->db->where('paket_id', $filter_paket);
 	  	}
-	  	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'pin_jenis';
+	  			break;
+	  		case '2':
+	  			$ordering = 'pin_id';
+	  			break;
+	  		case '3':
+	  			$ordering = 'pin_serial';
+	  			break;
+	  		case '4':
+	  			$ordering = 'pin_jenis';
+	  			break;
+	  		case '5':
+	  			$ordering = 'pin_created';
+	  			break;
+	  		default:
+	  			$ordering = 'pin_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_pin', 'master_paket']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -95,7 +151,27 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_paket != 'all'){
 	  		$this->db->where('paket_id', $filter_paket);
 	  	}
-	  	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'pin_jenis';
+	  			break;
+	  		case '2':
+	  			$ordering = 'pin_id';
+	  			break;
+	  		case '3':
+	  			$ordering = 'pin_serial';
+	  			break;
+	  		case '4':
+	  			$ordering = 'pin_jenis';
+	  			break;
+	  		case '5':
+	  			$ordering = 'pin_created';
+	  			break;
+	  		default:
+	  			$ordering = 'pin_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_pin', 'master_paket']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -114,7 +190,33 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_nama != 'all'){
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
-	  	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_sponsor';
+	  			break;
+	  		case '5':
+	  			$ordering = 'secure_jmlkiri';
+	  			break;
+	  		case '6':
+	  			$ordering = 'secure_jmlkanan';
+	  			break;
+	  		case '7':
+	  			$ordering = 'secure_created';
+	  			break;
+	  		default:
+	  			$ordering = 'secure_username';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_secure', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -132,7 +234,33 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_nama != 'all'){
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
-	  	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_sponsor';
+	  			break;
+	  		case '5':
+	  			$ordering = 'secure_jmlkiri';
+	  			break;
+	  		case '6':
+	  			$ordering = 'secure_jmlkanan';
+	  			break;
+	  		case '7':
+	  			$ordering = 'secure_created';
+	  			break;
+	  		default:
+	  			$ordering = 'secure_username';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -151,7 +279,27 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_nama != 'all'){
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
-	  	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'register_statuspembayaran';
+	  			break;
+	  		case '2':
+	  			$ordering = 'register_secureid';
+	  			break;
+	  		case '3':
+	  			$ordering = 'register_upline';
+	  			break;
+	  		case '4':
+	  			$ordering = 'register_created';
+	  			break;
+	  		case '5':
+	  			$ordering = 'register_end';
+	  			break;
+	  		default:
+	  			$ordering = 'register_end';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_register', 'master_secure', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -169,7 +317,27 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_nama != 'all'){
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
-	  	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'register_statuspembayaran';
+	  			break;
+	  		case '2':
+	  			$ordering = 'register_secureid';
+	  			break;
+	  		case '3':
+	  			$ordering = 'register_upline';
+	  			break;
+	  		case '4':
+	  			$ordering = 'register_created';
+	  			break;
+	  		case '5':
+	  			$ordering = 'register_end';
+	  			break;
+	  		default:
+	  			$ordering = 'register_end';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_register', 'master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -192,7 +360,21 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_nama != 'all'){
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
-	  	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'rekening_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'rekening_created';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		default:
+	  			$ordering = 'rekening_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_rekening', 'master_secure', 'master_member','master_bank']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -214,7 +396,21 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_nama != 'all'){
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
-	  	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'rekening_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'rekening_created';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		default:
+	  			$ordering = 'rekening_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_rekening', 'master_secure', 'master_member','master_bank']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -244,7 +440,36 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_payment', 'payment_id = sale_payment', 'left');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-	  	$this->db->order_by('sale_id', 'desc');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'sale_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '4':
+	  			$ordering = 'sale_price';
+	  			break;
+	  		case '5':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '6':
+	  			$ordering = 'sale_payment';
+	  			break;
+	  		case '7':
+	  			$ordering = 'sale_pengiriman';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -273,7 +498,36 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_payment', 'payment_id = sale_payment', 'left');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-	  	$this->db->order_by('sale_id', 'desc');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'sale_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '4':
+	  			$ordering = 'sale_price';
+	  			break;
+	  		case '5':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '6':
+	  			$ordering = 'sale_payment';
+	  			break;
+	  		case '7':
+	  			$ordering = 'sale_pengiriman';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -284,7 +538,6 @@ class Admintablemodel extends CI_Model {
 	// ALL PENGIRIMAN
 	  function get_pengiriman($filter_status= 'resi', $pin = '', $nama = '') 
 	  {
-	  	$this->db->order_by('sale_id', 'desc');
 	  	if ($pin != ''){
 	  		$this->db->like('secure_username', $pin, 'BOTH');
 	  	}
@@ -299,6 +552,24 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->or_where('sale_status', 'kirim');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_statuskurir';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -308,7 +579,6 @@ class Admintablemodel extends CI_Model {
 
 	  function count_filtered_pengiriman($filter_status= 'resi', $pin = '', $nama = '')
 	  {	
-	  	$this->db->order_by('sale_id', 'desc');
 	  	if ($pin != ''){
 	  		$this->db->like('secure_username', $pin, 'BOTH');
 	  	}
@@ -323,6 +593,24 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->or_where('sale_status', 'kirim');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_statuskurir';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -336,7 +624,24 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_status != ''){
 	  		$this->db->where('sale_statuskurir', $filter_status);
 	  	}
-	  	$this->db->order_by('sale_id', 'desc');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	  	$this->db->where('sale_status', 'sukses');
 	  	$this->db->where('sale_pengiriman', 'ambil');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
@@ -353,7 +658,24 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_status != ''){
 	  		$this->db->where('sale_statuskurir', $filter_status);
 	  	}
-	  	$this->db->order_by('sale_id', 'desc');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	  	$this->db->where('sale_status', 'sukses');
 	  	$this->db->where('sale_pengiriman', 'ambil');
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
@@ -441,6 +763,27 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		case '5':
+	  			$ordering = 'bonus_amount';
+	  			break;
+	  		case '7':
+	  			$ordering = 'bonus_status';
+	  			break;
+	  		default:
+	  			$ordering = 'member_nama';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -484,6 +827,27 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		case '5':
+	  			$ordering = 'bonus_amount';
+	  			break;
+	  		case '7':
+	  			$ordering = 'bonus_status';
+	  			break;
+	  		default:
+	  			$ordering = 'member_nama';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -513,6 +877,30 @@ class Admintablemodel extends CI_Model {
 	  	
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_faktur';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '6':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '7':
+	  			$ordering = 'sale_method';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -541,6 +929,30 @@ class Admintablemodel extends CI_Model {
 	  	
 	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_faktur';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '6':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '7':
+	  			$ordering = 'sale_method';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -575,6 +987,30 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_secure', 'bonus_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		case '2':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'member_bank';
+	  			break;
+	  		case '5':
+	  			$ordering = 'member_nama_rekening';
+	  			break;
+	  		case '5':
+	  			$ordering = 'member_no_rekening';
+	  			break;
+	  		default:
+	  			$ordering = 'bonus_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_bonus', 'master_bank', 'master_secure', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -605,6 +1041,30 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_secure', 'bonus_secureid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		case '2':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'member_bank';
+	  			break;
+	  		case '5':
+	  			$ordering = 'member_nama_rekening';
+	  			break;
+	  		case '5':
+	  			$ordering = 'member_no_rekening';
+	  			break;
+	  		default:
+	  			$ordering = 'bonus_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_bonus', 'master_bank', 'master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -615,6 +1075,18 @@ class Admintablemodel extends CI_Model {
 	// REPORT BONUS PENDING
 	  function get_kategori_produk()
 	  {
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'produkcategory_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'produkcategory_name';
+	  			break;
+	  		default:
+	  			$ordering = 'produkcategory_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	  	$this->db->where('produkcategory_id >', '2');
 	    $this->_get_datatables_query(['master_produkcategory']);
 	    if($_GET['length'] != -1)
@@ -625,6 +1097,18 @@ class Admintablemodel extends CI_Model {
 
 	  function count_filtered_kategori_produk()
 	  {	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'produkcategory_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'produkcategory_name';
+	  			break;
+	  		default:
+	  			$ordering = 'produkcategory_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	  	$this->db->where('produkcategory_id >', '2');
 	  	$this->_get_datatables_query(['master_produkcategory']);
 	    $query = $this->db->get();
@@ -636,6 +1120,30 @@ class Admintablemodel extends CI_Model {
 	// REPORT BONUS PENDING
 	  function get_produk()
 	  {
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'produk_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'produk_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'produk_cat';
+	  			break;
+	  		case '4':
+	  			$ordering = 'produk_stock';
+	  			break;
+	  		case '5':
+	  			$ordering = 'produk_bv';
+	  			break;
+	  		case '6':
+	  			$ordering = 'produk_created';
+	  			break;
+	  		default:
+	  			$ordering = 'produk_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_produk']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -645,6 +1153,30 @@ class Admintablemodel extends CI_Model {
 
 	  function count_filtered_produk()
 	  {	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'produk_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'produk_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'produk_cat';
+	  			break;
+	  		case '4':
+	  			$ordering = 'produk_stock';
+	  			break;
+	  		case '5':
+	  			$ordering = 'produk_bv';
+	  			break;
+	  		case '6':
+	  			$ordering = 'produk_created';
+	  			break;
+	  		default:
+	  			$ordering = 'produk_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	  	$this->_get_datatables_query(['master_produk']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -658,8 +1190,19 @@ class Admintablemodel extends CI_Model {
 	  	if ($status != ''){
 	  		$this->db->where('notif_statusadmin', $status);
 	  	}
-	  	$this->db->order_by('notif_id', 'desc');
-	  	$this->db->order_by('notif_statusadmin', 'desc');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'notif_statusadmin';
+	  			break;
+	  		case '2':
+	  			$ordering = 'notif_created';
+	  			break;
+	  		default:
+	  			$ordering = 'notif_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
 	  	$this->db->where('notif_adminid', '1');
 	    $this->_get_datatables_query(['master_notif']);
 	    if($_GET['length'] != -1)
@@ -673,10 +1216,100 @@ class Admintablemodel extends CI_Model {
 	  	if ($status != ''){
 	  		$this->db->where('notif_statusadmin', $status);
 	  	}
-	  	$this->db->order_by('notif_id', 'desc');
-	  	$this->db->order_by('notif_statusadmin', 'desc');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'notif_statusadmin';
+	  			break;
+	  		case '2':
+	  			$ordering = 'notif_created';
+	  			break;
+	  		default:
+	  			$ordering = 'notif_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
 	  	$this->db->where('notif_adminid', '1');
 	    $this->_get_datatables_query(['master_notif']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+  ////////////////////////////////////////
+	// TRANSAKSI_BNI
+	  function get_transaksi_bank($date_start = '', $date_end = '', $bank = '')
+	  {
+	  	if ($bank != ''){
+	  		$this->db->where('trbank_bank', $bank);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(trbank_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(trbank_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'trbank_date';
+	  			break;
+	  		case '1':
+	  			$ordering = 'trbank_bank';
+	  			break;
+	  		case '2':
+	  			$ordering = 'trbank_masuk';
+	  			break;
+	  		case '3':
+	  			$ordering = 'trbank_keluar';
+	  			break;
+	  		case '4':
+	  			$ordering = 'trbank_desc';
+	  			break;
+	  		default:
+	  			$ordering = 'trbank_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_trbank']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_transaksi_bank($date_start = '', $date_end = '', $bank = '')
+	  {	
+	  	if ($bank != ''){
+	  		$this->db->where('trbank_bank', $bank);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(trbank_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(trbank_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'trbank_date';
+	  			break;
+	  		case '1':
+	  			$ordering = 'trbank_bank';
+	  			break;
+	  		case '2':
+	  			$ordering = 'trbank_masuk';
+	  			break;
+	  		case '3':
+	  			$ordering = 'trbank_keluar';
+	  			break;
+	  		case '4':
+	  			$ordering = 'trbank_desc';
+	  			break;
+	  		default:
+	  			$ordering = 'trbank_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_trbank']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }

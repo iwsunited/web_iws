@@ -62,8 +62,6 @@
             </div>
           <?= form_close(); ?>
           
-          
-          
           <div class="table-responsive ">
             <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/get_bonus')?>">
               <thead>
@@ -94,12 +92,19 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true, 
+        "orderMulti": false,
         "order": [[2, 'desc']], 
-        "columnDefs": [ {
+        "columnDefs": [ 
+          {
             "orderable": false,
             "className": 'select-checkbox',
-            "targets":   0
-        } ],
+            "targets":   []
+          },
+          {
+            "targets": [ 5,8 ], 
+            "orderable": false, 
+            "searchable": false,
+          } ],
         "select": {
             "style":    'form-control',
             "selector": 'td:first-child'

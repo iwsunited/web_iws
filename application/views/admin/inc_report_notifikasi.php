@@ -44,7 +44,6 @@
       	</div>
     	</div>
     </div>
-
 <script type="text/javascript">
   var table;
   $(document).ready(function() {
@@ -54,13 +53,18 @@
     table = $('#data_table_notif').DataTable({ 
         "processing": true, 
         "serverSide": true, 
+        "orderMulti": false,
         "aaSorting": [[2, 'desc']], 
-        
         "columnDefs": [ 
           {
             "orderable": false,
             "className": 'select-checkbox',
             "targets":   0
+          },
+          {
+            "targets": [ 3,4 ], 
+            "orderable": false, 
+            "searchable": false,
           }
         ],
         "select": {

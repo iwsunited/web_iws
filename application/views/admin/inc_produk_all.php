@@ -47,6 +47,7 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true, 
+        "orderMulti": false,
         "order": [[6, 'desc']], 
         "ajax": {
             "url": '<?php echo base_url('admintable/produk')?>',
@@ -54,7 +55,11 @@
             "data": function(data){
             }
         },
-
+        "columnDefs": [{ 
+            "targets": [ 7 ], 
+            "orderable": false, 
+            "searchable": false,
+        }],
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [

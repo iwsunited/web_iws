@@ -62,6 +62,7 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true, 
+        "orderMulti": false,
         "order": [[1, 'desc']], 
         "ajax": {
           "url": $('#data_table').data('url'),
@@ -70,7 +71,11 @@
               data.filter_status       = $('#filter_status').val();
           }
         },
-
+        "columnDefs": [{ 
+            "targets": [ 4, 7,8 ], 
+            "orderable": false, 
+            "searchable": false,
+        }],
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [

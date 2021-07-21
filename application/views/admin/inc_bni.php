@@ -98,7 +98,7 @@
               </select>
             </div>
           <?php echo form_close(); ?> 
-            <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/transaksi_bni')?>">
+            <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/transaksi_bank')?>">
               <thead>
                 <tr> 
                   <th width="10%">TANGGAL</th>
@@ -131,6 +131,7 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true, 
+        "orderMulti": false,
         "order": [[0, 'desc']], 
         "ajax": {
             "url": $('#data_table').data('url'),

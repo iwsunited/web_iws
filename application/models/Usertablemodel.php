@@ -57,6 +57,18 @@ class Usertablemodel extends CI_Model {
 	  	if ($datemax != ''){
 	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
 	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'bonus_name';
+	  			break;
+	  		case '2':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		default:
+	  			$ordering = 'bonus_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_bonus']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -77,6 +89,18 @@ class Usertablemodel extends CI_Model {
 	  	if ($datemax != ''){
 	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
 	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'bonus_name';
+	  			break;
+	  		case '2':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		default:
+	  			$ordering = 'bonus_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_bonus']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -130,6 +154,24 @@ class Usertablemodel extends CI_Model {
 	  	$this->db->select('count(bonus_name) as jml, sum(bonus_amount) as bonus_amount, bonus_name, bonus_status, bonus_date');
 	  	$this->db->group_by('bonus_name');
 	  	$this->db->group_by('date(bonus_date)');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		case '2':
+	  			$ordering = 'bonus_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'bonus_amount';
+	  			break;
+	  		case '4':
+	  			$ordering = 'bonus_status';
+	  			break;
+	  		default:
+	  			$ordering = 'bonus_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_bonus']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -149,6 +191,24 @@ class Usertablemodel extends CI_Model {
 	  	$this->db->select('count(bonus_name) as jml, sum(bonus_amount) as bonus_amount, bonus_name, bonus_status, bonus_date');
 	  	$this->db->group_by('bonus_name');
 	  	$this->db->group_by('date(bonus_date)');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		case '2':
+	  			$ordering = 'bonus_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'bonus_amount';
+	  			break;
+	  		case '4':
+	  			$ordering = 'bonus_status';
+	  			break;
+	  		default:
+	  			$ordering = 'bonus_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_bonus']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -159,6 +219,21 @@ class Usertablemodel extends CI_Model {
 	// NOTIFIKASI
 	  function get_notifikasi()
 	  {
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'notif_statusmember';
+	  			break;
+	  		case '2':
+	  			$ordering = 'notif_created';
+	  			break;
+	  		case '3':
+	  			$ordering = 'notif_text';
+	  			break;
+	  		default:
+	  			$ordering = 'notif_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	  	$this->db->where('notif_secureid', secureid());
 	    $this->_get_datatables_query(['master_notif']);
 	    if($_GET['length'] != -1)
@@ -169,6 +244,21 @@ class Usertablemodel extends CI_Model {
 
 	  function count_filtered_notifikasi()
 	  {	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'notif_statusmember';
+	  			break;
+	  		case '2':
+	  			$ordering = 'notif_created';
+	  			break;
+	  		case '3':
+	  			$ordering = 'notif_text';
+	  			break;
+	  		default:
+	  			$ordering = 'notif_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	  	$this->db->where('notif_secureid', secureid());
 	    $this->_get_datatables_query(['master_notif']);
 	    $query = $this->db->get();
@@ -183,6 +273,24 @@ class Usertablemodel extends CI_Model {
 	  	$this->db->where('sale_status', $status);
 	  	$this->db->where('sale_statuskurir', 'sukses');
 	  	$this->db->where('sale_secureid', secureid());
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '5':
+	  			$ordering = 'sale_faktur';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_sale']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -195,6 +303,24 @@ class Usertablemodel extends CI_Model {
 	  	$this->db->where('sale_status', $status);
 	  	$this->db->where('sale_statuskurir', 'sukses');
 	  	$this->db->where('sale_secureid', secureid());
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '5':
+	  			$ordering = 'sale_faktur';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_sale']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -220,6 +346,24 @@ class Usertablemodel extends CI_Model {
 	  		$this->db->group_by('tiket_no');
 	  		$this->_get_datatables_query(['master_tiket', 'master_topik','master_karyawan']);
 	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'tiket_id';
+	  			break;
+	  		case '2':
+	  			$ordering = 'tiket_created';
+	  			break;
+	  		case '4':
+	  			$ordering = 'tiket_topik';
+	  			break;
+	  		case '5':
+	  			$ordering = 'tiket_judul';
+	  			break;
+	  		default:
+	  			$ordering = 'tiket_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
 	    $query = $this->db->get();
@@ -243,6 +387,24 @@ class Usertablemodel extends CI_Model {
 	  		$this->db->group_by('tiket_no');
 	  		$this->_get_datatables_query(['master_tiket', 'master_topik','master_karyawan']);
 	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'tiket_id';
+	  			break;
+	  		case '2':
+	  			$ordering = 'tiket_created';
+	  			break;
+	  		case '4':
+	  			$ordering = 'tiket_topik';
+	  			break;
+	  		case '5':
+	  			$ordering = 'tiket_judul';
+	  			break;
+	  		default:
+	  			$ordering = 'tiket_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }
