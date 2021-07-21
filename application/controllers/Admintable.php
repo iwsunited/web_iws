@@ -162,7 +162,7 @@ class Admintable extends CI_Controller {
       $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
       $jaringan = '<a href="'.base_url('networktree/'.$view->secure_id).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="fas fa-sitemap"></i></a>';
 
-      $coba_notif = "<button title='Check Bonus' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/lihat_bonus?id=').$view->secure_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-briefcase-check'></i></button>";
+      $coba_notif = "<button title='Check Bonus' type='button' data-toggle='modal' data-title='Lihat Bonus' data-href='".base_url('adminmodal/lihat_bonus?id=').$view->secure_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-briefcase-check'></i></button>";
 
       if (($view->member_nama_rekening == 'Pending by admin') || ($view->secure_access == '20')){
         $blokir = '<a href="javascript:void(0);" onclick="blokir_sementara('.$view->secure_id.', \''.$view->secure_username.'\',\'unblack\')" title="Hilangkan Blokir Sementara" class="btn btn-warning btn-sm " data-id="'.$view->secure_id.'"><i class="fa fa-user-circle"></i></a>';
@@ -413,16 +413,22 @@ class Admintable extends CI_Controller {
       if ($view->bonus_status == 'antri'){
         $transfer = '<button 
             type="button" 
-            data-mode="terkirim";
+            data-mode="terkirim"
+            data-bank="bni"
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-info ml-1 transfer'.$no.'">Transfer</button>';
-        /*$transfer .= '<button 
-            type="button" 
-            data-mode="arsip";
-            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
-            data-user="'.$view->bonus_secureid.'"
-            class="btn btn-sm btn-warning ml-1 transfer'.$no.'">Arsipkan</button>';*/
+        /*if ( $this->session->userdata('hak_access') == '1' ){
+          if ($view->bank_nama == 'BNI'){
+            $transfer .= '<button 
+                type="button" 
+                data-mode="transfer";
+                data-bank="bni";
+                data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+                data-user="'.$view->bonus_secureid.'"
+                class="btn btn-sm btn-warning ml-1 transfer'.$no.'">KIRIM BONUS</button>';
+          }
+        }*/
         $kirim_notif = '<a
             type="button"  
             href="javascript:void(0)" 
@@ -432,7 +438,8 @@ class Admintable extends CI_Controller {
       }else if ($view->bonus_status == 'arsip'){
         $transfer = '<button 
             type="button" 
-            data-mode="antri";
+            data-mode="antri"
+            data-bank=""
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-primary ml-1 transfer'.$no.'">Antrikan</button>';
@@ -451,12 +458,13 @@ class Admintable extends CI_Controller {
             user = $(this).data('user');
             tgl = $(this).data('tgl');
             mode = $(this).data('mode');
+            bank = $(this).data('bank');
             $('body').loading();
             status = $(this).data('status');
             event.preventDefault();
             $.ajax({
               url: '".base_url('admindata/transfer_bonus')."' ,
-              data: {tgl,user,mode},
+              data: {tgl,user,mode,bank},
               type: 'post',
               success: function(data){
                 Swal.fire({
@@ -629,6 +637,7 @@ class Admintable extends CI_Controller {
       $row = array();
       $row[] = $no;
       $row[] = $view->sale_orderid;
+      $row[] = $view->sale_faktur;
       $row[] = date('d F Y H:i:s', strtotime($view->sale_date));
       $row[] = $view->member_nama.' ('.$view->secure_username.')';
       $sale_price = $view->sale_price;
@@ -638,7 +647,6 @@ class Admintable extends CI_Controller {
       $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
       $row[] = strtoupper(humanize($view->sale_status));
       $row[] = humanize($view->sale_method);
-      $row[] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
       
       $edit = ($this->allow_update)? '<button 
           type="button" 
@@ -878,7 +886,8 @@ class Admintable extends CI_Controller {
       ";
       
       $row[] = $switch.''.$script;
-      $row[] = '<input value="'.strtotime($view->notif_created).'" type="hidden">'.date('d F Y H:i:s', strtotime($view->notif_created));
+      // $row[] = '<input value="'.strtotime($view->notif_created).'" type="hidden">'.date('d F Y H:i:s', strtotime($view->notif_created));
+      $row[] = $view->notif_id; //strtotime($view->notif_created);
 
       $row[] = (strlen($view->notif_text) > 80 )? substr($view->notif_text, 0, 80).'...' : $view->notif_text;
       $edit = '<button 
@@ -903,6 +912,31 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   } 
+
+  function transaksi_bank(){
+
+    $list = $this->admintablemodel->get_transaksi_bank(get('date_start'), get('date_end'), get('bank'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = date('d F Y H:i:s', strtotime($view->trbank_created));
+      $row[] = $view->trbank_bank;
+      $row[] = uang($view->trbank_masuk);
+      $row[] = uang($view->trbank_keluar);
+      $row[] = $view->trbank_desc;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_transaksi_bank(get('date_start'), get('date_end'), get('bank')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_transaksi_bank(get('date_start'), get('date_end'), get('bank')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
 }
 
 /* End of file  */

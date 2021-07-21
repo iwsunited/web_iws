@@ -1,4 +1,3 @@
-
 <div class="page-breadcrumb">
   <div class="row">
     <div class="col-5 align-self-center">
@@ -59,8 +58,6 @@
   </div>
 </div>
 
-
-
 <script type="text/javascript">
   var status_shop = 'sukses';
   var table;
@@ -69,7 +66,7 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true,  
-        "orderMulti": true,
+        "orderMulti": false,
         "order" : [[2, 'desc']],
         "ajax": {
             "url": "<?php echo base_url('admintable/report_sale')?>",
@@ -82,7 +79,7 @@
             }
         },
         "columnDefs": [{ 
-            "targets": [ 0, 7 ], 
+            "targets": [ 0, 8 ], 
             "orderable": false, 
             "searchable": false,
         }],

@@ -48,13 +48,18 @@
 
     table = $('#data_table').DataTable({ 
         "processing": true, 
-        "serverSide": true, 
+        "serverSide": true,
+        "orderMulti": false, 
         "order": [[5, 'desc']], 
         "ajax": {
             "url": $('#data_table').data('url'),
             "type": "GET",
         },
-
+        "columnDefs": [{ 
+            "targets": [ 6 ], 
+            "orderable": false, 
+            "searchable": false,
+        }],
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [

@@ -79,7 +79,7 @@
           "processing": true, 
           "serverSide": true, 
           "order": [[2, 'desc']], 
-          "orderMulti": true,
+          "orderMulti": false,
           "ajax": {
               "url": "<?php echo base_url('usertable/get_bonus_harian')?>",
               "type": "GET",
@@ -89,7 +89,7 @@
               }
           },
           "columnDefs": [{ 
-              "targets": [ 0 ], 
+              "targets": [ 0,3 ], 
               "orderable": false, 
               "searchable": false,
           }],

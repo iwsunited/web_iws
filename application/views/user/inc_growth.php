@@ -188,7 +188,7 @@
           "processing": false, 
           "serverSide": false, 
           "order": [[0, 'desc']], 
-          "orderMulti": true,
+          "orderMulti": false,
           "lengthMenu": [[31, 10, -1], [31, 10, "All"]],
           "bFilter": true,
           <?php if($this->session->userdata('type') == 'admin'){ ?>

@@ -63,7 +63,8 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true, 
-        "order": [[5, 'desc']], 
+        "orderMulti": false,
+        "order": [[2, 'desc']], 
         "ajax": {
             "url": '<?php echo base_url('admintable/user_rekening')?>',
             "type": "GET",
@@ -73,7 +74,11 @@
               data.status           = $('#status').val();
             }
         },
-
+        "columnDefs": [{ 
+            "targets": [ 4,5,6, 7 ], 
+            "orderable": false, 
+            "searchable": false,
+        }],
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [

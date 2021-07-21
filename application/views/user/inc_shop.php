@@ -81,6 +81,9 @@
     z-index: 1;
     pointer-events: none;
   }
+  .discount{
+    text-decoration: line-through;
+  }
 </style>
 
 <div class="row pt-1 ">
@@ -125,9 +128,9 @@
                 }
                 if ($this->session->userdata('type') == 'member'){
                   if (userdata()->secure_serial == 'no_serial'){
-                    $this->db->where('produk_bv', '2000');
+                    $this->db->where('produk_type', 'join');
                   }else{
-                    $this->db->where('produk_bv !=', '2000');
+                    $this->db->where('produk_type', 'ro');
                   }
                 }
                 $this->db->like('produk_cat', $category->produkcategory_id, 'right');
@@ -166,9 +169,9 @@
         <?php 
           if ($this->session->userdata('type') == 'member'){
             if (userdata()->secure_serial == 'no_serial'){
-              $this->db->where('produk_bv', '2000');
+              $this->db->where('produk_type', 'join');
             }else{
-              $this->db->where('produk_bv !=', '2000');
+              $this->db->where('produk_type', 'ro');
             }
           } 
           $this->db->where('produk_stock >', '0');
@@ -178,9 +181,9 @@
 
           if ($this->session->userdata('type') == 'member'){
             if (userdata()->secure_serial == 'no_serial'){
-              $this->db->where('produk_bv', '2000');
+              $this->db->where('produk_type', 'join');
             }else{
-              $this->db->where('produk_bv !=', '2000');
+              $this->db->where('produk_type', 'ro');
             }
           }
           if (get('cat')){
@@ -235,6 +238,9 @@
               </div>
               <div class="product-content">
                 <h3 class="title"><a href="#"><?=$produk->produk_name?></a></h3>
+                <?php if ($produk->produk_discount > 0){ ?>
+                <span class="discount"><?=uang($produk->produk_price + ($produk->produk_price *$produk->produk_discount /100))?></span>
+                <?php } ?>
                 <span class="price"><?=uang($produk->produk_price)?></span>
               </div>
             </div>

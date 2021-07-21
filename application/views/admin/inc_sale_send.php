@@ -114,7 +114,7 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true,  
-        "orderMulti": true,
+        "orderMulti": false,
         "order" : [[2, 'desc']],
         "ajax": {
             "url": "<?php echo base_url('admintable/sale_pengiriman')?>",
@@ -126,7 +126,7 @@
             }
         },
         "columnDefs": [{ 
-            "targets": [ 0, 5 ], 
+            "targets": [ 0, 5, 6, 7 ], 
             "orderable": false, 
             "searchable": false,
         }],

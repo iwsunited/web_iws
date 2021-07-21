@@ -42,7 +42,8 @@
 
     table = $('#data_table').DataTable({ 
         "processing": true, 
-        "serverSide": true, 
+        "serverSide": true,
+        "orderMulti": false, 
         "order": [[1, 'desc']], 
         "ajax": {
             "url": '<?php echo base_url('admintable/kategori_produk')?>',
@@ -53,7 +54,11 @@
               data.status           = $('#status').val();
             }
         },
-
+        "columnDefs": [{ 
+            "targets": [ 3 ], 
+            "orderable": false, 
+            "searchable": false,
+        }],
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [

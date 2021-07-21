@@ -76,6 +76,7 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true,  
+        "orderMulti": false,
         "order" : [2, 'desc'],
         "ajax": {
             "url": "<?php echo base_url('admintable/data_sale')?>",
@@ -89,7 +90,7 @@
         },
         "columnDefs": [
           { 
-            "targets": [ 0, 7 ], 
+            "targets": [ 0, 9 ], 
             "orderable": false, 
             "searchable": false,
           }

@@ -56,6 +56,7 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true, 
+        "orderMulti": false,
         "order": [[5, 'desc']], 
         "ajax": {
             "url": '<?php echo base_url('admintable/user_reg')?>',
@@ -65,7 +66,11 @@
               data.filter_nama      = $('#nama').val();
             }
         },
-
+        "columnDefs": [{ 
+            "targets": [ 6 ], 
+            "orderable": false, 
+            "searchable": false,
+        }],
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [

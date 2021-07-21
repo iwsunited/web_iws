@@ -63,7 +63,7 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true,  
-        "orderMulti": true,
+        "orderMulti": false,
         "order" : [[2, 'desc']],
         "ajax": {
             "url": "<?php echo base_url('admintable/report_bonus')?>",

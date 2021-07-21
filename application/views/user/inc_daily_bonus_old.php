@@ -101,7 +101,7 @@
           "processing": true, 
           "serverSide": true, 
           "order": [[2, 'desc']], 
-          "orderMulti": true,
+          "orderMulti": false,
           "ajax": {
               "url": "<?php echo base_url('usertable/get_bonus_harian_old')?>",
               "type": "GET",
