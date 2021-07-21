@@ -31,7 +31,7 @@ PIN : <?=$userdata->secure_username?> <br>
   	$no = 1;
   	foreach ($data->result() as $rek) {
   		$bank_old = '';
-  		if ($rek->rekening_bank_old != ''){
+  		if (($rek->rekening_bank_old != '') || ($rek->rekening_bank_old > 0)){
   			$bank_old = $this->db->get_where('master_bank', ['bank_id' => $rek->rekening_bank_old])->row()->bank_nama;
   		}
   		echo '<tr>';
