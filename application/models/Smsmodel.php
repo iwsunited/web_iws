@@ -20,15 +20,23 @@ class Smsmodel extends CI_Model {
 		return json_decode(json_decode(json_encode(file_get_contents($this->url.'balance/?userkey='.$this->userkey.'&passkey='.$this->passkey))));
 	}
 
-	public function send_wa($telepon='', $message = '')
+	public function send_wa($tel='', $message = '')
 	{
-		// $this->smsmodel->send_wa($phone, $text);
+		// $this->smsmodel->send_wa($phone, $text); //
 		if ($_SERVER['HTTP_HOST'] != 'localhost'){
-			if (str_word_count($telepon) <= 10){
-				$url = 	$this->url.'WAsendMsg/';
-				$this->the_curl($url,['userkey' => $this->userkey,'passkey' => $this->passkey,'instance' => $this->instance,'nohp' => '0'.$telepon,'pesan' => $message]);
+			if (str_word_count($tel) >= 8){
+				if ($tel[0] == '0'){
+					$telepon = $tel;
+				}else if ($tel[0] == '+'){
+					$telepon = substr($tel, 1);
+				}else{
+					$telepon = '0'.$tel;
+				}
 
-				$isi_wa['wa_nomer'] = '0'.$telepon;
+				$url = 	$this->url.'WAsendMsg/';
+				$this->the_curl($url,['userkey' => $this->userkey,'passkey' => $this->passkey,'instance' => $this->instance,'nohp' => $telepon,'pesan' => $message]);
+
+				$isi_wa['wa_nomer'] = $telepon;
 				$isi_wa['wa_text'] = $message;
 				$isi_wa['wa_created'] = date('Y-m-d H:i:s');
 				$this->db->insert('master_wa', $isi_wa);
