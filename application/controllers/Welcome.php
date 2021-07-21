@@ -33,7 +33,8 @@ class Welcome extends CI_Controller {
 		if (str_word_count($tel) >= 8){
 			echo 'ok';
 		}else{
-			echo 'asd';
+			echo 'asd \n';
+			echo str_word_count($tel);
 		}
 	}
 
