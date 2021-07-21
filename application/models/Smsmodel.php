@@ -24,23 +24,21 @@ class Smsmodel extends CI_Model {
 	{
 		// $this->smsmodel->send_wa($phone, $text); //
 		if ($_SERVER['HTTP_HOST'] != 'localhost'){
-			// if (str_word_count($tel) >= 8){
-				if ($tel[0] == '0'){
-					$telepon = $tel;
-				}else if ($tel[0] == '+'){
-					$telepon = substr($tel, 1);
-				}else{
-					$telepon = '0'.$tel;
-				}
+			if ($tel[0] == '0'){
+				$telepon = $tel;
+			}else if ($tel[0] == '+'){
+				$telepon = substr($tel, 1);
+			}else{
+				$telepon = '0'.$tel;
+			}
 
-				$url = 	$this->url.'WAsendMsg/';
-				$this->the_curl($url,['userkey' => $this->userkey,'passkey' => $this->passkey,'instance' => $this->instance,'nohp' => $telepon,'pesan' => $message]);
+			$url = 	$this->url.'WAsendMsg/';
+			$this->the_curl($url,['userkey' => $this->userkey,'passkey' => $this->passkey,'instance' => $this->instance,'nohp' => $telepon,'pesan' => $message]);
 
-				$isi_wa['wa_nomer'] = $telepon;
-				$isi_wa['wa_text'] = $message;
-				$isi_wa['wa_created'] = date('Y-m-d H:i:s');
-				$this->db->insert('master_wa', $isi_wa);
-			// }
+			$isi_wa['wa_nomer'] = $telepon;
+			$isi_wa['wa_text'] = $message;
+			$isi_wa['wa_created'] = date('Y-m-d H:i:s');
+			$this->db->insert('master_wa', $isi_wa);
 		}
   }
 
