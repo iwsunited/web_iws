@@ -24,7 +24,7 @@ class Smsmodel extends CI_Model {
 	{
 		// $this->smsmodel->send_wa($phone, $text); //
 		if ($_SERVER['HTTP_HOST'] != 'localhost'){
-			if (str_word_count($tel) >= 8){
+			// if (str_word_count($tel) >= 8){
 				if ($tel[0] == '0'){
 					$telepon = $tel;
 				}else if ($tel[0] == '+'){
@@ -40,7 +40,7 @@ class Smsmodel extends CI_Model {
 				$isi_wa['wa_text'] = $message;
 				$isi_wa['wa_created'] = date('Y-m-d H:i:s');
 				$this->db->insert('master_wa', $isi_wa);
-			}
+			// }
 		}
   }
 
