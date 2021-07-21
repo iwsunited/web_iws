@@ -28,6 +28,15 @@ class Welcome extends CI_Controller {
 		}
 	}
 
+	public function cek_fun($tel='10')
+	{
+		if (str_word_count($tel) >= 8){
+			echo 'ok';
+		}else{
+			echo 'asd';
+		}
+	}
+
 	
 	public function get_token_bni($value='')
 	{
