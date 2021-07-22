@@ -629,7 +629,7 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'sale_status';
 	  			break;
 	  		case '2':
-	  			$ordering = 'sale_orderid';
+	  			$ordering = 'sale_id';
 	  			break;
 	  		case '3':
 	  			$ordering = 'sale_date';
