@@ -966,11 +966,14 @@ class Admintable extends CI_Controller {
       $no++;
       $row = array();
       $row[] = $no;
+      $selactive = ($view->karyawan_status == 'active')? 'selected' : '';
+      $selblokir = ($view->karyawan_status == 'blokir')? 'selected' : '';
+      $selresign = ($view->karyawan_status == 'resign')? 'selected' : '';
       $switch = '<div class="form-group">
                     <select class="form-control change_status'.$no.'" data-id="'.$view->karyawan_id.'">
-                      <option '.if ($view->karyawan_status == 'active'){ 'selected' }.' value="active">Aktif</option>
-                      <option '.if ($view->karyawan_status == 'blokir'){ 'selected' }.' value="blokir">Blokir</option>
-                      <option '.if ($view->karyawan_status == 'resign'){ 'selected' }.' value="resign">Resign</option>
+                      <option '.$selactive.' value="active">Aktif</option>
+                      <option '.$selblokir.' value="blokir">Blokir</option>
+                      <option '.$selresign.' value="resign">Resign</option>
                     </select>
                 </div>';
       
