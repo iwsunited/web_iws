@@ -698,7 +698,24 @@ class Admintablemodel extends CI_Model {
 
 	  	$this->db->select('GROUP_CONCAT((take_serial) SEPARATOR "," ) as take_serial');
 	  	$this->db->select('COUNT(take_serial) as jml');
-
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'take_no';
+	  			break;
+	  		case '2':
+	  			$ordering = 'take_for';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'take_date';
+	  			break;
+	  		default:
+	  			$ordering = 'take_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_take', 'master_secure', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -717,6 +734,24 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->select('GROUP_CONCAT((take_serial) SEPARATOR "," ) as take_serial');
 	  	$this->db->select('COUNT(take_serial) as jml');
 
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'take_no';
+	  			break;
+	  		case '2':
+	  			$ordering = 'take_for';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'take_date';
+	  			break;
+	  		default:
+	  			$ordering = 'take_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_take', 'master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
