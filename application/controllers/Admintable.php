@@ -937,6 +937,79 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   }  
+
+  public function update_status()
+  {
+    $return['status'] = true;
+    $return['type'] = 'error';
+    $return['message'] = '';
+    $return['csrf_data'] = $this->security->get_csrf_hash();
+  
+    if ($return['status']){
+      $table = get('table');
+      $this->db->where($table.'_id', get('id'));
+      $object[$table.'_status'] = get('status');
+      $this->db->update('master_'.$table, $object);
+      $return['type'] = 'success';
+      $return['message'] = 'Success';
+    }
+  
+    return $return;
+  }
+
+  function get_karyawan(){
+
+    $list = $this->admintablemodel->get_karyawan(get('status'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $switch = '<div class="form-group">
+                    <select class="form-control change_status'.$no.'" data-id="'.$view->karyawan_id.'">
+                      <option value="active">Aktif</option>
+                      <option value="blokir">Blokir</option>
+                      <option value="resign">Resign</option>
+                    </select>
+                </div>';
+      
+      $script = "
+        <script>
+        $('.change_status".$no."').click(function(event){
+          id = $(this).data('id');
+          status = $(this).val();
+          event.preventDefault();
+          $.ajax({
+            url: '".base_url('admintable/update_status')."' ,
+            data: 'table=karyawan&status=' + status +'&id=' + id,
+            type: 'get',
+            success: function(data){
+              $('#data_table').DataTable().ajax.reload(null, false);
+            }
+          }); 
+        })  
+        </script>
+      ";
+      $row[] = $switch.''.$script;
+      $row[] = humanize($view->karyawan_status);
+      $row[] = $view->access_name;
+      $row[] = $view->karyawan_nama;
+      $row[] = $view->karyawan_username;
+      $row[] = date('d F Y H:i:s', strtotime($view->karyawan_created));
+      $row[] = '-';
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_karyawan(get('status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_karyawan(get('status')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
 }
 
 /* End of file  */
