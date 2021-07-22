@@ -968,15 +968,15 @@ class Admintable extends CI_Controller {
       $row[] = $no;
       $switch = '<div class="form-group">
                     <select class="form-control change_status'.$no.'" data-id="'.$view->karyawan_id.'">
-                      <option value="active">Aktif</option>
-                      <option value="blokir">Blokir</option>
-                      <option value="resign">Resign</option>
+                      <option '.($view->karyawan_status == 'active')? 'selected' : '' .' value="active">Aktif</option>
+                      <option '.($view->karyawan_status == 'blokir')? 'selected' : '' .' value="blokir">Blokir</option>
+                      <option '.($view->karyawan_status == 'resign')? 'selected' : '' .' value="resign">Resign</option>
                     </select>
                 </div>';
       
       $script = "
         <script>
-        $('.change_status".$no."').click(function(event){
+        $('.change_status".$no."').change(function(event){
           id = $(this).data('id');
           status = $(this).val();
           event.preventDefault();
