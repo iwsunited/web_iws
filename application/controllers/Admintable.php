@@ -995,7 +995,6 @@ class Admintable extends CI_Controller {
         </script>
       ";
       $row[] = $switch.''.$script;
-      $row[] = humanize($view->karyawan_status);
       $row[] = $view->access_name;
       $row[] = $view->karyawan_nama;
       $row[] = $view->karyawan_username;
