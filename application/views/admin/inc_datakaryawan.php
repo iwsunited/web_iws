@@ -44,15 +44,12 @@
 </div>
 <script type="text/javascript">
   var table;
-  var status = '';
   $(document).ready(function() {
-    //datatables
-
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true,
         "orderMulti": false, 
-        "order": [[5, 'desc']], 
+        "order": [[2, 'desc']],  
         "ajax": {
             "url": $('#data_table').data('url'),
             "type": "GET",
