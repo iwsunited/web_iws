@@ -57,11 +57,6 @@
               data.status      	= $('#filter_status').val();
             }
         },
-        "columnDefs": [{ 
-            "targets": [ 6 ], 
-            "orderable": false, 
-            "searchable": false,
-        }],
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [
