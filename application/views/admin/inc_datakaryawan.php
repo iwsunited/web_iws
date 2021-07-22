@@ -23,7 +23,7 @@
         </div>
 
         <hr>
-        <table class="table table-hover" id='data_table' data-url="<?=base_url('admintable/get_karyawan')?>">
+        <table class="table table-hover" id='data_table'>
           <thead>
             <tr>
               <th>No</th>
@@ -45,18 +45,25 @@
 <script type="text/javascript">
   var table;
   $(document).ready(function() {
+    //datatables
+
     table = $('#data_table').DataTable({ 
         "processing": true, 
-        "serverSide": true,
-        "orderMulti": false, 
-        "order": [[2, 'desc']],  
+        "serverSide": true, 
+        "orderMulti": false,
+        "order": [[5, 'desc']], 
         "ajax": {
-            "url": $('#data_table').data('url'),
+            "url": '<?php echo base_url('admintable/get_karyawan')?>',
             "type": "GET",
             "data": function(data){
-              data.status      	= $('#filter_status').val();
+              data.status       = $('#filter_status').val();
             }
         },
+        "columnDefs": [{ 
+            "targets": [ 6 ], 
+            "orderable": false, 
+            "searchable": false,
+        }],
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [
@@ -69,28 +76,20 @@
           },{
             "extend": 'print',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
-            "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
-            }
+            "action" : newexportaction
           },
           {
             "extend": 'excel',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
-            "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
-            }
+            "action" : newexportaction
           },{
             "extend": 'copy',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
-            "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
-            }
+            "action" : newexportaction
           },{
             "extend": 'pdf',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
-            "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
-            }
+            "action" : newexportaction
           },
         ],
             
@@ -101,6 +100,6 @@
     $('#filter_status').change( function() {
         $('#data_table').DataTable().ajax.reload();  
     } );
+
   });
-  
 </script>
