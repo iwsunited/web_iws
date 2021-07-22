@@ -1349,6 +1349,69 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// NOTIFIKASI
+	  function get_karyawan($status = '')
+	  {
+	  	if ($status != ''){
+	  		$this->db->where('karyawan_status', $status);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'karyawan_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'access_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'karyawan_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'karyawan_username';
+	  			break;
+	  		default:
+	  			$ordering = 'karyawan_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->db->join('master_access', 'access_id = karyawan_accessid', 'left');
+	    $this->_get_datatables_query(['master_karyawan', 'master_access']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_karyawan($status = '')
+	  {	
+	  	if ($status != ''){
+	  		$this->db->where('karyawan_status', $status);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'karyawan_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'access_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'karyawan_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'karyawan_username';
+	  			break;
+	  		default:
+	  			$ordering = 'karyawan_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->db->join('master_access', 'access_id = karyawan_accessid', 'left');
+	    $this->_get_datatables_query(['master_karyawan', 'master_access']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 /* End of file Admintablemodel.php */

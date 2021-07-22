@@ -144,18 +144,23 @@ class Usermodel extends CI_Model {
 		
 		$cek_karyawan = $this->db->get_where('master_karyawan', array('karyawan_username' => $username, 'karyawan_password' => $encrypt_pass));
 		if ( $cek_karyawan->num_rows() != 0 ) {
-			$return['status']			= TRUE;
 			$karyawan = $cek_karyawan->row();
-			$data['type_user']		= 'admin';
-			$data['member_id']   	= $karyawan->karyawan_id;
-			$data['secure_id']   	= $karyawan->karyawan_setmember;
-			$data['member_pass']  = $karyawan->karyawan_password;
-			$data['access_id'] 		= $karyawan->karyawan_accessid;
-			
-			$this->db->where('login_userid', strtolower($username));
-			$this->db->delete('master_secure_attemp');
-			
-			$session['admin_userid'] 	= $karyawan->karyawan_id;
+			if ($karyawan->karyawan_status == 'active'){
+				$return['status']			= TRUE;
+				$data['type_user']		= 'admin';
+				$data['member_id']   	= $karyawan->karyawan_id;
+				$data['secure_id']   	= $karyawan->karyawan_setmember;
+				$data['member_pass']  = $karyawan->karyawan_password;
+				$data['access_id'] 		= $karyawan->karyawan_accessid;
+				
+				$this->db->where('login_userid', strtolower($username));
+				$this->db->delete('master_secure_attemp');
+				
+				$session['admin_userid'] 	= $karyawan->karyawan_id;
+			}else {
+				$return['status']			= FALSE;
+				$return['message'] 		= 'User Anda terblokir, Hubungi HO untuk info lebih lanjut';
+			}
 		}else{
 			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 			$this->db->where('secure_username', $username);
@@ -163,7 +168,7 @@ class Usermodel extends CI_Model {
 			$cek_user = $this->db->get('master_secure');
 			$jumlah = 0;
 			if ( $cek_user->num_rows() == 0 ) {
-				$jumlah = $this->db->get_where('master_secure_attemp', ['login_userid' => strtolower($username)])->num_rows();
+				$jumlah = $this->db->get_where('master_secure_attemp',['login_userid' => strtolower($username)])->num_rows();
 				$return['status']		= FALSE;
 				if ($kesempatan == $jumlah){
 					$message = 'User Terblokir, silahkan aktivasi ulang';
