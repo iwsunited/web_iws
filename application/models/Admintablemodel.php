@@ -1370,6 +1370,9 @@ class Admintablemodel extends CI_Model {
 	  		case '4':
 	  			$ordering = 'karyawan_username';
 	  			break;
+	  		case '5':
+	  			$ordering = 'karyawan_created';
+	  			break;
 	  		default:
 	  			$ordering = 'karyawan_created';
 	  			break;
@@ -1400,6 +1403,9 @@ class Admintablemodel extends CI_Model {
 	  			break;
 	  		case '4':
 	  			$ordering = 'karyawan_username';
+	  			break;
+	  		case '5':
+	  			$ordering = 'karyawan_created';
 	  			break;
 	  		default:
 	  			$ordering = 'karyawan_created';
