@@ -1374,7 +1374,7 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'karyawan_created';
 	  			break;
 	  		default:
-	  			$ordering = 'karyawan_created';
+	  			$ordering = 'karyawan_id';
 	  			break;
 	  	}
 	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
