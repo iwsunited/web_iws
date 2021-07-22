@@ -27,7 +27,7 @@
           <thead>
             <tr>
               <th>No</th>
-              <th colspan="2">Status</th>
+              <th>Status</th>
               <th>Hak Akses</th>
               <th>Nama</th>
               <th>Username</th>
