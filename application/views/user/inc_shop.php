@@ -11,7 +11,7 @@
   .product-grid2{font-family:'Open Sans',sans-serif;position:relative}
   .product-grid2 .product-image2{overflow:hidden;position:relative}
   .product-grid2 .product-image2 a{display:block}
-  .product-grid2 .product-image2 img{width:100%;height:240px}
+  .product-grid2 .product-image2 img{width:250px;height:250px}
   .product-grid2 .social{padding:0;margin:0;position:absolute;bottom:50px;right:25px;z-index:1}
   .product-grid2 .social li{margin:0 0 10px;display:block;transform:translateX(100px);transition:all .5s}
   .product-grid2:hover .social li{transform:translateX(0)}
