@@ -163,7 +163,7 @@ Data Pembelian
 				<?php $disabled = (($sale->sale_status == 'sukses') || ($sale->sale_status == 'kirim'))? 'disabled="" readonly' : '';  
 					$status_pembelian = ($sale->sale_pengiriman == 'kirim')? 'kirim' : 'sukses';
 				?>
-				<select <?=$disabled?> id="status_pembelian" name="status_pembelian" class="form-control">
+				<select <?=$disabled?> required id="status_pembelian" name="status_pembelian" class="form-control">
 					<option selected="" disabled="">PILIH</option>
 					<option <?=($sale->sale_status == 'sukses')? 'selected' : ''?> value="sukses">Pembelian Sukses</option>
 					<option <?=($sale->sale_status == 'belum_bayar')? 'selected' : ''?> value="belum_bayar">Pembayaran Salah</option>
@@ -204,6 +204,7 @@ Data Pembelian
 		  })
 		})
 		.always(function(){
+			document.getElementById("btn_sub").disabled = false;
 		  $('body').loading('stop');
 		});
 	});
