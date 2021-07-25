@@ -36,8 +36,13 @@
                 <tr>
                   <td>
                     <?php if ($this->cart->has_options($items['rowid']) == TRUE):
-                      $img = $this->cart->product_options($items['rowid'])['image']?>
-                    <img class="img-responsive" style="max-width: 50px" src="<?php echo base_url('assets/uploads/produk/'.$img) ?>">
+                      $img = $this->cart->product_options($items['rowid'])['image'];
+                      $gambar = base_url('assets/uploads/produk/img-default.png');
+                      if (file_exists('assets/uploads/produk/'.$img)){
+                        $gambar = base_url('assets/uploads/produk/'.$img);
+                      }
+                      ?> 
+                    <img class="img-responsive" style="max-width: 50px" src="<?=$gambar?>">
                   <?php  endif; ?>
                   </td>
                   <td><h5 class="message-title"><?=$items['name'];?></h5></td>
