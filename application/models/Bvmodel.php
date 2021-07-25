@@ -148,8 +148,8 @@ class Bvmodel extends CI_Model {
 			}
 		}
 		$this->db->where('secure_id', $memberid);
-		// $update_member['secure_paket'] = $paket; // selama masa promo
-		$update_member['secure_paket_old'] = $paket;
+		$update_member['secure_paket'] = $paket;
+		// $update_member['secure_paket_old'] = $paket;
 		$this->db->update('master_secure', $update_member);
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$member_naik = $this->db->get_where('master_secure', ['secure_id' => $memberid])->row();

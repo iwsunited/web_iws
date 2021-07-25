@@ -60,45 +60,48 @@ class Bonusmodel extends CI_Model {
 		$this->db->update('master_bonus', $bonus_update);
 	}
 
-	public function add_bonus($user='')
+	public function add_bonus($user='', $nominal='')
 	{
 		if ($user->secure_status == 'aktif'){
-			$this->bonus_sponsor($user->secure_sponsor);
+			$this->bonus_sponsor($user->secure_sponsor, $nominal);
 
-			makeNotif('Selamat Anda mendapatkan Bonus Sponsor dari pendaftaran member '.$user->secure_username, $user->secure_sponsor);
+			makeNotif('Selamat Anda mendapatkan Bonus Sponsor sebesar '.uang($nominal).' dari pendaftaran member '.$user->secure_username, $user->secure_sponsor);
 
 			$token = $user->secure_tokenweb;
+			$token2 = $user->secure_token;
 			if ($token != ''){
-				$this->androidmodel->sendPushWeb($token, 'Selamat Anda mendapatkan Bonus Sponsor dari pendaftaran member '.$user->secure_username);
+				$this->androidmodel->sendPushWeb($token, 'Selamat Anda mendapatkan Bonus Sponsor sebesar '.uang($nominal).' dari pendaftaran member '.$user->secure_username);
+			}
+			if ($token2 != ''){
+				$this->androidmodel->sendPushNotification($token2, 'Selamat Anda mendapatkan Bonus Sponsor sebesar '.uang($nominal).' dari pendaftaran member '.$user->secure_username, 'false', 'notif');
 			}
 		}
 	}
 
-	public function bonus_sponsor($sponsor_id = '')
+	public function bonus_sponsor($sponsor_id = '', $nominal='')
 	{
-		$this->db->join('master_paket', 'paket_id = secure_paket', 'left');
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$this->db->where('secure_id', $sponsor_id);
 		$paket_sponsor = $this->db->get('master_secure')->row();
-		
+
 		$data_bonus['bonus_name'] = 'SPONSOR';
 		if ($paket_sponsor->member_bank == 0){
 			$data_bonus['bonus_status'] = 'arsip';
 		}
 		$data_bonus['bonus_secureid'] = $sponsor_id;
-		$data_bonus['bonus_amount'] = $paket_sponsor->paket_sponsor;
+		$data_bonus['bonus_amount'] = $nominal;
 		$this->db->insert('master_bonus', $data_bonus);
 
 		$this->db->where('saldo_secureid', $sponsor_id);
 		$saldo = $this->db->get('master_saldo');
 		if ($saldo->num_rows() != 0){
 			$data_saldo = $saldo->row();
-			$update['saldo_masuk'] = $paket_sponsor->paket_sponsor+$data_saldo->saldo_masuk;
+			$update['saldo_masuk'] = $nominal+$data_saldo->saldo_masuk;
 			$this->db->where('saldo_secureid', $sponsor_id);
 			$this->db->update('master_saldo', $update);
 		}else{
 			$insert['saldo_secureid'] = $sponsor_id;
-			$insert['saldo_masuk'] = $paket_sponsor->paket_sponsor;
+			$insert['saldo_masuk'] = $nominal;
 			$this->db->insert('master_saldo', $insert);
 		}
 	}
