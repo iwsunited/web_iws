@@ -107,11 +107,14 @@
                           </div>
                           <?php 
                             foreach (json_decode($data_unpaid->sale_datapembelian) as $item) {
-                              $produk_image = $item->options->image;
+                              $produk_image = base_url('assets/uploads/produk/img-default.png');
+                              if (file_exists('assets/uploads/produk/'.$item->options->image)){
+                                $produk_image = base_url('assets/uploads/produk/'.$item->options->image);
+                              }
                           ?>
                           <div class="row mb-1">
                             <div class="col-sm-1 col-md-1 col-lg-1">
-                              <img src="<?=base_url('assets/uploads/produk/'.$produk_image)?>" class="card-img-top img-thumbnail" style="width: 80px;" alt="">
+                              <img src="<?=$produk_image?>" class="card-img-top img-thumbnail" style="width: 80px;" alt="">
                             </div>
                             <div class="col-sm-7 col-md-7 col-lg-7">
                               <label><?=$item->name?></label> <br>
@@ -162,11 +165,14 @@
                           </div>
                           <?php 
                             foreach (json_decode($data_proses->sale_datapembelian) as $item) {
-                              $produk_image = $item->options->image;
+                              $produk_image = base_url('assets/uploads/produk/img-default.png');
+                              if (file_exists('assets/uploads/produk/'.$item->options->image)){
+                                $produk_image = base_url('assets/uploads/produk/'.$item->options->image);
+                              }
                           ?>
                           <div class="row mb-1">
                             <div class="col-sm-1 col-md-1 col-lg-1">
-                              <img src="<?=base_url('assets/uploads/produk/'.$produk_image)?>" class="card-img-top img-thumbnail" style="width: 80px;" alt="">
+                              <img src="<?=$produk_image?>" class="card-img-top img-thumbnail" style="width: 80px;" alt="">
                             </div>
                             <div class="col-sm-7 col-md-7 col-lg-7">
                               <label><?=$item->name?></label> <br>
@@ -216,11 +222,14 @@
                           </div>
                           <?php 
                             foreach (json_decode($data_kirim->sale_datapembelian) as $item) {
-                              $produk_image = $item->options->image;
+                              $produk_image = base_url('assets/uploads/produk/img-default.png');
+                              if (file_exists('assets/uploads/produk/'.$item->options->image)){
+                                $produk_image = base_url('assets/uploads/produk/'.$item->options->image);
+                              }
                           ?>
                           <div class="row mb-1">
                             <div class="col-sm-1 col-md-1 col-lg-1">
-                              <img src="<?=base_url('assets/uploads/produk/'.$produk_image)?>" class="card-img-top img-thumbnail" style="width: 80px;" alt="">
+                              <img src="<?=$produk_image?>" class="card-img-top img-thumbnail" style="width: 80px;" alt="">
                             </div>
                             <div class="col-sm-7 col-md-7 col-lg-7">
                               <label><?=$item->name?></label> <br>
@@ -265,11 +274,14 @@
                           </div>
                           <?php 
                             foreach (json_decode($data_sukses->sale_datapembelian) as $item) {
-                              $produk_image = $item->options->image;
+                              $produk_image = base_url('assets/uploads/produk/img-default.png');
+                              if (file_exists('assets/uploads/produk/'.$item->options->image)){
+                                $produk_image = base_url('assets/uploads/produk/'.$item->options->image);
+                              }
                           ?>
                           <div class="row mb-1">
                             <div class="col-sm-1 col-md-1 col-lg-1">
-                              <img src="<?=base_url('assets/uploads/produk/'.$produk_image)?>" class="card-img-top img-thumbnail" style="width: 80px;" alt="">
+                              <img src="<?=$produk_image?>" class="card-img-top img-thumbnail" style="width: 80px;" alt="">
                             </div>
                             <div class="col-sm-7 col-md-7 col-lg-7">
                               <label><?=$item->name?></label> <br>
@@ -312,11 +324,14 @@
                           </div>
                           <?php 
                             foreach (json_decode($data_batal->sale_datapembelian) as $item) {
-                              $produk_image = $item->options->image;
+                              $produk_image = base_url('assets/uploads/produk/img-default.png');
+                              if (file_exists('assets/uploads/produk/'.$item->options->image)){
+                                $produk_image = base_url('assets/uploads/produk/'.$item->options->image);
+                              }
                           ?>
                           <div class="row mb-1">
                             <div class="col-sm-1 col-md-1 col-lg-1">
-                              <img src="<?=base_url('assets/uploads/produk/'.$produk_image)?>" class="card-img-top img-thumbnail" style="width: 80px;" alt="">
+                              <img src="<?=$produk_image?>" class="card-img-top img-thumbnail" style="width: 80px;" alt="">
                             </div>
                             <div class="col-sm-7 col-md-7 col-lg-7">
                               <label><?=$item->name?></label> <br>
@@ -392,11 +407,14 @@
         <h4>Data Pembelian </h4>
         <?php 
           foreach (json_decode($data_detail->sale_datapembelian) as $item) {
-            $produk_image = $item->options->image;
+            $produk_image = base_url('assets/uploads/produk/img-default.png');
+            if (file_exists('assets/uploads/produk/'.$item->options->image)){
+              $produk_image = base_url('assets/uploads/produk/'.$item->options->image);
+            }
         ?>
         <div class="row mb-1">
           <div class="col-sm-2 col-md-2 col-lg-2">
-            <img src="<?=base_url('assets/uploads/produk/'.$produk_image)?>" class="card-img-top" alt="">
+            <img src="<?=$produk_image?>" class="card-img-top" alt="">
           </div>
           <div class="col-sm-7 col-md-7 col-lg-7">
             <label><?=$item->name?></label> <br>
