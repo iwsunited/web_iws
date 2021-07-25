@@ -220,6 +220,11 @@
               $banner = ($produk->promo_promo == 'buy1get1')? true : false;
             }
             $jumlah = $produk->produk_stock;
+
+            $gambar = base_url('assets/uploads/produk/img-default.png');
+            if (file_exists('assets/uploads/produk/'.$produk->produk_image)){
+              $gambar = base_url('assets/uploads/produk/'.$produk->produk_image);
+            }
           ?>
           <div class="col-md-4 col-sm-6">
             <div class="product-grid2">
@@ -228,7 +233,7 @@
                   <?php if ($banner){?>
                     <img class="promo_banner" alt="Trending" src="<?=base_url('assets/img/buy1get1.png')?>">
                   <?php } ?>
-                  <img class="pic-1" src="<?=base_url('assets/uploads/produk/'.$produk->produk_image)?>">
+                  <img class="pic-1" src="<?=$gambar?>">
                 </a>
                 <?php if ($jumlah > 0){ ?>
                   <button type="button" style="cursor: pointer;" class="add-to-cart btn" onclick="buyItem('<?=$produk->produk_id?>')">Masukkan Keranjang</button>
