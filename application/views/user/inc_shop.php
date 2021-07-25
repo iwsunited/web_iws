@@ -84,6 +84,9 @@
   .discount{
     text-decoration: line-through;
   }
+  .sub-title{
+    font-size: 10px;
+  }
 </style>
 
 <div class="row pt-1 ">
@@ -246,7 +249,8 @@
                 <?php if ($produk->produk_discount > 0){ ?>
                 <span class="discount"><?=uang($produk->produk_price + ($produk->produk_price *$produk->produk_discount /100))?></span>
                 <?php } ?>
-                <span class="price"><?=uang($produk->produk_price)?></span>
+                <span class="price"><?=uang($produk->produk_price)?></span> <br>
+                <span class="sub-title"><?='BV '.$produk->produk_bv?></span>
               </div>
             </div>
           </div>
