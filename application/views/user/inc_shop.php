@@ -250,7 +250,7 @@
                 <span class="discount"><?=uang($produk->produk_price + ($produk->produk_price *$produk->produk_discount /100))?></span>
                 <?php } ?>
                 <span class="price"><?=uang($produk->produk_price)?></span> <br>
-                <span class="sub-title"><?='BV '.$produk->produk_bv?></span>
+                <span class="sub-title"><?='BV '.bv_number($produk->produk_bv)?></span>
               </div>
             </div>
           </div>

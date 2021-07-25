@@ -389,6 +389,11 @@ class Adminmodel extends CI_Model {
 		$return['type'] = 'error';
 		$return['message'] = '';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
+
+		if (post('status_pembelian') == ''){
+			$return['message'] = 'Silahkan Pilih Status Pembayaran';
+			$return['status'] = false;
+		}
 	
 		if ($return['status']){
 
@@ -402,15 +407,16 @@ class Adminmodel extends CI_Model {
 
 				$object['sale_status'] = $status;
 				$object['sale_adminid'] = $this->session->userdata('member_id');
+
+				$this->db->where('sale_id', $sale_id);
+				$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+				$user = $this->db->get('master_sale')->row();
+
 				if ($status == 'sukses'){
 					$object['sale_datesuccess'] = date('Y-m-d H:i:s');
 					$object['sale_faktur'] = option('no_faktur');
 					option_update('no_faktur', option('no_faktur') + 1);
-
-					$this->db->where('sale_id', $sale_id);
-					$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
-					$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-					$user = $this->db->get('master_sale')->row();
 
 					$token = $user->secure_tokenweb;
 					$text_wa = 'Selamat Pembelian Anda telah dikonfirmasi Oleh Admin';
@@ -453,7 +459,10 @@ class Adminmodel extends CI_Model {
 						// Insert BV sekaligus Bonus Pasangan
 						$this->bvmodel->insertBv($get_bv, $user->secure_id,'no');
 						// kirim bonus sponsor
-						$this->bonusmodel->add_bonus($user);
+						
+						$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv' => $get_bv])->row()->paket_sponsor;
+						
+						$this->bonusmodel->add_bonus($user, $nominal_bonus_sponsor);
 						$object['sale_type'] = 'Aktivasi';
 					}else{
 						// kirim bv
@@ -464,6 +473,10 @@ class Adminmodel extends CI_Model {
 						
 				}else{
 					$object['sale_datefailed'] = date('Y-m-d H:i:s');
+
+					if ($user->member_wa != ''){
+						$this->smsmodel->send_wa($user->member_wa, 'Pembelian Anda Gagal, mohon cek kembali di virtual office Anda');
+					}
 				}
 				$this->db->where('sale_id', $sale_id);
 				$this->db->update('master_sale', $object);
@@ -472,7 +485,7 @@ class Adminmodel extends CI_Model {
 				$return['message'] = 'Status Berubah '.humanize($status);
 			}else{
 				$return['type'] = 'error';
-				$return['message'] = 'Pembelian sudah di konfirmasi sukses sebelumnya';
+				$return['message'] = 'Pembelian telah di konfirmasi sukses sebelumnya';
 			}
 		}
 	
@@ -491,19 +504,16 @@ class Adminmodel extends CI_Model {
 		$this->db->where('pin_id', $pin_tanpa_iws);
 		$this->db->update('master_pin', $update_pin);
 		
-		if ($bv < 2000){
+		if ($bv < 1000){
 			$paket = 0;
-		}else if ($bv < 4000){
+		}else if ($bv < 2000){
 			$paket = 1;
-		}else if ($bv < 5000){
-			$paket = 2;
 		}else{
-			$paket = 3;
+			$paket = 2;
 		}
 		$update_secure['secure_serial'] = $get_serial;
 		$update_secure['secure_access'] = '2';
-		$update_secure['secure_paket'] = '4';
-		$update_secure['secure_paket_old'] = $paket;
+		$update_secure['secure_paket'] = $paket;
 		$this->db->where('secure_id', $user->secure_id);
 		$this->db->update('master_secure', $update_secure);
 		makeNotif('INFO : Selamat User Anda Telah Aktif, berikut data nomer serial Anda<br> No Serial Anda : <b>'.$get_serial.'</b><br>Harap simpan nomer serial ini dengan baik. Karena notifikasi ini akan hilang dalam 24 Jam', $user->secure_id);
@@ -522,6 +532,7 @@ class Adminmodel extends CI_Model {
 			$tanggal = post('tgl');
 			$secureid = post('user');
 			$mode = post('mode');
+			$bank = post('bank');
 			
 
 			$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
@@ -559,6 +570,11 @@ class Adminmodel extends CI_Model {
 					$return['message'] = 'Bonus Di Arsipkan';
 					$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
 				}
+				/*else if ($mode == 'transfer'){
+					if ($bank == 'bni'){
+
+					}
+				}*/
 			}
 			if ($kirim_wa){
 				if ($nomer_wa != ''){
