@@ -507,9 +507,9 @@ class Adminmodel extends CI_Model {
 		if ($bv < 1000){
 			$paket = 0;
 		}else if ($bv < 2000){
-			$paket = 1;
+			$paket = 5;
 		}else{
-			$paket = 2;
+			$paket = 6;
 		}
 		$update_secure['secure_serial'] = $get_serial;
 		$update_secure['secure_access'] = '2';
