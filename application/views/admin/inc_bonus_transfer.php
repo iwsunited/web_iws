@@ -31,10 +31,21 @@
             <div class="form-group">
             	<select class="form-control" name="filter_status" id="filter_status">
             		<option value="">Semua</option>
-            		<option value="pending">Pending</option>
-            		<option value="terkirim">Terkirim</option>
-                <option value="arsip">Arsip</option>
-                <option value="antri" selected="">Antrian</option>
+                <?php 
+                  $admin = karyawandata()->karyawan_allowed_statusbonus;
+                  if ($admin!= 'ALL'){
+                    $data_statusbonus = explode(',', $admin);
+                    $count = count($data_statusbonus);
+                    for ($i=0; $i < $count; $i++) { 
+                      echo '<option value="'.$data_statusbonus[$i].'">'.$data_statusbonus[$i].'</option>';
+                    }
+                  }else{
+                    echo '<option value="pending">Pending</option>
+                    <option value="terkirim">Terkirim</option>
+                    <option value="arsip">Arsip</option>
+                    <option value="antri" selected="">Antrian</option>';
+                  }
+                ?>
             	</select>
             </div>&nbsp;
 
