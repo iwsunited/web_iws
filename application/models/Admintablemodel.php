@@ -837,10 +837,24 @@ class Admintablemodel extends CI_Model {
 
 	  function count_filtered_bonus($datemin = '', $datemax = '', $status = '', $bank = '')
 	  {	
-	  	$admin = karyawandata()->karyawan_allowed_bank;
+	  	$karyawandata = karyawandata();
+	  	$admin = $karyawandata->karyawan_allowed_bank;
+	  	$status_bonus = $karyawandata->karyawan_allowed_statusbonus;
 	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	if ($status != ''){
+				$this->db->where('bonus_status', $status);
+			}else{
+				if ($status_bonus!= 'ALL'){
+					// $all_status_bonus = ['pending','terkirim','arsip','antri'];
+	  			$data_statusbonus = explode(',', $status_bonus);
+	  			$count = count($data_statusbonus);
+	  			for ($i=0; $i < $count; $i++) { 
+	    			$this->db->or_where('bonus_status', $data_statusbonus[$i]);
+	  			}
+	  		}
+	  	}
 			if ($bank != ''){
 				$this->db->where('member_bank', $bank);
 			}else{
@@ -859,9 +873,6 @@ class Admintablemodel extends CI_Model {
 	  	}
 	  	if ($datemax != ''){
 	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
-	  	}
-			if ($status != ''){
-	  		$this->db->where('bonus_status', $status);
 	  	}
 	  	$this->db->group_by('secure_id');
 	  	$this->db->group_by('date(bonus_date)');
