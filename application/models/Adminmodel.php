@@ -91,6 +91,7 @@ class Adminmodel extends CI_Model {
 		}
 		$return['total_omset'] = angka($omset);
 		$return['total_bonus'] = angka($all_bonus);
+		$return['total_sisa'] = angka($omset - $all_bonus);
 		$return['ongkir'] = angka($ongkir);
 		$return['bonus_sponsor'] = angka($bonus_sponsor);
 		$return['bonus_pasangan'] = angka($bonus_pasangan);
