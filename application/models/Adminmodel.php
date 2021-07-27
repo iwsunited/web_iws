@@ -30,7 +30,9 @@ class Adminmodel extends CI_Model {
 		$dikirim = 0;
 		$produk_ep1 = 0;
 		$produk_ep2 = 0;
-		$produk_promo = 0;
+		$produk_combo = 0;
+		$produk_skincare = 0;
+		$produk_serum = 0;
 		$produk_lain = 0;
 		if ($pilihan == 'tanggal'){
 			$this->db->where('date(bonus_date) >=', date('Y-m-d', strtotime($tanggal1)));
@@ -74,10 +76,12 @@ class Adminmodel extends CI_Model {
 					$produk_ep2 += $produk->qty; 
 				}else if ($produk->name == 'Energy Pendant 1'){
 					$produk_ep1 += $produk->qty; 
-				}else if ($produk->name == '[PROMO] Energy Pendant 1 + Energy Pendant 2'){
-				 //$produk_ep1 += $produk->qty; 
-				 //$produk_ep2 += $produk->qty; 
-				 $produk_promo += $produk->qty; 
+				}else if ($produk->name == 'Combo EP1 + EP2'){ 
+				 $produk_combo += $produk->qty; 
+				}else if ($produk->name == 'Serum Gold'){ 
+				 $produk_serum += $produk->qty; 
+				}else if ($produk->name == 'Skincare Premium Series'){ 
+				 $produk_skincare += $produk->qty; 
 				}else{
 					$produk_lain += $produk->qty; 
 				}
@@ -92,7 +96,9 @@ class Adminmodel extends CI_Model {
 		$return['bonus_pasangan'] = angka($bonus_pasangan);
 		$return['produk_ep1'] = $produk_ep1;
 		$return['produk_ep2'] = $produk_ep2;
-		$return['produk_promo'] = $produk_promo;
+		$return['produk_combo'] = $produk_combo;
+		$return['produk_skincare'] = $produk_skincare;
+		$return['produk_serum'] = $produk_serum;
 		$return['produk_lain'] = $produk_lain;
 		$return['diambil'] = $diambil;
 		$return['dikirim'] = $dikirim;

@@ -84,8 +84,16 @@
                 Qty : <span id="produk_ep2"></span>
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                [PROMO] Energy Pendant 1 + Energy Pendant 2 <br>
-                Qty : <span id="produk_promo"></span>
+                Combo Energy Pendant 1 + Energy Pendant 2 <br>
+                Qty : <span id="produk_combo"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Skincare Premium Series <br>
+                Qty : <span id="produk_skincare"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Serum Gold <br>
+                Qty : <span id="produk_serum"></span>
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                 Apparel <br>
@@ -150,7 +158,9 @@
       $('#total_bonus').html(data.total_bonus);
       $('#produk_ep1').html(data.produk_ep1);
       $('#produk_ep2').html(data.produk_ep2);
-      $('#produk_promo').html(data.produk_promo);
+      $('#produk_combo').html(data.produk_combo);
+      $('#produk_skincare').html(data.produk_skincare);
+      $('#produk_serum').html(data.produk_serum);
       $('#produk_lain').html(data.produk_lain);
       $('#bonus_sponsor').html(data.bonus_sponsor);
       $('#bonus_pasangan').html(data.bonus_pasangan);
