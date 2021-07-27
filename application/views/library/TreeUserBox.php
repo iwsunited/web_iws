@@ -55,7 +55,7 @@
         $this->db->where('bv_userid', $upline);
         $cekbv = $this->db->get('master_bv');
         if ($cekbv->num_rows() > 0){
-          if ($cekbv->row()->bv_amount < 2000){
+          if ($cekbv->row()->bv_amount <= 1000){
             $upline = null;
           }
         }else{
