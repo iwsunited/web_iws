@@ -41,7 +41,7 @@
                     <select name="bulan" class="form-control">
                       <?php 
                       for ($i=2; $i <= date('m'); $i++) { 
-                        echo '<option>'.$i.'</option>'; 
+                        echo '<option selected>'.$i.'</option>'; 
                       }
                       ?>
                     </select>
@@ -60,7 +60,7 @@
                 </tr>
               </tbody>
             </table>
-            <input type="submit" name="" value="GET">
+            <input type="submit" name="" class="btn btn-success" value="GET">
             <?=form_close();?>
           </div>
           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-right">
