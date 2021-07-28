@@ -1047,22 +1047,19 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'bonus_date';
 	  			break;
 	  		case '2':
-	  			$ordering = 'bonus_senddate';
+	  			$ordering = ($status == 'terkirim')? 'bonus_senddate' : 'secure_username';
 	  			break;
 	  		case '3':
-	  			$ordering = 'secure_username';
+	  			$ordering = ($status == 'terkirim')? 'secure_username' : 'member_nama';
 	  			break;
 	  		case '4':
-	  			$ordering = 'member_nama';
+	  			$ordering = ($status == 'terkirim')? 'member_nama' : 'bank_nama';
 	  			break;
 	  		case '5':
-	  			$ordering = 'member_bank';
+	  			$ordering = ($status == 'terkirim')? 'bank_nama' : 'member_nama_rekening';
 	  			break;
 	  		case '6':
-	  			$ordering = 'member_nama_rekening';
-	  			break;
-	  		case '7':
-	  			$ordering = 'member_no_rekening';
+	  			$ordering = ($status == 'terkirim')? 'member_nama_rekening' : 'bonus_date';
 	  			break;
 	  		default:
 	  			$ordering = 'bonus_date';
@@ -1104,22 +1101,19 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'bonus_date';
 	  			break;
 	  		case '2':
-	  			$ordering = 'bonus_senddate';
+	  			$ordering = ($status == 'terkirim')? 'bonus_senddate' : 'secure_username';
 	  			break;
 	  		case '3':
-	  			$ordering = 'secure_username';
+	  			$ordering = ($status == 'terkirim')? 'secure_username' : 'member_nama';
 	  			break;
 	  		case '4':
-	  			$ordering = 'member_nama';
+	  			$ordering = ($status == 'terkirim')? 'member_nama' : 'bank_nama';
 	  			break;
 	  		case '5':
-	  			$ordering = 'member_bank';
+	  			$ordering = ($status == 'terkirim')? 'bank_nama' : 'member_nama_rekening';
 	  			break;
 	  		case '6':
-	  			$ordering = 'member_nama_rekening';
-	  			break;
-	  		case '7':
-	  			$ordering = 'member_no_rekening';
+	  			$ordering = ($status == 'terkirim')? 'member_nama_rekening' : 'bonus_date';
 	  			break;
 	  		default:
 	  			$ordering = 'bonus_date';
