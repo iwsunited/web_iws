@@ -1047,18 +1047,21 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'bonus_date';
 	  			break;
 	  		case '2':
-	  			$ordering = 'secure_username';
+	  			$ordering = 'bonus_senddate';
 	  			break;
 	  		case '3':
-	  			$ordering = 'member_nama';
+	  			$ordering = 'secure_username';
 	  			break;
 	  		case '4':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '5':
 	  			$ordering = 'member_bank';
 	  			break;
-	  		case '5':
+	  		case '6':
 	  			$ordering = 'member_nama_rekening';
 	  			break;
-	  		case '5':
+	  		case '7':
 	  			$ordering = 'member_no_rekening';
 	  			break;
 	  		default:
@@ -1101,18 +1104,21 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'bonus_date';
 	  			break;
 	  		case '2':
-	  			$ordering = 'secure_username';
+	  			$ordering = 'bonus_senddate';
 	  			break;
 	  		case '3':
-	  			$ordering = 'member_nama';
+	  			$ordering = 'secure_username';
 	  			break;
 	  		case '4':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '5':
 	  			$ordering = 'member_bank';
 	  			break;
-	  		case '5':
+	  		case '6':
 	  			$ordering = 'member_nama_rekening';
 	  			break;
-	  		case '5':
+	  		case '7':
 	  			$ordering = 'member_no_rekening';
 	  			break;
 	  		default:
