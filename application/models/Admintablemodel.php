@@ -1061,7 +1061,7 @@ class Admintablemodel extends CI_Model {
 	  		case '6':
 	  			$ordering = ($status == 'terkirim')? 'member_nama_rekening' : 'bonus_date';
 	  			break;
-	  		case '7':
+	  		case '8':
 	  			$ordering = ($status == 'terkirim')? 'bonus_amount' : 'bonus_date';
 	  			break;
 	  		default:
@@ -1118,7 +1118,7 @@ class Admintablemodel extends CI_Model {
 	  		case '6':
 	  			$ordering = ($status == 'terkirim')? 'member_nama_rekening' : 'bonus_amount';
 	  			break;
-	  		case '7':
+	  		case '8':
 	  			$ordering = ($status == 'terkirim')? 'bonus_amount' : 'bonus_date';
 	  			break;
 	  		default:
