@@ -63,7 +63,7 @@
         "processing": true, 
         "serverSide": true,  
         "orderMulti": false,
-        "order" : [[2, 'desc']],
+        "order" : [[1, 'desc']],
         "ajax": {
             "url": "<?php echo base_url('admintable/report_bonus')?>",
             "type": "GET",
