@@ -6,13 +6,19 @@
 <?php echo form_open('', array('enctype' => 'multipart/form-data', 'id' => 'konfirm_bayar'), null); ?>
   <input type="hidden" name="sale_id" value="<?=get('id')?>">
 	<div class="row">
-	  <div class="form-group col-6">
+	  <div class="form-group col-4">
 	    <label for="rekening" >Nomer Rekening Pembayaran Anda</label>
 	    <div class="input-group">
 	      <input type="text" name="rekening" value="<?=($shop->sale_rekening != '')? $shop->sale_rekening : ''?>" id="rekening" required class="form-control">
 	    </div>
 	  </div>
-	  <div class="form-group col-6">
+    <div class="form-group col-4">
+      <label for="hp_sponsor" >Nomer HP Sponsor / Leader Anda</label>
+      <div class="input-group">
+        <input type="text" name="hp_sponsor" value="<?=($shop->sale_nomerhp != '')? $shop->sale_nomerhp : ''?>" id="hp_sponsor" required class="form-control">
+      </div>
+    </div>
+	  <div class="form-group col-4">
 	    <label for="tanggal" >Tanggal Transfer</label>
 	    <div class="input-group">
 	      <span class="input-group-text" id="basic-addon1"><i class="mdi mdi-calendar"></i></span>
