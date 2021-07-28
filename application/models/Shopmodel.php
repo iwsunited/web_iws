@@ -334,6 +334,7 @@ class Shopmodel extends CI_Model {
 		}
 			
 		$update['sale_rekening'] = post('rekening');
+		$update['sale_nomerhp'] = post('hp_sponsor');
 		$update['sale_status'] = 'proses';
 		$update['sale_datetrf'] = date('Y-m-d', strtotime(post('tanggal')));
 		$this->db->where('sale_id', post('sale_id'));
