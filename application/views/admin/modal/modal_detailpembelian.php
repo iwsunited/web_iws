@@ -147,6 +147,12 @@ Data Pembelian
 		    </div>
 		  </div>
 		  <div class="form-group col-6">
+		    <label for="hp_sponsor" >Nomer HP Sponsor / Leader</label>
+		    <div class="input-group">
+		      <input type="text" name="hp_sponsor" value="<?=($sale->sale_nomerhp != '')? $sale->sale_nomerhp : ''?>" id="hp_sponsor" required class="form-control">
+		    </div>
+		  </div>
+		  <div class="form-group col-6">
 		    <label for="tanggal" >Tanggal Transfer</label>
 		    <div class="input-group">
 		      <span class="input-group-text" id="basic-addon1"><i class="mdi mdi-calendar"></i></span>
