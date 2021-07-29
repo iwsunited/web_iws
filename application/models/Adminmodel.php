@@ -467,7 +467,6 @@ class Adminmodel extends CI_Model {
 						$this->db->insert('master_kaki', $insert_kaki);
 						// Insert BV sekaligus Bonus Pasangan
 						$this->bvmodel->insertBv($get_bv, $user->secure_id,'no');
-						$this->bvmodel->insertRsp($get_rsp, $user->secure_id);
 						// kirim bonus sponsor
 						
 						$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv' => $get_bv])->row()->paket_sponsor;
