@@ -10,6 +10,24 @@ class Bvmodel extends CI_Model {
 		$this->load->model('jaringanmodel');
 	}
 
+	public function insertRsp($jumlah_rsp, $member)
+	{
+		// cek rsp
+		$this->db->where('bv_userid', $member);
+		$get_rsp = $this->db->get('master_bv');
+		if ($get_rsp->num_rows() == 0){
+			$object['bv_userid'] = $member;
+			$object['bv_amount'] = 0;
+			$object['bv_rsp'] = $jumlah_rsp;
+			$this->db->insert('master_bv', $object);
+		}else{
+			$datarsp = $get_rsp->row();
+			$update['bv_rsp'] = $datarsp->bv_rsp + $jumlah_rsp;
+			$this->db->where('bv_userid', $member);
+			$this->db->update('master_bv', $update);
+		}
+	}
+
 
 	public function insertBv($jumlah_bv, $member_baru, $cek_pangkat='yes')
 	{
