@@ -435,8 +435,10 @@ class Adminmodel extends CI_Model {
 					}
 
 					$get_bv = 0;
+					$get_rsp = 0;
 					foreach (json_decode($user->sale_datapembelian) as $item) {
 						$get_bv += $item->bv * $item->qty;
+						$get_rsp += $item->rsp * $item->qty;
 						// kurangi stok produk
 						$produk = $this->db->get_where('master_produk', ['produk_id' => $item->id])->row();
 						$stok['produk_stock'] = $produk->produk_stock - $item->qty;
@@ -465,6 +467,7 @@ class Adminmodel extends CI_Model {
 						$this->db->insert('master_kaki', $insert_kaki);
 						// Insert BV sekaligus Bonus Pasangan
 						$this->bvmodel->insertBv($get_bv, $user->secure_id,'no');
+						$this->bvmodel->insertRsp($get_rsp, $user->secure_id);
 						// kirim bonus sponsor
 						
 						$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv' => $get_bv])->row()->paket_sponsor;
@@ -474,6 +477,7 @@ class Adminmodel extends CI_Model {
 					}else{
 						// kirim bv
 						$this->bvmodel->insertBv($get_bv, $user->secure_id);
+						$this->bvmodel->insertRsp($get_rsp, $user->secure_id);
 						$object['sale_type'] = 'Repeat Order';
 						// ubah master_sale kalau ini adalah Repeat Order
 					}
