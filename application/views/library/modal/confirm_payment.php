@@ -7,16 +7,37 @@
   <input type="hidden" name="sale_id" value="<?=get('id')?>">
 	<div class="row">
 	  <div class="form-group col-4">
-	    <label for="rekening" >Nomer Rekening Pembayaran Anda</label>
+	    <label for="rekening" >Nomer Rekening Anda</label>
 	    <div class="input-group">
-	      <input type="text" name="rekening" value="<?=($shop->sale_rekening != '')? $shop->sale_rekening : ''?>" id="rekening" required class="form-control">
+	      <input type="number" name="rekening" value="<?=($shop->sale_rekening != '')? $shop->sale_rekening : ''?>" id="rekening" required class="form-control">
 	    </div>
 	  </div>
+    <style type="text/css">
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button {
+          /* display: none; <- Crashes Chrome on hover */
+          -webkit-appearance: none;
+          margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+      }
+
+      input[type=number] {
+          -moz-appearance:textfield; /* Firefox */
+      }
+    </style>
     <div class="form-group col-4">
       <label for="hp_sponsor" >Nomer HP Sponsor / Leader Anda</label>
       <div class="input-group">
-        <input type="text" name="hp_sponsor" value="<?=($shop->sale_nomerhp != '')? $shop->sale_nomerhp : ''?>" id="hp_sponsor" required class="form-control">
+        <span class="input-group-text" id="basic-addon1">+62</span>
+        <input type="number" name="hp_sponsor" minlength="8" id="hp_sponsor" value="<?php $ltrim1 = ltrim($shop->sale_nomerhp, '0'); $ltrim2 = ltrim($ltrim1, '+62'); echo $ltrim2?>" required class="form-control">
       </div>
+
+      <script type="text/javascript">
+        $('#hp_sponsor').keyup(function(event) {
+          if ($(this).val() != ''){
+            $(this).val(parseInt($(this).val(), 10));
+          }
+        });
+      </script>
     </div>
 	  <div class="form-group col-4">
 	    <label for="tanggal" >Tanggal Transfer</label>
