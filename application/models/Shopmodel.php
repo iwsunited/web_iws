@@ -141,10 +141,37 @@ class Shopmodel extends CI_Model {
 	public function checkout($value='')
 	{
 		$return['status'] = true;
-		$return['type'] = 'error';
 		$return['message'] = '';
+		$return['type'] = 'error';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 		$harga  = $this->cart->total();
+
+		//cek apakah member sudah melakukan pembelian untuk aktivasi
+		$secureid = secureid();
+		if (userdata()->secure_serial == 'no_serial'){
+			$this->db->where('sale_secureid', $secureid);
+			$this->db->where('sale_status !=', 'batal');
+			$cek_sale = $this->db->get('master_sale');
+			if ($cek_sale->num_rows() > 0){
+				$return['status'] = false;
+				$return['message'] = 'Anda sudah melakukan pembelian untuk aktivasi akun, silahkan menunggu konfirmasi Admin apabila Anda sudah melakukan pembayaran, namun apabila Anda ingin mengubah data pembelian, silahkan untuk melakukan pembatalan pembelian sebelumnya dan lakukan pembelian ulang. Terima Kasih';
+			}
+		}else{
+			$this->db->where('sale_secureid', $secureid);
+			$this->db->where('sale_status', 'sukses');
+			$cek_sale = $this->db->get('master_sale');
+			if ($cek_sale->num_rows() > 0){
+				foreach( $this->cart->contents() as $cart ){
+					if ($cart['bv'] >= 1000){
+						$return['status'] = false;
+						$return['message'] = 'Akun Anda telah aktif. Anda tidak dapat melakukan pembelian ulang produk Aktivasi';
+						$this->cart->destroy();
+					}
+				}
+			}
+		}
+
+
 
 		if (post('pengiriman') == 2){
 			$this->form_validation->set_rules('penerima', 'Nama Penerima', 'trim|required');
@@ -183,11 +210,11 @@ class Shopmodel extends CI_Model {
 
 		if ($return['status']){
 			$now = strtotime("now");
-			$nomer_order = 'shop-'.secureid().$now;
+			$nomer_order = 'shop-'.$secureid.$now;
 			$pengiriman = (post('pengiriman') == 2)? 'kirim' : 'ambil';
 
 			$object['sale_orderid'] 			= $nomer_order;
-			$object['sale_secureid'] 			= secureid();
+			$object['sale_secureid'] 			= $secureid;
 			$object['sale_pengiriman'] 		= $pengiriman;
 			$object['sale_price'] 				= $harga;
 			$object['sale_voucher']				= post('voucher'); 
@@ -306,7 +333,15 @@ class Shopmodel extends CI_Model {
 		$return['type'] = 'error';
 		$return['message'] = '';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
-	
+
+		$this->form_validation->set_rules('tanggal', 'Tanggal Pembayaran', 'trim|required');
+		$this->form_validation->set_rules('hp_sponsor', 'Nomor HP Upline/Leader', 'trim|required');
+		$this->form_validation->set_rules('rekening', 'Nomor Rekening Pembayaran', 'trim|required');
+		if ($this->form_validation->run() == FALSE) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}
+
 		$config['upload_path'] = './assets/uploads/confirm/';
 		$config['allowed_types'] = 'gif|jpg|png|jpeg';
 		$config['max_size']  = '1000';
@@ -317,8 +352,11 @@ class Shopmodel extends CI_Model {
 		$image = '';
 		if ( ! $this->upload->do_upload() ){
 			$return['message'] = $this->upload->display_errors();
-		}else{
-			
+			$return['status'] = false;
+		}
+
+		if ($return['status']){
+				
 			$upload_data 	=  $this->upload->data();
 			$config['image_library']    =   'gd2';
 			$config['source_image']     =   $_SERVER['DOCUMENT_ROOT'].'/assets/uploads/confirm/'. $upload_data['file_name'];
@@ -332,57 +370,57 @@ class Shopmodel extends CI_Model {
 			$this->image_lib->resize();
 			$image = $upload_data['file_name'];
 			$update['sale_image'] = $image;
-		}
 			
-		$update['sale_rekening'] = post('rekening');
-		$update['sale_nomerhp'] = post('hp_sponsor');
-		$update['sale_status'] = 'proses';
-		$update['sale_datetrf'] = date('Y-m-d', strtotime(post('tanggal')));
-		$this->db->where('sale_id', post('sale_id'));
-		$this->db->update('master_sale', $update);
-		
-		$return['message'] = 'Konfirmasi pembelian berhasil disimpan';
-		$return['type'] = 'success';
+				
+			$update['sale_rekening'] = post('rekening');
+			$update['sale_nomerhp'] = post('hp_sponsor');
+			$update['sale_status'] = 'proses';
+			$update['sale_datetrf'] = date('Y-m-d', strtotime(post('tanggal')));
+			$this->db->where('sale_id', post('sale_id'));
+			$this->db->update('master_sale', $update);
+			
+			$return['message'] = 'Konfirmasi pembelian berhasil disimpan';
+			$return['type'] = 'success';
 
-		//add_message('0', 'Konfirmasi Pembelian Produk','Member melakukan konfirmasi pembelian produk <a href="'.base_url('adminpage/sale_produk?sale_status=proses').'">disini</a>', post('sale_id'), 'notif_pembelian');
+			//add_message('0', 'Konfirmasi Pembelian Produk','Member melakukan konfirmasi pembelian produk <a href="'.base_url('adminpage/sale_produk?sale_status=proses').'">disini</a>', post('sale_id'), 'notif_pembelian');
 
-		$getShop = $this->db->get_where('master_sale', ['sale_id' => post('sale_id')])->row();
-		$sale_price = $getShop->sale_price;
-    $sale_ongkir = $getShop->sale_ongkir;
-    $sale_discount = $getShop->sale_discount;
-    $sale_biayalain = $getShop->sale_biayalain;
-		$shop_total = $sale_price + $sale_ongkir + $sale_discount + $sale_biayalain ;
-		
-		$data_email['content'] = 'confirm';
-		$data_email['additional']['confirm_image'] = $image;
-		$data_email['additional']['confirm_pin'] = $userdata->secure_username;
-		$data_email['additional']['confirm_nama'] = $userdata->member_nama;
-		$data_email['additional']['confirm_shopid'] = post('sale_id');
-		$data_email['additional']['confirm_rekening'] = post('rekening');
-		$data_email['additional']['confirm_total'] = $shop_total;
-		// $this->mainmodel->send_email(option('email_server'), 'KONFIRMASI PEMBAYARAN', $this->load->view('app_email', $data_email, TRUE));
-		$this->smsmodel->send_wa(option('wa_server'),'User *'.$userdata->secure_username.'* Melakukan konfirmasi Pembayaran dengan sale id : *'.$getShop->sale_orderid.'*');
-		$text = 'User '.$userdata->secure_username.' Melakukan konfirmasi Pembayaran dengan sale id : '.$getShop->sale_orderid;
-		$this->androidmodel->sendPushNotif($text);
-		$this->androidmodel->sendPushWeb('token_admin', $text,'admin');
-		makeNotif($text,'1','2','adminpage/sale_produk'); // Notif Ke admin
-		// Cek Member Baru Atau Bukan
-		$this->db->where('secure_id', secureid());
-		$secure_ = $this->db->get('master_secure')->row();
+			$getShop = $this->db->get_where('master_sale', ['sale_id' => post('sale_id')])->row();
+			$sale_price = $getShop->sale_price;
+	    $sale_ongkir = $getShop->sale_ongkir;
+	    $sale_discount = $getShop->sale_discount;
+	    $sale_biayalain = $getShop->sale_biayalain;
+			$shop_total = $sale_price + $sale_ongkir + $sale_discount + $sale_biayalain ;
+			
+			$data_email['content'] = 'confirm';
+			$data_email['additional']['confirm_image'] = $image;
+			$data_email['additional']['confirm_pin'] = $userdata->secure_username;
+			$data_email['additional']['confirm_nama'] = $userdata->member_nama;
+			$data_email['additional']['confirm_shopid'] = post('sale_id');
+			$data_email['additional']['confirm_rekening'] = post('rekening');
+			$data_email['additional']['confirm_total'] = $shop_total;
+			// $this->mainmodel->send_email(option('email_server'), 'KONFIRMASI PEMBAYARAN', $this->load->view('app_email', $data_email, TRUE));
+			$this->smsmodel->send_wa(option('wa_server'),'User *'.$userdata->secure_username.'* Melakukan konfirmasi Pembayaran dengan sale id : *'.$getShop->sale_orderid.'*');
+			$text = 'User '.$userdata->secure_username.' Melakukan konfirmasi Pembayaran dengan sale id : '.$getShop->sale_orderid;
+			$this->androidmodel->sendPushNotif($text);
+			$this->androidmodel->sendPushWeb('token_admin', $text,'admin');
+			makeNotif($text,'1','2','adminpage/sale_produk'); // Notif Ke admin
+			// Cek Member Baru Atau Bukan
+			$this->db->where('secure_id', secureid());
+			$secure_ = $this->db->get('master_secure')->row();
 
-		$this->db->limit(1);
-		$this->db->order_by('register_id', 'desc');
-		$this->db->where('register_upline', $secure_->secure_upline);
-		$this->db->where('register_posisi', $secure_->secure_posisi);
-		$cek_regis = $this->db->get('master_register');
-		if ($cek_regis->num_rows() > 0){
-			// Member Baru
-			$data_regis = $cek_regis->row();
-			$upd['register_end'] = date('Y-m-d H:i:s', strtotime('+12 Hours'));
-			$this->db->where('register_id', $data_regis->register_id);
-			$this->db->update('master_register', $upd);
+			$this->db->limit(1);
+			$this->db->order_by('register_id', 'desc');
+			$this->db->where('register_upline', $secure_->secure_upline);
+			$this->db->where('register_posisi', $secure_->secure_posisi);
+			$cek_regis = $this->db->get('master_register');
+			if ($cek_regis->num_rows() > 0){
+				// Member Baru
+				$data_regis = $cek_regis->row();
+				$upd['register_end'] = date('Y-m-d H:i:s', strtotime('+12 Hours'));
+				$this->db->where('register_id', $data_regis->register_id);
+				$this->db->update('master_register', $upd);
+			}
 		}
-		
 	
 		return $return;
 	}
