@@ -347,9 +347,10 @@ class Shopmodel extends CI_Model {
 		$config['max_size']  = '1000';
 		$config['max_width']  = '5000';
 		$config['max_height']  = '5000';
+		$new_name = post('sale_id').'_'.time().'_'.$_FILES["userfile"]['name'];
+		$config['file_name'] = $new_name;
 		
 		$this->load->library('upload', $config);
-		$image = '';
 		if ( ! $this->upload->do_upload() ){
 			$return['message'] = $this->upload->display_errors();
 			$return['status'] = false;
@@ -358,16 +359,6 @@ class Shopmodel extends CI_Model {
 		if ($return['status']){
 				
 			$upload_data 	=  $this->upload->data();
-			$config['image_library']    =   'gd2';
-			$config['source_image']     =   $_SERVER['DOCUMENT_ROOT'].'/assets/uploads/confirm/'. $upload_data['file_name'];
-			$config['create_thumb']     =   false;
-			$config['maintain_ratio']   =   TRUE;
-			$config['quality']          =   '80%';
-			$config['width']            =   600;
-			//$config['height']           =   600;
-			$config['new_image']        =   $_SERVER['DOCUMENT_ROOT'].'/assets/uploads/confirm/'. $upload_data['file_name'];
-			$this->load->library('image_lib', $config);
-			$this->image_lib->resize();
 			$image = $upload_data['file_name'];
 			$update['sale_image'] = $image;
 			
