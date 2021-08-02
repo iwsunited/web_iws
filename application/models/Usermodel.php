@@ -12,14 +12,13 @@ class Usermodel extends CI_Model {
 
 	public function cek_status_bayar()
 	{
-		$return['status'] = true;
-		$return['type'] = 'error';
-		$return['message'] = '';
+		$return['status'] = false;
 
 		$this->db->where('sale_orderid', post('trx_id'));
 		$get = $this->db->get('master_sale')->row();
 
 		if ($get->sale_status == 'sukses'){
+			$return['status'] = true;
 			$return['message'] = 'Pembayaran Berhasil';
 			$return['type'] = 'success';
 		}
