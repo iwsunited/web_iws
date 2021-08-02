@@ -1,3 +1,4 @@
+
 <style type="text/css">
   .back{
     margin: -8px !important;
@@ -87,6 +88,7 @@
   .tab .active {background-color: #ccc;}
   .tabcontent {display: none; padding: 6px 12px;}
 </style>
+
 <?php
   $this->db->join('master_payment', 'payment_id = sale_payment', 'left');
   $sale = $this->db->get_where('master_sale', ['sale_id' => get('id')])->row();
@@ -99,6 +101,37 @@
     $uang = uang($sale->sale_price+$sale->sale_ongkir+$sale->sale_biayalain-$sale->sale_discount);
     $no = json_decode($sale->payment_code)->no;
     $nama = json_decode($sale->payment_code)->nama;
+    if ($sale->sale_method == 'otomatis'){
+      ?>
+        <script type="text/javascript">
+          function cek_bayar(){
+            $.ajax({
+              url: '<?=base_url('userdata/cek_status_bayar') ?>',
+              type: 'post',
+              dataType: 'json',
+              data: {trx_id : '<?=$sale->sale_orderid?>'},
+            })
+            .done(function( data ) {
+              if (data.status) {
+                clearInterval(theInterval);
+                $('body').loading();
+                Swal.fire({
+                  title: 'Status Pembayaran',
+                  html: data.message,
+                  icon: data.type
+                }).then(function(){
+                  location.reload();
+                })
+              }
+            })
+            .always(function(){
+              $('body').loading('stop');
+            });
+          }
+        </script>
+        <script>theInterval = setInterval(cek_bayar, 5000);</script>
+      <?php
+    }
   }else{
     $show_chanel = 'show active';
     $show_pay = '';
@@ -337,7 +370,7 @@
           $('.mode_va').show();
           $('.mode_manual').hide();
           $('#nomer_va').val(data.nomer_va);
-          setInterval(cek_bayar, 5000);
+          theInterval = setInterval(cek_bayar, 5000);
         }else{
           $('.mode_va').hide();
           $('.mode_manual').show();
@@ -370,26 +403,4 @@
     event.preventDefault();
     click_payment($(this).data('id'));
   });
-
-  function cek_bayar(){
-    $('body').loading();
-    $.ajax({
-      url: '<?=base_url('userdata/cek_status_bayar') ?>',
-      type: 'post',
-      dataType: 'json',
-      data: {trx_id : '<?=$sale->sale_orderid?>'},
-    })
-    .done(function( data ) {
-      Swal.fire({
-        title: 'Status Pembayaran',
-        html: data.message,
-        icon: data.type
-      }).then(function(){
-        if (data.status) {location.reload();}
-      })
-    })
-    .always(function(){
-      $('body').loading('stop');
-    });
-  }
 </script>
