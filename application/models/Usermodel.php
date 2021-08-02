@@ -22,10 +22,6 @@ class Usermodel extends CI_Model {
 		if ($get->sale_status == 'sukses'){
 			$return['message'] = 'Pembayaran Berhasil';
 			$return['type'] = 'success';
-		}else if ($get->sale_status == 'belum_bayar'){
-			$return['status'] = false;
-			$return['message'] = 'Pembayaran Dalam Tahap Proses';
-			$return['type'] = 'warning';
 		}
 
 		return $return;

@@ -223,7 +223,8 @@
 
             <div class="mode_va row row-1" style="<?=$mode_va?>">
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-center">
-                <button id="cek_status_bayar" class="btn btn-success">Check Status Pembayaran</button>
+                <i class="fa fa-spinner fa-spin"></i> <br>
+                System Sedang Cek Pembayaran Anda, Mohon menunggu.
               </div>
             </div>
 
@@ -336,7 +337,7 @@
           $('.mode_va').show();
           $('.mode_manual').hide();
           $('#nomer_va').val(data.nomer_va);
-          // setTimeout(cek_bayar(), 5000);
+          setInterval(cek_bayar, 5000);
         }else{
           $('.mode_va').hide();
           $('.mode_manual').show();
@@ -368,11 +369,6 @@
   $('.payment').click(function(event) {
     event.preventDefault();
     click_payment($(this).data('id'));
-  });
-
-  $('#cek_status_bayar').click(function(event) {
-    event.preventDefault();
-    setTimeout(cek_bayar(), 5000);
   });
 
   function cek_bayar(){
