@@ -336,7 +336,7 @@
           $('.mode_va').show();
           $('.mode_manual').hide();
           $('#nomer_va').val(data.nomer_va);
-          setTimeout(cek_bayar(), 5000);
+          // setTimeout(cek_bayar(), 5000);
         }else{
           $('.mode_va').hide();
           $('.mode_manual').show();
@@ -372,7 +372,7 @@
 
   $('#cek_status_bayar').click(function(event) {
     event.preventDefault();
-    cek_bayar();
+    setTimeout(cek_bayar(), 5000);
   });
 
   function cek_bayar(){
