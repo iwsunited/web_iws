@@ -352,6 +352,30 @@
     })
   });
   
+  function cek_bayar2(){
+    $.ajax({
+      url: '<?=base_url('userdata/cek_status_bayar') ?>',
+      type: 'post',
+      dataType: 'json',
+      data: {trx_id : '<?=$sale->sale_orderid?>'},
+    })
+    .done(function( data ) {
+      if (data.status) {
+        clearInterval(theInterval);
+        $('body').loading();
+        Swal.fire({
+          title: 'Status Pembayaran',
+          html: data.message,
+          icon: data.type
+        }).then(function(){
+          location.reload();
+        })
+      }
+    })
+    .always(function(){
+      $('body').loading('stop');
+    });
+  }
 
   function click_payment(payment) {
     orderid = '<?=$sale->sale_orderid?>';
@@ -370,7 +394,7 @@
           $('.mode_va').show();
           $('.mode_manual').hide();
           $('#nomer_va').val(data.nomer_va);
-          theInterval = setInterval(cek_bayar, 5000);
+          theInterval = setInterval(cek_bayar2, 5000);
         }else{
           $('.mode_va').hide();
           $('.mode_manual').show();
