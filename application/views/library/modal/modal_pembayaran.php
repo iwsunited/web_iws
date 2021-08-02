@@ -221,6 +221,12 @@
               </div>
             </div>
 
+            <div class="mode_va row row-1" style="<?=$mode_va?>">
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-center">
+                <button id="cek_status_bayar" class="btn btn-success">Check Status Pembayaran</button>
+              </div>
+            </div>
+
             <div class="mode_manual row row-1" style="<?=$konfirmasi?>">
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                 <label>Konfirmasi Pembayaran</label>
@@ -361,5 +367,28 @@
   $('.payment').click(function(event) {
     event.preventDefault();
     click_payment($(this).data('id'));
+  });
+
+  $('#cek_status_bayar').click(function(event) {
+    event.preventDefault();
+    $('body').loading();
+    $.ajax({
+      url: '<?=base_url('userdata/cek_status_bayar') ?>',
+      type: 'post',
+      dataType: 'json',
+      data: {trx_id : '<?=$sale->sale_orderid?>'},
+    })
+    .done(function( data ) {
+      Swal.fire({
+        title: 'Status Pembayaran',
+        html: data.message,
+        icon: data.type
+      }).then(function(){
+        if (data.status) {location.reload();}
+      })
+    })
+    .always(function(){
+      $('body').loading('stop');
+    });
   });
 </script>

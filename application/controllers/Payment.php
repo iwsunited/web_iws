@@ -65,7 +65,7 @@ class Payment extends CI_Controller {
 					$this->db->where('sale_orderid', $data_asli['trx_id']);
 					$sale = $this->db->get('master_sale')->row();
 					$this->load->model('adminmodel');
-					$this->adminmodel->konfirmasi_pembelian($sale->sale_id, 'sukses');
+					$this->adminmodel->konfirmasi_pembelian($sale->sale_id, 'sukses', 'callback_bni');
 
 					// send notif pembayaran berhasil ke member
 					$data_user = userdata(['secure_id' => $sale->sale_secureid]);

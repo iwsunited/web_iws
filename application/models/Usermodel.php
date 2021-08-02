@@ -10,6 +10,27 @@ class Usermodel extends CI_Model {
 		
 	}
 
+	public function cek_status_bayar()
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+
+		$this->db->where('sale_orderid', post('trx_id'));
+		$get = $this->db->get('master_sale')->row();
+
+		if ($get->sale_status == 'sukses'){
+			$return['message'] = 'Pembayaran Berhasil';
+			$return['type'] = 'success';
+		}else if ($get->sale_status == 'belum_bayar'){
+			$return['status'] = false;
+			$return['message'] = 'Pembayaran Dalam Tahap Proses';
+			$return['type'] = 'warning';
+		}
+
+		return $return;
+	}
+
 	public function save_token($value='')
 	{
 
