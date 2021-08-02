@@ -390,7 +390,7 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
-	public function konfirmasi_pembelian($get_saleid='', $get_status = '')
+	public function konfirmasi_pembelian($get_saleid='', $get_status = '', $from = '')
 	{
 		$return['status'] = true;
 		$return['type'] = 'error';
@@ -401,6 +401,8 @@ class Adminmodel extends CI_Model {
 			$return['message'] = 'Silahkan Pilih Status Pembayaran';
 			$return['status'] = false;
 		}
+
+		$admin_id = ($from == 'callback_bni')? '1' : $this->session->userdata('member_id');
 	
 		if ($return['status']){
 
@@ -413,7 +415,7 @@ class Adminmodel extends CI_Model {
 			if ($cek_statusnya->row()->sale_status != 'sukses'){
 
 				$object['sale_status'] = $status;
-				$object['sale_adminid'] = $this->session->userdata('member_id');
+				$object['sale_adminid'] = $admin_id;
 
 				$this->db->where('sale_id', $sale_id);
 				$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
