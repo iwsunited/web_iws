@@ -475,7 +475,7 @@ class Adminmodel extends CI_Model {
 						$object['sale_type'] = 'Aktivasi';
 					}else{
 						// kirim bv
-						$this->bvmodel->insertBv($get_bv, $user->secure_id);
+						// $this->bvmodel->insertBv($get_bv, $user->secure_id);
 						$this->bvmodel->insertRsp($get_rsp, $user->secure_id);
 						$object['sale_type'] = 'Repeat Order';
 						// ubah master_sale kalau ini adalah Repeat Order
