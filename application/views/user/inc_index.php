@@ -141,7 +141,7 @@
       <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
         <div class="card" style="margin-bottom: 1px;">
           <div class="card-body text-center" style="border: 1px solid #ebebeb;">
-            <a href="https://play.google.com/store/apps/details?id=com.iws.concept" target="_blank"><img src="<?=base_url('assets/img/gplay.png')?>" width="70%"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.iws.concept" target="_blank"><img src="<?=base_url('assets/img/gplay.png')?>"></a>
           </div>
         </div>
         <div class="card">
