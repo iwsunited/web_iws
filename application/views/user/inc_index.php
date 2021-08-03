@@ -141,7 +141,7 @@
       <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
         <div class="card" style="margin-bottom: 1px;">
           <div class="card-body text-center" style="padding-bottom: 2px;">
-            <a href="https://play.google.com/store/apps/details?id=com.iws.concept" target="_blank"><img src="<?=base_url('assets/img/google_play.png')?>" width="50%"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.iws.concept" target="_blank"><img src="<?=base_url('assets/img/gplay.png')?>" width="50%"></a>
             <p style="font-family: emoji;">Dapatkan IWS Mobile di Google Play</p>
           </div>
         </div>
