@@ -19,12 +19,20 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function cek_char($telepon='62')
+	public function cek_iws()
 	{
-		if ($telepon[0] == '+'){
-			echo 'ok';
-		}else{
-			echo 'asd';
+		// $this->db->limit(50);
+		$this->db->order_by('secure_username', 'asc');
+		$this->db->select('secure_username');
+		$get = $this->db->get('master_secure');
+		$no = 1;
+		foreach ($get->result() as $data) {
+			$exp = explode('IWS', $data->secure_username);
+			if ($no != ($exp[1] * 1)){
+				echo 'IWS '.$no.' tidak ada <br>';
+				$no++;
+			}
+			$no++;
 		}
 	}
 
