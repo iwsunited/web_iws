@@ -15,14 +15,16 @@ class Androidmodel extends CI_Model {
     $pesans = (get('pesan') != '')? get('pesan') : $pesan;
     // $this->db->where('karyawan_id', '2');
     // $karyawan = $this->db->get('master_karyawan')->row();
-    $token = 'esJX84t7TyO3QWsI_ehAVZ:APA91bGr3cXCLg3DAYU_SIW47bIk-erItdA9tD9tvl7tFfHFD05NLh7p9JFnBs6rM_N5CiN-R0kwrK2P646awm6-j4VtjJf5mjzPXOIK8NBcKVqwb6M4kYa01G_8J4yQF4YxlDE2NmjX';
+    // $token = 'esJX84t7TyO3QWsI_ehAVZ:APA91bGr3cXCLg3DAYU_SIW47bIk-erItdA9tD9tvl7tFfHFD05NLh7p9JFnBs6rM_N5CiN-R0kwrK2P646awm6-j4VtjJf5mjzPXOIK8NBcKVqwb6M4kYa01G_8J4yQF4YxlDE2NmjX';
+    $token = 'dogjGQI3SkaCpfGrXFiqp4:APA91bGNyCgp0UQqKKIxEZBH4GxdvzXg248_MrwzYV8peM1tiuFu_G_RELnKGiK5uW4qAIwwG-ovSGmfSB0eUNgd5PtWeaJNVYIdj7-_orp30ZtJ7ajnKpkep9LEorqfJekNyoAwkQTV';
     $this->sendPushNotification($token, $pesans);
+    echo 'suk';
   }
 
 	function sendPushNotification($fcm_token = null, $message = 'Isi Pesan', $is_admin = 'false', $jenis_pesan = '') {  
      
-    $url = "https://fcm.googleapis.com/fcm/send";  
-    $server_key = "AAAACx1MOzk:APA91bF3D_A2FBjngFVaIJs9TbUVSPXie-ibM5z0daGXjkACsctOcylaexUiTLl4eehMaa8KPOrmKdWdsqUnBFgfdhcB1wxFD0yZJjpLdBmGU6ZfJzE0SL-u8JjQACLK3xR3V__EbZz4";          
+    $url = "https://fcm.googleapis.com/fcm/send";   
+    $server_key = 'AAAACx1MOzk:APA91bF3D_A2FBjngFVaIJs9TbUVSPXie-ibM5z0daGXjkACsctOcylaexUiTLl4eehMaa8KPOrmKdWdsqUnBFgfdhcB1wxFD0yZJjpLdBmGU6ZfJzE0SL-u8JjQACLK3xR3V__EbZz4';     
     $header = [
         'authorization: key='.$server_key,
         'content-type: application/json'
@@ -43,6 +45,11 @@ class Androidmodel extends CI_Model {
       $karyawan = $this->db->get('master_karyawan');
       foreach ($karyawan->result() as $data) {
         $fcmNotification = [
+          "notification" => [
+              "title" => 'IWS UNITED',
+              "body" => $message,
+              "click_action" => "FLUTTER_NOTIFICATION_CLICK"
+          ],
           'to'        => $data->karyawan_token,
           'data' => $notification
         ];
@@ -61,6 +68,11 @@ class Androidmodel extends CI_Model {
     }else{
 
       $fcmNotification = [
+          "notification" => [
+              "title" => 'IWS UNITED',
+              "body" => $message,
+              "click_action" => "FLUTTER_NOTIFICATION_CLICK"
+          ],
           'to'        => $fcm_token,
           'data' => $notification
       ];
