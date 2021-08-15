@@ -218,7 +218,7 @@ class Bonusmodel extends CI_Model {
 		/*============================================
 		=            kirim sms ke id baru            =
 		============================================*/
-		// $sms_message 	= 'Selamat bergabung di IWS United. Nomor ID: IWS Kunjungi iwsunited.co.id/member "Bulatkan Niat dan Tekad. Mari bersama IWS United wujudkan impian".';
+		// $sms_message 	= 'Selamat bergabung di IWS United. Nomor ID: IWS Kunjungi iwsunited.net/member "Bulatkan Niat dan Tekad. Mari bersama IWS United wujudkan impian".';
 		//$this->smsmodel->kirim('+62'.$telfon, $sms_message);
 		/*=====  End of kirim sms ke id baru  ======*/
 	}

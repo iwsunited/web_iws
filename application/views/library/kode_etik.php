@@ -924,7 +924,7 @@
 			style='font-size:12.0pt;color:black'>. Serta Username dan Password untuk login
 			ke </span><span style='font-size:12.0pt;color:black'>Member Area di </span><span
 			lang=IN style='font-size:12.0pt;color:black'>web </span><span style='font-size:
-			12.0pt;color:black'>iwsunited.co.id</span></p>
+			12.0pt;color:black'>iwsunited.net</span></p>
 
 			<p class=ColorfulList-Accent11CxSpMiddle style='margin-top:0in;margin-right:
 			4.8pt;margin-bottom:0in;margin-left:0in;margin-bottom:.0001pt;text-align:justify;

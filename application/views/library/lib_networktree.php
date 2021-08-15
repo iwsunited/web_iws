@@ -70,11 +70,11 @@
         width: 0; height: 20px;
     }
 
-    .tree li a{
+    .treebox{
         /*border: 1px solid #ccc;*/
         padding: 5px 10px;
         text-decoration: none;
-        color: #666;
+        color: #000;
         font-family: arial, verdana, tahoma;
         font-size: 11px;
         display: inline-block;
@@ -88,10 +88,42 @@
         -moz-transition: all 0.5s;
     }
 
-    /*Time for some hover effects*/
-    /*We will apply the hover effect the the lineage of the element also*/
-    .tree li a:hover, .tree li a:hover+ul li a {
-        background: #c8e4f8; color: #000; border: 1px solid #94a0b4;
+    /*.treebox:hover, .treebox:hover+ul li a {
+        background: #c8e4f8; 
+        color: #000; 
+        border: 1px solid #94a0b4;
+        background: linear-gradient(180deg, rgba(255,0,0,1) 0%, rgba(255,0,0,1) 50%, rgba(255,255,255,1) 50%, rgba(255,255,255,1) 100%);
+    }*/
+
+    .treebox:hover{
+      color: #000; 
+      border: 1px solid #94a0b4;
+    }
+
+    .treebox-member{
+      background: linear-gradient(180deg, rgba(246,0,0,1) 0%, rgba(255,0,0,1) 50%, rgb(245 245 245 / 30%) 50%, rgb(245 245 245 / 60%) 100%);
+    }
+    .treebox-member:hover {
+        background: linear-gradient(180deg, rgba(255,0,0,1) 0%, rgba(255,0,0,1) 50%, rgba(255,255,255,1) 50%, rgba(255,255,255,1) 100%);
+    }
+
+    .treebox-available{
+      background: linear-gradient(180deg, rgb(150 20 20) 0%, rgb(150 20 20) 50%, rgb(245 245 245 / 30%) 50%, rgb(245 245 245 / 60%) 100%);
+    }
+    .treebox-available:hover{
+      background: linear-gradient(180deg, rgba(255,0,0,1) 0%, rgba(255,0,0,1) 50%, rgba(255,255,255,1) 50%, rgba(255,255,255,1) 100%);
+    }
+
+    .treebox-unavailable{
+      background: linear-gradient(180deg, rgb(156 152 152) 0%, rgb(156 152 152) 50%, rgb(245 245 245 / 30%) 50%, rgb(245 245 245 / 60%) 100%);
+    }
+    .treebox-unavailable:hover{
+      border: 0px !important;
+    }
+
+    .tree li a p span{
+      background-color: #ffffffc4 !important;
+      color:  #000 !important;
     }
     /*Connector styles on hover*/
     .tree li a:hover+ul li::after, 
