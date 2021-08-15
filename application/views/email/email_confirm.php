@@ -267,7 +267,7 @@
       </tr>
       <tr>
         <td class="item-table">
-          <img src="https://member.iwsunited.co.id/assets/uploads/confirm/<?=$confirm_image?>"> <br>
+          <img src="https://login.iwsunited.net/assets/uploads/confirm/<?=$confirm_image?>"> <br>
           Nama Pembeli : <b><?=$confirm_nama?> </b><br>
           Total Pembelian : <b><?=uang($confirm_total)?> </b><br>
           Rekening Pembayaran : <b><?=$confirm_rekening?></b>
@@ -276,7 +276,7 @@
       <tr>
         <td class="item-table">
           KONFIRMASI ? <br> <br>
-          <?=form_open('https://member.iwsunited.co.id/adminpage/sale_produk');?>
+          <?=form_open('https://login.iwsunited.net/adminpage/sale_produk');?>
           <button class="btns btn-success" type="submit">KONFIMASI PEMBAYARAN</button>
           <?=form_close();?>
         </td>

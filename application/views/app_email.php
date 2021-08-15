@@ -248,7 +248,7 @@
                 <table cellpadding="0" cellspacing="0" width="600" class="w320">
                   <tr>
                     <td class="pull-left mobile-header-padding-left" style="vertical-align: middle;">
-                      <a href=""><img width="177" height="47" src="https://www.iwsunited.co.id/assets/img/logo-iws.png" alt="logo"></a>
+                      <a href=""><img width="177" height="47" src="https://www.iwsunited.net/assets/img/logo-iws.png" alt="logo"></a>
                     </td>
                     <td class="pull-right mobile-header-padding-right" style="color: #4d4d4d;">
                       <a href="<?=CNF_YOUTUBE?>"><img width="44" height="47" src="http://s3.amazonaws.com/swu-filepicker/k8D8A7SLRuetZspHxsJk_social_08.gif" alt="youtube" /></a>
