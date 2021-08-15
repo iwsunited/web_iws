@@ -10,7 +10,7 @@
         Selamat bergabung di IWS United. <br>
         <br>
         
-        Kunjungi <a href="https://login.iwsunited.net">Virtual Akun Anda</a> "Bulatkan Niat dan Tekad. Mari bersama IWS United wujudkan impian".
+        Kunjungi <a href="https://login.iwsunited.co.id">Virtual Akun Anda</a> "Bulatkan Niat dan Tekad. Mari bersama IWS United wujudkan impian".
       </td>
     </tr>
     <tr>
@@ -20,7 +20,7 @@
             <w:anchorlock/>
             <center style="color:#ffffff;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:regular;">My Account</center>
           </v:roundrect>
-        <![endif]--><a class="button-mobile" href="https://login.iwsunited.net/"
+        <![endif]--><a class="button-mobile" href="https://login.iwsunited.co.id/"
         style="background-color:#ff6f6f;border-radius:5px;color:#ffffff;display:inline-block;font-family:'Cabin', Helvetica, Arial, sans-serif;font-size:14px;font-weight:regular;line-height:45px;text-align:center;text-decoration:none;width:155px;-webkit-text-size-adjust:none;mso-hide:all;">My Account</a></div>
       </td>
     </tr>
