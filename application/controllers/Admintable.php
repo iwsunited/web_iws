@@ -521,6 +521,140 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function get_bonus_bni(){
+
+    $list = $this->admintablemodel->get_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = '<input value="'.date('Y-m-d', strtotime($view->bonus_date)).'|'.$view->bonus_secureid.'" type="hidden">';
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
+      $explode = explode(', ', $view->bonus_name);
+      $isi = '';
+      foreach (array_count_values($explode) as $key => $value) {
+        $isi .= $key.' ('.$value.') <br>';
+      }
+      $row[] = $isi;
+      $row[] = uang($view->bonus_amount);
+      $row[] = $view->bank_nama.'<br>'.$view->member_nama_rekening.'<br>'.$view->member_no_rekening;
+      $row[] = humanize($view->bonus_status);
+      $transfer = '';
+      $kirim_notif = '';
+      if ($view->bonus_status == 'antri'){
+        $transfer = '<button 
+            type="button" 
+            data-mode="terkirim"
+            data-bank="bni"
+            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+            data-user="'.$view->bonus_secureid.'"
+            class="btn btn-sm btn-info ml-1 transfer'.$no.'">Transfer</button>';
+        if ( $this->session->userdata('hak_access') == '1' ){
+          if ($view->bank_nama == 'BNI'){
+            $transfer = '<button 
+                type="button" 
+                data-mode="transfer";
+                data-bank="bni";
+                data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+                data-user="'.$view->bonus_secureid.'"
+                class="btn btn-sm btn-warning ml-1 transfer'.$no.'">KIRIM BONUS</button>';
+          }
+        }
+        $kirim_notif = '<a
+            type="button"  
+            href="javascript:void(0)" 
+            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
+            Kirim Notif
+          </a>';
+      }else if ($view->bonus_status == 'arsip'){
+        $transfer = '<button 
+            type="button" 
+            data-mode="antri"
+            data-bank=""
+            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+            data-user="'.$view->bonus_secureid.'"
+            class="btn btn-sm btn-primary ml-1 transfer'.$no.'">Antrikan</button>';
+        $kirim_notif = '<a
+            type="button"  
+            href="javascript:void(0)" 
+            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
+            Kirim Notif
+          </a>';
+      }
+      
+      
+      $script = "
+          <script>
+          $('.transfer".$no."').click(function(event){
+            user = $(this).data('user');
+            tgl = $(this).data('tgl');
+            mode = $(this).data('mode');
+            bank = $(this).data('bank');
+            $('body').loading();
+            status = $(this).data('status');
+            event.preventDefault();
+            $.ajax({
+              url: '".base_url('admindata/transfer_bonus')."' ,
+              data: {tgl,user,mode,bank},
+              type: 'post',
+              success: function(data){
+                Swal.fire({
+                  position: 'top-end',
+                  type: data.type,
+                  icon: data.type,
+                  title: data.message,
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload(null, false);
+                })
+                $('body').loading('stop');
+              }
+            }); 
+          })  
+          $('.kirim_notif".$no."').click(function(event){
+            id = $(this).data('id');
+            $('body').loading();
+            status = $(this).data('status');
+            event.preventDefault();
+            $.ajax({
+              url: '".base_url('admindata/kirim_notif')."' ,
+              data: 'secure_id=".$view->bonus_secureid."',
+              type: 'get',
+              success: function(data){
+                Swal.fire({
+                  position: 'top-end',
+                  type: data.type,
+                  icon: data.type,
+                  title: data.message,
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload(null, false);
+                })
+                $('body').loading('stop');
+              }
+            }); 
+          })  
+          </script>
+        ";
+      $row[] = '<center>'.$transfer.' '.$kirim_notif.' </center>'.$script;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
   function sale_pengiriman(){
 
     $list = $this->admintablemodel->get_pengiriman(get('status_kurir'), get('pin'), get('nama'));
