@@ -22,7 +22,7 @@ class Androidmodel extends CI_Model {
   public function sendPushAdmin($pesan='')
   {
     $pesans = ($pesan == '')? get('pesan') : $pesan;
-    $this->sendPushNotification('', $pesans, 'true');
+    $this->sendPushNotification('', $pesans, 'admin');
   }
 
 	function sendPushNotification($fcm_token = null, $message = 'Isi Pesan', $is_admin = 'false', $jenis_pesan = '') {  
