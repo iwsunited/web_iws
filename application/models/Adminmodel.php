@@ -531,7 +531,7 @@ class Adminmodel extends CI_Model {
 		makeNotif('INFO : Selamat User Anda Telah Aktif, berikut data nomer serial Anda<br> No Serial Anda : <b>'.$get_serial.'</b><br>Harap simpan nomer serial ini dengan baik. Karena notifikasi ini akan hilang dalam 24 Jam', $user->secure_id);
 	}
 
-	public function transfer_bonus($value='')
+	public function transfer_bonus($tanggal = '', $secureid= '', $mode ='')
 	{
 		$return['status'] = true;
 		$return['type'] = 'error';
@@ -539,14 +539,10 @@ class Adminmodel extends CI_Model {
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 	
 		if ($return['status']){
+			$tanggal = ($tanggal == '')? post('tgl') : $tanggal;
+			$secureid = ($secureid == '')? post('user') : $secureid;
+			$mode = ($mode == '')? post('mode') : $mode;
 			
-			
-			$tanggal = post('tgl');
-			$secureid = post('user');
-			$mode = post('mode');
-			$bank = post('bank');
-			
-
 			$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
 			$this->db->where('bonus_secureid', $secureid);
 			$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
@@ -581,12 +577,9 @@ class Adminmodel extends CI_Model {
 				}else if($mode == 'arsip'){
 					$return['message'] = 'Bonus Di Arsipkan';
 					$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
+				}else if ($mode == 'transfer'){
+					$return['message'] = 'Bonus Di Transfer Oleh BNI';
 				}
-				/*else if ($mode == 'transfer'){
-					if ($bank == 'bni'){
-
-					}
-				}*/
 			}
 			if ($kirim_wa){
 				if ($nomer_wa != ''){
@@ -599,12 +592,11 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
-	public function masiv_bonus($value='')
+	public function masiv_bonus()
 	{
 		$return['status'] = true;
 		$return['type'] = 'error';
 		$return['message'] = '';
-		$return['csrf_data'] = $this->security->get_csrf_hash();
 
 		if ($return['status']){
 			foreach (get('selectedIds') as $key => $value) {
@@ -613,56 +605,17 @@ class Adminmodel extends CI_Model {
 				$tanggal = explode('|', $dataID[0])[0];
 				$secureid = explode('|', $dataID[0])[1];
 				$mode = get('mode');
-				$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
-				$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
-				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-				$this->db->where('bonus_secureid', $secureid);
-				$get = $this->db->get('master_bonus');
-				$nomer_wa = '';
-				$nominal = 0;
-				$pinmember = '';
-				$return['type'] = 'success';
-				foreach ($get->result() as $data_trf) {
-					if ($mode == 'terkirim'){
-						if ($data_trf->bonus_status == 'antri'){
-							$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
-							$return['message'] = 'Sukses Transfer';
-							$nomer_wa = $data_trf->member_wa;
-							$nominal += $data_trf->bonus_amount;
-							$pinmember = $data_trf->secure_username;
-						}else{
-							$return['status'] = false;
-							$return['message'] = 'Transfer Gagal';
-							$return['type'] = 'error';
-						}
-					}else if($mode == 'antri'){
-						$return['message'] = 'Sukses Antrikan';
-						$bonus_update['bonus_status'] = 'antri';
 
-						$this->db->where('bonus_status', 'arsip');
-						$this->db->where('bonus_id', $data_trf->bonus_id);
-						$this->db->where('bonus_secureid', $data_trf->bonus_secureid);
-						$this->db->update('master_bonus', $bonus_update);
-					}else if($mode == 'arsip'){
-						if ($data_trf->bonus_status != 'terkirim'){
-							$return['message'] = 'Bonus Di Arsipkan';
-							$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
-						}
-					}
-				}
-				if ($mode == 'terkirim'){
-					if ($nomer_wa != ''){
-						$this->smsmodel->send_wa($nomer_wa, "Selamat ".$pinmember." bonus Anda sudah ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda");
-					}
-				}
+				$this->transfer_bonus($tanggal,$secureid,$mode);
 			}
-
+			$return['type'] = 'success';
+			$return['message'] = 'Semua Bonus Telah di '.$mode;
 		}
 	
 		return $return;
 	}
 
-	public function masive_notif($value='')
+	public function masive_notif()
 	{
 		$return['status'] = true;
 		$return['type'] = 'error';
@@ -675,36 +628,32 @@ class Adminmodel extends CI_Model {
 			$tanggal = explode('|', $dataID[0])[0];
 			$secureid = explode('|', $dataID[0])[1];
 			
-			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-			$this->db->join('master_bank', 'bank_id = member_bank', 'left');
-			$this->db->where('secure_id', $secureid);
-			$get = $this->db->get('master_secure');
-			foreach ($get->result() as $member) {
-				$this->notifmodel->send($member);
-			}
+			$this->kirim_notif($secureid);
 		}
 		$return['type'] = 'success';
-		$return['message'] = 'Sukses Kirim Notif';
+		$return['message'] = 'Sukses Kirim Notif, Bonus diarsipkan';
 	
 		return $return;
 	}
 
-	public function kirim_notif($member = '')
+	public function kirim_notif($secure_id = '')
 	{
 		$return['status'] = true;
 		$return['type'] = 'error';
 		$return['message'] = '';
-		$return['csrf_data'] = $this->security->get_csrf_hash();
+
+		$secure_id = ($secure_id == '')? get('secure_id') : $secure_id;
 
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$this->db->join('master_bank', 'bank_id = member_bank', 'left');
-		$this->db->where('secure_id', get('secure_id'));
-		$member = $this->db->get('master_secure')->row();	
-
-		// $this->notifmodel->send($member);
+		$this->db->where('secure_id', $secure_id);
+		$get = $this->db->get('master_secure');	
+		foreach ($get->result() as $member) {
+			$this->notifmodel->send($member);
+		}
 
 		$bonus['bonus_status'] = 'arsip';
-		$this->db->where('bonus_secureid', get('secure_id'));
+		$this->db->where('bonus_secureid', $secure_id);
 		$this->db->where('bonus_status', 'pending');
 		$this->db->or_where('bonus_status', 'antri');
 		$this->db->update('master_bonus', $bonus);
@@ -712,7 +661,7 @@ class Adminmodel extends CI_Model {
 		$object['member_bank'] = '0';
 		$object['member_no_rekening'] = '';
 		$object['member_nama_rekening'] = '';
-		$this->db->where('member_id', $member->secure_member_id);
+		$this->db->where('member_id', $get->row()->secure_member_id);
 		$this->db->update('master_member', $object);
 		
 		$return['type'] = 'success';

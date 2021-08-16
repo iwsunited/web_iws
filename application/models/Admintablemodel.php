@@ -772,7 +772,6 @@ class Admintablemodel extends CI_Model {
 				$this->db->where('bonus_status', $status);
 			}else{
 				if ($status_bonus!= 'ALL'){
-					// $all_status_bonus = ['pending','terkirim','arsip','antri'];
 	  			$data_statusbonus = explode(',', $status_bonus);
 	  			$count = count($data_statusbonus);
 	  			for ($i=0; $i < $count; $i++) { 
@@ -907,7 +906,7 @@ class Admintablemodel extends CI_Model {
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }
-  ////////////////////////////////////////
+  ////////////////////////////////////////// 
 
 	////////////////////////////////////////
 	// ALL SALE
