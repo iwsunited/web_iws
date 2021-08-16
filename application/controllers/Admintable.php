@@ -554,7 +554,7 @@ class Admintable extends CI_Controller {
             class="btn btn-sm btn-info ml-1 transfer'.$no.'">Transfer</button>';
         if ( $this->session->userdata('hak_access') == '1' ){
           if (($view->bank_id != '1') && ($view->bank_id != '2')){
-            $transfer = '<button 
+            $transfer .= '<button 
                 type="button" 
                 data-mode="transfer";
                 data-bank="bni";
