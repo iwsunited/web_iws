@@ -15,10 +15,14 @@ class Androidmodel extends CI_Model {
     $pesans = (get('pesan') != '')? get('pesan') : $pesan;
     // $this->db->where('karyawan_id', '2');
     // $karyawan = $this->db->get('master_karyawan')->row();
-    // $token = 'esJX84t7TyO3QWsI_ehAVZ:APA91bGr3cXCLg3DAYU_SIW47bIk-erItdA9tD9tvl7tFfHFD05NLh7p9JFnBs6rM_N5CiN-R0kwrK2P646awm6-j4VtjJf5mjzPXOIK8NBcKVqwb6M4kYa01G_8J4yQF4YxlDE2NmjX';
-    $token = 'dogjGQI3SkaCpfGrXFiqp4:APA91bGNyCgp0UQqKKIxEZBH4GxdvzXg248_MrwzYV8peM1tiuFu_G_RELnKGiK5uW4qAIwwG-ovSGmfSB0eUNgd5PtWeaJNVYIdj7-_orp30ZtJ7ajnKpkep9LEorqfJekNyoAwkQTV';
+    $token = 'esJX84t7TyO3QWsI_ehAVZ:APA91bGr3cXCLg3DAYU_SIW47bIk-erItdA9tD9tvl7tFfHFD05NLh7p9JFnBs6rM_N5CiN-R0kwrK2P646awm6-j4VtjJf5mjzPXOIK8NBcKVqwb6M4kYa01G_8J4yQF4YxlDE2NmjX';
     $this->sendPushNotification($token, $pesans);
-    echo 'suk';
+  }
+
+  public function sendPushAdmin($pesan='')
+  {
+    $pesans = ($pesan == '')? get('pesan') : $pesan;
+    $this->sendPushNotification('', $pesans, 'true');
   }
 
 	function sendPushNotification($fcm_token = null, $message = 'Isi Pesan', $is_admin = 'false', $jenis_pesan = '') {  

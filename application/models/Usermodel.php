@@ -562,6 +562,7 @@ class Usermodel extends CI_Model {
 			makeNotif($text,'1','2','adminpage/rekening');
 			$this->androidmodel->sendPushNotif($text);
 			$this->androidmodel->sendPushWeb('token_admin', $text,'admin');
+			$this->androidmodel->sendPushAdmin('token_admin', $text, 'admin');
 			$this->smsmodel->send_wa(option('wa_server'),'User *'.$username.'* Melakukan Perubahan nomer rekening');
 		}
 	

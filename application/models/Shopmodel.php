@@ -393,7 +393,8 @@ class Shopmodel extends CI_Model {
 			$this->smsmodel->send_wa(option('wa_server'),'User *'.$userdata->secure_username.'* Melakukan konfirmasi Pembayaran dengan sale id : *'.$getShop->sale_orderid.'*');
 			$text = 'User '.$userdata->secure_username.' Melakukan konfirmasi Pembayaran dengan sale id : '.$getShop->sale_orderid;
 			$this->androidmodel->sendPushNotif($text);
-			$this->androidmodel->sendPushWeb('token_admin', $text,'admin');
+			$this->androidmodel->sendPushWeb('token_admin', $text,'admin'); // Kirim notif ke WEB
+			$this->androidmodel->sendPushAdmin('token_admin', $text, 'admin'); // Kirim ke notif APP Baru
 			makeNotif($text,'1','2','adminpage/sale_produk'); // Notif Ke admin
 			// Cek Member Baru Atau Bukan
 			$this->db->where('secure_id', secureid());
