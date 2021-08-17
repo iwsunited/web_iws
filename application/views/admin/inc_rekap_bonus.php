@@ -40,7 +40,7 @@
                 </tr>
               </thead>
               <tfoot>
-              	<tr><td colspan="6" class="text-right">Tanggal : <label id="mindate"><?php echo date('Y-m-d') ?></label></td></tr>
+              	<tr><td colspan="5"></td><td class="text-right">Tanggal : <label id="mindate"><?php echo date('Y-m-d') ?></label></td></tr>
               </tfoot>
          	 	</table>
         	</div>
@@ -87,20 +87,20 @@
           },{
             "extend": 'print',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
-            "action" : newexportaction
+            "action" : newexportaction, footer: true
           },
           {
             "extend": 'excel',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
-            "action" : newexportaction
+            "action" : newexportaction, footer: true
           },{
             "extend": 'copy',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
-            "action" : newexportaction
+            "action" : newexportaction, footer: true
           },{
             "extend": 'pdf',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
-            "action" : newexportaction
+            "action" : newexportaction, footer: true
           },
         ],
             
