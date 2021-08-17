@@ -1156,7 +1156,7 @@ class Admintable extends CI_Controller {
       $no++;
       $row = array();
       $row[] = $no;
-      $row[] = $view->bank_nama;
+      $row[] = ($view->bank_nama == '')? ' - ' : $view->bank_nama;
       $row[] = uang($view->total_terkirim);
       $row[] = uang($view->total_arsip);
       $row[] = uang($view->total_pending);
