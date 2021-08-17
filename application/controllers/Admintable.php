@@ -1146,6 +1146,32 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   }  
+
+  public function get_rekap_bonus($value='')
+  {
+    $list = $this->admintablemodel->get_rekap_bonus(get('mindate'), get('maxdate'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->bank_nama;
+      $row[] = uang($view->total_terkirim);
+      $row[] = uang($view->total_arsip);
+      $row[] = uang($view->total_pending);
+      $row[] = uang($view->total_antri);
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'), get('maxdate')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'), get('maxdate')),
+      "data" => $data
+    );
+    echo json_encode($output);
+  }
 }
 
 /* End of file  */
