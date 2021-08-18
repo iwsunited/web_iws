@@ -531,26 +531,28 @@ class Adminmodel extends CI_Model {
 		makeNotif('INFO : Selamat User Anda Telah Aktif, berikut data nomer serial Anda<br> No Serial Anda : <b>'.$get_serial.'</b><br>Harap simpan nomer serial ini dengan baik. Karena notifikasi ini akan hilang dalam 24 Jam', $user->secure_id);
 	}
 
-	public function transfer_bonus($tanggal = '', $secureid= '', $mode ='')
+	public function transfer_bonus($tanggal = '', $secureid= '', $mode ='', $nominal= '')
 	{
 		$return['status'] = true;
 		$return['type'] = 'error';
 		$return['message'] = '';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
+		$nominal = 0;
 	
 		if ($return['status']){
 			$tanggal = ($tanggal == '')? post('tgl') : $tanggal;
 			$secureid = ($secureid == '')? post('user') : $secureid;
 			$mode = ($mode == '')? post('mode') : $mode;
+			$nominal = ($nominal == '')? post('nominal') : $nominal;
 			
 			$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
 			$this->db->where('bonus_secureid', $secureid);
 			$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
 			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+			$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 			$this->db->where('bonus_secureid', $secureid);
 			$get = $this->db->get('master_bonus');
 			$nomer_wa = '';
-			$nominal = 0;
 			$pinmember = '';
 			$kirim_wa = false;
 			foreach ($get->result() as $data_trf) {
@@ -559,7 +561,6 @@ class Adminmodel extends CI_Model {
 						$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
 						$return['message'] = 'Sukses Transfer';
 						$nomer_wa = $data_trf->member_wa;
-						$nominal += $data_trf->bonus_amount;
 						$pinmember = $data_trf->secure_username;
 						$kirim_wa = true;
 					}else{
@@ -578,7 +579,24 @@ class Adminmodel extends CI_Model {
 					$return['message'] = 'Bonus Di Arsipkan';
 					$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
 				}else if ($mode == 'transfer'){
-					$return['message'] = 'Bonus Di Transfer Oleh BNI';
+					$nomer_wa = $data_trf->member_wa;
+					$pinmember = $data_trf->secure_username;
+					// $kirim_wa = true;
+
+					$pesan = $pinmember.' - Bonus Tgl : '.date('Y-m-d', strtotime($data_trf->bonus_date));
+					if (($data_trf->member_no_rekening != '') && ($data_trf->bank_kode != '') && ($data_trf->bank_nama != '')){ // check kode bank, nama bank, dan nomer rekening
+						if (($data_trf->bank_id == 3) && ($data_trf->bank_nama == 'BNI')){
+							$this->bni->transfer_sesama($data_trf->member_no_rekening, $nominal, $pesan, 'admin_operating');
+							$return['message'] = 'Bonus Di Transfer Oleh BNI ';
+						}else{
+							$this->bni->transfer_berbeda($data_trf->member_no_rekening, $nominal, $data_trf->bank_kode, 'admin_operating');
+							$return['message'] = 'Bonus Di Transfer dari BNI ke '.$data_trf->bank_nama;
+						}
+						// ubah status jadi transfer
+						$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
+					}else{
+						$return['message'] = 'Transfer Gagal karena nomer rekening / kode bank tidak valid';
+					}
 				}
 			}
 			if ($kirim_wa){

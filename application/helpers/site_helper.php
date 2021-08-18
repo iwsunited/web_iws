@@ -34,6 +34,32 @@
 	    return $ci->header_title;
 	}
 
+	function the_counter($api='')
+	{
+		$ci =& get_instance();
+
+		$ci->db->where('YEAR(counter_month)', date('Y'));
+		$ci->db->where('MONTH(counter_month)', date('m'));
+		$ci->db->where('counter_api', $api);
+		$cek = $ci->db->get('master_counter');
+		
+		if ($cek->num_rows() > 0){
+			$counter = $cek->row()->counter_count + 1;
+			$ci->db->where('counter_api', $api);
+			$ci->db->where('YEAR(counter_month)', date('Y'));
+			$ci->db->where('MONTH(counter_month)', date('m'));
+			$update['counter_count'] = $counter;
+			$update['counter_month'] = date('Y-m-d');
+			$ci->db->update('master_counter', $update);
+		}else{
+			$counter = 1;
+			$inse['counter_api'] = $api;
+			$inse['counter_count'] = $counter;
+			$inse['counter_month'] = date('Y-m-d');
+			$ci->db->insert('master_counter', $inse);
+		}
+	}
+
 	function random_code($length='10')
 	{
 		$characters = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';

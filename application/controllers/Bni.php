@@ -35,10 +35,7 @@ class Bni extends CI_Controller {
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$return = curl_exec($ch);
 		curl_close($ch);
-		option_update('counter_bni', option('counter_bni')+1);
-		// echo "<pre>";
-		// print_r (json_decode($return));
-		// echo "</pre>";
+		the_counter('BNI');
 
 		return json_decode($return);
 	}
@@ -174,90 +171,133 @@ class Bni extends CI_Controller {
 		}
 	}
 
-	public function transfer_sesama()
+	public function transfer_sesama($no_rekening='',$amount='',$pesan='', $cek = '')
 	{
 		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
 		$nomer_ref = date('YmdHis').random_int(100000, 999999);
-		$payload = [
-			"clientId" => $this->client_id, 
-	    "customerReferenceNumber" => $nomer_ref,
-	    "paymentMethod" => "0",
-	    "debitAccountNo" => $this->nomer_rekening,
-	    "creditAccountNo" => post('no_rekening'),
-	    "valueDate" => date('YmdHis'),
-	    "valueCurrency" => "IDR",
-	    "valueAmount" => post('amount'),
-	    "remark" => post('pesan')
-		];
-		$signature = $this->signature($payload);
-		$token = $this->get_token();
-		$url = 'H2H/v2/dopayment?access_token='.$token;
-		$post = ['signature' => $signature]; 
-		$posts = array_merge($payload,$post);
-		$rs = $this->bni_curl($header, $url, json_encode($posts) );
-		if (isset($rs->getInHouseInquiryResponse)){
-			$hasil = $rs->getInHouseInquiryResponse->parameters->errorMessage;
-		}else{
-			$return = $rs->doPaymentResponse;
-			if ($return->parameters->responseCode == '001'){
-				$hasil = $return->parameters;
-				$hasil->customerReferenceNumber = $nomer_ref;
-				$insertt['trbank_bank'] = 'BNI';
-				$insertt['trbank_masuk'] = '0';
-				$insertt['trbank_keluar'] = post('amount');
-				$insertt['trbank_kode'] = $nomer_ref;
-				$insertt['trbank_desc'] = 'Transfer Ke '.post('no_rekening');
-				$insertt['trbank_created'] = date('Y-m-d H:i:s');
-				$insertt['trbank_date'] = date('Y-m-d H:i:s');
-				$this->db->insert('master_trbank', $insertt);
-			}else{
-				$hasil = $return->parameters;
-			}
+		if ($cek != 'admin_operating'){
+			$no_rekening = post('no_rekening');
+			$amount = post('amount');
+			$pesan = post('pesan');
 		}
-		$this->output->set_content_type('application/json');
-		echo json_encode( $hasil );
-	}
 
-	public function transfer_berbeda()
-	{
-		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
-		$nomer_ref = date('YmdHis').random_int(100000, 999999);
-		$get_info_rekening = $this->cek_nomer_lain('return', post('no_rekening'));
-		if ($get_info_rekening->responseCode == '001'){
+		if (($no_rekening == '') && ($amount == '') && ($pesan == '')){
+			$this->output->set_content_type('application/json');
+			echo json_encode( $hasil['message'] = 'transfer Gagal' ); 
+		}else{
+
 			$payload = [
 				"clientId" => $this->client_id, 
-		    "accountNum" => $this->nomer_rekening,
-		    "amount" => post('amount'),
 		    "customerReferenceNumber" => $nomer_ref,
-		    "destinationAccountNum" => post('no_rekening'), // Nomer Rekening Lain
-		    "destinationBankCode" => post('kode_bank'), // Kode Bank
-		    "destinationAccountName" => $get_info_rekening->destinationAccountName, // Get Dari cek_nomer_lain
-		    "destinationBankName" => $get_info_rekening->destinationBankName, // Get Dari cek_nomer_lain
-		    "retrievalReffNum" => $get_info_rekening->retrievalReffNum // Get Dari cek_nomer_lain
+		    "paymentMethod" => "0", // ubah ke 2 jika ingin LLG atau 1 jika RTGS
+		    "debitAccountNo" => $this->nomer_rekening,
+		    "creditAccountNo" => $no_rekening,
+		    "valueDate" => date('YmdHis'),
+		    "valueCurrency" => "IDR",
+		    "valueAmount" => $amount,
+		    "remark" => $pesan,
+		    /* 
+					Tambahan jika ingin melakukan paymentMethod selain 0
+					"destinationBankCode" => 'KODE BANK LAIN',
+					"beneficiaryName" => 'NAMA PEMILIK REKENING',
+					"beneficiaryAddress1" => 'ALAMAT PEMILIK REKENING',
+					"chargingModelId" => 'OUR' // MEMANG SEPERTI INI
+		    */
 			];
 			$signature = $this->signature($payload);
-			$token = $get_info_rekening->token;
-			$url = 'H2H/v2/getinterbankpayment?access_token='.$token;
+			$token = $this->get_token();
+			$url = 'H2H/v2/dopayment?access_token='.$token;
 			$post = ['signature' => $signature]; 
 			$posts = array_merge($payload,$post);
 			$rs = $this->bni_curl($header, $url, json_encode($posts) );
-
-			if (isset($rs->getInterbankInquiryResponse)){
-				$hasil = $rs->getInterbankInquiryResponse->parameters;
+			if (isset($rs->getInHouseInquiryResponse)){
+				$hasil = $rs->getInHouseInquiryResponse->parameters->errorMessage;
 			}else{
-				$return = $rs->getInterbankPaymentResponse;
+				$return = $rs->doPaymentResponse;
 				if ($return->parameters->responseCode == '001'){
 					$hasil = $return->parameters;
 					$hasil->customerReferenceNumber = $nomer_ref;
+					$insertt['trbank_bank'] = 'BNI';
+					$insertt['trbank_masuk'] = '0';
+					$insertt['trbank_keluar'] = $amount;
+					$insertt['trbank_kode'] = $nomer_ref;
+					$insertt['trbank_desc'] = $pesan;
+					$insertt['trbank_tujuan'] = 'BNI';
+					$insertt['trbank_no_rekening'] = 'BNI';
+					$insertt['trbank_nama_rekening'] = '';
+					$insertt['trbank_created'] = date('Y-m-d H:i:s');
+					$insertt['trbank_date'] = date('Y-m-d H:i:s');
+					$this->db->insert('master_trbank', $insertt);
 				}else{
 					$hasil = $return->parameters;
 				}
 			}
-		}else{
-			$hasil = $get_info_rekening;
+			$this->output->set_content_type('application/json');
+			echo json_encode( $hasil );
 		}
-		$this->output->set_content_type('application/json');
-		echo json_encode( $hasil );
+	}
+
+	public function transfer_berbeda($no_rekening = '',$amount = '',$kode_bank = '', $cek = '')
+	{
+		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
+		$nomer_ref = date('YmdHis').random_int(100000, 999999);
+		if ($cek != 'admin_operating'){
+			$no_rekening = post('no_rekening');
+			$amount = post('amount');
+			$kode_bank = post('kode_bank');
+		}
+		if (($no_rekening == '') && ($amount == '') && ($kode_bank == '')){
+			$this->output->set_content_type('application/json');
+			echo json_encode( $hasil['message'] = 'transfer Gagal' ); 
+		}else{
+			$get_info_rekening = $this->cek_nomer_lain('return', $no_rekening);
+			if ($get_info_rekening->responseCode == '001'){
+				$payload = [
+					"clientId" => $this->client_id, 
+			    "accountNum" => $this->nomer_rekening,
+			    "customerReferenceNumber" => $nomer_ref,
+			    "destinationAccountNum" => $no_rekening, // Nomer Rekening Lain
+			    "amount" => $amount,
+			    "destinationBankCode" => $kode_bank, // Kode Bank
+			    "destinationAccountName" => $get_info_rekening->destinationAccountName, // Get Dari cek_nomer_lain
+			    "destinationBankName" => $get_info_rekening->destinationBankName, // Get Dari cek_nomer_lain
+			    "retrievalReffNum" => $get_info_rekening->retrievalReffNum // Get Dari cek_nomer_lain
+				];
+				$signature = $this->signature($payload);
+				$token = $get_info_rekening->token;
+				$url = 'H2H/v2/getinterbankpayment?access_token='.$token;
+				$post = ['signature' => $signature]; 
+				$posts = array_merge($payload,$post);
+				$rs = $this->bni_curl($header, $url, json_encode($posts) );
+
+				if (isset($rs->getInterbankInquiryResponse)){
+					$hasil = $rs->getInterbankInquiryResponse->parameters;
+				}else{
+					$return = $rs->getInterbankPaymentResponse;
+					if ($return->parameters->responseCode == '001'){
+						$hasil = $return->parameters;
+						$hasil->customerReferenceNumber = $nomer_ref;
+						$insertt['trbank_bank'] = 'BNI';
+						$insertt['trbank_masuk'] = '0';
+						$insertt['trbank_keluar'] = $amount;
+						$insertt['trbank_kode'] = $nomer_ref;
+						$insertt['trbank_desc'] = 'Transfer Keluar Bank';
+						$insertt['trbank_tujuan'] = strtoupper($get_info_rekening->destinationBankName);
+						$insertt['trbank_no_rekening'] = $no_rekening;
+						$insertt['trbank_nama_rekening'] = $get_info_rekening->destinationAccountName;
+						$insertt['trbank_created'] = date('Y-m-d H:i:s');
+						$insertt['trbank_date'] = date('Y-m-d H:i:s');
+						$this->db->insert('master_trbank', $insertt);
+					}else{
+						$hasil = $return->parameters;
+					}
+				}
+			}else{
+				$hasil = $get_info_rekening;
+			}
+			$this->output->set_content_type('application/json');
+			echo json_encode( $hasil );
+		}
 	}
 
 	public function cek_status_transfer($nomer = '')
