@@ -548,6 +548,7 @@ class Admintable extends CI_Controller {
         $transfer = '<button 
             type="button" 
             data-mode="terkirim"
+            data-nominal="'.$view->bonus_amount.'"
             data-bank="bni"
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
@@ -557,10 +558,11 @@ class Admintable extends CI_Controller {
             $transfer .= '<button 
                 type="button" 
                 data-mode="transfer";
+                data-nominal="'.$view->bonus_amount.'"
                 data-bank="bni";
                 data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
                 data-user="'.$view->bonus_secureid.'"
-                class="btn btn-sm btn-warning ml-1 transfer'.$no.'">KIRIM BONUS</button>';
+                class="btn btn-sm btn-warning ml-1 transfer'.$no.'">KIRIM BONUS BNI</button>';
           }
         }
         $kirim_notif = '<a
@@ -574,6 +576,7 @@ class Admintable extends CI_Controller {
             type="button" 
             data-mode="antri"
             data-bank=""
+            data-nominal=""
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-primary ml-1 transfer'.$no.'">Antrikan</button>';
@@ -593,12 +596,13 @@ class Admintable extends CI_Controller {
             tgl = $(this).data('tgl');
             mode = $(this).data('mode');
             bank = $(this).data('bank');
+            nominal = $(this).data('nominal');
             $('body').loading();
             status = $(this).data('status');
             event.preventDefault();
             $.ajax({
               url: '".base_url('admindata/transfer_bonus')."' ,
-              data: {tgl,user,mode,bank},
+              data: {tgl,user,mode,bank,nominal},
               type: 'post',
               success: function(data){
                 Swal.fire({
