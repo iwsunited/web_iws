@@ -786,7 +786,7 @@ class Admintablemodel extends CI_Model {
 	  			$data_admin = explode(',', $admin);
 	  			$count = count($data_admin);
 	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->where('member_bank', $data_admin[$i]);
+	    			$this->db->or_where('member_bank', $data_admin[$i]);
 	  			}
 	  		}
 	  	}
@@ -861,9 +861,7 @@ class Admintablemodel extends CI_Model {
 	  			$data_admin = explode(',', $admin);
 	  			$count = count($data_admin);
 	  			for ($i=0; $i < $count; $i++) { 
-	  				//$this->db->where('bank_id', $data_admin[$i]);
-	    			//$get = $this->db->get('master_bank')->row();
-	    			$this->db->where('member_bank', $data_admin[$i]);
+	    			$this->db->or_where('member_bank', $data_admin[$i]);
 	  			}
 	  		}
 	  	}
