@@ -782,22 +782,19 @@ class Admintablemodel extends CI_Model {
 	  			}
 	  		}
 	  	}
-			
-			if ($admin!= 'ALL'){
-  			$data_admin = explode(',', $admin);
+
+			if ($bank != ''){
+				$this->db->where('bank_id', $bank);
+			}else{
+				$data_admin = explode(',', $admin);
   			$count = count($data_admin);
   			if ($count > 1){
 	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->where('bank_id', $data_admin[$i]);
+	    			$this->db->or_where('bank_id', $data_admin[$i]);
 	  			}
 	  		}else{
 	  			$this->db->where('bank_id', $admin);
 	  		}
-	  		// $this->db->where('member_bank', $admin);
-  		}else{
-  			if ($bank != ''){
-					$this->db->where('member_bank', $bank);
-				}
 			}
 
 
@@ -867,22 +864,37 @@ class Admintablemodel extends CI_Model {
 	  			}
 	  		}
 	  	}
-			if ($admin!= 'ALL'){
-  			$data_admin = explode(',', $admin);
+			// if ($admin!= 'ALL'){
+  	// 		$data_admin = explode(',', $admin);
+  	// 		$count = count($data_admin);
+  	// 		if ($count > 1){
+	  // 			for ($i=0; $i < $count; $i++) { 
+	  //   			$this->db->where('bank_id', $data_admin[$i]);
+	  // 			}
+	  // 		}else{
+	  // 			$this->db->where('bank_id', $admin);
+	  // 		}
+	  // 		// $this->db->where('member_bank', $admin);
+  	// 	}else{
+  	// 		if ($bank != ''){
+			// 		$this->db->where('member_bank', $bank);
+			// 	}
+			// }
+
+			if ($bank != ''){
+				$this->db->where('bank_id', $bank);
+			}else{
+				$data_admin = explode(',', $admin);
   			$count = count($data_admin);
   			if ($count > 1){
 	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->where('bank_id', $data_admin[$i]);
+	    			$this->db->or_where('bank_id', $data_admin[$i]);
 	  			}
 	  		}else{
 	  			$this->db->where('bank_id', $admin);
 	  		}
-	  		// $this->db->where('member_bank', $admin);
-  		}else{
-  			if ($bank != ''){
-					$this->db->where('member_bank', $bank);
-				}
 			}
+
 	  	if ($datemin != ''){
 	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
 	  	}
