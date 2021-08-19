@@ -35,7 +35,7 @@
             </div>
             <div class="row">
               <div class="col-8 text-left text-white">
-                SISA API HIT : <?=angka(1000 - option('counter_bni'))?>
+                // SISA API HIT : <?=angka(1000 - option('counter_bni'))?>
               </div>
               <div class="col-4 text-right">
                 <button class="btn btn-reload bg-white" data-reload="bni-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
