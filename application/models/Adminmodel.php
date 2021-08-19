@@ -533,7 +533,6 @@ class Adminmodel extends CI_Model {
 
 	public function transfer_bonus($tanggal = '', $secureid= '', $mode ='', $nominal= '')
 	{
-		$this->load->library('bni');
 		$return['status'] = true;
 		$return['type'] = 'error';
 		$return['message'] = '';

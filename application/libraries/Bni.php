@@ -10,6 +10,21 @@ class Bni {
 	public $api_client_id = "4db71d59-526b-4ba0-a5ab-8e4f4b67e3d6";
 	public $api_client_secret = "6a6b60f0-c6b1-4f9f-a174-72678aa7b7e3";
 
+	public function cekLimit($value='')
+	{
+		$ci =& get_instance();
+		$ci->db->where('YEAR(counter_month)', date('Y'));
+		$ci->db->where('MONTH(counter_month)', date('m'));
+		$ci->db->where('counter_api', 'BNI');
+		$cek = $ci->db->get('master_counter');
+		if ($cek->num_rows() == 0){
+			$return = 0;
+		}else{
+			$return = $cek->row()->counter_count;
+		}
+		return $return;
+	}
+
 	public function bni_curl($header='', $url='', $post='', $get='')
 	{
 		$ch = curl_init();
