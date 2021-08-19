@@ -760,7 +760,7 @@ class Admintablemodel extends CI_Model {
 
 	////////////////////////////////////////
 	// DAILY BONUS
-	  function get_bonus($datemin = '', $datemax = '', $status = '', $bank = '')
+	  function get_bonus($datemin = '', $datemax = '', $status = '', $bank = '', $khusus = 'false')
 	  {
 	  	$karyawandata = karyawandata();
 	  	$admin = $karyawandata->karyawan_allowed_bank;
@@ -768,6 +768,9 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	if ($khusus == 'khusus_bni'){
+	  		$this->db->where('bank_id >', '2');
+	  	}
 			if ($status != ''){
 				$this->db->where('bonus_status', $status);
 			}else{
@@ -834,7 +837,7 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_bonus($datemin = '', $datemax = '', $status = '', $bank = '')
+	  function count_filtered_bonus($datemin = '', $datemax = '', $status = '', $bank = '', $khusus = 'false')
 	  {	
 	  	$karyawandata = karyawandata();
 	  	$admin = $karyawandata->karyawan_allowed_bank;
@@ -842,6 +845,9 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	if ($khusus == 'khusus_bni'){
+	  		$this->db->where('bank_id >', '2');
+	  	}
 	  	if ($status != ''){
 				$this->db->where('bonus_status', $status);
 			}else{

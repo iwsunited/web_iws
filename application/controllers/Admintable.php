@@ -523,7 +523,7 @@ class Admintable extends CI_Controller {
 
   function get_bonus_bni(){
 
-    $list = $this->admintablemodel->get_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'));
+    $list = $this->admintablemodel->get_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bni');
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -652,8 +652,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank')),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank')),
+      "recordsTotal" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bni'),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bni'),
       "data" => $data,
     );
     echo json_encode($output);
