@@ -21,24 +21,8 @@ class Welcome extends CI_Controller {
 
 	public function cek_iws($admin = '1,2', $bank = '')
 	{
-		if ($admin!= 'ALL'){
-			$data_admin = explode(',', $admin);
-			$count = count($data_admin);
-			if ($count > 1){
-  			for ($i=0; $i < $count; $i++) { 
-    			// $this->db->or_where('member_bank', $data_admin[$i]);
-    			echo '1';
-  			}
-  		}else{
-  			// $this->db->where('member_bank', $admin);
-  			echo '2';
-  		}
-		}else{
-			if ($bank != ''){
-				// $this->db->where('member_bank', $bank);
-				echo '3';
-			}
-		}
+		$karyawandata = karyawandata();
+	  	echo $admin = $karyawandata->karyawan_allowed_bank;
 	}
 
 	
