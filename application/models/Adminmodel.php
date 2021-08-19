@@ -601,9 +601,6 @@ class Adminmodel extends CI_Model {
 								$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
 							}else{
 								$return['message'] = 'Bonus Gagal Transfer Code : '. $cek->responseCode;
-								echo "<pre>";
-								print_r ($cek);
-								echo "</pre>";
 							}
 						}
 					}else{

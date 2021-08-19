@@ -274,7 +274,6 @@ class Bni {
 					$return = $rs->getInterbankPaymentResponse;
 					if ($return->parameters->responseCode == '001'){
 						$hasil = $return->parameters;
-						$hasil->customerReferenceNumber = $nomer_ref;
 						$insertt['trbank_bank'] = 'BNI';
 						$insertt['trbank_masuk'] = '0';
 						$insertt['trbank_keluar'] = $amount;
