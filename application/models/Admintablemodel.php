@@ -1449,14 +1449,8 @@ class Admintablemodel extends CI_Model {
 
 	////////////////////////////////////////
 	// REKAP BONUS
-	  function get_rekap_bonus($mindate = '', $maxdate='')
+	  function get_rekap_bonus($mindate='', $mode = '')
 	  {
-	  	if ($mindate != ''){
-	  		$this->db->where('DATE(bonus_date)', date('Y-m-d', strtotime($mindate)));
-	  	}
-	  	// if ($maxdate != ''){
-	  	// 	$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($maxdate)));
-	  	// }
 	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
@@ -1481,12 +1475,20 @@ class Admintablemodel extends CI_Model {
 	  			break;
 	  	}
 	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
-	  	$this->db->group_by('DATE(bonus_date), bank_id');
+	  	
+	  	if ($mode == 'antri_only'){
+	  		$this->db->where('DATE(bonus_date) !=', date('Y-m-d', strtotime($mindate)));
+	  	}else{
+	  		if ($mindate != ''){
+		  		$this->db->where('DATE(bonus_date)', date('Y-m-d', strtotime($mindate)));
+		  	}
+	  	}
 	  	$this->db->select('bonus_amount, bonus_date, bonus_status, secure_id, secure_member_id, member_id, member_bank, bank_nama, bank_id');
 	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("terkirim").' THEN bonus_amount END) as total_terkirim');
 	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("arsip").' THEN bonus_amount END) as total_arsip');
 	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("pending").' THEN bonus_amount END) as total_pending');
 	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("antri").' THEN bonus_amount END) as total_antri');
+	  	$this->db->group_by('DATE(bonus_date), bank_id');
 	  	$this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
 
 	    if($_GET['length'] != -1)
@@ -1495,14 +1497,8 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_rekap_bonus($mindate = '', $maxdate='')
+	  function count_filtered_rekap_bonus($mindate='', $mode = '')
 	  {	
-	  	if ($mindate != ''){
-	  		$this->db->where('DATE(bonus_date)', date('Y-m-d', strtotime($mindate)));
-	  	}
-	  	// if ($maxdate != ''){
-	  	// 	$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($maxdate)));
-	  	// }
 	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
@@ -1527,13 +1523,19 @@ class Admintablemodel extends CI_Model {
 	  			break;
 	  	}
 	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
-	  	$this->db->group_by('DATE(bonus_date), bank_id');
-
+	  	if ($mode == 'antri_only'){
+	  		$this->db->where('DATE(bonus_date) !=', date('Y-m-d', strtotime($mindate)));
+	  	}else{
+	  		if ($mindate != ''){
+		  		$this->db->where('DATE(bonus_date)', date('Y-m-d', strtotime($mindate)));
+		  	}
+	  	}
 	  	$this->db->select('bonus_amount, bonus_date, bonus_status, secure_id, secure_member_id, member_id, member_bank, bank_nama, bank_id');
 	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("terkirim").' THEN bonus_amount END) as total_terkirim');
 	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("arsip").' THEN bonus_amount END) as total_arsip');
 	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("pending").' THEN bonus_amount END) as total_pending');
 	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("antri").' THEN bonus_amount END) as total_antri');
+	  	$this->db->group_by('DATE(bonus_date), bank_id');
 	  	$this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
