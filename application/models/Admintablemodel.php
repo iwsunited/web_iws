@@ -772,7 +772,6 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->where('bank_id >', '2');
 	  	}
 
-
 	  	if (($datemin != '') && ($status != 'antri')){
 	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
 	  	}
@@ -780,23 +779,23 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
 	  	}
 
-	  	if ($bank != ''){
-				$this->db->where('member_bank', $bank);
-			}else{
-	  		$this->db->where('member_bank', $admin);
-			}
-
-	  	if ($status != ''){
-				$this->db->where('bonus_status', $status);
-			}else{
-				if ($status_bonus!= 'ALL'){
-	  			$data_statusbonus = explode(',', $status_bonus);
-	  			$count = count($data_statusbonus);
+	  	$this->db->where('bonus_status', $status);
+			
+			if ($admin!= 'ALL'){
+  			$data_admin = explode(',', $admin);
+  			$count = count($data_admin);
+  			if ($count > 1){
 	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->or_where('bonus_status', $data_statusbonus[$i]);
+	    			$this->db->or_where('member_bank', $data_admin[$i]);
 	  			}
+	  		}else{
+	  			$this->db->where('member_bank', $admin);
 	  		}
-	  	}
+  		}else{
+  			if ($bank != ''){
+					$this->db->where('member_bank', $bank);
+				}
+			}
 
 	  	$this->db->group_by('secure_id');
 	  	$this->db->group_by('date(bonus_date)');
@@ -853,23 +852,23 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
 	  	}
 
-	  	if ($bank != ''){
-				$this->db->where('member_bank', $bank);
-			}else{
-	  		$this->db->where('member_bank', $admin);
-			}
-
-	  	if ($status != ''){
-				$this->db->where('bonus_status', $status);
-			}else{
-				if ($status_bonus!= 'ALL'){
-	  			$data_statusbonus = explode(',', $status_bonus);
-	  			$count = count($data_statusbonus);
+	  	$this->db->where('bonus_status', $status);
+			
+			if ($admin!= 'ALL'){
+  			$data_admin = explode(',', $admin);
+  			$count = count($data_admin);
+  			if ($count > 1){
 	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->or_where('bonus_status', $data_statusbonus[$i]);
+	    			$this->db->or_where('member_bank', $data_admin[$i]);
 	  			}
+	  		}else{
+	  			$this->db->where('member_bank', $admin);
 	  		}
-	  	}
+  		}else{
+  			if ($bank != ''){
+					$this->db->where('member_bank', $bank);
+				}
+			}
 
 	  	$this->db->group_by('secure_id');
 	  	$this->db->group_by('date(bonus_date)');
