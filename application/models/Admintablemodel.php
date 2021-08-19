@@ -1526,7 +1526,7 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	  	if ($mode == 'antri_only'){
 	  		$this->db->where('DATE(bonus_date) !=', date('Y-m-d', strtotime($mindate)));
-	  		$this->db->where('bonus_amount >', '0');
+	  		$this->db->where('bonus_status', 'antri');
 	  	}else{
 	  		if ($mindate != ''){
 		  		$this->db->where('DATE(bonus_date)', date('Y-m-d', strtotime($mindate)));
