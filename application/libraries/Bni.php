@@ -249,7 +249,7 @@ class Bni {
 			$this->output->set_content_type('application/json');
 			echo json_encode( $hasil['message'] = 'transfer Gagal' ); 
 		}else{
-			$get_info_rekening = $this->cek_nomer_lain('return', $no_rekening);
+			$get_info_rekening = $this->cek_nomer_lain('return', $no_rekening, $kode_bank);
 			if ($get_info_rekening->responseCode == '001'){
 				$payload = [
 					"clientId" => $this->client_id, 
