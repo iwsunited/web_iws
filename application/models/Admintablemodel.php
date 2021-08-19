@@ -778,7 +778,7 @@ class Admintablemodel extends CI_Model {
 	  			$data_statusbonus = explode(',', $status_bonus);
 	  			$count = count($data_statusbonus);
 	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->or_where('bonus_status', $data_statusbonus[$i]);
+	    			$this->db->where('bonus_status', $data_statusbonus[$i]);
 	  			}
 	  		}
 	  	}
@@ -860,7 +860,7 @@ class Admintablemodel extends CI_Model {
 	  			$data_statusbonus = explode(',', $status_bonus);
 	  			$count = count($data_statusbonus);
 	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->or_where('bonus_status', $data_statusbonus[$i]);
+	    			$this->db->where('bonus_status', $data_statusbonus[$i]);
 	  			}
 	  		}
 	  	}
