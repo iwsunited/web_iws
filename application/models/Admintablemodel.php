@@ -771,31 +771,6 @@ class Admintablemodel extends CI_Model {
 	  	if ($khusus == 'khusus_bni'){
 	  		$this->db->where('bank_id >', '2');
 	  	}
-			if ($status != ''){
-				$this->db->where('bonus_status', $status);
-			}else{
-				if ($status_bonus!= 'ALL'){
-	  			$data_statusbonus = explode(',', $status_bonus);
-	  			$count = count($data_statusbonus);
-	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->where('bonus_status', $data_statusbonus[$i]);
-	  			}
-	  		}
-	  	}
-
-			if ($bank != ''){
-				$this->db->where('bank_id', $bank);
-			}else{
-				$data_admin = explode(',', $admin);
-  			$count = count($data_admin);
-  			if ($count > 1){
-	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->or_where('bank_id', $data_admin[$i]);
-	  			}
-	  		}else{
-	  			$this->db->where('bank_id', $admin);
-	  		}
-			}
 
 
 	  	if (($datemin != '') && ($status != 'antri')){
@@ -803,6 +778,24 @@ class Admintablemodel extends CI_Model {
 	  	}
 	  	if (($datemax != '') && ($status != 'antri')){
 	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
+	  	}
+
+	  	if ($bank != ''){
+				$this->db->where('bank_id', $bank);
+			}else{
+	  		$this->db->where('bank_id', $admin);
+			}
+
+	  	if ($status != ''){
+				$this->db->where('bonus_status', $status);
+			}else{
+				if ($status_bonus!= 'ALL'){
+	  			$data_statusbonus = explode(',', $status_bonus);
+	  			$count = count($data_statusbonus);
+	  			for ($i=0; $i < $count; $i++) { 
+	    			$this->db->or_where('bonus_status', $data_statusbonus[$i]);
+	  			}
+	  		}
 	  	}
 
 	  	$this->db->group_by('secure_id');
@@ -852,48 +845,6 @@ class Admintablemodel extends CI_Model {
 	  	if ($khusus == 'khusus_bni'){
 	  		$this->db->where('bank_id >', '2');
 	  	}
-	  	if ($status != ''){
-				$this->db->where('bonus_status', $status);
-			}else{
-				if ($status_bonus!= 'ALL'){
-					// $all_status_bonus = ['pending','terkirim','arsip','antri'];
-	  			$data_statusbonus = explode(',', $status_bonus);
-	  			$count = count($data_statusbonus);
-	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->where('bonus_status', $data_statusbonus[$i]);
-	  			}
-	  		}
-	  	}
-			// if ($admin!= 'ALL'){
-  	// 		$data_admin = explode(',', $admin);
-  	// 		$count = count($data_admin);
-  	// 		if ($count > 1){
-	  // 			for ($i=0; $i < $count; $i++) { 
-	  //   			$this->db->where('bank_id', $data_admin[$i]);
-	  // 			}
-	  // 		}else{
-	  // 			$this->db->where('bank_id', $admin);
-	  // 		}
-	  // 		// $this->db->where('member_bank', $admin);
-  	// 	}else{
-  	// 		if ($bank != ''){
-			// 		$this->db->where('member_bank', $bank);
-			// 	}
-			// }
-
-			if ($bank != ''){
-				$this->db->where('bank_id', $bank);
-			}else{
-				$data_admin = explode(',', $admin);
-  			$count = count($data_admin);
-  			if ($count > 1){
-	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->or_where('bank_id', $data_admin[$i]);
-	  			}
-	  		}else{
-	  			$this->db->where('bank_id', $admin);
-	  		}
-			}
 
 	  	if ($datemin != ''){
 	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
@@ -901,6 +852,25 @@ class Admintablemodel extends CI_Model {
 	  	if ($datemax != ''){
 	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
 	  	}
+
+	  	if ($bank != ''){
+				$this->db->where('bank_id', $bank);
+			}else{
+	  		$this->db->where('bank_id', $admin);
+			}
+
+	  	if ($status != ''){
+				$this->db->where('bonus_status', $status);
+			}else{
+				if ($status_bonus!= 'ALL'){
+	  			$data_statusbonus = explode(',', $status_bonus);
+	  			$count = count($data_statusbonus);
+	  			for ($i=0; $i < $count; $i++) { 
+	    			$this->db->or_where('bonus_status', $data_statusbonus[$i]);
+	  			}
+	  		}
+	  	}
+	  	
 	  	$this->db->group_by('secure_id');
 	  	$this->db->group_by('date(bonus_date)');
 	  	$this->db->group_by('bonus_status');
