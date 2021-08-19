@@ -418,17 +418,6 @@ class Admintable extends CI_Controller {
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-info ml-1 transfer'.$no.'">Transfer</button>';
-        /*if ( $this->session->userdata('hak_access') == '1' ){
-          if ($view->bank_nama == 'BNI'){
-            $transfer .= '<button 
-                type="button" 
-                data-mode="transfer";
-                data-bank="bni";
-                data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
-                data-user="'.$view->bonus_secureid.'"
-                class="btn btn-sm btn-warning ml-1 transfer'.$no.'">KIRIM BONUS</button>';
-          }
-        }*/
         $kirim_notif = '<a
             type="button"  
             href="javascript:void(0)" 

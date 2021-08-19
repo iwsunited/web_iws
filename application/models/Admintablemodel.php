@@ -788,7 +788,7 @@ class Admintablemodel extends CI_Model {
   			$count = count($data_admin);
   			if ($count > 1){
 	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->or_where('member_bank', $data_admin[$i]);
+	    			$this->db->where('member_bank', $data_admin[$i]);
 	  			}
 	  		}else{
 	  			$this->db->where('member_bank', $admin);
@@ -871,7 +871,7 @@ class Admintablemodel extends CI_Model {
   			$count = count($data_admin);
   			if ($count > 1){
 	  			for ($i=0; $i < $count; $i++) { 
-	    			$this->db->or_where('member_bank', $data_admin[$i]);
+	    			$this->db->where('member_bank', $data_admin[$i]);
 	  			}
 	  		}else{
 	  			$this->db->where('member_bank', $admin);
