@@ -784,16 +784,16 @@ class Admintablemodel extends CI_Model {
 	  	}
 			
 			if ($admin!= 'ALL'){
-  			// $data_admin = explode(',', $admin);
-  			// $count = count($data_admin);
-  			// if ($count > 1){
-	  		// 	for ($i=0; $i < $count; $i++) { 
-	    // 			$this->db->where('member_bank', $data_admin[$i]);
-	  		// 	}
-	  		// }else{
-	  		// 	$this->db->where('member_bank', $admin);
-	  		// }
-	  		$this->db->where('member_bank', $admin);
+  			$data_admin = explode(',', $admin);
+  			$count = count($data_admin);
+  			if ($count > 1){
+	  			for ($i=0; $i < $count; $i++) { 
+	    			$this->db->where('bank_id', $data_admin[$i]);
+	  			}
+	  		}else{
+	  			$this->db->where('bank_id', $admin);
+	  		}
+	  		// $this->db->where('member_bank', $admin);
   		}else{
   			if ($bank != ''){
 					$this->db->where('member_bank', $bank);
@@ -868,7 +868,16 @@ class Admintablemodel extends CI_Model {
 	  		}
 	  	}
 			if ($admin!= 'ALL'){
-  			$this->db->where('member_bank', $admin);
+  			$data_admin = explode(',', $admin);
+  			$count = count($data_admin);
+  			if ($count > 1){
+	  			for ($i=0; $i < $count; $i++) { 
+	    			$this->db->where('bank_id', $data_admin[$i]);
+	  			}
+	  		}else{
+	  			$this->db->where('bank_id', $admin);
+	  		}
+	  		// $this->db->where('member_bank', $admin);
   		}else{
   			if ($bank != ''){
 					$this->db->where('member_bank', $bank);
