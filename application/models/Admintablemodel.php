@@ -781,9 +781,9 @@ class Admintablemodel extends CI_Model {
 	  	}
 
 	  	if ($bank != ''){
-				$this->db->where('bank_id', $bank);
+				$this->db->where('member_bank', $bank);
 			}else{
-	  		$this->db->where('bank_id', $admin);
+	  		$this->db->where('member_bank', $admin);
 			}
 
 	  	if ($status != ''){
@@ -854,9 +854,9 @@ class Admintablemodel extends CI_Model {
 	  	}
 
 	  	if ($bank != ''){
-				$this->db->where('bank_id', $bank);
+				$this->db->where('member_bank', $bank);
 			}else{
-	  		$this->db->where('bank_id', $admin);
+	  		$this->db->where('member_bank', $admin);
 			}
 
 	  	if ($status != ''){
