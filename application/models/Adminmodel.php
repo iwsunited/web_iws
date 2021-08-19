@@ -567,16 +567,14 @@ class Adminmodel extends CI_Model {
 					if (($data_trf_bni->bank_id == 3) && ($data_trf_bni->bank_nama == 'BNI')){
 						$cek = $this->bni->transfer_sesama($data_trf_bni->member_no_rekening, $nominal, $pesan, 'admin_operating', 'ret');
 						if ($cek->responseCode == '0001'){
-							$return['message'] = 'Bonus Di Transfer Oleh BNI';
-							$this->bonusmodel->transfer($data_trf_bni->bonus_id,$data_trf_bni->bonus_secureid, $data_trf_bni->bonus_amount);
+							$return['message'] = 'Bonus Di Transfer Oleh BNI '.' Klick Transfer jika Mutasi sudah ada';
 						}else{
 							$return['message'] = 'Bonus Gagal Transfer Code : '. $cek->responseCode;
 						}
 					}else{
 						$cek = $this->bni->transfer_berbeda($data_trf_bni->member_no_rekening, $nominal, $data_trf_bni->bank_kode, 'admin_operating', 'ret');
 						if ($cek->responseCode == '0001'){
-							$return['message'] = 'Bonus Di Transfer dari BNI ke '.$data_trf_bni->bank_nama;
-							$this->bonusmodel->transfer($data_trf_bni->bonus_id,$data_trf_bni->bonus_secureid, $data_trf_bni->bonus_amount);
+							$return['message'] = 'Bonus Di Transfer dari BNI ke '.$data_trf_bni->bank_nama.'Klick Transfer jika Mutasi sudah ada';
 						}else{
 							$return['message'] = 'Bonus Gagal Transfer Code : '. $cek->responseCode;
 						}
@@ -611,7 +609,7 @@ class Adminmodel extends CI_Model {
 					$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
 				}
 			}
-			
+
 			if ($kirim_wa){
 				if ($nomer_wa != ''){
 					$this->smsmodel->send_wa($nomer_wa, "Selamat ".$pinmember." bonus Anda sudah ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda");
