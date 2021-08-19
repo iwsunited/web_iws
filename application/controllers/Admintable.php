@@ -1165,6 +1165,32 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   }
+  public function get_rekap_bonus_antri($value='')
+  {
+    $list = $this->admintablemodel->get_rekap_bonus(get('mindate'), 'antri_only');
+    $data = array();
+    $no = get('start');
+    $tot = 0;
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->bonus_date;
+      $row[] = ($view->bank_nama == '')? ' - ' : $view->bank_nama;
+      $row[] = uang($view->total_antri);
+      $tot +=$view->total_antri; 
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'), 'antri_only'),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'), 'antri_only'),
+      "data" => $data,
+      "total" => $tot
+    );
+    echo json_encode($output);
+  }
 }
 
 /* End of file  */
