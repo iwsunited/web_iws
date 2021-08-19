@@ -30,7 +30,6 @@
             </div>&nbsp;
             <div class="form-group">
             	<select class="form-control" name="filter_status" id="filter_status">
-            		<option value="">Semua</option>
                 <?php 
                   $admin = karyawandata()->karyawan_allowed_statusbonus;
                   if ($admin!= 'ALL'){
