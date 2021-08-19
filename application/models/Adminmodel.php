@@ -591,12 +591,16 @@ class Adminmodel extends CI_Model {
 							if ($cek->responseCode == '0001'){
 								$return['message'] = 'Bonus Di Transfer Oleh BNI';
 								$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
+							}else{
+								$return['message'] = 'Bonus Gagal Transfer';
 							}
 						}else{
 							$cek = $this->bni->transfer_berbeda($data_trf->member_no_rekening, $nominal, $data_trf->bank_kode, 'admin_operating', 'ret');
 							if ($cek->responseCode == '0001'){
 								$return['message'] = 'Bonus Di Transfer dari BNI ke '.$data_trf->bank_nama;
 								$this->bonusmodel->transfer($data_trf->bonus_id,$data_trf->bonus_secureid, $data_trf->bonus_amount);
+							}else{
+								$return['message'] = 'Bonus Gagal Transfer';
 							}
 						}
 					}else{
