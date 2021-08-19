@@ -557,7 +557,7 @@ class Admintable extends CI_Controller {
           if (($view->bank_id != '1') && ($view->bank_id != '2')){
             $transfer .= '<button 
                 type="button" 
-                data-mode="transfer";
+                data-mode="transferbni";
                 data-nominal="'.$view->bonus_amount.'"
                 data-bank="bni";
                 data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
@@ -618,7 +618,7 @@ class Admintable extends CI_Controller {
                 $('body').loading('stop');
               }
             }); 
-          })  
+          })   
           $('.kirim_notif".$no."').click(function(event){
             id = $(this).data('id');
             $('body').loading();
