@@ -102,14 +102,14 @@ class Bni {
 		$posts = array_merge($payload,$post);
 		$rs = $this->bni_curl($header, $url, json_encode($posts) );
 
-		
+		$ci =& get_instance();
 		$return = $rs->getBalanceResponse;
 		if ($return->parameters->responseCode == '001'){
 			$hasil = $return->parameters;
 			$insertt['keuangan_bank'] = 'BNI';
 			$insertt['keuangan_saldo'] = $hasil->accountBalance;
 			$insertt['keuangan_date'] = date('Y-m-d H:i:s');
-			$this->db->insert('master_keuangan', $insertt);
+			$ci->db->insert('master_keuangan', $insertt);
 		}else{
 			$hasil = $return->parameters->errorMessage;
 		}
@@ -182,6 +182,7 @@ class Bni {
 
 	public function transfer_sesama($no_rekening='',$amount='',$pesan='', $cek = '',$ret='echo')
 	{
+		$ci =& get_instance();
 		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
 		$nomer_ref = date('YmdHis').random_int(100000, 999999);
 		if ($cek != 'admin_operating'){
@@ -236,7 +237,7 @@ class Bni {
 					$insertt['trbank_nama_rekening'] = '';
 					$insertt['trbank_created'] = date('Y-m-d H:i:s');
 					$insertt['trbank_date'] = date('Y-m-d H:i:s');
-					$this->db->insert('master_trbank', $insertt);
+					$ci->db->insert('master_trbank', $insertt);
 				}else{
 					$hasil = $return->parameters;
 				}
@@ -252,6 +253,7 @@ class Bni {
 
 	public function transfer_berbeda($no_rekening = '',$amount = '',$kode_bank = '', $cek = '',$ret='echo')
 	{
+		$ci =& get_instance();
 		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
 		$nomer_ref = date('YmdHis').random_int(100000, 999999);
 		if ($cek != 'admin_operating'){
@@ -299,7 +301,7 @@ class Bni {
 						$insertt['trbank_nama_rekening'] = $get_info_rekening->destinationAccountName;
 						$insertt['trbank_created'] = date('Y-m-d H:i:s');
 						$insertt['trbank_date'] = date('Y-m-d H:i:s');
-						$this->db->insert('master_trbank', $insertt);
+						$ci->db->insert('master_trbank', $insertt);
 					}else{
 						$hasil = $return->parameters;
 					}
