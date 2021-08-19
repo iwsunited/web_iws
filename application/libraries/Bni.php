@@ -10,6 +10,21 @@ class Bni {
 	public $api_client_id = "4db71d59-526b-4ba0-a5ab-8e4f4b67e3d6";
 	public $api_client_secret = "6a6b60f0-c6b1-4f9f-a174-72678aa7b7e3";
 
+	public function cekLimit($value='')
+	{
+		$ci =& get_instance();
+		$ci->db->where('YEAR(counter_month)', date('Y'));
+		$ci->db->where('MONTH(counter_month)', date('m'));
+		$ci->db->where('counter_api', 'BNI');
+		$cek = $ci->db->get('master_counter');
+		if ($cek->num_rows() == 0){
+			$return = 0;
+		}else{
+			$return = $cek->row()->counter_count;
+		}
+		return $return;
+	}
+
 	public function bni_curl($header='', $url='', $post='', $get='')
 	{
 		$ch = curl_init();
@@ -87,14 +102,14 @@ class Bni {
 		$posts = array_merge($payload,$post);
 		$rs = $this->bni_curl($header, $url, json_encode($posts) );
 
-		
+		$ci =& get_instance();
 		$return = $rs->getBalanceResponse;
 		if ($return->parameters->responseCode == '001'){
 			$hasil = $return->parameters;
 			$insertt['keuangan_bank'] = 'BNI';
 			$insertt['keuangan_saldo'] = $hasil->accountBalance;
 			$insertt['keuangan_date'] = date('Y-m-d H:i:s');
-			$this->db->insert('master_keuangan', $insertt);
+			$ci->db->insert('master_keuangan', $insertt);
 		}else{
 			$hasil = $return->parameters->errorMessage;
 		}
@@ -167,6 +182,7 @@ class Bni {
 
 	public function transfer_sesama($no_rekening='',$amount='',$pesan='', $cek = '',$ret='echo')
 	{
+		$ci =& get_instance();
 		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
 		$nomer_ref = date('YmdHis').random_int(100000, 999999);
 		if ($cek != 'admin_operating'){
@@ -221,7 +237,7 @@ class Bni {
 					$insertt['trbank_nama_rekening'] = '';
 					$insertt['trbank_created'] = date('Y-m-d H:i:s');
 					$insertt['trbank_date'] = date('Y-m-d H:i:s');
-					$this->db->insert('master_trbank', $insertt);
+					$ci->db->insert('master_trbank', $insertt);
 				}else{
 					$hasil = $return->parameters;
 				}
@@ -237,6 +253,7 @@ class Bni {
 
 	public function transfer_berbeda($no_rekening = '',$amount = '',$kode_bank = '', $cek = '',$ret='echo')
 	{
+		$ci =& get_instance();
 		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
 		$nomer_ref = date('YmdHis').random_int(100000, 999999);
 		if ($cek != 'admin_operating'){
@@ -284,7 +301,7 @@ class Bni {
 						$insertt['trbank_nama_rekening'] = $get_info_rekening->destinationAccountName;
 						$insertt['trbank_created'] = date('Y-m-d H:i:s');
 						$insertt['trbank_date'] = date('Y-m-d H:i:s');
-						$this->db->insert('master_trbank', $insertt);
+						$ci->db->insert('master_trbank', $insertt);
 					}else{
 						$hasil = $return->parameters;
 					}
