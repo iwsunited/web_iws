@@ -154,7 +154,6 @@ class Bni {
 		$return = $rs->getInterbankInquiryResponse;
 		if ($return->parameters->responseCode == '001'){
 			$hasil = $return->parameters;
-			$hasil->token = $token;
 		}else{
 			$hasil = $return->parameters;
 		}
@@ -263,7 +262,7 @@ class Bni {
 			    "retrievalReffNum" => $get_info_rekening->retrievalReffNum // Get Dari cek_nomer_lain
 				];
 				$signature = $this->signature($payload);
-				$token = $get_info_rekening->token;
+				$token = $this->get_token();
 				$url = 'H2H/v2/getinterbankpayment?access_token='.$token;
 				$post = ['signature' => $signature]; 
 				$posts = array_merge($payload,$post);
