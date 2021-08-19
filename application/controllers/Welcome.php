@@ -19,20 +19,25 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function cek_iws()
+	public function cek_iws($admin = '1,2', $bank = '')
 	{
-		// $this->db->limit(50);
-		$this->db->order_by('secure_username', 'asc');
-		$this->db->select('secure_username');
-		$get = $this->db->get('master_secure');
-		$no = 1;
-		foreach ($get->result() as $data) {
-			$exp = explode('IWS', $data->secure_username);
-			if ($no != ($exp[1] * 1)){
-				echo 'IWS '.$no.' tidak ada <br>';
-				$no++;
+		if ($admin!= 'ALL'){
+			$data_admin = explode(',', $admin);
+			$count = count($data_admin);
+			if ($count > 1){
+  			for ($i=0; $i < $count; $i++) { 
+    			// $this->db->or_where('member_bank', $data_admin[$i]);
+    			echo '1';
+  			}
+  		}else{
+  			// $this->db->where('member_bank', $admin);
+  			echo '2';
+  		}
+		}else{
+			if ($bank != ''){
+				// $this->db->where('member_bank', $bank);
+				echo '3';
 			}
-			$no++;
 		}
 	}
 
