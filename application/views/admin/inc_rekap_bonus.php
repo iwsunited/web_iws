@@ -58,11 +58,6 @@
                 <th width="10%">TOTAL ARSIP</th>
               </tr>
             </thead>
-            <tfoot>
-              <tr>
-                <tr><td colspan="3"></td><td class="text-left">Total : <label id="total_rekap"></label></td></tr>
-              </tr>
-            </tfoot>
           </table>
         </div>
       </div>
@@ -136,11 +131,6 @@
             "data": function(data){
               data.mindate      = $('#min').val();
             }
-        },
-        "footerCallback": function ( row, data, start, end, display ) {
-          var api = this.api(), data;
-          var json = table2.ajax.json();
-          console.log(json.data.total);
         },
         "columnDefs": [ 
           {
