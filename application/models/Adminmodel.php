@@ -586,7 +586,7 @@ class Adminmodel extends CI_Model {
 							foreach ($get->result() as $ubah_status) {
 								$this->bonusmodel->transfer($ubah_status->bonus_id,$ubah_status->bonus_secureid, $ubah_status->bonus_amount);
 							}
-							$nomer_wa = $data_trf_bni->member_wa;
+							$nomer_wa = $data_trf_bni->member_wa; 
 							$pinmember = $data_trf_bni->secure_username;
 							$kirim_wa = true;
 						}else{
