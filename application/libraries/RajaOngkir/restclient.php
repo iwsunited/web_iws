@@ -57,7 +57,7 @@ class RESTClient {
         curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
         curl_setopt($curl, CURLOPT_URL, $this->api_url . "/" . $this->endpoint . "?" . $query);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
-        //curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
+        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
         curl_setopt($curl, CURLOPT_ENCODING, "");
         curl_setopt($curl, CURLOPT_MAXREDIRS,  10);
         curl_setopt($curl, CURLOPT_TIMEOUT,  30);

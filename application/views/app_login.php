@@ -178,7 +178,7 @@
                         Apabila anda mengalami kesulitan dalam melakukan aktivasi ulang akun, Anda dapat langsung menghubungi nomer Official Resmi PT di : 08133 409 6660 dengan melampirkan Foto KTP, ID IWS dan Nama Ibu sebagai pelengkap. Terima Kasih
                       </div>
                       <div class="form-check mt-2">
-                        <button type="submit" class="btn btn-login float-right">AKTIVASI ULANG</button>
+                        <button type="submit" class="btn btn-login float-right">VERIFIKASI ULANG</button>
                       </div>
                     <?php echo form_close(); ?>
                   <?php }else{ ?>
