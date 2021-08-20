@@ -55,7 +55,7 @@
                 <th width="5%">NO</th>
                 <th width="10%">TANGGAL</th>
                 <th width="10%">NAMA BANK</th>
-                <th width="10%">TOTAL ARSIP</th>
+                <th width="10%">TOTAL ANTRI</th>
               </tr>
             </thead>
           </table>
