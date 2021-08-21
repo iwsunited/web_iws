@@ -4,6 +4,7 @@
 	$this->db->where('take_no', $ambil_id);
 	$take = $this->db->get('master_take');
 	$datamember = json_decode($shop->sale_datamember);
+	$datasecure = $this->db->get_where('master_secure',['secure_id' => $shop->sale_secureid])->row();
 	$datapengiriman = json_decode($shop->sale_datapengiriman);
 ?>
 
@@ -65,6 +66,9 @@
 							<td>: <?=$this->lokasimodel->provinsi($datamember->member_provinsi)->provinsi_nama.' - '.$this->lokasimodel->kota($datamember->member_kota)->city_name?></td>
 						</tr>
 						<tr>
+							<td>ID Member</td>
+							<td><?=$datasecure->secure_username?></td>
+						</tr><tr>
 							<td>No Serial</td>
 							<td><?php 
 								foreach ($take->result() as $data) {
