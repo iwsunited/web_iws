@@ -554,12 +554,6 @@ class Admintable extends CI_Controller {
                 class="btn btn-sm btn-warning ml-1 transfer'.$no.'">KIRIM BONUS BNI</button>';
           }
         }
-        $kirim_notif = '<a
-            type="button"  
-            href="javascript:void(0)" 
-            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
-            Kirim Notif
-          </a>';
       }else if ($view->bonus_status == 'arsip'){
         $transfer = '<button 
             type="button" 
@@ -569,13 +563,14 @@ class Admintable extends CI_Controller {
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-primary ml-1 transfer'.$no.'">Antrikan</button>';
-        $kirim_notif = '<a
+      }
+
+      $kirim_notif = '<a
             type="button"  
             href="javascript:void(0)" 
             class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
             Kirim Notif
           </a>';
-      }
       
       
       $script = "
@@ -614,7 +609,7 @@ class Admintable extends CI_Controller {
             status = $(this).data('status');
             event.preventDefault();
             $.ajax({
-              url: '".base_url('admindata/kirim_notif')."' ,
+              url: '".base_url('admindata/kirim_notif/'.$view->bonus_secureid)."' ,
               data: 'secure_id=".$view->bonus_secureid."',
               type: 'get',
               success: function(data){
