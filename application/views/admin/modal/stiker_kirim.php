@@ -66,7 +66,7 @@
 							<td>: <?=$this->lokasimodel->provinsi($datamember->member_provinsi)->provinsi_nama.' - '.$this->lokasimodel->kota($datamember->member_kota)->city_name?></td>
 						</tr>
 						<tr>
-							<td>ID Member</td>
+							<td>ID</td>
 							<td><?=$datasecure->secure_username?></td>
 						</tr><tr>
 							<td>No Serial</td>
