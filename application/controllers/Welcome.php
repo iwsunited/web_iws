@@ -25,6 +25,16 @@ class Welcome extends CI_Controller {
 	  	echo $admin = $karyawandata->karyawan_allowed_bank;
 	}
 
+	public function cek_rekening($mode='sesama', $norek = '', $kode = '')
+	{
+		$this->load->library('bni');
+		if ($mode == 'sesama'){
+			return $this->bni->cek_nomer_sama('echo', $norek);
+		}else{
+			return $this->bni->cek_nomer_lain('echo', $norek, $kode);
+		}
+	}
+
 	
 	public function get_token_bni($value='')
 	{
