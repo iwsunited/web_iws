@@ -93,7 +93,6 @@ class Bni {
 	public function get_balance()
 	{
 		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
-		
 		$payload = ["clientId" => $this->client_id, "accountNo" => $this->nomer_rekening];
 		$signature = $this->signature($payload);
 		$token = $this->get_token();
@@ -120,6 +119,7 @@ class Bni {
 
 	public function cek_nomer_sama($ret='echo', $rekening='')
 	{
+		$ci =& get_instance();
 		$rek = ($rekening == '')? post('no_rekening') : $rekening;
 		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
 		$payload = [
@@ -150,6 +150,7 @@ class Bni {
 
 	public function cek_nomer_lain($ret='echo', $rekening='', $kode ='')
 	{
+		$ci =& get_instance();
 		$rek = ($rekening == '')? post('no_rekening') : $rekening;
 		$kode_bank = ($kode == '')? post('kode_bank') : $kode;
 		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
@@ -320,6 +321,7 @@ class Bni {
 
 	public function cek_status_transfer($nomer = '')
 	{
+		$ci =& get_instance();
 		$no = ($nomer == '')? get('no') : $nomer;
 		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
 		$payload = [
