@@ -665,16 +665,16 @@ class Adminmodel extends CI_Model {
 		$return['message'] = '';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 
-		foreach (get('selectedIds') as $key => $value) {
-			$explode1 = explode('<input value="', $value);
-			$dataID = explode('" type="hidden">', $explode1[1]);
-			$tanggal = explode('|', $dataID[0])[0];
-			$secureid = explode('|', $dataID[0])[1];
+		// foreach (get('selectedIds') as $key => $value) {
+		// 	$explode1 = explode('<input value="', $value);
+		// 	$dataID = explode('" type="hidden">', $explode1[1]);
+		// 	$tanggal = explode('|', $dataID[0])[0];
+		// 	$secureid = explode('|', $dataID[0])[1];
 			
-			$this->kirim_notif($secureid);
-		}
-		$return['type'] = 'success';
-		$return['message'] = 'Sukses Kirim Notif, Bonus diarsipkan';
+		// 	$this->kirim_notif($secureid);
+		// }
+		$return['type'] = 'error';
+		$return['message'] = 'GAGAL Kirim Notif';
 	
 		return $return;
 	}
@@ -717,7 +717,7 @@ class Adminmodel extends CI_Model {
 		// $this->db->insert('master_logadmin', $insert_log);
 		
 		// $return['type'] = 'success';
-		$return['message'] = 'Gagal Kirim Notif, Bonus diarsipkan';
+		$return['message'] = 'Gagal Kirim Notif';
 		return $return;
 	}
 
