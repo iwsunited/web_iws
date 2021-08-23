@@ -114,7 +114,7 @@ class Bni {
 			$hasil = $return->parameters->errorMessage;
 		}
 
-		$this->output->set_content_type('application/json');
+		$ci->output->set_content_type('application/json');
 		echo json_encode( $hasil );
 	}
 
@@ -141,7 +141,7 @@ class Bni {
 			$hasil = $return->parameters->errorMessage;
 		}
 		if ($ret == 'echo'){
-			$this->output->set_content_type('application/json');
+			$ci->output->set_content_type('application/json');
 			echo json_encode( $hasil );
 		}else{
 			return $hasil;
@@ -173,7 +173,7 @@ class Bni {
 			$hasil = $return->parameters;
 		}
 		if ($ret == 'echo'){
-			$this->output->set_content_type('application/json');
+			$ci->output->set_content_type('application/json');
 			echo json_encode( $hasil );
 		}else{
 			return $hasil;
@@ -192,7 +192,7 @@ class Bni {
 		}
 
 		if (($no_rekening == '') && ($amount == '') && ($pesan == '')){
-			$this->output->set_content_type('application/json');
+			$ci->output->set_content_type('application/json');
 			echo json_encode( $hasil['message'] = 'transfer Gagal' ); 
 		}else{
 
@@ -243,7 +243,7 @@ class Bni {
 				}
 			}
 			if ($ret == 'echo'){
-				$this->output->set_content_type('application/json');
+				$ci->output->set_content_type('application/json');
 				echo json_encode( $hasil );
 			}else{
 				return $hasil;
@@ -262,7 +262,7 @@ class Bni {
 			$kode_bank = post('kode_bank');
 		}
 		if (($no_rekening == '') && ($amount == '') && ($kode_bank == '')){
-			$this->output->set_content_type('application/json');
+			$ci->output->set_content_type('application/json');
 			echo json_encode( $hasil['message'] = 'transfer Gagal' ); 
 		}else{
 			$get_info_rekening = $this->cek_nomer_lain('return', $no_rekening, $kode_bank);
@@ -310,7 +310,7 @@ class Bni {
 				$hasil = $get_info_rekening;
 			}
 			if ($ret == 'echo'){
-				$this->output->set_content_type('application/json');
+				$ci->output->set_content_type('application/json');
 				echo json_encode( $hasil );
 			}else{
 				return $hasil;
@@ -334,7 +334,7 @@ class Bni {
 		$rs = $this->bni_curl($header, $url, json_encode($posts) );
 		$hasil = $rs->getPaymentStatusResponse->parameters;
 		
-		$this->output->set_content_type('application/json');
+		$ci->output->set_content_type('application/json');
 		echo json_encode( $hasil );
 	}
 
