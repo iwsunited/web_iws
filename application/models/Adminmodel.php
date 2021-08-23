@@ -685,39 +685,39 @@ class Adminmodel extends CI_Model {
 		$return['type'] = 'error';
 		$return['message'] = '';
 
-		$secure_id = ($secure_id == '')? get('secure_id') : $secure_id;
+		// $secure_id = ($secure_id == '')? get('secure_id') : $secure_id;
 
-		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-		$this->db->join('master_bank', 'bank_id = member_bank', 'left');
-		$this->db->where('secure_id', $secure_id);
-		$get = $this->db->get('master_secure');	
-		foreach ($get->result() as $member) {
-			$this->notifmodel->send($member);
-		}
+		// $this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		// $this->db->join('master_bank', 'bank_id = member_bank', 'left');
+		// $this->db->where('secure_id', $secure_id);
+		// $get = $this->db->get('master_secure');	
+		// foreach ($get->result() as $member) {
+		// 	$this->notifmodel->send($member);
+		// }
 
-		$bonus['bonus_status'] = 'arsip';
-		$this->db->where('bonus_secureid', $secure_id);
-		$this->db->where('bonus_status', 'pending');
-		$this->db->or_where('bonus_status', 'antri');
-		$this->db->update('master_bonus', $bonus);
+		// $bonus['bonus_status'] = 'arsip';
+		// $this->db->where('bonus_secureid', $secure_id);
+		// $this->db->where('bonus_status', 'pending');
+		// $this->db->or_where('bonus_status', 'antri');
+		// $this->db->update('master_bonus', $bonus);
 
-		$the_member = $get->row();
+		// $the_member = $get->row();
 
-		$object['member_bank'] = '0';
-		$object['member_no_rekening'] = '';
-		$object['member_nama_rekening'] = '';
-		$this->db->where('member_id', $the_member->secure_member_id);
-		$this->db->update('master_member', $object);
+		// $object['member_bank'] = '0';
+		// $object['member_no_rekening'] = '';
+		// $object['member_nama_rekening'] = '';
+		// $this->db->where('member_id', $the_member->secure_member_id);
+		// $this->db->update('master_member', $object);
 
-		$datainsert['todo'] = 'kirim notif';
-		$datainsert['member_id'] = $the_member->secure_member_id;
+		// $datainsert['todo'] = 'kirim notif';
+		// $datainsert['member_id'] = $the_member->secure_member_id;
 
-		$insert_log['logadmin_adminid'] = userid();
-		$insert_log['logadmin_todo'] = json_decode($datainsert);
-		$this->db->insert('master_logadmin', $insert_log);
+		// $insert_log['logadmin_adminid'] = userid();
+		// $insert_log['logadmin_todo'] = json_decode($datainsert);
+		// $this->db->insert('master_logadmin', $insert_log);
 		
-		$return['type'] = 'success';
-		$return['message'] = 'Sukses Kirim Notif, Bonus diarsipkan';
+		// $return['type'] = 'success';
+		$return['message'] = 'Gagal Kirim Notif, Bonus diarsipkan';
 		return $return;
 	}
 
