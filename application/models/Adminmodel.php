@@ -701,11 +701,20 @@ class Adminmodel extends CI_Model {
 		$this->db->or_where('bonus_status', 'antri');
 		$this->db->update('master_bonus', $bonus);
 
+		$the_member = $get->row();
+
 		$object['member_bank'] = '0';
 		$object['member_no_rekening'] = '';
 		$object['member_nama_rekening'] = '';
-		$this->db->where('member_id', $get->row()->secure_member_id);
+		$this->db->where('member_id', $the_member->secure_member_id);
 		$this->db->update('master_member', $object);
+
+		$datainsert['todo'] = 'kirim notif';
+		$datainsert['member_id'] = $the_member->secure_member_id;
+
+		$insert_log['logadmin_adminid'] = userid();
+		$insert_log['logadmin_todo'] = json_decode($datainsert);
+		$this->db->insert('master_logadmin', $insert_log);
 		
 		$return['type'] = 'success';
 		$return['message'] = 'Sukses Kirim Notif, Bonus diarsipkan';
