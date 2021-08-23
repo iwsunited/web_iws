@@ -419,10 +419,11 @@ class Admintable extends CI_Controller {
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-info ml-1 transfer'.$no.'">Transfer</button>';
         $kirim_notif = '<a
-            type="button"  
+            type="button" 
+            data-mode="arsip" 
             href="javascript:void(0)" 
-            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
-            Kirim Notif
+            class="btn btn-sm btn-danger ml-1 transfer'.$no.'" >
+            Arsipkan
           </a>';
       }else if ($view->bonus_status == 'arsip'){
         $transfer = '<button 
@@ -434,9 +435,10 @@ class Admintable extends CI_Controller {
             class="btn btn-sm btn-primary ml-1 transfer'.$no.'">Antrikan</button>';
         $kirim_notif = '<a
             type="button"  
+            data-mode="arsip"
             href="javascript:void(0)" 
-            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
-            Kirim Notif
+            class="btn btn-sm btn-danger ml-1 transfer'.$no.'" >
+            Arsipkan
           </a>';
       }
       

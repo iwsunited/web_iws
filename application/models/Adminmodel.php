@@ -1070,7 +1070,7 @@ class Adminmodel extends CI_Model {
 				$updae['rekening_status'] = 'sukses';
 				$this->db->where('rekening_id', post('id_rek'));
 				$this->db->update('master_rekening', $updae);
-				// arsipkan bonus
+				// antrikan bonus
 				$this->bonusmodel->antrikan('ALL', post('secure_id'));
 
 				makeNotif('Pembaruan Rekening Anda disetujui oleh Admin. Silahkan cek pada menu profil Anda. Terima Kasih', post('secure_id'));
