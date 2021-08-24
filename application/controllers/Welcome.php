@@ -25,6 +25,14 @@ class Welcome extends CI_Controller {
 	  	echo $admin = $karyawandata->karyawan_allowed_bank;
 	}
 
+	public function cek_saldo($mode = 'saldobni')
+	{
+		$this->load->library('bni');
+		
+		return $this->bni->get_balance();
+		
+	}
+
 	public function cek_rekening($mode='sesama', $norek = '', $kode = '')
 	{
 		$this->load->library('bni');
