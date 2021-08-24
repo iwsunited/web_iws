@@ -560,7 +560,6 @@ class Adminmodel extends CI_Model {
 				$data_trf_bni = $get->row();
 				$nomer_wa = $data_trf_bni->member_wa;
 				$pinmember = $data_trf_bni->secure_username;
-				$kirim_wa = true;
 
 				$pesan = $pinmember.' - Bonus Tgl : '.date('Y-m-d', strtotime($data_trf_bni->bonus_date));
 				if (($data_trf_bni->member_no_rekening != '') && ($data_trf_bni->bank_kode != '') && ($data_trf_bni->bank_nama != '')){ // check kode bank, nama bank, dan nomer rekening
@@ -574,7 +573,7 @@ class Adminmodel extends CI_Model {
 							}
 							$nomer_wa = $data_trf_bni->member_wa;
 							$pinmember = $data_trf_bni->secure_username;
-							$kirim_wa = true;
+							$this->smsmodel->send_wa($nomer_wa, "Selamat ".$pinmember." bonus Anda sudah ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda");
 						}else{
 							$return['message'] = 'Bonus Gagal Transfer'.' Mohon Cek Mutasi Rekening!';
 						}
@@ -588,7 +587,7 @@ class Adminmodel extends CI_Model {
 							}
 							$nomer_wa = $data_trf_bni->member_wa; 
 							$pinmember = $data_trf_bni->secure_username;
-							$kirim_wa = true;
+							$this->smsmodel->send_wa($nomer_wa, "Selamat ".$pinmember." bonus Anda sudah ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda");
 						}else{
 							$return['message'] = 'Bonus Gagal Transfer, Mohon Cek Mutasi Rekening!';
 						}
@@ -605,8 +604,7 @@ class Adminmodel extends CI_Model {
 						$return['message'] = 'Sukses Transfer';
 						$nomer_wa = $data_trf->member_wa;
 						$pinmember = $data_trf->secure_username;
-						$kirim_wa = true;
-						$nominal = $data_trf->bonus_amount;
+						$this->smsmodel->send_wa($nomer_wa, "Selamat ".$pinmember." bonus Anda sudah ditransfer sebesar : *".uang($data_trf->bonus_amount)."* silahkan cek mutasi pada rekening Anda");
 					}else{
 						$return['status'] = false;
 						$return['message'] = 'Transfer Gagal';
@@ -625,11 +623,6 @@ class Adminmodel extends CI_Model {
 				}
 			}
 
-			if ($kirim_wa){
-				if ($nomer_wa != ''){
-					$this->smsmodel->send_wa($nomer_wa, "Selamat ".$pinmember." bonus Anda sudah ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda");
-				}
-			}
 			$return['type'] = 'success';
 		}
 	
