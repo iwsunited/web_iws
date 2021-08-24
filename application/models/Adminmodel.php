@@ -606,6 +606,7 @@ class Adminmodel extends CI_Model {
 						$nomer_wa = $data_trf->member_wa;
 						$pinmember = $data_trf->secure_username;
 						$kirim_wa = true;
+						$nominal = $data_trf->bonus_amount;
 					}else{
 						$return['status'] = false;
 						$return['message'] = 'Transfer Gagal';
