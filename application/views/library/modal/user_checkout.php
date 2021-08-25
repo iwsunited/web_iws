@@ -221,7 +221,7 @@
 			        <div class="input-group" id="select_kurir">
 			        	<?php 
 			        		$weight = 0;
-
+			        		$thekurir = 'jne:jnt:pos';
 									foreach ($this->cart->contents() as $items){
 										$weight += $items['weight'] * $items['qty'];
 										if (isset($items['promo'])){
@@ -229,13 +229,17 @@
 						          	$weight += $items['weight'] * $items['qty'];
 						          }
 						        }
+						        if ($items['shipping'] == 'jne'){
+						        	$thekurir = 'jne';
+						        }
 									}
 			      			$kecamatan = (get('kecamatan'))? get('kecamatan') : userdata()->member_kecamatan;
 			        	?>
 			        	<select name="kurir" data-weight="<?php echo $weight ?>" data-kecamatan="<?php echo $kecamatan ?>" class="form-control text-uppercase" id="kurir">
 			        		<option value="" selected="" disabled="">PILIH</option>
 				      		<?php 
-				      			$cek_kurir = $this->ongkir->cost($kecamatan, $weight, 'jne:jnt:pos');
+
+				      			$cek_kurir = $this->ongkir->cost($kecamatan, $weight, $thekurir);
 										if ($cek_kurir->rajaongkir->status->code == 200){	
 											if ($cek_kurir->rajaongkir->results){
 												foreach ($cek_kurir->rajaongkir->results as $key) {

@@ -62,6 +62,7 @@ class Shopmodel extends CI_Model {
         'tanggal_acara' => $produk->produk_date_acara,
         'bv'						=> $produk->produk_bv,
         'rsp'						=> $produk->produk_rsp,
+        'shipping'      => $produk->produk_shipping,
 			);
 
 			$this->cart->insert($data);

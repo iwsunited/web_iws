@@ -121,6 +121,7 @@ class Ongkirmodel extends CI_Model {
 			$return['type'] = 'success';
 
 			$weight = 0;
+			$thekurir = 'jne:jnt:pos';
 
 			foreach ($this->cart->contents() as $items){
 				$weight += $items['weight'] * $items['qty'];
@@ -129,14 +130,20 @@ class Ongkirmodel extends CI_Model {
           	$weight += $items['weight'] * $items['qty'];
           }
         }
+        // cek apakah beli skincare / lain
+        if ($items['shipping'] == 'jne'){
+        	$thekurir = 'jne';
+        }
 			}
+			echo $thekurir;
 			$kecamatan = (get('kecamatan'))? get('kecamatan') : userdata()->member_kecamatan;
+			
 			$view = '<select name="kurir" data-weight="'.$weight.'" data-kecamatan="'.$kecamatan.'" class="form-control text-uppercase" id="kurir">';
 			$view .= '<option value="" selected="" disabled="">PILIH</option>';
 			
 			
 			//foreach ($array_kurir as $key => $value) {
-			$cek_kurir = $this->ongkir->cost($kecamatan, $weight, 'jne:jnt:pos');
+			$cek_kurir = $this->ongkir->cost($kecamatan, $weight, $thekurir);
 			if ($cek_kurir->rajaongkir->status->code == 200){	
 				if ($cek_kurir->rajaongkir->results){
 					foreach ($cek_kurir->rajaongkir->results as $key) {
