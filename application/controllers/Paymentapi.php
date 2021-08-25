@@ -46,52 +46,61 @@ class Paymentapi extends CI_Controller {
 		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$sale = $this->db->get_where('master_sale', ['sale_orderid' => post('orderid')])->row();
-		$date_limit = date('H:i:s', strtotime("+6 Hours"));
+		$date_limit = date('H:i:s', strtotime("+3 Hours"));
 		$data['status'] = true;
 
+		// cek limit pembayaran
+		if (date('Y-m-d H:i:s') > $sale->sale_datelimit) {
+			$data['status'] = false;
+			$data['message'] = 'Anda tidak memproses pembelian ini. Karena waktu pembayaran sudah habis, silahkan lakukan pembelian ulang';
+			$object_upd['sale_status'] = 'batal';
+			$this->db->where('sale_orderid', post('orderid'));
+			$this->db->update('master_sale', $object_upd);
+		}else{
 
-		$this->db->where('payment_id', post('payment'));
-		$payment = $this->db->get('master_payment')->row();
+			$this->db->where('payment_id', post('payment'));
+			$payment = $this->db->get('master_payment')->row();
 
-		$harga_total = $sale->sale_price+$sale->sale_ongkir+$sale->sale_biayalain-$sale->sale_discount;
-		$data['price'] = uang($harga_total);
-		$data['date_limit'] = $date_limit;
-		$data['bank'] = base_url('assets/uploads/payment/'.$payment->payment_icon);
+			$harga_total = $sale->sale_price+$sale->sale_ongkir+$sale->sale_biayalain-$sale->sale_discount;
+			$data['price'] = uang($harga_total);
+			$data['date_limit'] = date('H:i:s', strtotime($sale->sale_datelimit));
+			$data['bank'] = base_url('assets/uploads/payment/'.$payment->payment_icon);
 
-		if ($payment->payment_mode == 'o'){
-			$data['mode'] = 'mode_va';
-			if (post('payment') == '1'){
-				if ($this->BNI_CREATE_VA(explode('IWS',$sale->secure_username)[1], $sale->member_nama, $harga_total, post('orderid'))){
-					$decode = json_decode($payment->payment_code);
-					$data['nomer_va'] = $decode->no.explode('IWS',$sale->secure_username)[1];
-					$data['status'] = true;
-				}else{
-					$cek_inquiry = $this->BNI_CEK_VA(post('orderid'));
-					if ($cek_inquiry['status']){
+			if ($payment->payment_mode == 'o'){
+				$data['mode'] = 'mode_va';
+				if (post('payment') == '1'){
+					if ($this->BNI_CREATE_VA(explode('IWS',$sale->secure_username)[1], $sale->member_nama, $harga_total, post('orderid'))){
 						$decode = json_decode($payment->payment_code);
-						$data['nomer_va'] = $cek_inquiry['virtual_account'];
-						$data['date_limit'] = $cek_inquiry['datetime_expired'];
+						$data['nomer_va'] = $decode->no.explode('IWS',$sale->secure_username)[1];
 						$data['status'] = true;
 					}else{
-						$data['status'] = false;
+						$cek_inquiry = $this->BNI_CEK_VA(post('orderid'));
+						if ($cek_inquiry['status']){
+							$decode = json_decode($payment->payment_code);
+							$data['nomer_va'] = $cek_inquiry['virtual_account'];
+							$data['date_limit'] = date('H:i:s', strtotime($sale->sale_datelimit));
+							$data['status'] = true;
+						}else{
+							$data['status'] = false;
+							$data['message'] = 'Mohon selesaikan pembayaran Anda sebelumnya';
+						}
 					}
 				}
+			}else{
+				$data['mode'] = 'mode_manual';
+				$decode = json_decode($payment->payment_code);
+				$data['nomer_va'] = $decode->no.explode('IWS',$sale->secure_username)[1];
+				$data['nomer_rekening'] = $decode->no;
+				$data['atas_nama'] = $decode->nama;
+				$data['status'] = true;
 			}
-		}else{
-			$data['mode'] = 'mode_manual';
-			$decode = json_decode($payment->payment_code);
-			$data['nomer_va'] = $decode->no.explode('IWS',$sale->secure_username)[1];
-			$data['nomer_rekening'] = $decode->no;
-			$data['atas_nama'] = $decode->nama;
-			$data['status'] = true;
-		}
 
-		if ($data['status']){
-			$this->db->where('sale_orderid', post('orderid'));
-			$object['sale_datelimit'] = date('Y-m-d H:i:s', strtotime("+6 Hours"));
-			$object['sale_payment'] = post('payment');
-			$object['sale_method'] = ($payment->payment_mode == 'o')? 'otomatis' : 'manual';
-			$this->db->update('master_sale', $object);
+			if ($data['status']){
+				$this->db->where('sale_orderid', post('orderid'));
+				$object['sale_payment'] = post('payment');
+				$object['sale_method'] = ($payment->payment_mode == 'o')? 'otomatis' : 'manual';
+				$this->db->update('master_sale', $object);
+			}
 		}
 
 		echo json_encode($data);
@@ -192,7 +201,7 @@ class Paymentapi extends CI_Controller {
 			'trx_id' => $orderid, 
 			'trx_amount' => $price,
 			'billing_type' => 'c',
-			'datetime_expired' => date('c', time() + 6 * 3600), 
+			'datetime_expired' => date('c', time() + 4 * 3600), 
 			'virtual_account' => '988'.$client_id.'0'.$va,
 			'customer_name' => $name,
 		);

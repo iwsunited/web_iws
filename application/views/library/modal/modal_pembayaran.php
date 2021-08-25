@@ -407,7 +407,7 @@
       }else{
         Swal.fire({
           title: 'Pembelian',
-          html: 'Mohon selesaikan pembayaran Anda sebelumnya',
+          html: data.message,
           icon: data.type
         }).then(function(){
           location.reload();

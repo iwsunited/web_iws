@@ -135,7 +135,6 @@ class Ongkirmodel extends CI_Model {
         	$thekurir = 'jne';
         }
 			}
-			echo $thekurir;
 			$kecamatan = (get('kecamatan'))? get('kecamatan') : userdata()->member_kecamatan;
 			
 			$view = '<select name="kurir" data-weight="'.$weight.'" data-kecamatan="'.$kecamatan.'" class="form-control text-uppercase" id="kurir">';
