@@ -201,35 +201,6 @@
                 $('body').loading('stop');
               });
             }
-          },{ 
-            "extend": 'selected',
-            "text": 'Kirim Notif',
-            "className": 'btn btn-danger float-left ml-1',
-            action: function ( e, dt, button, config ) {
-              selectedIds = dt.rows( { selected: true } ).data().pluck(0).toArray();
-              $('body').loading();
-              $.ajax({
-                url: '<?=base_url('admindata/masive_notif')?>',
-                type: 'get',
-                dataType: 'json',
-                data: {selectedIds},
-              })
-              .done(function(data) {
-                Swal.fire({
-                  position: 'top-end',
-                  type: data.type,
-                  icon: data.type,
-                  title: data.message,
-                  showConfirmButton: false,
-                  timer: 1500
-                }).then(function(){
-                  $('#data_table').DataTable().ajax.reload(null, false);
-                })
-              })
-              .always(function() {
-                $('body').loading('stop');
-              });
-            }
           },{
             "text": '<i class="fa fa-retweet" title="Reload"></i>',
             "className": 'btn btn-success float-right ml-1',
