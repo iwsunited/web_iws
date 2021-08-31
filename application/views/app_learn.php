@@ -54,19 +54,11 @@
 </nav>
 <div id="main">
     <div id='features'>
-        <div id='cover'>
-        	<img src="<?=base_url('assets/flipbook/1.jpg')?>" width="100%" height="100%">
-        </div>
-
-        <?php for ($i=2; $i < 15; $i++) { ?>
+        <?php for ($i=1; $i <= 15; $i++) { ?>
 	        <div class='feature'>
 	        	<img src="<?=base_url('assets/flipbook/'.$i.'.jpg')?>" width="100%" height="100%">
 	        </div>
 	      <?php } ?>
-
-        <div class='last_cover'>
-          <img src="<?=base_url('assets/flipbook/15.jpg')?>" width="100%" height="100%">
-        </div>
 
     </div> <!-- features -->
 
