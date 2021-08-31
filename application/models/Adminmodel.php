@@ -692,16 +692,13 @@ class Adminmodel extends CI_Model {
 			$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 			$this->db->where('secure_id', $secure_id);
 			$get = $this->db->get('master_secure');	
-			foreach ($get->result() as $member) {
-				$this->notifmodel->send($member);
-			}
+			$the_member = $get->row();
+			$this->notifmodel->send($the_member->secure_tokenweb,$the_member->member_wa);
 
 			$bonus['bonus_status'] = 'arsip';
 			$this->db->where('bonus_secureid', $secure_id);
 			$this->db->where('bonus_status !=', 'terkirim');
 			$this->db->update('master_bonus', $bonus);
-
-			$the_member = $get->row();
 
 			$object['member_bank'] = '0';
 			$object['member_no_rekening'] = '';

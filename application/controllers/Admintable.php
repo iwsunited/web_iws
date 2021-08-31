@@ -422,8 +422,8 @@ class Admintable extends CI_Controller {
             type="button" 
             data-mode="arsip" 
             href="javascript:void(0)" 
-            class="btn btn-sm btn-danger ml-1 transfer'.$no.'" >
-            Arsipkan
+            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
+            Kirim Notif
           </a>';
       }else if ($view->bonus_status == 'arsip'){
         $transfer = '<button 
@@ -437,8 +437,8 @@ class Admintable extends CI_Controller {
             type="button"  
             data-mode="arsip"
             href="javascript:void(0)" 
-            class="btn btn-sm btn-danger ml-1 transfer'.$no.'" >
-            Arsipkan
+            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
+            Kirim Notif
           </a>';
       }
       
@@ -457,6 +457,30 @@ class Admintable extends CI_Controller {
               url: '".base_url('admindata/transfer_bonus')."' ,
               data: {tgl,user,mode,bank},
               type: 'post',
+              success: function(data){
+                Swal.fire({
+                  position: 'top-end',
+                  type: data.type,
+                  icon: data.type,
+                  title: data.message,
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload(null, false);
+                })
+                $('body').loading('stop');
+              }
+            }); 
+          })  
+          $('.kirim_notif".$no."').click(function(event){
+            id = $(this).data('id');
+            $('body').loading();
+            status = $(this).data('status');
+            event.preventDefault();
+            $.ajax({
+              url: '".base_url('admindata/kirim_notif')."' ,
+              data: {secure_id:".$view->bonus_secureid."},
+              type: 'get',
               success: function(data){
                 Swal.fire({
                   position: 'top-end',
