@@ -617,7 +617,7 @@ class Admintable extends CI_Controller {
             event.preventDefault();
             $.ajax({
               url: '".base_url('admindata/kirim_notif')."' ,
-              data: '{secure_id=".$view->bonus_secureid."}',
+              data: '{secure_id:".$view->bonus_secureid."}',
               type: 'get',
               success: function(data){
                 Swal.fire({
