@@ -27,7 +27,7 @@
     <!-- CSS : implied media="all" -->
     <link rel="stylesheet" href="<?=base_url('assets/flipbook/')?>/style.css">
     <link rel="stylesheet" href="<?=base_url('assets/flipbook/')?>/wow_book.css" type="text/css" />
-    <link rel="stylesheet" type="text/css" href="<?=base_url('assets/flipbook/')?>/preview.css">
+    <link rel="stylesheet" type="text/css" href="<?=base_url('assets/flipbook/')?>/preview.css?v=1">
 
 	<link rel="stylesheet" media="handheld" href="<?=base_url('assets/flipbook/')?>/handheld.css?v=2"> 
 

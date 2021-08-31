@@ -222,7 +222,7 @@ nav a {
   background-size: 100% 100%;
 }
 .feature {
-  padding: 1em 1em;
+  padding: 0px;
   font-family: 'BebasNeueRegular', sans-serif;
   height: 500px;
   width: 400px;
