@@ -25,6 +25,14 @@ class Main extends CI_Controller {
 		}
 	}
 
+	function ilearn($value='')
+	{
+
+			$this->data['captcha']	= '';
+			$this->load->view('app_learn', $this->data);
+
+	}
+
 	function index( $filename = 'index', $pages = '', $userid='' )
 	{
 		
@@ -45,7 +53,7 @@ class Main extends CI_Controller {
 				$filenames = ($filename == 'index')? '' : $filename ;
 				$this->db->where('menu_link', $page.''.$filenames);
 				$cekmenu = $this->db->get('master_menu');
-				$include_uri = array('shopcart','edit_user','kode_etik');
+				$include_uri = array('shopcart','edit_user','kode_etik','ilearn');
 				$menu = 0;
 
 				if ($filename != 'index'){
