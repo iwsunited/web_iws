@@ -687,8 +687,7 @@ class Adminmodel extends CI_Model {
 		$return['message'] = 'Gagal Kirim Notif';
 
 		$secure_id = get('secure_id');
-		if ($secure_id == ''){
-
+		if ($secure_id != ''){
 			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 			$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 			$this->db->where('secure_id', $secure_id);
