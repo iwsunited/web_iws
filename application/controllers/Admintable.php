@@ -471,31 +471,7 @@ class Admintable extends CI_Controller {
                 $('body').loading('stop');
               }
             }); 
-          })  
-          $('.kirim_notif".$no."').click(function(event){
-            id = $(this).data('id');
-            $('body').loading();
-            status = $(this).data('status');
-            event.preventDefault();
-            $.ajax({
-              url: '".base_url('admindata/kirim_notif/'.$view->bonus_secureid)."' ,
-              data: 'secure_id=".$view->bonus_secureid."',
-              type: 'get',
-              success: function(data){
-                Swal.fire({
-                  position: 'top-end',
-                  type: data.type,
-                  icon: data.type,
-                  title: data.message,
-                  showConfirmButton: false,
-                  timer: 1500
-                }).then(function(){
-                  $('#data_table').DataTable().ajax.reload(null, false);
-                })
-                $('body').loading('stop');
-              }
-            }); 
-          })  
+          })   
           </script>
         ";
       $row[] = '<center>'.$transfer.' '.$kirim_notif.' </center>'.$script;
