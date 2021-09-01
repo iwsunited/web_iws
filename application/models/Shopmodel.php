@@ -329,6 +329,7 @@ class Shopmodel extends CI_Model {
 		$vouchers = ($voucher != '')? $voucher : get('code');
 		$this->db->where('voucher_code', $vouchers);
 		$this->db->where('voucher_status', 'T');
+		$this->db->where('voucher_datelimit >=', date('Y-m-d H:i:s'));
 		$cek = $this->db->get('master_voucher');
 		
 		if ($cek->num_rows() == 0){
