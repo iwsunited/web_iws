@@ -375,7 +375,6 @@
 
 	$('#formShipping').submit(function(event) {
 		event.preventDefault();
-
 		Swal.fire({
       title: 'Lanjutkan ke proses Pembayaran ?',
       text: "",
@@ -395,6 +394,7 @@
 					data: $('#formShipping').serialize(),
 				})
 				.done(function(data) {
+					console.log(data);
 					if (data.status){
 						location.replace("<?=base_url('page/shop_history?type=2')?>");
 			    }else{
@@ -402,7 +402,7 @@
 			        title: data.heading,
 			        html: data.message,
 			        icon: data.type
-			      })
+			      });
 			    }
 				})
 				.always(function() {

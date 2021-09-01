@@ -301,7 +301,22 @@ class Admintable extends CI_Controller {
       $sale_ongkir = $view->sale_ongkir;
       $sale_discount = $view->sale_discount;
       $sale_biayalain = $view->sale_biayalain;
-      $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
+
+      if ($view->sale_discount != 0){
+        $this->db->where('voucher_code', $view->sale_voucher);
+        $this->db->where('voucher_status', 'T');
+        $voucher = $this->db->get('master_voucher')->row();
+        if ($voucher->voucher_type == 'free_ongkir'){
+          $hasil_ongkirx = $sale_ongkir - $view->sale_discount;
+          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+        }else if ($voucher->voucher_type == 'minus_sale'){
+          $sale_price = $sale_price - $view->sale_discount;
+        }
+      }
+
+      $uang = $sale_price+$sale_ongkir+$sale_biayalain;
+
+      $row[] = uang($uang);
       $row[] = strtoupper(humanize($view->sale_status));
       if ($view->sale_payment == ''){
         $bank = 'BCA';

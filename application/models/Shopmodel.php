@@ -200,12 +200,35 @@ class Shopmodel extends CI_Model {
 			$return['message'] = 'Silahkan memilih item belanja Anda';
 		}
 
+		$hasil_ongkir = post('hasil_ongkir');
+		$diskonnnn = 0;
+		$kode_voucher = '';
+
 		if (post('voucher')){
-			if ($this->check_voucher(post('voucher'),post('pengiriman'))['status'] == 0){
+			$cek_vouchrt = $this->check_voucher(post('voucher'),post('pengiriman'));
+			if ($cek_vouchrt['status'] == 0){
 				$return['status'] = false;
 				$return['message'] = 'Kode Voucher Tidak Valid';
+			}else if ((post('kurir') != 'jne') && ( strtolower(post('voucher')) == 'pakaijne' )){
+				$return['status'] = false;
+				$return['message'] = 'Kode Voucher Tidak Valid, Silahkan gunakan JNE sebagai mitra pengiriman untuk menikmati potongan ongkir';	
 			}else{
-				$this->update_voucher(post('voucher'));
+				// cek jam penggunaan
+				if ( (date('H:i:s') < date('H:i:s', strtotime('07:00:00'))) || (date('H:i:s') > date('H:i:s', strtotime('15:00:00')))){
+					$return['status'] = false;
+					$return['message'] = 'Kode Voucher hanya berlaku diantara jam 7 hingga jam 3 sore saja.';	
+				}else{
+					$this->update_voucher(post('voucher'));
+					if ($cek_vouchrt['type'] == 'free_ongkir'){
+						$hasil_ongkirx = $hasil_ongkir - $cek_vouchrt['value'];
+						$hasil_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+						$diskonnnn = $cek_vouchrt['value'];
+					}else if ($cek_vouchrt['type'] == 'minus_sale'){
+						$harga = $harga - $cek_vouchrt['value'];
+						$diskonnnn = $cek_vouchrt['value'];
+					}
+					$kode_voucher = post('voucher');
+				}
 			}
 		}
 
@@ -218,13 +241,13 @@ class Shopmodel extends CI_Model {
 			$object['sale_secureid'] 			= $secureid;
 			$object['sale_pengiriman'] 		= $pengiriman;
 			$object['sale_price'] 				= $harga;
-			$object['sale_voucher']				= post('voucher'); 
+			$object['sale_voucher']				= $kode_voucher; 
 			$object['sale_notes']					= post('deskripsi');
 			$object['sale_image']					= 'white.png';
 			$object['sale_method']				= 'manual';
 			$object['sale_datapembelian'] = json_encode($this->cart->contents());
 			$object['sale_datelimit'] 		= date('Y-m-d H:i:s', strtotime("+4 Hours"));
-			$object['sale_discount']			= $this->check_voucher(post('voucher'),post('pengiriman'))['value']; 
+			$object['sale_discount']			= $diskonnnn; 
 			if (post('pengiriman') == 2){
 				$sale_datamember['member_name']  			= post('penerima');
 				$sale_datamember['member_alamat']  		= post('alamat');
@@ -239,7 +262,7 @@ class Shopmodel extends CI_Model {
 
 				$object['sale_datamember'] 			= json_encode($sale_datamember);
 				$object['sale_datapengiriman'] 	= json_encode($sale_datapengiriman);
-				$object['sale_ongkir']					= post('hasil_ongkir');
+				$object['sale_ongkir']					= $hasil_ongkir;
 			}else{
 				$object['sale_datamember'] 			= '';
 				$object['sale_datapengiriman'] 	= '';
@@ -286,7 +309,13 @@ class Shopmodel extends CI_Model {
 	public function update_voucher($voucher='')
 	{
 		$this->db->where('voucher_code', $voucher);
-		$upt['voucher_status'] = 'F';
+		$get = $this->db->get('master_voucher')->row();
+		if ($get->voucher_amount != 1){
+			$upt['voucher_amount'] = $get->voucher_amount - 1;
+		}else{
+			$upt['voucher_status'] = 'F';
+		}
+		$this->db->where('voucher_code', $voucher);
 		$cek = $this->db->update('master_voucher', $upt);
 	}
 
@@ -306,22 +335,26 @@ class Shopmodel extends CI_Model {
 			$return['message'] = '0';
 			$return['value'] = 0;
 			$return['text'] = '';
+			$return['type'] = '';
 			$return['status'] = false;
 		}else{
 			$voucher = $cek->row();
-			$return['message'] = '-'.uang($voucher->voucher_value).',00';
-			$return['value'] = $voucher->voucher_value;
-			$return['text'] = $this->voucher_name($voucher->voucher_type);
-			$return['status'] = true;
 			if ($voucher->voucher_type == 'free_ongkir'){
 				$modes = ($mode != '')? $mode : get('model_kirim');
 				if ($modes != 2){
 					$return['status'] = false;
 					$return['message'] = '0';
 					$return['value'] = 0;
+					$return['type'] = '';
 					$return['text'] = '';
 				}
 			}
+			$return['message'] = '-'.uang($voucher->voucher_value).',00';
+			$return['value'] = $voucher->voucher_value;
+			$return['text'] = $this->voucher_name($voucher->voucher_type);
+			$return['type'] = $voucher->voucher_type;
+			$return['status'] = true;
+			
 		}
 		
 	

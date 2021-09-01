@@ -28,18 +28,6 @@
   </div>
 </div>
 
-                                <?php 
-                                /*if ($data_sukses->sale_statuskurir == 'on_transit'){
-                                  $status_view = 'Transit';
-                                }else if ($data_sukses->sale_statuskurir == 'sukses'){
-                                  $status_view = 'Sukses';
-                                }else if (($data_sukses->sale_statuskurir == 'cetak') || ($data_sukses->sale_statuskurir == 'resi')){
-                                  $status_view = 'Proses Kirim';
-                                }else{
-                                  $status_view = 'Sukses';
-                                }*/
-                                ?>
-
 <?php 
   $this->db->order_by('sale_id', 'desc');
   $this->db->where('sale_secureid', secureid());
@@ -142,7 +130,23 @@
                           <?php } ?>
                           <div class="row mb-1">
                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
-                              Jumlah Harus Dibayar : <span class="text-danger" style="font-size: 25px"><?=uang($data_unpaid->sale_price + $data_unpaid->sale_biayalain + $data_unpaid->sale_ongkir - $data_unpaid->sale_discount)?></span>
+                              Jumlah Harus Dibayar : <span class="text-danger" style="font-size: 25px">
+                                <?php 
+                                  $ongkir_unpaid = $data_unpaid->sale_ongkir;
+                                  $harga_unpaid = $data_unpaid->sale_price;
+                                  if ($data_unpaid->sale_discount != 0){
+                                    $this->db->where('voucher_code', $data_unpaid->sale_voucher);
+                                    $this->db->where('voucher_status', 'T');
+                                    $voucher = $this->db->get('master_voucher')->row();
+                                    if ($voucher->voucher_type == 'free_ongkir'){
+                                      $hasil_ongkirx = $ongkir_unpaid - $data_unpaid->sale_discount;
+                                      $ongkir_unpaid = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+                                    }else if ($voucher->voucher_type == 'minus_sale'){
+                                      $harga_unpaid = $harga_unpaid - $data_unpaid->sale_discount;
+                                    }
+                                  }
+                                ?>
+                                <?=uang($harga_unpaid + $data_unpaid->sale_biayalain + $ongkir_unpaid)?></span>
                             </div>
                           </div>
                         </div>
@@ -200,7 +204,23 @@
                           <?php } ?>
                           <div class="row mb-1">
                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
-                              Jumlah Harus Dibayar : <span class="text-danger" style="font-size: 25px"><?=uang($data_proses->sale_price + $data_proses->sale_biayalain + $data_proses->sale_ongkir - $data_proses->sale_discount)?></span>
+                              Jumlah Harus Dibayar : <span class="text-danger" style="font-size: 25px">
+                                <?php 
+                                  $ongkir_proses = $data_proses->sale_ongkir;
+                                  $harga_proses = $data_proses->sale_price;
+                                  if ($data_proses->sale_discount != 0){
+                                    $this->db->where('voucher_code', $data_proses->sale_voucher);
+                                    $this->db->where('voucher_status', 'T');
+                                    $voucher = $this->db->get('master_voucher')->row();
+                                    if ($voucher->voucher_type == 'free_ongkir'){
+                                      $hasil_ongkirx = $ongkir_proses - $data_proses->sale_discount;
+                                      $ongkir_proses = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+                                    }else if ($voucher->voucher_type == 'minus_sale'){
+                                      $harga_proses = $harga_proses - $data_proses->sale_discount;
+                                    }
+                                  }
+                                ?>
+                                <?=uang($harga_proses + $data_proses->sale_biayalain + $ongkir_proses)?></span>
                             </div>
                           </div>
                         </div>
@@ -257,7 +277,23 @@
                           <?php } ?>
                           <div class="row mb-1">
                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
-                              Jumlah Harus Dibayar : <span class="text-danger" style="font-size: 25px"><?=uang($data_kirim->sale_price + $data_kirim->sale_biayalain + $data_kirim->sale_ongkir - $data_kirim->sale_discount)?></span>
+                              Jumlah Harus Dibayar : <span class="text-danger" style="font-size: 25px">
+                                <?php 
+                                  $ongkir_kirim = $data_kirim->sale_ongkir;
+                                  $harga_kirim = $data_kirim->sale_price;
+                                  if ($data_kirim->sale_discount != 0){
+                                    $this->db->where('voucher_code', $data_kirim->sale_voucher);
+                                    $this->db->where('voucher_status', 'T');
+                                    $voucher = $this->db->get('master_voucher')->row();
+                                    if ($voucher->voucher_type == 'free_ongkir'){
+                                      $hasil_ongkirx = $ongkir_kirim - $data_kirim->sale_discount;
+                                      $ongkir_kirim = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+                                    }else if ($voucher->voucher_type == 'minus_sale'){
+                                      $harga_kirim = $harga_kirim - $data_kirim->sale_discount;
+                                    }
+                                  }
+                                ?>
+                                <?=uang($harga_kirim + $data_kirim->sale_biayalain + $ongkir_kirim)?></span>
                             </div>
                           </div>
                         </div>
@@ -309,7 +345,23 @@
                           <?php } ?>
                           <div class="row mb-1">
                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
-                              Jumlah Harus Dibayar : <span class="text-danger" style="font-size: 25px"><?=uang($data_sukses->sale_price + $data_sukses->sale_biayalain + $data_sukses->sale_ongkir - $data_sukses->sale_discount)?></span>
+                              Jumlah Harus Dibayar : <span class="text-danger" style="font-size: 25px">
+                                <?php 
+                                  $ongkir_sukses = $data_sukses->sale_ongkir;
+                                  $harga_sukses = $data_sukses->sale_price;
+                                  if ($data_sukses->sale_discount != 0){
+                                    $this->db->where('voucher_code', $data_sukses->sale_voucher);
+                                    $this->db->where('voucher_status', 'T');
+                                    $voucher = $this->db->get('master_voucher')->row();
+                                    if ($voucher->voucher_type == 'free_ongkir'){
+                                      $hasil_ongkirx = $ongkir_sukses - $data_sukses->sale_discount;
+                                      $ongkir_sukses = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+                                    }else if ($voucher->voucher_type == 'minus_sale'){
+                                      $harga_sukses = $harga_sukses - $data_sukses->sale_discount;
+                                    }
+                                  }
+                                ?>
+                                <?=uang($ongkir_sukses + $data_sukses->sale_biayalain + $harga_sukses)?></span>
                             </div>
                           </div>
                         </div>
@@ -359,7 +411,23 @@
                           <?php } ?>
                           <div class="row mb-1">
                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
-                              Jumlah Harus Dibayar : <span class="text-danger" style="font-size: 25px"><?=uang($data_batal->sale_price + $data_batal->sale_biayalain + $data_batal->sale_ongkir - $data_batal->sale_discount)?></span>
+                              Jumlah Harus Dibayar : <span class="text-danger" style="font-size: 25px">
+                                <?php
+                                  $ongkir_batal = $data_batal->sale_ongkir;
+                                  $harga_batal = $data_batal->sale_price;
+                                  if ($data_batal->sale_discount != 0){
+                                    $this->db->where('voucher_code', $data_batal->sale_voucher);
+                                    $this->db->where('voucher_status', 'T');
+                                    $voucher = $this->db->get('master_voucher')->row();
+                                    if ($voucher->voucher_type == 'free_ongkir'){
+                                      $hasil_ongkirx = $ongkir_batal - $data_batal->sale_discount;
+                                      $ongkir_batal = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+                                    }else if ($voucher->voucher_type == 'minus_sale'){
+                                      $harga_batal = $harga_batal - $data_batal->sale_discount;
+                                    }
+                                  }
+                                ?>
+                                <?=uang($ongkir_batal + $data_batal->sale_biayalain + $harga_batal)?></span>
                             </div>
                           </div>
                         </div>
@@ -388,6 +456,10 @@
         <?php 
           $get_detail = get('detail_id');
           $data_detail = $all[$get_detail];
+          $sale_price = $data_detail->sale_price;
+          $sale_ongkir = $data_detail->sale_ongkir;
+          $sale_discount = $data_detail->sale_discount;
+          $sale_biayalain = $data_detail->sale_biayalain;
         ?>
         <div class="row">
           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
@@ -438,13 +510,6 @@
           </div>
         </div>
         <?php } ?>
-
-        <?php 
-          $sale_price = $data_detail->sale_price;
-          $sale_ongkir = $data_detail->sale_ongkir;
-          $sale_discount = $data_detail->sale_discount;
-          $sale_biayalain = $data_detail->sale_biayalain;
-        ?>
         <hr>
         <div class="row">
           <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right">
@@ -463,7 +528,12 @@
             Voucher : 
           </div>
           <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
-            <?=uang($sale_discount)?>
+            <?php
+              echo '- '.uang($sale_discount);
+              if ($sale_discount != 0){
+                echo ' ('.$data_detail->sale_voucher.')';
+              }
+            ?>
           </div>
           <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right">
             Biaya Penanganan : 
@@ -475,7 +545,21 @@
             Total : 
           </div>
           <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right text-danger" style="border-top: 1px solid #ebebeb; font-size: 20px">
-            <?=uang($sale_price + $sale_ongkir + $sale_biayalain -  $sale_discount )?>
+            <?php 
+              // cek voucher
+              if ($sale_discount != 0){
+                $this->db->where('voucher_code', $data_detail->sale_voucher);
+                $this->db->where('voucher_status', 'T');
+                $voucher = $this->db->get('master_voucher')->row();
+                if ($voucher->voucher_type == 'free_ongkir'){
+                  $hasil_ongkirx = $sale_ongkir - $sale_discount;
+                  $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+                }else if ($voucher->voucher_type == 'minus_sale'){
+                  $sale_price = $sale_price - $sale_discount;
+                }
+              }
+            ?>
+            <?=uang($sale_price + $sale_ongkir + $sale_biayalain)?>
           </div>
         </div>
       </div>

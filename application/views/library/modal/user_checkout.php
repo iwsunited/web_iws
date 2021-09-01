@@ -407,17 +407,15 @@
 				})
 				.done(function(data) {
 					if (data.status){
-						$('body').loading('stop');
 						location.replace("<?=base_url('page/shop_history?type=2')?>");
 			    }else{
 			    	Swal.fire({
 			        title: data.heading,
 			        html: data.message,
 			        icon: data.type
-			      }).then(function(){
-		          location.reload();
-		        })
+			      })
 			    }
+			    $('body').loading('stop');
 				})
 				.always(function() {
 					$('body').loading('stop');

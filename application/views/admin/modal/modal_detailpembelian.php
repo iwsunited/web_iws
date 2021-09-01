@@ -96,7 +96,12 @@ Data Pembelian
       Voucher : 
     </div>
     <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
-      <?=uang($sale_discount)?>
+      <?php
+        echo '- '.uang($sale_discount);
+        if ($sale_discount != 0){
+          echo ' ('.$sale->sale_voucher.')';
+        }
+      ?>
     </div>
     <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right">
       Biaya Penanganan : 
@@ -108,7 +113,22 @@ Data Pembelian
       Total : 
     </div>
     <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right text-danger" style="border-top: 1px solid #ebebeb; font-size: 20px">
-      <?=uang($sale_price + $sale_ongkir + $sale_biayalain -  $sale_discount )?>
+    	<?php 
+    	if ($sale->sale_discount != 0){
+        $this->db->where('voucher_code', $sale->sale_voucher);
+        $this->db->where('voucher_status', 'T');
+        $voucher = $this->db->get('master_voucher')->row();
+        if ($voucher->voucher_type == 'free_ongkir'){
+          $hasil_ongkirx = $sale_ongkir - $sale->sale_discount;
+          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+        }else if ($voucher->voucher_type == 'minus_sale'){
+          $sale_price = $sale_price - $sale->sale_discount;
+        }
+      }
+
+      $uang = $sale_price+$sale_ongkir+$sale_biayalain;
+    	?>
+      <?=uang($uang )?>
     </div>
   </div>
 

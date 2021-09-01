@@ -61,7 +61,23 @@ class Paymentapi extends CI_Controller {
 			$this->db->where('payment_id', post('payment'));
 			$payment = $this->db->get('master_payment')->row();
 
-			$harga_total = $sale->sale_price+$sale->sale_ongkir+$sale->sale_biayalain-$sale->sale_discount;
+			$sale_price = $sale->sale_price;
+    	$sale_ongkir = $sale->sale_ongkir;
+
+			if ($sale->sale_discount != 0){
+        $this->db->where('voucher_code', $sale->sale_voucher);
+        $this->db->where('voucher_status', 'T');
+        $voucher = $this->db->get('master_voucher')->row();
+        if ($voucher->voucher_type == 'free_ongkir'){
+          $hasil_ongkirx = $sale_ongkir - $sale->sale_discount;
+          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+        }else if ($voucher->voucher_type == 'minus_sale'){
+          $sale_price = $sale_price - $sale->sale_discount;
+        }
+      }
+
+
+			$harga_total = $sale_price+$sale_ongkir+$sale->sale_biayalain;
 			$data['price'] = uang($harga_total);
 			$data['date_limit'] = date('H:i:s', strtotime($sale->sale_datelimit));
 			$data['bank'] = base_url('assets/uploads/payment/'.$payment->payment_icon);

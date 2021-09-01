@@ -98,7 +98,22 @@
     $mode_va = ($sale->payment_mode != 'o')? 'display : none' : '';
     $mode_manual = ($sale->payment_mode == 'o')? 'display : none' : '';
     $konfirmasi = ($mode_manual != '')? 'display : none' : '';
-    $uang = uang($sale->sale_price+$sale->sale_ongkir+$sale->sale_biayalain-$sale->sale_discount);
+
+    $harganya = $sale->sale_price;
+    $ongkirnya = $sale->sale_ongkir;
+    if ($sale->sale_discount != 0){
+      $this->db->where('voucher_code', $sale->sale_voucher);
+      $this->db->where('voucher_status', 'T');
+      $voucher = $this->db->get('master_voucher')->row();
+      if ($voucher->voucher_type == 'free_ongkir'){
+        $hasil_ongkirx = $ongkirnya - $sale->sale_discount;
+        $ongkirnya = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+      }else if ($voucher->voucher_type == 'minus_sale'){
+        $harganya = $harganya - $sale->sale_discount;
+      }
+    }
+
+    $uang = uang($harganya+$ongkirnya+$sale->sale_biayalain);
     $no = json_decode($sale->payment_code)->no;
     $nama = json_decode($sale->payment_code)->nama;
     if ($sale->sale_method == 'otomatis'){
