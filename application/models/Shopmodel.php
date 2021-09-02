@@ -214,7 +214,7 @@ class Shopmodel extends CI_Model {
 				$return['message'] = 'Kode Voucher Tidak Valid, Silahkan gunakan JNE sebagai mitra pengiriman untuk menikmati potongan ongkir';	
 			}else{
 				// cek jam penggunaan
-				if ( (date('H:i:s') < date('H:i:s', strtotime('07:00:00'))) || (date('H:i:s') > date('H:i:s', strtotime('15:00:00')))){
+				if ( (date('H:i:s') < date('H:i:s', strtotime('05:00:00'))) || (date('H:i:s') > date('H:i:s', strtotime('12:00:00')))){
 					$return['status'] = false;
 					$return['message'] = 'Kode Voucher hanya berlaku diantara jam 7 hingga jam 3 sore saja.';	
 				}else{
