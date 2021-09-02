@@ -923,10 +923,13 @@ class Admintable extends CI_Controller {
       for ($i=0; $i < count($exp); $i++) { 
         if ($exp[$i] != '1'){
           $this->db->where('produkcategory_id', $exp[$i]);
-          $produk_cat = $this->db->get('master_produkcategory')->row();
-          $cat .= $produk_cat->produkcategory_name;
-          if ($i < (count($exp) -1)){
-            $cat .= ',';
+          $cceekk = $this->db->get('master_produkcategory');
+          if ($cceekk->num_rows() > 0){
+            $produk_cat = $this->db->get('master_produkcategory')->row();
+            $cat .= $produk_cat->produkcategory_name;
+            if ($i < (count($exp) -1)){
+              $cat .= ',';
+            }
           }
         }
       }
