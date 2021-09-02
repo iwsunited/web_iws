@@ -80,7 +80,7 @@
           		?>
 		          	<div class="chat <?=($data->chat_from != 'member')? 'from_admin' : 'from_user'?>">
 		          		<?php if ($this->session->userdata('type') != 'member'){ ?>
-		            	<?=($data->chat_from != 'member')? '<span class="text-muted">'.$data->karyawan_nama.' : </span><br>' : '' ?><?php } ?><?='<pre style="font-family:sans-serif;font-size: 1em;">'.$data->chat_text.'</pre>'?>
+		            	<?=($data->chat_from != 'member')? '<span class="text-muted">'.$data->karyawan_nama.' : </span><br>' : '' ?><?php } ?><?='<p style="font-family:sans-serif;font-size: 1em;word-wrap: break-word">'.$data->chat_text.'</p>'?>
 		            	<div class="date text-muted"><?=date('d F Y H:i:s A', strtotime($data->chat_created))?></div>
 		            </div>
 	          <?php } ?>
