@@ -925,7 +925,7 @@ class Admintable extends CI_Controller {
           $this->db->where('produkcategory_id', $exp[$i]);
           $cceekk = $this->db->get('master_produkcategory');
           if ($cceekk->num_rows() > 0){
-            $produk_cat = $this->db->get('master_produkcategory')->row();
+            $produk_cat = $cceekk->row();
             $cat .= $produk_cat->produkcategory_name;
             if ($i < (count($exp) -1)){
               $cat .= ',';
