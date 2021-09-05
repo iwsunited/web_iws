@@ -1027,10 +1027,10 @@ class Admintablemodel extends CI_Model {
 	  		}
 	  		$this->db->where('DATE('.$field.') <= ', date('Y-m-d', strtotime($date_end)));
 	  	}
-	  	if ($status == 'terkirim'){
-	  		$this->db->where('bonus_status', $status);
-	  	}else{
+	  	if ($status != 'terkirim'){
 	  		$this->db->where('bonus_status !=', 'terkirim');
+	  	}else{
+	  		$this->db->where('bonus_status', $status);
 	  	}
 	  	$this->db->group_by('bonus_secureid');
 	  	$this->db->group_by('date(bonus_date)');
