@@ -11,7 +11,6 @@
 	// 	karyawandata()->karyawan_nama;
 
 	$karyawan = karyawandata(['karyawan_id' => $this->session->userdata('member_id')])->karyawan_nama;
-	$useradmin = ($karyawan == 'Luki')? 'Hendro Prastiyo' : $karyawan;
 	
 	$userdata_pengambil = userdata(['secure_username' => $get_new->row()->take_from]);
 ?>
@@ -70,7 +69,7 @@
 				<td colspan="2"></td>
 			</tr>
 			<tr style="text-align: center">
-				<td><hr width="120px"><?=$useradmin?></td>
+				<td><hr width="120px"><?=$karyawan?></td>
 				<td><hr width="120px"><?=$userdata_pengambil->member_nama?></td>
 			</tr>
 		</table>
