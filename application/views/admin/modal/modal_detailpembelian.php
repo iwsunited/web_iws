@@ -188,11 +188,11 @@ Data Pembelian
 				<div class="row">
 					<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 						<label for="total_bayar">Total Transfer Member ?</label>
-						<input type="text" id="total_bayar" placeholder="Masukkan uang yang ditransfer member" name="total_bayar" class="form-control">		
+						<input type="text" id="total_bayar" value="<?=($sale->sale_totalbayar != '')? $sale->sale_totalbayar : ''?>" placeholder="Masukkan uang yang ditransfer member" name="total_bayar" class="form-control">		
 					</div>
 					<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 						<label for="tgl_trf">Tanggal Transfer Member</label>
-						<input type="date" name="tgl_trf" id="tgl_trf" class="form-control datepicker" data-format='yy-mm-dd'>
+						<input type="date" name="tgl_trf" id="tgl_trf" value="<?=($sale->sale_tanggalbayar != '')? date('Y-m-d', strtotime($sale->sale_tanggalbayar)) : ''?>" class="form-control datepicker" data-format='yy-mm-dd'>
 					</div>
 				</div>
 				<br>
