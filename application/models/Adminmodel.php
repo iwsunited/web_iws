@@ -397,17 +397,24 @@ class Adminmodel extends CI_Model {
 		$return['message'] = '';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 
-		if (post('status_pembelian') == ''){
-			$return['message'] = 'Silahkan Pilih Status Pembayaran';
-			$return['status'] = false;
+		if ($from != 'callback_bni'){
+			if (post('status_pembelian') == ''){
+				$return['message'] = 'Silahkan Pilih Status Pembayaran';
+				$return['status'] = false;
+			}
+
+			if ((post('status_pembelian') == 'sukses') && (post('total_bayar') == '')){
+				$return['message'] = 'Masukkan Jumlah Total Pembayaran Member, Sesuai Bukti Transfer';
+				$return['status'] = false;
+			}
 		}
 
 		$admin_id = ($from == 'callback_bni')? '1' : $this->session->userdata('member_id');
+		$status = ($get_status != '')? $get_status : post('status_pembelian');
 	
 		if ($return['status']){
 
 			$sale_id = ($get_saleid != '')? $get_saleid : post('sale_id');
-			$status = ($get_status != '')? $get_status : post('status_pembelian');
 
 			$this->db->where('sale_id', $sale_id);
 			$cek_statusnya = $this->db->get('master_sale');
@@ -422,9 +429,12 @@ class Adminmodel extends CI_Model {
 				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 				$user = $this->db->get('master_sale')->row();
 
+				$total_bayar = (post('total_bayar') == '')? $user->sale_price : post('total_bayar');
+
 				if ($status == 'sukses'){
 					$object['sale_datesuccess'] = date('Y-m-d H:i:s');
 					$object['sale_faktur'] = option('no_faktur');
+					$object['sale_totalbayar'] = $total_bayar;
 					option_update('no_faktur', option('no_faktur') + 1);
 
 					$token = $user->secure_tokenweb;

@@ -185,6 +185,8 @@ Data Pembelian
 			<?php echo form_open('', array('id' => 'konfirmasi_pembelian'), null); ?>
 				<hr>
 				<input type="hidden" name="sale_id" value="<?=get('id')?>">
+				<label for="total_bayar">Total Transfer Member ?</label>
+				<input type="text" id="total_bayar" placeholder="Masukkan uang yang ditransfer member" name="total_bayar" class="form-control"> <br>
 				<label for="status_pembelian">Ubah Status Pembelian</label> 
 				<?php $disabled = (($sale->sale_status == 'sukses') || ($sale->sale_status == 'kirim'))? 'disabled="" readonly' : '';  
 					$status_pembelian = ($sale->sale_pengiriman == 'kirim')? 'kirim' : 'sukses';
