@@ -195,7 +195,7 @@
 						    	url: '<?=base_url('ongkirmodel/getkurir')?>',
 						    	type: 'get',
 						    	dataType: 'json',
-						    	data: {kecamatan: $(this).val()},
+						    	data: {kecamatan: $(this).val(), $provinsi},
 						    })
 						    .done(function(data) {
 						    	$('#select_kurir').html(data.view);
@@ -235,13 +235,14 @@
 									}
 			      			$kecamatan = (get('kecamatan'))? get('kecamatan') : userdata()->member_kecamatan;
 			        	?>
-			        	<select name="kurir" data-weight="<?php echo $weight ?>" data-kecamatan="<?php echo $kecamatan ?>" class="form-control text-uppercase" id="kurir">
+			        	<select name="kurir" data-weight="<?php echo $weight ?>" data-kecamatan="<?=$kecamatan ?>" class="form-control text-uppercase" id="kurir" data-provinsi="<?=$provinsi?>">
 			        		<option value="" selected="" disabled="">PILIH</option>
 				      		<?php 
 
 				      			$cek_kurir = $this->ongkir->cost($kecamatan, $weight, $thekurir);
 										if ($cek_kurir->rajaongkir->status->code == 200){	
 											if ($cek_kurir->rajaongkir->results){
+												echo '<option value="iws">IWS Express</option>';
 												foreach ($cek_kurir->rajaongkir->results as $key) {
 													$kurir = ($key->code == 'J&T')? 'jnt' : $key->code;
 													echo '<option value="'.$kurir.'">'.$kurir.'</option>';
@@ -253,6 +254,7 @@
 				      	<script type="text/javascript">
 										$('#kurir').change(function(event) {
 					        		tujuan = $(this).data('kecamatan');
+					        		provinsi = $(this).data('provinsi');
 					        		kurir = $(this).val();
 					        		weight = $(this).data('weight');
 					        		var xxhtml = '<select class=form-control><option style="font-style: italic;"> Loading </option>;</select>';
@@ -263,7 +265,7 @@
 					        			url: '<?php echo base_url('ongkirmodel/getservice') ?>',
 					        			type: 'get',
 					        			dataType: 'json',
-					        			data: {kurir, tujuan, weight},
+					        			data: {kurir, tujuan, weight,provinsi},
 					        		})
 					        		.done(function(data) {
 					        			$('#select_service').html(data.view);

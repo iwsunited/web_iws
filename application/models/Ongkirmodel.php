@@ -20,7 +20,7 @@ class Ongkirmodel extends CI_Model {
 		if ($return['status']){
 
 			$return['type'] = 'success';
-			$view = '<select name="kota" class="form-control text-uppercase" id="kota">';
+			$view = '<select name="kota" data-provinsi="'.get('id').'" class="form-control text-uppercase" id="kota">';
 				$view .= '<option value="" selected="" disabled="">PILIH</option>';
 				$this->db->where('city_provinceid', get('id'));
 				$get_city = $this->db->get('master_city');
@@ -33,6 +33,7 @@ class Ongkirmodel extends CI_Model {
       		<script>
 	      		$('#kota').change(function(event) {
 	      			str = $(this).val();
+	      			provinsi = $(this).data('provinsi');
 	      			res = str.split('-');
 					    $('#kodepos').val(res[1]);
 					    var xxhtml = '<select class=\"form-control\"><option> - </option>;</select>';
@@ -45,7 +46,7 @@ class Ongkirmodel extends CI_Model {
 	        			url: '".base_url('ongkirmodel/getkecamatan')."',
 	        			type: 'get',
 	        			dataType: 'json',
-	        			data: {id: res[0]},
+	        			data: {id: res[0],provinsi},
 	        		})
 	        		.done(function(data) {
 	        			$('#select_kecamatan').html(data.view);
@@ -75,7 +76,8 @@ class Ongkirmodel extends CI_Model {
 	
 		if ($return['status']){
 			$return['type'] = 'success';
-			$view = '<select name="kecamatan" class="form-control text-uppercase" id="kecamatan">';
+			$provinsi = get('provinsi');
+			$view = '<select name="kecamatan" data-provinsi="'.$provinsi.'" class="form-control text-uppercase" id="kecamatan">';
 				$view .= '<option value="" selected="" disabled="">PILIH</option>';
 				foreach ($this->ongkir->subdistrict(get('id')) as $subdistrict) {
 					$view .= '<option value="'.$subdistrict->subdistrict_id.'">'.$subdistrict->subdistrict_name.'</option>';
@@ -86,6 +88,7 @@ class Ongkirmodel extends CI_Model {
       		<script>
 	      		$('#kecamatan').change(function(event) {
 	      			kecamatan = $(this).val();
+	      			provinsi = $(this).data('provinsi');
 					    var xxhtml = '<select class=form-control ><option> - </option>;</select>';
 					    $('#select_kurir').html(xxhtml);
 		    			$('#select_service').html(xxhtml);
@@ -95,7 +98,7 @@ class Ongkirmodel extends CI_Model {
 	        			url: '".base_url('ongkirmodel/getkurir')."',
 	        			type: 'get',
 	        			dataType: 'json',
-	        			data: {kecamatan},
+	        			data: {kecamatan,provinsi},
 	        		})
 	        		.done(function(data) {
 	        			$('#select_kurir').html(data.view);
@@ -136,8 +139,9 @@ class Ongkirmodel extends CI_Model {
         }
 			}
 			$kecamatan = (get('kecamatan'))? get('kecamatan') : userdata()->member_kecamatan;
+			$provinsi = get('provinsi');
 			
-			$view = '<select name="kurir" data-weight="'.$weight.'" data-kecamatan="'.$kecamatan.'" class="form-control text-uppercase" id="kurir">';
+			$view = '<select name="kurir" data-weight="'.$weight.'" data-provinsi="'.$provinsi.'" data-kecamatan="'.$kecamatan.'" class="form-control text-uppercase" id="kurir">';
 			$view .= '<option value="" selected="" disabled="">PILIH</option>';
 			
 			
@@ -145,6 +149,7 @@ class Ongkirmodel extends CI_Model {
 			$cek_kurir = $this->ongkir->cost($kecamatan, $weight, $thekurir);
 			if ($cek_kurir->rajaongkir->status->code == 200){	
 				if ($cek_kurir->rajaongkir->results){
+					$view .= '<option value="iws">IWS Express</option>';
 					foreach ($cek_kurir->rajaongkir->results as $key) {
 						$kurir = ($key->code == 'J&T')? 'jnt' : $key->code;
 						$view .= '<option value="'.$kurir.'">'.$kurir.'</option>';
@@ -158,6 +163,7 @@ class Ongkirmodel extends CI_Model {
 				<script>
 					$('#kurir').change(function(event) {
         		str = $(this).data('kecamatan');
+        		provinsi = $(this).data('provinsi');
         		kurir = $(this).val();
         		weight = $(this).data('weight');
         		var xxhtml = '<select class=form-control><option> - </option>;</select>';
@@ -168,7 +174,7 @@ class Ongkirmodel extends CI_Model {
         			url: '".base_url('ongkirmodel/getservice')."',
         			type: 'get',
         			dataType: 'json',
-        			data: {kurir, tujuan : str, weight},
+        			data: {kurir, tujuan : str, weight,provinsi},
         		})
         		.done(function(data) {
         			$('#select_service').html(data.view);
@@ -206,10 +212,16 @@ class Ongkirmodel extends CI_Model {
 			$view = '';
 			$view .= '<select name="service" class="form-control text-uppercase" required="" id="service">';
 			$view .= '<option value="" selected="" disabled="">PILIH</option>';
+			if (get('kurir') == 'iws'){
+				$this->db->where('expedisi_provinsi', get('provinsi'));
+				$get_exp = $this->db->get('master_expedisi')->row();
+				$view .= '<option value="IWS-'.$get_exp->expedisi_cost.'">'.$get_exp->expedisi_day.' Hari Kerja - '.uang($get_exp->expedisi_cost).'</option>';
+			}else{
 				foreach ($this->ongkir->cost(get('tujuan'), $weight, get('kurir'))->rajaongkir->results[0]->costs as $cost) {
 					$hari = ($cost->cost[0]->etd)? $cost->cost[0]->etd : '3-5 ';
 					$view .= '<option value="'.$cost->service.'-'.$cost->cost[0]->value.'">'.$hari.' Hari Kerja - '.uang($cost->cost[0]->value).'</option>';
       	}
+      }
       	$view .= '</select>';
 
       	$view .= "
