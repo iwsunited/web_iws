@@ -185,8 +185,17 @@ Data Pembelian
 			<?php echo form_open('', array('id' => 'konfirmasi_pembelian'), null); ?>
 				<hr>
 				<input type="hidden" name="sale_id" value="<?=get('id')?>">
-				<label for="total_bayar">Total Transfer Member ?</label>
-				<input type="text" id="total_bayar" placeholder="Masukkan uang yang ditransfer member" name="total_bayar" class="form-control"> <br>
+				<div class="row">
+					<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+						<label for="total_bayar">Total Transfer Member ?</label>
+						<input type="text" id="total_bayar" placeholder="Masukkan uang yang ditransfer member" name="total_bayar" class="form-control">		
+					</div>
+					<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+						<label for="tgl_trf">Tanggal Transfer Member</label>
+						<input type="text" name="tgl_trf" id="tgl_trf" class="form-control datepicker" data-format='yy-mm-dd'>
+					</div>
+				</div>
+				<br>
 				<label for="status_pembelian">Ubah Status Pembelian</label> 
 				<?php $disabled = (($sale->sale_status == 'sukses') || ($sale->sale_status == 'kirim'))? 'disabled="" readonly' : '';  
 					$status_pembelian = ($sale->sale_pengiriman == 'kirim')? 'kirim' : 'sukses';

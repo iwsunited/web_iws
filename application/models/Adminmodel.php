@@ -407,6 +407,10 @@ class Adminmodel extends CI_Model {
 				$return['message'] = 'Masukkan Jumlah Total Pembayaran Member, Sesuai Bukti Transfer';
 				$return['status'] = false;
 			}
+			if ((post('status_pembelian') == 'sukses') && (post('tgl_trf') == '')){
+				$return['message'] = 'Masukkan Tanggal Pembayaran Member, Sesuai Bukti Transfer';
+				$return['status'] = false;
+			}
 		}
 
 		$admin_id = ($from == 'callback_bni')? '1' : $this->session->userdata('member_id');
@@ -430,11 +434,13 @@ class Adminmodel extends CI_Model {
 				$user = $this->db->get('master_sale')->row();
 
 				$total_bayar = (post('total_bayar') == '')? $user->sale_price : post('total_bayar');
+				$tgl_trf = (post('tgl_trf') == '')? $user->sale_datetrf : post('tgl_trf');
 
 				if ($status == 'sukses'){
 					$object['sale_datesuccess'] = date('Y-m-d H:i:s');
 					$object['sale_faktur'] = option('no_faktur');
 					$object['sale_totalbayar'] = $total_bayar;
+					$object['sale_tanggalbayar'] = $tgl_trf;
 					option_update('no_faktur', option('no_faktur') + 1);
 
 					$token = $user->secure_tokenweb;
