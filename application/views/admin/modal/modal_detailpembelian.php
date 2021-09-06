@@ -176,7 +176,7 @@ Data Pembelian
 		    <label for="tanggal" >Tanggal Transfer</label>
 		    <div class="input-group">
 		      <span class="input-group-text" id="basic-addon1"><i class="mdi mdi-calendar"></i></span>
-		      <input type="text" name="tanggal" value="<?=($sale->sale_datetrf != '')? date('Y-m-d', strtotime($sale->sale_datetrf)) : ''?>" id="tanggal" required class="form-control datepicker" data-format='yy-mm-dd'>
+		      <input type="date" name="tanggal" value="<?=($sale->sale_datetrf != '')? date('Y-m-d', strtotime($sale->sale_datetrf)) : ''?>" id="tanggal" required class="form-control datepicker" data-format='yy-mm-dd'>
 		    </div>
 		  </div>
 		</div>
@@ -192,7 +192,7 @@ Data Pembelian
 					</div>
 					<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 						<label for="tgl_trf">Tanggal Transfer Member</label>
-						<input type="text" name="tgl_trf" id="tgl_trf" class="form-control datepicker" data-format='yy-mm-dd'>
+						<input type="date" name="tgl_trf" id="tgl_trf" class="form-control datepicker" data-format='yy-mm-dd'>
 					</div>
 				</div>
 				<br>
