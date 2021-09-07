@@ -1,13 +1,13 @@
 <div class="page-breadcrumb">
   <div class="row">
     <div class="col-5 align-self-center">
-      <h4 class="page-title"><i class="mdi mdi-briefcase-upload"></i> ALL BONUS</h4>
+      <h4 class="page-title"><i class="mdi mdi-briefcase-upload"></i> OMSET</h4>
       <div class="d-flex align-items-center">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="<?=base_url('')?>">Home</a></li>
             <li class="breadcrumb-item"><a href="<?=base_url('')?>">Report</a></li>
-            <li class="breadcrumb-item active" aria-current="page">All Bonus</li>
+            <li class="breadcrumb-item active" aria-current="page">Omset</li>
           </ol>
         </nav>
       </div>
