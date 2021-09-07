@@ -63,9 +63,6 @@
             <input type="submit" name="" class="btn btn-success" value="GET">
             <?=form_close();?>
           </div>
-          <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-right">
-            <img src="<?=base_url('assets/img/logo.png')?>">
-          </div>
         </div>
         <hr>
         <div class="row" >
@@ -173,6 +170,7 @@
       $('#bonus_over').html(data.bonus_over);
       $('#diambil').html(data.diambil);
       $('#dikirim').html(data.dikirim);
+      console.log(data.the_prod_is);
     })
     .always(function(){
       $('body').loading('stop');
