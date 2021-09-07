@@ -84,7 +84,7 @@ class Adminmodel extends CI_Model {
 				}else if ($produk->name == 'Skincare Premium Series'){ 
 				 $produk_skincare += $produk->qty; 
 				}else if ($produk->name == '[PROMO] Energy Pendant 1 + Energy Pendant 2'){ 
-				 
+				 // tidak dihitung
 				}else{
 					$produk_lain += $produk->qty; 
 					$the_prod_is[] = $produk->name; 
