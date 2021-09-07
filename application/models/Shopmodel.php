@@ -216,7 +216,7 @@ class Shopmodel extends CI_Model {
 				// cek jam penggunaan
 				if ( (date('H:i:s') < date('H:i:s', strtotime('05:00:00'))) || (date('H:i:s') > date('H:i:s', strtotime('12:00:00')))){
 					$return['status'] = false;
-					$return['message'] = 'Kode Voucher hanya berlaku diantara jam 7 hingga jam 3 sore saja.';	
+					$return['message'] = 'Kode Voucher hanya berlaku diantara jam 5 pagi hingga jam 12 siang saja.';	
 				}else{
 					$this->update_voucher(post('voucher'));
 					if ($cek_vouchrt['type'] == 'free_ongkir'){
