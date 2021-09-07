@@ -34,6 +34,7 @@ class Adminmodel extends CI_Model {
 		$produk_skincare = 0;
 		$produk_serum = 0;
 		$produk_lain = 0;
+		$the_prod_is = [];
 		if ($pilihan == 'tanggal'){
 			$this->db->where('date(bonus_date) >=', date('Y-m-d', strtotime($tanggal1)));
 			$this->db->where('date(bonus_date) <=', date('Y-m-d', strtotime($tanggal2)));
@@ -84,6 +85,7 @@ class Adminmodel extends CI_Model {
 				 $produk_skincare += $produk->qty; 
 				}else{
 					$produk_lain += $produk->qty; 
+					$the_prod_is[] = $produk->name; 
 				}
 				
 			}	
@@ -103,6 +105,7 @@ class Adminmodel extends CI_Model {
 		$return['produk_lain'] = $produk_lain;
 		$return['diambil'] = $diambil;
 		$return['dikirim'] = $dikirim;
+		$return['the_prod_is'] = $the_prod_is;
 		$return['bonus_sponsor_real'] = angka($omset * 12.5/100);
 		$return['bonus_pasangan_real'] = angka($omset * 26.25/100);
 		$return['bonus_over'] = angka((($omset * 12.5/100)+($omset * 26.25/100))-($bonus_sponsor+$bonus_pasangan));
