@@ -10,6 +10,32 @@ class Usermodel extends CI_Model {
 		
 	}
 
+	public function save_password($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		$this->form_validation->set_rules('old_pass', 'Password Lama', 'required|trim|min_length[6]');
+		$this->form_validation->set_rules('new_pass', 'Password Baru', 'required|trim|min_length[6]');
+		$this->form_validation->set_rules('re_pass', 'Ulangi Password', 'required|trim|matches[re_pass]');
+		if ( $this->form_validation->run() == FALSE ) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}
+	
+		if ($return['status']){
+			$this->db->where('secure_id', post('userid'));
+			$object['secure_password'] = md5(post('new_pass'));
+			$this->db->update('master_secure', $object);
+			$return['type'] = 'success';
+			$return['message'] = 'Password Berhasil Diubah';
+		}
+	
+		return $return;
+	}
+
 	public function cek_status_bayar()
 	{
 		$return['status'] = false;

@@ -551,7 +551,7 @@
 					            })
 										}else{
 											$.ajax({
-												url: '<?=base_url('user/apis/usermodel/save_password')?>',
+												url: '<?=base_url('userdata/save_password')?>',
 												type: 'post',
 												dataType: 'json',
 												data: $('#save_password').serialize(),
