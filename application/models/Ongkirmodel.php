@@ -215,7 +215,7 @@ class Ongkirmodel extends CI_Model {
 			if (get('kurir') == 'iws'){
 				$this->db->where('expedisi_provinsi', get('provinsi'));
 				$get_exp = $this->db->get('master_expedisi')->row();
-				$view .= '<option value="IWS-'.$get_exp->expedisi_cost.'">'.$get_exp->expedisi_day.' Hari Kerja - '.uang($get_exp->expedisi_cost).'</option>';
+				$view .= '<option value="EXPRESS-'.$get_exp->expedisi_cost.'">'.$get_exp->expedisi_day.' Hari Kerja - '.uang($get_exp->expedisi_cost).'</option>';
 			}else{
 				foreach ($this->ongkir->cost(get('tujuan'), $weight, get('kurir'))->rajaongkir->results[0]->costs as $cost) {
 					$hari = ($cost->cost[0]->etd)? $cost->cost[0]->etd : '3-5 ';
