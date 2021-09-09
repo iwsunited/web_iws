@@ -149,7 +149,7 @@ class Ongkirmodel extends CI_Model {
 			$cek_kurir = $this->ongkir->cost($kecamatan, $weight, $thekurir);
 			if ($cek_kurir->rajaongkir->status->code == 200){	
 				if ($cek_kurir->rajaongkir->results){
-					$view .= '<option value="iws">IWS Express</option>';
+					$view .= '<option value="express">IWS Express</option>';
 					foreach ($cek_kurir->rajaongkir->results as $key) {
 						$kurir = ($key->code == 'J&T')? 'jnt' : $key->code;
 						$view .= '<option value="'.$kurir.'">'.$kurir.'</option>';
@@ -212,7 +212,7 @@ class Ongkirmodel extends CI_Model {
 			$view = '';
 			$view .= '<select name="service" class="form-control text-uppercase" required="" id="service">';
 			$view .= '<option value="" selected="" disabled="">PILIH</option>';
-			if (get('kurir') == 'iws'){
+			if (get('kurir') == 'express'){
 				$this->db->where('expedisi_provinsi', get('provinsi'));
 				$get_exp = $this->db->get('master_expedisi')->row();
 				$view .= '<option value="IWS-'.$get_exp->expedisi_cost.'">'.$get_exp->expedisi_day.' Hari Kerja - '.uang($get_exp->expedisi_cost).'</option>';

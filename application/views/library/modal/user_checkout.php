@@ -242,7 +242,7 @@
 				      			$cek_kurir = $this->ongkir->cost($kecamatan, $weight, $thekurir);
 										if ($cek_kurir->rajaongkir->status->code == 200){	
 											if ($cek_kurir->rajaongkir->results){
-												echo '<option value="iws">IWS Express</option>';
+												echo '<option value="express">IWS Express</option>';
 												foreach ($cek_kurir->rajaongkir->results as $key) {
 													$kurir = ($key->code == 'J&T')? 'jnt' : $key->code;
 													echo '<option value="'.$kurir.'">'.$kurir.'</option>';
