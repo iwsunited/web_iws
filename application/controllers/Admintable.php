@@ -371,7 +371,20 @@ class Admintable extends CI_Controller {
           $sale_ongkir = $view->sale_ongkir;
           $sale_discount = $view->sale_discount;
           $sale_biayalain = $view->sale_biayalain;
-          $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
+          if ($view->sale_discount != 0){
+            $this->db->where('voucher_code', $view->sale_voucher);
+            $this->db->where('voucher_status', 'T');
+            $voucher = $this->db->get('master_voucher')->row();
+            if ($voucher->voucher_type == 'free_ongkir'){
+              $hasil_ongkirx = $sale_ongkir - $view->sale_discount;
+              $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+            }else if ($voucher->voucher_type == 'minus_sale'){
+              $sale_price = $sale_price - $view->sale_discount;
+            }
+          }
+
+          $uang = $sale_price+$sale_ongkir+$sale_biayalain;
+          $row[] = uang($uang);
           $row[] = strtoupper(humanize($view->sale_status));
           $row[] = humanize($view->sale_method);
           $row[] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
@@ -682,7 +695,20 @@ class Admintable extends CI_Controller {
       $sale_ongkir = $view->sale_ongkir;
       $sale_discount = $view->sale_discount;
       $sale_biayalain = $view->sale_biayalain;
-      $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
+      if ($view->sale_discount != 0){
+        $this->db->where('voucher_code', $view->sale_voucher);
+        $this->db->where('voucher_status', 'T');
+        $voucher = $this->db->get('master_voucher')->row();
+        if ($voucher->voucher_type == 'free_ongkir'){
+          $hasil_ongkirx = $sale_ongkir - $view->sale_discount;
+          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+        }else if ($voucher->voucher_type == 'minus_sale'){
+          $sale_price = $sale_price - $view->sale_discount;
+        }
+      }
+
+      $uang = $sale_price+$sale_ongkir+$sale_biayalain;
+      $row[] = uang($uang);
       $kurir = json_decode($view->sale_datapengiriman);
       $row[] = strtoupper($kurir->kirim_kurir).' - '.$kurir->kirim_service;
       if ($view->sale_statuskurir == 'cetak'){
@@ -725,7 +751,20 @@ class Admintable extends CI_Controller {
       $sale_ongkir = $view->sale_ongkir;
       $sale_discount = $view->sale_discount;
       $sale_biayalain = $view->sale_biayalain;
-      $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
+      if ($view->sale_discount != 0){
+        $this->db->where('voucher_code', $view->sale_voucher);
+        $this->db->where('voucher_status', 'T');
+        $voucher = $this->db->get('master_voucher')->row();
+        if ($voucher->voucher_type == 'free_ongkir'){
+          $hasil_ongkirx = $sale_ongkir - $view->sale_discount;
+          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+        }else if ($voucher->voucher_type == 'minus_sale'){
+          $sale_price = $sale_price - $view->sale_discount;
+        }
+      }
+
+      $uang = $sale_price+$sale_ongkir+$sale_biayalain;
+      $row[] = uang($uang);
 
       $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button> <button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&mode_ambil=ambil&id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button></center>";
       
@@ -788,7 +827,20 @@ class Admintable extends CI_Controller {
       $sale_ongkir = $view->sale_ongkir;
       $sale_discount = $view->sale_discount;
       $sale_biayalain = $view->sale_biayalain;
-      $row[] = uang($sale_price + $sale_ongkir + $sale_biayalain - $sale_discount);
+      if ($view->sale_discount != 0){
+        $this->db->where('voucher_code', $view->sale_voucher);
+        $this->db->where('voucher_status', 'T');
+        $voucher = $this->db->get('master_voucher')->row();
+        if ($voucher->voucher_type == 'free_ongkir'){
+          $hasil_ongkirx = $sale_ongkir - $view->sale_discount;
+          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+        }else if ($voucher->voucher_type == 'minus_sale'){
+          $sale_price = $sale_price - $view->sale_discount;
+        }
+      }
+
+      $uang = $sale_price+$sale_ongkir+$sale_biayalain;
+      $row[] = uang($uang);
       $row[] = strtoupper(humanize($view->sale_status));
       $row[] = humanize($view->sale_method);
       
