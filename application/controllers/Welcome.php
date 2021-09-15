@@ -21,8 +21,12 @@ class Welcome extends CI_Controller {
 
 	public function cek_iws($admin = '1,2', $bank = '')
 	{
-		$karyawandata = karyawandata();
-	  	echo $admin = $karyawandata->karyawan_allowed_bank;
+		
+
+	  	$ok = $this->ongkir->lacak('350160002952521','jne');
+	  	echo "<pre>";
+	  	print_r ($ok);
+	  	echo "</pre>";
 	}
 
 	public function cek_saldo($mode = 'saldobni')
