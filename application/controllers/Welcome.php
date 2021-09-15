@@ -19,11 +19,11 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function cek_iws($admin = '1,2', $bank = '')
+	public function cek_iws($admin = 'KDREC00563035321', $kurir = 'jne')
 	{
 		
 
-	  	$ok = $this->ongkir->lacak('350160002952521','jne');
+	  	$ok = $this->ongkir->lacak($admin,$kurir);
 	  	echo "<pre>";
 	  	print_r ($ok);
 	  	echo "</pre>";
