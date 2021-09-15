@@ -221,7 +221,7 @@
 			        <div class="input-group" id="select_kurir">
 			        	<?php 
 			        		$weight = 0;
-			        		$thekurir = 'jne:jnt:pos';
+			        		$thekurir = 'jne:jnt:pos:ide';
 									foreach ($this->cart->contents() as $items){
 										$weight += $items['weight'] * $items['qty'];
 										if (isset($items['promo'])){
@@ -230,7 +230,7 @@
 						          }
 						        }
 						        if ($items['shipping'] == 'jne'){
-						        	$thekurir = 'jne';
+						        	$thekurir = 'jne:ide';
 						        }
 									}
 			      			$kecamatan = (get('kecamatan'))? get('kecamatan') : userdata()->member_kecamatan;
@@ -245,7 +245,8 @@
 												echo '<option value="iws">IWS Express</option>';
 												foreach ($cek_kurir->rajaongkir->results as $key) {
 													$kurir = ($key->code == 'J&T')? 'jnt' : $key->code;
-													echo '<option value="'.$kurir.'">'.$kurir.'</option>';
+													$namakurir = ($key->code == 'ide')? 'IDExpress' : $key->code;
+													echo '<option value="'.$kurir.'">'.$namakurir.'</option>';
 												}
 											}
 										}

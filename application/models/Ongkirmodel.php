@@ -124,7 +124,7 @@ class Ongkirmodel extends CI_Model {
 			$return['type'] = 'success';
 
 			$weight = 0;
-			$thekurir = 'jne:jnt:pos';
+			$thekurir = 'jne:ide:pos:ide';
 
 			foreach ($this->cart->contents() as $items){
 				$weight += $items['weight'] * $items['qty'];
@@ -135,7 +135,7 @@ class Ongkirmodel extends CI_Model {
         }
         // cek apakah beli skincare / lain
         if ($items['shipping'] == 'jne'){
-        	$thekurir = 'jne';
+        	$thekurir = 'jne:ide';
         }
 			}
 			$kecamatan = (get('kecamatan'))? get('kecamatan') : userdata()->member_kecamatan;
@@ -152,7 +152,8 @@ class Ongkirmodel extends CI_Model {
 					$view .= '<option value="iws">IWS Express</option>';
 					foreach ($cek_kurir->rajaongkir->results as $key) {
 						$kurir = ($key->code == 'J&T')? 'jnt' : $key->code;
-						$view .= '<option value="'.$kurir.'">'.$kurir.'</option>';
+						$namakurir = ($key->code == 'ide')? 'IDExpress' : $key->code;
+						$view .= '<option value="'.$kurir.'">'.$namakurir.'</option>';
 					}
 				}
 			}
