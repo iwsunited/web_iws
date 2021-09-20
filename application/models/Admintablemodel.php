@@ -1543,6 +1543,91 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// GET BONUS HARIAN OLD
+	  function get_bonus_harian_old($userid='1', $status = '')
+	  {
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('tb_saldo', 'tb_saldo.id = secure_id', 'left');
+	  	$this->db->join('tb_bonus', 'tb_bonus.no = bonus_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'jenis_bonus';
+	  			break;
+	  		case '4':
+	  			$ordering = 'tb_bonus.tgl';
+	  			break;
+	  		case '5':
+	  			$ordering = 'cash';
+	  			break;
+	  		default:
+	  			$ordering = 'secure_username';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
+	  	$this->db->where('secure_username', 'IWS'.$userid);
+	  	if ($status != ''){
+	  		if($status == '3'){
+	  			$this->db->where('type', 'data_arsip');
+	  		}else{
+	  			$this->db->where('status', $status);
+	  		}
+	  	}
+	  	$this->_get_datatables_query(['master_secure', 'tb_bonus', 'tb_saldo', 'master_member']);
+
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_bonus_harian_old($userid='1', $status = '')
+	  {	
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('tb_saldo', 'tb_saldo.id = secure_id', 'left');
+	  	$this->db->join('tb_bonus', 'tb_bonus.no = bonus_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'jenis_bonus';
+	  			break;
+	  		case '4':
+	  			$ordering = 'tb_bonus.tgl';
+	  			break;
+	  		case '5':
+	  			$ordering = 'cash';
+	  			break;
+	  		default:
+	  			$ordering = 'secure_username';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->db->where('secure_username', 'IWS'.$userid);
+	  	if ($status != ''){
+	  		if($status == '3'){
+	  			$this->db->where('type', 'data_arsip');
+	  		}else{
+	  			$this->db->where('status', $status);
+	  		}
+	  	}
+	  	$this->_get_datatables_query(['master_secure', 'tb_bonus', 'tb_saldo', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 /* End of file Admintablemodel.php */

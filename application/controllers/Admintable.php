@@ -1241,6 +1241,7 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   }
+  
   public function get_rekap_bonus_antri($value='')
   {
     $list = $this->admintablemodel->get_rekap_bonus(get('mindate'), 'antri_only');
@@ -1264,6 +1265,52 @@ class Admintable extends CI_Controller {
       "recordsFiltered" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'), 'antri_only'),
       "data" => $data,
       "total" => $tot
+    );
+    echo json_encode($output);
+  }
+
+  public function get_bonus_harian_old($value='')
+  {
+    $theuser = strtolower(get('pin'));
+    $theusers = 0;
+    if ($theuser != ''){
+      $exp = explode('iws', $theuser);
+      if ($exp[0] == ''){
+        $theusers = $exp[1];
+      }else{
+        $theusers = $exp[0];
+      }
+    }
+    $list = $this->admintablemodel->get_bonus_harian_old($theusers, get('status'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $untuk_select = '<input value="disable" type="hidden">';
+      if ($view->status == '2'){
+        $untuk_select = '<input value="'.$view->bonus_id.'" type="hidden">';
+      }
+      $row[] = $untuk_select;
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = $view->jenis_bonus;
+      $row[] = date('Y-m-d', strtotime($view->tgl));
+      $row[] = uang($view->cash);
+      $arsip = ($view->type == 'data_arsip')? '<span class="text-danger">(ARSIP)</span>' : '';
+      $status_bonus = '<span class="text-success">TERKIRIM </span>'.$arsip.'';
+      if ($view->status == '2'){
+        $status_bonus = '<span class="text-danger">PENDING </span>'.$arsip;
+      }
+      $row[] = $status_bonus;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_bonus_harian_old($theusers, get('status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_bonus_harian_old($theusers, get('status')),
+      "data" => $data
     );
     echo json_encode($output);
   }

@@ -132,6 +132,56 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function antrikan_bonus_lama($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$total_bonus = 0;
+
+		foreach (get('selectedIds') as $key => $value) {
+			$explode1 = explode('<input value="', $value);
+			$dataID = explode('" type="hidden">', $explode1[1]);
+			if ($dataID[0] == 'disable'){
+				$return['status'] = false;
+				$return['message'] = 'Bonus tidak dapat dipindahkan karena terdapat bonus yang sudah berstatus TRANSFER';
+			}
+		}
+
+		if ($return['status']){
+			if (get('selectedIds')){
+				foreach (get('selectedIds') as $key => $value) {
+					$explode1 = explode('<input value="', $value);
+					$dataID = explode('" type="hidden">', $explode1[1]);
+					$this->db->where('bonus_id', $dataID[0]);
+					$this->db->select('tb_bonus.id as id, bonus_id, tb_bonus.no as no, cash');
+					$this->db->join('tb_bonus', 'bonus_id = tb_bonus.no', 'left');
+					$the_get = $this->db->get('tb_saldo')->row();
+					$total_bonus += $the_get->cash; 
+					$member = $the_get->id;
+
+					// ubah status menjadi terkirim untuk bonus yg terselect
+					$object_uup['status'] = '1';
+					$object_uup['type'] = 'data_transfer';
+					$this->db->where('bonus_id', $dataID[0]);
+					$this->db->update('tb_saldo', $object_uup);
+
+					$array_bonus[] = $the_get->bonus_id;
+				}
+				$object_iis['bonus_notes'] = json_encode($array_bonus);
+				$object_iis['bonus_name'] = 'PINDAHAN';
+				$object_iis['bonus_amount'] = $total_bonus;
+				$object_iis['bonus_status'] = 'antri';
+				$object_iis['bonus_secureid'] = $member;
+				$this->db->insert('master_bonus', $object_iis);
+				$return['type'] = 'success';
+				$return['message'] = 'Bonus Dipindahkan ke Antrian hari ini';
+			}
+			
+		}
+		return $return;
+	}
+
 	public function read_notif($value='')
 	{
 		$return['status'] = true;
