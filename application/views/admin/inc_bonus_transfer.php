@@ -235,6 +235,11 @@
             "action": function ( e, dt, node, config ) {
               $('#data_table').DataTable().ajax.reload();  
             }
+          },
+          {
+            "extend": 'copy all',
+            "className": 'btn btn-primary float-right ml-1 hidden-phone',
+            "action" : newexportaction
           }
 
           // ,{ 
