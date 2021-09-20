@@ -237,7 +237,8 @@
             }
           },
           {
-            "extend": 'copy all',
+            "extend": 'copy',
+            "text": 'Copy All',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
             "action" : newexportaction
           }
