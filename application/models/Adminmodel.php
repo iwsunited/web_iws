@@ -174,6 +174,13 @@ class Adminmodel extends CI_Model {
 				$object_iis['bonus_status'] = 'antri';
 				$object_iis['bonus_secureid'] = $member;
 				$this->db->insert('master_bonus', $object_iis);
+
+				$this->db->where('saldo_secureid', $member);
+				$get_saldo = $this->db->get('master_saldo')->row();
+
+				$object_updsaldo['saldo_masuk'] = $get_saldo->saldo_masuk + $total_bonus;
+				$this->db->where('saldo_secureid', $member);
+				$this->db->update('master_saldo', $object_updsaldo);
 				$return['type'] = 'success';
 				$return['message'] = 'Bonus Dipindahkan ke Antrian hari ini';
 			}

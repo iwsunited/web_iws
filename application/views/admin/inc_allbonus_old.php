@@ -107,6 +107,7 @@
               "text": 'Antrikan Bonus',
               "className": 'btn btn-danger float-left ml-1',
               action: function ( e, dt, button, config ) {
+                $('body').loading();
                 selectedIds = dt.rows( { selected: true } ).data().pluck(0).toArray();
                 $.ajax({
                   url: '<?=base_url('admindata/antrikan_bonus_lama')?>',
@@ -121,9 +122,11 @@
                     icon: data.type
                   }).then(function(){
                     if (data.status){$('#data_table').DataTable().ajax.reload(null, false);}
-                  });
-                    
+                  }); 
                 })
+                .always(function() {
+                  $('body').loading('stop');
+                });  
               }
             },{
               "text": '<i class="fa fa-retweet" title="Reload"></i>',
