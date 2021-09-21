@@ -429,10 +429,22 @@ class Admintable extends CI_Controller {
       $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
       $explode = explode(', ', $view->bonus_name);
       $isi = '';
+      $content = '';
       foreach (array_count_values($explode) as $key => $value) {
         $isi .= $key.' ('.$value.') <br>';
+        $content = $key;
       }
-      $row[] = $isi;
+      $det = $isi;
+      if ($view->bonus_notes != ''){
+        json_decode($view->bonus_notes);
+        if (json_last_error() === JSON_ERROR_NONE){
+          $det = $content.' <a href="javascript:void(0)" data-toggle="modal" 
+          data-title="Info Detail Pindahan Bonus" 
+          data-href="'.base_url('adminmodal/cek_detail_bonus?data='.$view->bonus_id).'" 
+          data-target="#ajax-modal" title="Cek Info"><i class="fa fa-info-circle"></i></a>';
+        }
+      }
+      $row[] = $det;
       $row[] = uang($view->bonus_amount);
       $row[] = $view->bank_nama.'<br>'.$view->member_nama_rekening.'<br>'.$view->member_no_rekening;
       $row[] = humanize($view->bonus_status);
