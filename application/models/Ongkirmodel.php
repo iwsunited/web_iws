@@ -124,7 +124,7 @@ class Ongkirmodel extends CI_Model {
 			$return['type'] = 'success';
 
 			$weight = 0;
-			$thekurir = 'jne:ide:pos:ide';
+			$thekurir = 'jne:ide:pos';
 
 			foreach ($this->cart->contents() as $items){
 				$weight += $items['weight'] * $items['qty'];
