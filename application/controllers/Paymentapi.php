@@ -31,7 +31,7 @@ class Paymentapi extends CI_Controller {
 			$harga_total = $sale->sale_price+$sale->sale_ongkir+$sale->sale_biayalain-$sale->sale_discount;
 
 			if ($sale->sale_payment == '1'){
-				$this->BNI_UPDATE_VA($sale->member_nama, $harga_total, post('orderid'));
+				$this->BNI_UPDATE_VA(post('orderid'));
 			}
 			$this->db->where('sale_orderid', post('orderid'));
 			$this->db->update('master_sale', ['sale_payment' => '']);
@@ -246,7 +246,7 @@ class Paymentapi extends CI_Controller {
 		}
 	}
 
-	public function BNI_UPDATE_VA($name,$price, $orderid)
+	public function BNI_UPDATE_VA($orderid)
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
@@ -258,9 +258,9 @@ class Paymentapi extends CI_Controller {
 			'type' => 'updatebilling',
 			'client_id' => $client_id,
 			'trx_id' => $orderid, 
-			'trx_amount' => $price,
-			'datetime_expired' => date('c', time() + 2 * 3), // billing will be expired in 6 Secconds
-			'customer_name' => $name,
+			'trx_amount' => '0',
+			'datetime_expired' => date('c', time() + 1 * 3), // billing will be expired in 6 Secconds
+			'customer_name' => '-',
 		);
 
 		$hashed_string = BniEnc::encrypt(

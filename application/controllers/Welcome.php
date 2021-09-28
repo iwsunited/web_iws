@@ -22,11 +22,12 @@ class Welcome extends CI_Controller {
 	public function cek_iws($admin = 'KDREC00563035321', $kurir = 'jne')
 	{
 		
+		echo date('c', time() + 1 * 3);
 
-	  	$ok = $this->ongkir->lacak($admin,$kurir);
-	  	echo "<pre>";
-	  	print_r ($ok);
-	  	echo "</pre>";
+	  	// $ok = $this->ongkir->lacak($admin,$kurir);
+	  	// echo "<pre>";
+	  	// print_r ($ok);
+	  	// echo "</pre>";
 	}
 
 	public function cek_saldo($mode = 'saldobni')
