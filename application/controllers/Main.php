@@ -27,10 +27,10 @@ class Main extends CI_Controller {
 
 	function ilearn($value='')
 	{
-
-			$this->data['captcha']	= '';
-			$this->load->view('app_learn', $this->data);
-
+			if ($this->check_login()){
+				$this->data['captcha']	= '';
+				$this->load->view('app_learn', $this->data);
+			}
 	}
 
 	function index( $filename = 'index', $pages = '', $userid='' )
