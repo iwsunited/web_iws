@@ -199,22 +199,26 @@
           "buttons": [
             {
               "extend": 'print',
+              "className": 'btn btn-primary float-right ml-1 hidden-phone',
               "exportOptions": {
                 "columns": [ 0, 1, 2, 3 ]
               }
             },
             {
               "extend": 'excel',
+              "className": 'btn btn-primary float-right ml-1 hidden-phone',
               "exportOptions": {
                 "columns": [ 0, 1, 2, 3 ]
               }
             },{
               "extend": 'copy',
+              "className": 'btn btn-primary float-right ml-1 hidden-phone',
               "exportOptions": {
                 "columns": [ 0, 1, 2, 3 ]
               }
             },{
               "extend": 'pdf',
+              "className": 'btn btn-primary float-right ml-1 hidden-phone',
               "exportOptions": {
                 "columns": [ 0, 1, 2, 3 ]
               }
