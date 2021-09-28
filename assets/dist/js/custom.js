@@ -21,6 +21,7 @@ $(function() {
     $(".nav-toggler").on('click', function() {
         $("#main-wrapper").toggleClass("show-sidebar");
         $(".nav-toggler i").toggleClass("ti-menu");
+        $('#togler-left').toggleClass('fa-chevron-right hidethat');
     });
     $(".nav-lock").on('click', function() {
         $("body").toggleClass("lock-nav");
