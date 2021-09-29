@@ -101,17 +101,17 @@
     }
 
     .treebox-member{
-      background: linear-gradient(180deg, rgba(246,0,0,1) 0%, rgba(255,0,0,1) 50%, rgb(245 245 245 / 30%) 50%, rgb(245 245 245 / 60%) 100%);
-    }
+      background: linear-gradient(180deg, rgba(0,81,246,1) 0%, rgba(126,237,237,1) 50%, rgba(251,251,251,1) 51%);
+    }/*
     .treebox-member:hover {
         background: linear-gradient(180deg, rgba(255,0,0,1) 0%, rgba(255,0,0,1) 50%, rgba(255,255,255,1) 50%, rgba(255,255,255,1) 100%);
-    }
+    }*/
 
     .treebox-available{
-      background: linear-gradient(180deg, rgb(150 20 20) 0%, rgb(150 20 20) 50%, rgb(245 245 245 / 30%) 50%, rgb(245 245 245 / 60%) 100%);
+      background: linear-gradient(180deg, rgba(0,3,246,1) 0%, rgba(126,178,237,1) 50%, rgba(251,251,251,1) 51%);
     }
     .treebox-available:hover{
-      background: linear-gradient(180deg, rgba(255,0,0,1) 0%, rgba(255,0,0,1) 50%, rgba(255,255,255,1) 50%, rgba(255,255,255,1) 100%);
+      background: linear-gradient(180deg, rgba(0,106,246,1) 0%, rgba(126,178,237,1) 50%, rgba(251,251,251,1) 51%);
     }
 
     .treebox-unavailable{
