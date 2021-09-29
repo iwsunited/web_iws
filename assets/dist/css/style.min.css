@@ -17,7 +17,8 @@
 @import "icons/weather-icons/css/weather-icons.min.css";
 @import "icons/themify-icons/themify-icons.css";
 @import "icons/flag-icon-css/flag-icon.min.css";
-@import "icons/material-design-iconic-font/css/materialdesignicons.min.css";
+/*@import "icons/material-design-iconic-font/css/materialdesignicons.min.css";*/
+@import "icons/MaterialDesign-Webfont-master/css/materialdesignicons.min.css";
 @import "icons/crypto-icons/cryptocoins.css";
 
 :root {
