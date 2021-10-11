@@ -57,6 +57,7 @@ class Bonusmodel extends CI_Model {
 			$this->db->where(['bonus_secureid' => $secureid, 'bonus_status !=' => 'terkirim']);
 		}
 		$bonus_update['bonus_status'] = 'arsip';
+		$bonus_update['bonus_notes'] = 'DAILY ARSIP';
 		$this->db->update('master_bonus', $bonus_update);
 	}
 
@@ -87,6 +88,7 @@ class Bonusmodel extends CI_Model {
 		$data_bonus['bonus_name'] = 'SPONSOR';
 		if ($paket_sponsor->member_bank == 0){
 			$data_bonus['bonus_status'] = 'arsip';
+			$data_bonus['bonus_notes'] = 'REKENING KOSONG';
 		}
 		$data_bonus['bonus_secureid'] = $sponsor_id;
 		$data_bonus['bonus_amount'] = $nominal;
@@ -145,6 +147,7 @@ class Bonusmodel extends CI_Model {
 		if ($saldo->num_rows() != 0){
 			if ($saldo->row()->member_bank == 0){
 				$data_bonus['bonus_status'] = 'arsip';
+				$data_bonus['bonus_notes'] = 'REKENING KOSONG';
 			}
 		}
 		$data_bonus['bonus_name'] = 'PASANGAN';
@@ -213,7 +216,7 @@ class Bonusmodel extends CI_Model {
 
 	// Untuk bonus Lama
 
-	function bonus_terbentuk($userid, $tanggal = 'all') {
+	function bonus_terbentuk($userid='', $tanggal = 'all') {
 		
 		$total_bonus = 0;
 		if ($tanggal != 'all') {
@@ -234,7 +237,7 @@ class Bonusmodel extends CI_Model {
 
 	}
 
-	public function nominal_bonus_transfer($userid = 'null', $status)
+	public function nominal_bonus_transfer($userid = 'null', $status='')
 	{
 		$this->db->where('id', $userid);
 		$this->db->where('status', $status);

@@ -1,0 +1,355 @@
+<?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+
+class Bca extends CI_Controller {
+
+	public $CompanyCode = '12345';
+
+	public function __construct()
+	{
+		parent::__construct();
+		header('Access-Control-Allow-Origin: *');
+		$this->output->set_content_type('application/json');
+	}
+
+	public function token()
+	{
+		if (($_SERVER['PHP_AUTH_USER'] == 'IWSAPIBCA2021') && ($_SERVER['PHP_AUTH_PW'] == 'jd740dj6-hrk5-jfg4-74od-gdfk4ds05dyj')){
+			if (post('grant_type') == 'client_credentials'){
+				$hash = hash('sha256',date('c'));
+				$return['access_token'] = $hash;
+				$return['token_type'] = "Bearer";
+				$return['expires_in'] = 120;
+				$return['scope'] = "resource.WRITE resource.READ";
+
+				$ins['token_user'] = $_SERVER['PHP_AUTH_USER'];
+				$ins['token_pass'] = $_SERVER['PHP_AUTH_PW'];
+				$ins['token_access'] = 'Bearer '.$hash;
+				$ins['token_expires'] = date('Y-m-d H:i:s', strtotime('+200 Minutes'));
+				$ins['token_created'] = date('Y-m-d H:i:s');
+				$this->db->insert('master_api_token', $ins);
+
+				$this->db->where('token_expires<', date('Y-m-d H:i:s'));
+				$this->db->delete('master_api_token');
+
+			}else{
+				$return['error'] = 'Invalid Client Data';
+				$return['error_description'] = 'Failed when get data grant_type';
+			}
+		}else{
+			$return['error'] = 'Invalid OAuth';
+			$return['error_description'] = 'Invalid ID or Secret';
+		}
+
+		echo json_encode($return);
+	}
+
+	public function check_token($token='')
+	{
+		$this->db->where('token_expires<', date('Y-m-d H:i:s'));
+		$this->db->delete('master_api_token');
+
+
+		$this->db->where('token_access', $token);
+		$get = $this->db->get('master_api_token');
+		if ($get->num_rows() < 1){	
+			$ret = false;  
+		}else{
+			$ret = true;
+			// $this->db->where('token_access', $token);
+			// $this->db->delete('master_api_token');
+		}
+
+		return $ret;
+	}
+
+	public function cek_auth($value='')
+	{
+		if (isset(getallheaders()['Authorization'])){
+			if ($this->check_token(getallheaders()['Authorization'])){
+				$ret['status'] = true; 
+			}else{
+				$ret['status'] = false; 
+				$ret['code'] = 'IWS-API-001'; 
+				$ret['error'] = 'Tidak Berhak'; 
+			}
+
+		}else{
+			$ret['status'] = false;
+			$ret['code'] = 'IWS-API-000'; 
+			$ret['error'] = 'Timeout'; 
+		}
+
+		return json_encode($ret);
+	}
+
+	public function inquiry()
+	{
+		$cek_auth = $this->cek_auth();
+		if (json_decode($cek_auth)->status){
+			$json = file_get_contents('php://input');
+			// Converts it into a PHP object
+			$post = json_decode($json);
+			// Validasi Input Post
+			$status = true;
+
+			if (isset($post->CompanyCode)){
+				if ($post->CompanyCode == ''){
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+					$ret['error'] = 'Data Kurang Lengkap'; 
+				}
+				if ($post->CompanyCode != $this->CompanyCode){
+					$status = false;
+					$ret['code'] = 'IWS-API-011'; 
+					$ret['error'] = 'Company Tidak Ditemukan'; 
+				}
+			}
+			if (isset($post->CustomerNumber)){
+				if ($post->CustomerNumber == ''){
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+					$ret['error'] = 'Data Kurang Lengkap'; 
+				}else if (strlen($post->CustomerNumber) != 8){
+					$status = false;
+					$ret['code'] = 'IWS-API-011'; 
+					$ret['error'] = 'Customer Number Not Found'; 
+				}
+			}
+			if (isset($post->RequestID)){
+				if ($post->RequestID == ''){
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+					$ret['error'] = 'Data Kurang Lengkap'; 
+				}
+			}
+			if (isset($post->ChannelType)){
+				if ($post->ChannelType == ''){
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+					$ret['error'] = 'Data Kurang Lengkap'; 
+				}
+			}
+
+			if ($status){
+
+				// 8 digit + nomer secure_id $num_padded = sprintf("%08s", $num);
+				$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+				$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+				$this->db->where('sale_id', $post->CustomerNumber);
+				$get = $this->db->get('master_sale');
+
+				$ret["CompanyCode"] = $this->CompanyCode;
+		    $ret["CustomerNumber"] = $post->CustomerNumber;
+		    $ret["RequestID"] = $post->RequestID;
+		    $ret["InquiryStatus"] = "01";
+		    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+		    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+		    $ret["CustomerName"] = "-";
+		    $ret["CurrencyCode"] = "IDR";
+		    $ret["TotalAmount"] = "0.00";
+
+				if ($get->num_rows() == 1){
+					// Return True
+					$data_sale = $get->row();
+					if ($data_sale->sale_status == 'belum_bayar'){
+						$sale_price = $data_sale->sale_price;
+			    	$sale_ongkir = $data_sale->sale_ongkir;
+
+						if ($data_sale->sale_discount != 0){
+			        $this->db->where('voucher_code', $data_sale->sale_voucher);
+			        $this->db->where('voucher_status', 'T');
+			        $voucher = $this->db->get('master_voucher')->row();
+			        if ($voucher->voucher_type == 'free_ongkir'){
+			          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
+			          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+			        }else if ($voucher->voucher_type == 'minus_sale'){
+			          $sale_price = $sale_price - $data_sale->sale_discount;
+			        }
+			      }
+						$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
+				    $ret["InquiryStatus"] = "00";
+				    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
+				    $ret["InquiryReason"]["English"] = 'Success';
+				    $ret["CustomerName"] = substr($data_sale->member_nama, 0, 30);
+				    $ret["CurrencyCode"] = "IDR";
+				    $ret["TotalAmount"] = $harga_total.".00";
+			    }else{
+			    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
+		    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
+			    }
+			  }
+			  // default output
+			  $ret["SubCompany"] = "00000";
+			  $ret["DetailBills"] = [];
+		    $ret["FreeTexts"] = [];
+		    $ret["AdditionalData"] = "";
+			}
+
+			echo json_encode($ret);
+		}else{
+			echo $cek_auth;
+		}
+	}
+
+	public function pay()
+	{
+		$cek_auth = $this->cek_auth();
+		if (json_decode($cek_auth)->status){
+			$json = file_get_contents('php://input');
+			// Converts it into a PHP object
+			$post = json_decode($json);
+			// Validasi Input Post
+			$status = true;
+
+			if (isset($post->CompanyCode)){
+				if ($post->CompanyCode == ''){
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+					$ret['error'] = 'Data Kurang Lengkap'; 
+				}
+				if ($post->CompanyCode != $this->CompanyCode){
+					$status = false;
+					$ret['code'] = 'IWS-API-011'; 
+					$ret['error'] = 'Company Tidak Ditemukan'; 
+				}
+			}
+			if (isset($post->CustomerNumber)){
+				if ($post->CustomerNumber == ''){
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+					$ret['error'] = 'Data Kurang Lengkap'; 
+				}else if (strlen($post->CustomerNumber) != 8){
+					$status = false;
+					$ret['code'] = 'IWS-API-011'; 
+					$ret['error'] = 'Customer Number Not Found'; 
+				}
+			}
+			if (isset($post->RequestID)){
+				if ($post->RequestID == ''){
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+					$ret['error'] = 'Data Kurang Lengkap'; 
+				}
+			}
+			if (isset($post->ChannelType)){
+				if ($post->ChannelType == ''){
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+					$ret['error'] = 'Data Kurang Lengkap'; 
+				}
+			}
+
+			if (isset($post->TransactionDate)){
+				if (date('Y-m-d H:i:s', strtotime($post->TransactionDate)) >= date('Y-m-d H:i:s')){
+					$status = false;
+					$ret['code'] = 'IWS-API-012'; 
+					$ret['error'] = 'Tanggal Tidak Boleh melebihi hari ini'; 
+				}
+			}
+
+			if ((isset($post->PaidAmount)) && (isset($post->TotalAmount))){
+				if ($post->PaidAmount != $post->TotalAmount){
+					$status = false;
+					$ret['code'] = 'IWS-API-009'; 
+					$ret['error'] = 'Pembayaran Tidak Sesuai'; 
+				}
+			}
+
+			if ($status){
+
+				// 8 digit + nomer secure_id $num_padded = sprintf("%08s", $num);
+				$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+				$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+				$this->db->where('sale_id', $post->CustomerNumber);
+				$get = $this->db->get('master_sale');
+
+				$ret["CompanyCode"] = $this->CompanyCode;
+		    $ret["CustomerNumber"] = $post->CustomerNumber;
+		    $ret["RequestID"] = $post->RequestID;
+		    $ret["PaymentFlagStatus"] = "01";
+		    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+		    $ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
+		    $ret["CustomerName"] = "-";
+		    $ret["CurrencyCode"] = "IDR";
+		    $ret["PaidAmount"] = "0.00";
+		    $ret["TotalAmount"] = "0.00";
+
+				if ($get->num_rows() == 1){
+					// Return True
+					$data_sale = $get->row();
+					if ($data_sale->sale_status == 'belum_bayar'){
+						$sale_price = $data_sale->sale_price;
+			    	$sale_ongkir = $data_sale->sale_ongkir;
+
+						if ($data_sale->sale_discount != 0){
+			        $this->db->where('voucher_code', $data_sale->sale_voucher);
+			        $this->db->where('voucher_status', 'T');
+			        $voucher = $this->db->get('master_voucher')->row();
+			        if ($voucher->voucher_type == 'free_ongkir'){
+			          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
+			          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+			        }else if ($voucher->voucher_type == 'minus_sale'){
+			          $sale_price = $sale_price - $data_sale->sale_discount;
+			        }
+			      }
+						$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
+						$ret["CustomerName"] = substr($data_sale->member_nama, 0, 30);
+				    $ret["CurrencyCode"] = "IDR";
+						if ($post->PaidAmount != $harga_total){
+							$ret["PaymentFlagStatus"] = "01";
+					    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembayaran Tidak Sesuai';
+					    $ret["PaymentFlagReason"]["English"] = 'Failed, Payment not match';
+					    $ret["PaidAmount"] = "0.00";
+					    $ret["TotalAmount"] = "0.00";
+						}else{
+					    $ret["PaymentFlagStatus"] = "00";
+					    $ret["PaymentFlagReason"]["Indonesian"] = 'Sukses';
+					    $ret["PaymentFlagReason"]["English"] = 'Success';
+					    $ret["PaidAmount"] = $harga_total.".00";
+					    $ret["TotalAmount"] = $harga_total.".00";
+					    // ADMIN MODEL PEMBAYARAN SUKSES
+
+					    // insert data asli ke db
+							$data_aslixx = array(
+								'bca_trx_id' => $post->CustomerNumber,
+								'bca_virtual_account' => $this->CompanyCode.''.$post->CustomerNumber,
+								'bca_customer_name' => $post->CustomerName,
+								'bca_trx_amount' => $post->PaidAmount,
+								'bca_payment_amount' => $post->TotalAmount,
+								'bca_cumulative_payment_amount' => '',
+								'bca_payment_ntb' => $post->FlagAdvice,
+								'bca_datetime_payment' => $post->TransactionDate
+							); 
+
+							$this->load->model('adminmodel');
+							$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s', strtotime($post->TransactionDate));
+							$object_update_sale['sale_price'] = $post->TotalAmount;
+							$this->db->where('sale_id', $data_sale->sale_id);
+							$this->db->update('master_sale', $object_update_sale);
+							$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
+							$this->db->insert('master_callback_bca', $data_aslixx);
+
+					  }
+			    }else{
+			    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
+		    		$ret["PaymentFlagReason"]["English"] = 'Failed, Already Paid';
+			    }
+			  }
+			  // default output
+			  $ret["SubCompany"] = "00000";
+			  $ret["TransactionDate"] = $post->TransactionDate;
+			  $ret["DetailBills"] = [];
+		    $ret["FreeTexts"] = [];
+		    $ret["AdditionalData"] = "";
+			}
+
+			echo json_encode($ret);
+		}else{
+			echo $cek_auth;
+		}
+	}
+
+}
+
+/* End of file  */
+/* Location: ./application/controllers/ */
