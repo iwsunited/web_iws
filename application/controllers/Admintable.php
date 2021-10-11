@@ -305,12 +305,15 @@ class Admintable extends CI_Controller {
       if ($view->sale_discount != 0){
         $this->db->where('voucher_code', $view->sale_voucher);
         $this->db->where('voucher_status', 'T');
-        $voucher = $this->db->get('master_voucher')->row();
-        if ($voucher->voucher_type == 'free_ongkir'){
-          $hasil_ongkirx = $sale_ongkir - $view->sale_discount;
-          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
-        }else if ($voucher->voucher_type == 'minus_sale'){
-          $sale_price = $sale_price - $view->sale_discount;
+        $voucher = $this->db->get('master_voucher');
+        if ($voucher->num_rows() > 0){
+          $vouchers = $voucher->row();
+          if ($vouchers->voucher_type == 'free_ongkir'){
+            $hasil_ongkirx = $sale_ongkir - $view->sale_discount;
+            $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+          }else if ($vouchers->voucher_type == 'minus_sale'){
+            $sale_price = $sale_price - $view->sale_discount;
+          }
         }
       }
 
