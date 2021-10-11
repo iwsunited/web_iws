@@ -314,8 +314,8 @@ class Bca extends CI_Controller {
 								'bca_trx_id' => $post->CustomerNumber,
 								'bca_virtual_account' => $this->CompanyCode.''.$post->CustomerNumber,
 								'bca_customer_name' => $post->CustomerName,
-								'bca_trx_amount' => $post->PaidAmount,
-								'bca_payment_amount' => $post->TotalAmount,
+								'bca_trx_amount' => $harga_total,
+								'bca_payment_amount' => $harga_total,
 								'bca_cumulative_payment_amount' => '',
 								'bca_payment_ntb' => $post->FlagAdvice,
 								'bca_datetime_payment' => $post->TransactionDate
@@ -323,7 +323,7 @@ class Bca extends CI_Controller {
 
 							$this->load->model('adminmodel');
 							$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s', strtotime($post->TransactionDate));
-							$object_update_sale['sale_price'] = $post->TotalAmount;
+							$object_update_sale['sale_price'] = $harga_total;
 							$this->db->where('sale_id', $data_sale->sale_id);
 							$this->db->update('master_sale', $object_update_sale);
 							$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
