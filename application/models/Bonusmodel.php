@@ -237,7 +237,7 @@ class Bonusmodel extends CI_Model {
 
 	}
 
-	public function nominal_bonus_transfer($userid = 'null', $status='')
+	public function nominal_bonus_transfer($userid = 'null', $status='null')
 	{
 		$this->db->where('id', $userid);
 		$this->db->where('status', $status);
