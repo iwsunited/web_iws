@@ -55,8 +55,8 @@ class Bca extends CI_Controller {
 			$ret = false;  
 		}else{
 			$ret = true;
-			// $this->db->where('token_access', $token);
-			// $this->db->delete('master_api_token');
+			$this->db->where('token_access', $token);
+			$this->db->delete('master_api_token');
 		}
 
 		return $ret;
