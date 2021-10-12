@@ -779,7 +779,7 @@ class Adminmodel extends CI_Model {
 			$this->notifmodel->send($the_member->secure_tokenweb,$the_member->member_wa);
 
 			$bonus['bonus_status'] = 'arsip';
-			$bonus['bonus_notes'] = 'DIARSIPKAN '.date('Y-m-d H-i-s').', karena Rekening Salah';
+			$bonus['bonus_notes'] = 'DIARSIPKAN '.date('Y-m-d H:i:s').', karena Rekening Salah';
 			$this->db->where('bonus_secureid', $secure_id);
 			$this->db->where('bonus_status !=', 'terkirim');
 			$this->db->update('master_bonus', $bonus);
