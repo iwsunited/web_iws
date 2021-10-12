@@ -221,7 +221,7 @@
 			        <div class="input-group" id="select_kurir">
 			        	<?php 
 			        		$weight = 0;
-			        		$thekurir = 'jne:jnt:pos:ide';
+			        		$thekurir = 'jne:pos:ide';
 									foreach ($this->cart->contents() as $items){
 										$weight += $items['weight'] * $items['qty'];
 										if (isset($items['promo'])){

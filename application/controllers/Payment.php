@@ -64,8 +64,14 @@ class Payment extends CI_Controller {
 
 					$this->db->where('sale_orderid', $data_asli['trx_id']);
 					$sale = $this->db->get('master_sale')->row();
+
+					$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
+					$object_update_sale['sale_price'] = $data_asli['payment_amount'];
+					$this->db->where('sale_id', $sale->sale_id);
+					$this->db->update('master_sale', $object_update_sale);
+
 					$this->load->model('adminmodel');
-					$this->adminmodel->konfirmasi_pembelian($sale->sale_id, 'sukses', 'callback_bni');
+					$this->adminmodel->konfirmasi_pembelian($sale->sale_id, 'sukses', 'callback');
 
 					// send notif pembayaran berhasil ke member
 					$data_user = userdata(['secure_id' => $sale->sale_secureid]);

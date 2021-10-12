@@ -459,7 +459,7 @@ class Adminmodel extends CI_Model {
 		$return['message'] = '';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 
-		if ($from != 'callback_bni'){
+		if ($from != 'callback'){
 			if (post('status_pembelian') == ''){
 				$return['message'] = 'Silahkan Pilih Status Pembayaran';
 				$return['status'] = false;
@@ -475,7 +475,7 @@ class Adminmodel extends CI_Model {
 			}
 		}
 
-		$admin_id = ($from == 'callback_bni')? '1' : $this->session->userdata('member_id');
+		$admin_id = ($from == 'callback')? '1' : $this->session->userdata('member_id');
 		$status = ($get_status != '')? $get_status : post('status_pembelian');
 	
 		if ($return['status']){
@@ -506,9 +506,14 @@ class Adminmodel extends CI_Model {
 					option_update('no_faktur', option('no_faktur') + 1);
 
 					$token = $user->secure_tokenweb;
+					$token2 = $user->secure_token;
 					$text_wa = 'Selamat Pembelian Anda telah dikonfirmasi Oleh Admin';
+					$this->load->model('androidmodel');
 					if ($token != ''){
-						$this->androidmodel->sendPushWeb($token, $text_wa);
+						$this->androidmodel->sendPushWeb($token, $text_wa);	
+					}
+					if ($token2 != ''){
+						$this->androidmodel->sendPushNotification($token2, $text_wa, 'false', 'VA');	
 					}
 					if ($user->member_wa != ''){
 						$this->smsmodel->send_wa($user->member_wa, $text_wa);
@@ -774,6 +779,7 @@ class Adminmodel extends CI_Model {
 			$this->notifmodel->send($the_member->secure_tokenweb,$the_member->member_wa);
 
 			$bonus['bonus_status'] = 'arsip';
+			$bonus['bonus_notes'] = 'DIARSIPKAN '.date('Y-m-d H:i:s').', karena Rekening Salah';
 			$this->db->where('bonus_secureid', $secure_id);
 			$this->db->where('bonus_status !=', 'terkirim');
 			$this->db->update('master_bonus', $bonus);
