@@ -213,7 +213,7 @@ class Bonusmodel extends CI_Model {
 
 	// Untuk bonus Lama
 
-	function bonus_terbentuk($userid, $tanggal = 'all') {
+	function bonus_terbentuk($userid='', $tanggal = 'all') {
 		
 		$total_bonus = 0;
 		if ($tanggal != 'all') {
@@ -234,7 +234,7 @@ class Bonusmodel extends CI_Model {
 
 	}
 
-	public function nominal_bonus_transfer($userid = 'null', $status)
+	public function nominal_bonus_transfer($userid = 'null', $status='null')
 	{
 		$this->db->where('id', $userid);
 		$this->db->where('status', $status);
