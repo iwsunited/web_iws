@@ -301,12 +301,6 @@ class Bca extends CI_Controller {
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Tanggal Tidak Boleh melebihi hari ini';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Date Cannot more then today';
-		    }else if (date('Y-m-d', strtotime($post->TransactionDate)) < date('Y-m-d')){
-					$status = false;
-					$ret['code'] = 'IWS-API-012'; 
-		    	$ret["PaymentFlagStatus"] = "01";
-		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Tanggal Tidak Boleh Kurang dari Hari Ini'.date('Y-m-d', strtotime($post->TransactionDate));
-		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Date Cannot less then today';
 		    }
 			}
 
