@@ -14,7 +14,7 @@ class Bca extends CI_Controller {
 	public function token()
 	{
 
-		echo $_SERVER['HTTP_AUTHORIZATION'];
+		echo json_encode($_SERVER);
 		if ($_SERVER['HTTP_AUTHORIZATION'] == 'Basic SVdTQVBJQkNBMjAyMTpqZDc0MGRqNi1ocms1LWpmZzQtNzRvZC1nZGZrNGRzMDVkeWo='){
 			if (post('grant_type') == 'client_credentials'){
 				$hash = hash('sha256',date('c'));
@@ -41,7 +41,6 @@ class Bca extends CI_Controller {
 			$return['error'] = 'Invalid OAuth';
 			$return['error_description'] = 'Invalid ID or Secrets';
 		}
-		$this->output->set_content_type('application/json');
 		echo json_encode($return);
 	}
 
