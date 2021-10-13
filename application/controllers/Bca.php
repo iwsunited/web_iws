@@ -65,7 +65,7 @@ class Bca extends CI_Controller {
 	public function cek_auth($value='')
 	{
 		if (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])){
-			if ($this->check_token($_SERVER['REDIRECT_HTTP_AUTHORIZATION']){
+			if ($this->check_token($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
 				$ret['status'] = true; 
 			}else{
 				$ret['status'] = false; 
