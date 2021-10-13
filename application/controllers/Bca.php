@@ -13,6 +13,8 @@ class Bca extends CI_Controller {
 
 	public function token()
 	{
+
+		echo $_SERVER['HTTP_AUTHORIZATION'];
 		if ($_SERVER['HTTP_AUTHORIZATION'] == 'Basic SVdTQVBJQkNBMjAyMTpqZDc0MGRqNi1ocms1LWpmZzQtNzRvZC1nZGZrNGRzMDVkeWo='){
 			if (post('grant_type') == 'client_credentials'){
 				$hash = hash('sha256',date('c'));
