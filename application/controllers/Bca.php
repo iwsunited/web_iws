@@ -83,8 +83,7 @@ class Bca extends CI_Controller {
 	}
 
 	function validateDate($date, $format = 'Y-m-d H:i:s'){
-    $d = DateTime::createFromFormat($format, $date);
-    return $d && $d->format($format) === $date;
+    return (DateTime::createFromFormat('Y-m-d H:i:s', $date) !== false);
 	}
 
 	public function inquiry()
