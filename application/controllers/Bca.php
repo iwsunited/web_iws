@@ -13,7 +13,8 @@ class Bca extends CI_Controller {
 
 	public function token()
 	{
-		echo json_encode(getallheaders());
+		echo $_SERVER['PHP_AUTH_USER'];
+		echo $_SERVER['PHP_AUTH_PW'];
 			
 		if (($_SERVER['PHP_AUTH_USER'] == 'IWSAPIBCA2021') && ($_SERVER['PHP_AUTH_PW'] == 'jd740dj6-hrk5-jfg4-74od-gdfk4ds05dyj')){
 			if (post('grant_type') == 'client_credentials'){
