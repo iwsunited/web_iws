@@ -279,7 +279,7 @@ class Bca extends CI_Controller {
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Flag Advice Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Flag Advice Not Found';
-				}else if ($post->FlagAdvice != 'Y') || ($post->FlagAdvice != 'N'){
+				}else if (($post->FlagAdvice != 'Y') || ($post->FlagAdvice != 'N')){
 					$status = false;
 					$ret['code'] = 'IWS-API-010'; 
 		    	$ret["PaymentFlagStatus"] = "01";
