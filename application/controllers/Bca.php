@@ -152,7 +152,7 @@ class Bca extends CI_Controller {
 					$ret['InquiryStatus'] = '01';
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
-				}else if ($this->validateDate($post->TransactionDate == false)) {
+				}else if ($this->validateDate($post->TransactionDate) == false) {
 					$status = false;
 					$ret['code'] = 'IWS-API-010'; 
 					$ret['InquiryStatus'] = '01';
