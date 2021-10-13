@@ -37,7 +37,7 @@ class Bca extends CI_Controller {
 			}
 		}else{
 			$return['error'] = 'Invalid OAuth';
-			$return['error_description'] = 'Invalid ID or Secret';
+			$return['error_description'] = 'Invalid ID or Secrets';
 		}
 
 		echo json_encode($return);
