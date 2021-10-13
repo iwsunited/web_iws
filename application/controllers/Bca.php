@@ -272,6 +272,22 @@ class Bca extends CI_Controller {
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
 				}
 			}
+			if (isset($post->FlagAdvice)){
+				if ($post->FlagAdvice == ''){
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+		    	$ret["PaymentFlagStatus"] = "01";
+		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Flag Advice Tidak Ditemukan';
+		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Flag Advice Not Found';
+				}else if ($post->FlagAdvice != 'Y') || ($post->FlagAdvice != 'N'){
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+		    	$ret["PaymentFlagStatus"] = "01";
+		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Flag Advice Tidak Ditemukan';
+		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Flag Advice Not Found';
+				}
+			}
+
 			if (isset($post->ChannelType)){
 				if ($post->ChannelType == ''){
 					$status = false;
