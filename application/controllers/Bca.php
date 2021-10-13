@@ -13,7 +13,7 @@ class Bca extends CI_Controller {
 
 	public function token()
 	{
-		if ($_SERVER['HTTP_AUTHORIZATION'] == 'Basic SVdTQVBJQkNBMjAyMTpqZDc0MGRqNi1ocms1LWpmZzQtNzRvZC1nZGZrNGRzMDVkeWo=')){
+		if ($_SERVER['HTTP_AUTHORIZATION'] == 'Basic SVdTQVBJQkNBMjAyMTpqZDc0MGRqNi1ocms1LWpmZzQtNzRvZC1nZGZrNGRzMDVkeWo='){
 			if (post('grant_type') == 'client_credentials'){
 				$hash = hash('sha256',date('c'));
 				$return['access_token'] = $hash;
@@ -21,8 +21,8 @@ class Bca extends CI_Controller {
 				$return['expires_in'] = 120;
 				$return['scope'] = "resource.WRITE resource.READ";
 
-				$ins['token_user'] = $_SERVER['PHP_AUTH_USER'];
-				$ins['token_pass'] = $_SERVER['PHP_AUTH_PW'];
+				$ins['token_user'] = 'BCA';
+				$ins['token_pass'] = 'TOKEN';
 				$ins['token_access'] = 'Bearer '.$hash;
 				$ins['token_expires'] = date('Y-m-d H:i:s', strtotime('+200 Minutes'));
 				$ins['token_created'] = date('Y-m-d H:i:s');
