@@ -283,13 +283,31 @@ class Bca extends CI_Controller {
 			}
 
 			if (isset($post->TransactionDate)){
-				if (date('Y-m-d H:i:s', strtotime($post->TransactionDate)) >= date('Y-m-d H:i:s')){
+				if ($post->TransactionDate == ''){
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+					$ret['PaymentFlagStatus'] = '01';
+					$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
+		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Complete';
+				}else if ($this->validateDate($post->TransactionDate) == false) {
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+					$ret['PaymentFlagStatus'] = '01';
+					$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Tanggal Tidak Sesuai Format';
+		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Date Format is not Match';
+				}else if (date('Y-m-d H:i:s', strtotime($post->TransactionDate)) > date('Y-m-d H:i:s')){
 					$status = false;
 					$ret['code'] = 'IWS-API-012'; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Tanggal Tidak Boleh melebihi hari ini';
-		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Date cannot more then today';
-				}
+		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Date Cannot more then today';
+		    }else if (date('Y-m-d H:i:s', strtotime($post->TransactionDate)) < date('Y-m-d', strtotime('-1 day'))){
+					$status = false;
+					$ret['code'] = 'IWS-API-012'; 
+		    	$ret["PaymentFlagStatus"] = "01";
+		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Tanggal Tidak Boleh Kurang dari Hari Ini';
+		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Date Cannot less then today';
+		    }
 			}
 
 			if ((isset($post->PaidAmount)) && (isset($post->TotalAmount))){
