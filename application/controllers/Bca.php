@@ -66,7 +66,7 @@ class Bca extends CI_Controller {
 	{
 
 		echo "<pre>";
-		print_r (getallheaders());
+		print_r ($_SERVER);
 		echo "</pre>";
 		if (isset(getallheaders()['Authorization'])){
 			if ($this->check_token(getallheaders()['Authorization'])){
