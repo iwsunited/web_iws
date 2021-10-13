@@ -64,12 +64,8 @@ class Bca extends CI_Controller {
 
 	public function cek_auth($value='')
 	{
-
-		echo "<pre>";
-		print_r ($_SERVER);
-		echo "</pre>";
-		if (isset(getallheaders()['Authorization'])){
-			if ($this->check_token(getallheaders()['Authorization'])){
+		if (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])){
+			if ($this->check_token($_SERVER['REDIRECT_HTTP_AUTHORIZATION']){
 				$ret['status'] = true; 
 			}else{
 				$ret['status'] = false; 
@@ -83,7 +79,7 @@ class Bca extends CI_Controller {
 			$ret['error'] = 'Timeout'; 
 		}
 
-		// return json_encode($ret);
+		return json_encode($ret);
 	}
 
 	public function inquiry()
