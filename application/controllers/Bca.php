@@ -82,6 +82,11 @@ class Bca extends CI_Controller {
 		return json_encode($ret);
 	}
 
+	function validateDate($date, $format = 'Y-m-d H:i:s'){
+    $d = DateTime::createFromFormat($format, $date);
+    return $d && $d->format($format) === $date;
+	}
+
 	public function inquiry()
 	{
 		$cek_auth = $this->cek_auth();
@@ -148,6 +153,12 @@ class Bca extends CI_Controller {
 					$ret['InquiryStatus'] = '01';
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
+				}else if ($this->validateDate($post->TransactionDate == false){
+					$status = false;
+					$ret['code'] = 'IWS-API-010'; 
+					$ret['InquiryStatus'] = '01';
+					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Tanggal Tidak Sesuai Format';
+		    	$ret["InquiryReason"]["English"] = 'Failed, Date Format is not Match';
 				}
 			}
 
