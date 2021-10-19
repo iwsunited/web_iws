@@ -4,11 +4,49 @@ class Bca extends CI_Controller {
 
 	public $CompanyCode = '12345';
 
+	
+
 	public function __construct()
 	{
 		parent::__construct();
 		header('Access-Control-Allow-Origin: *');
 		$this->output->set_content_type('application/json');
+		// require 'bca-api-sdk-php.phar';
+	}
+
+	public function main($function='')
+	{
+		$this->load->library('bcaapi');
+		$data 	= $this->bcaapi->$function();
+		$this->output->set_content_type('application/json');
+		// echo "<pre>";
+		// print_r ($data);
+		// echo "</pre>";
+		return $data;
+		// Nanti diganti return agar bisa dibaca
+	}
+
+	public function main2($value='')
+	{
+		require 'bca-api-sdk-php.phar';
+		$builder = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApiConfigBuilder();
+		$builder->baseApiUri('https://devapi.klikbca.com:9443');
+		$builder->baseOAuth2Uri('https://devapi.klikbca.com:9443');
+		$builder->clientId('e305a76a-78d3-4f92-b734-c23ae58c97d8');
+		$builder->clientSecret('04031743-9645-4bc7-84e5-c8943618c2c8');
+		$builder->apiKey('a16c5bb4-49d1-4a12-9194-db3df367d893');
+		$builder->apiSecret('2ad77de8-7f0e-4379-bce5-71d70529a611');
+		$builder->origin('127.0.0.1');
+		$builder->corporateID('UATCORP001');
+
+		$config = $builder->build();
+
+		$businessBankingApi = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApi($config);
+		$response = $businessBankingApi->getBalance(['0613005827']);
+
+		echo "<pre>";
+		print_r ($response);
+		echo "</pre>";
 	}
 
 	public function token()

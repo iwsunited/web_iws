@@ -1,0 +1,129 @@
+<?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+
+class Jnemodel extends CI_Model {
+
+	public $username = 'TESTAPI';
+	public $api_key = '25c898a9faea1a100859ecd9ef674548';
+	public $FROM = 'KDR10000';
+	public $BRANCH = 'KDR000';
+	public $URL = 'http://apiv2.jne.co.id:10102/tracing/api/';
+
+	public function __construct()
+	{
+		parent::__construct();
+		
+	}
+
+	function post($endpoint='', $params='') {
+    $curl = curl_init();
+    $header[] = "Content-Type: application/x-www-form-urlencoded";
+    $query = http_build_query($params);
+    curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
+    curl_setopt($curl, CURLOPT_URL, $this->URL . "/" . $endpoint);
+    curl_setopt($curl, CURLOPT_POST, TRUE);
+    curl_setopt($curl, CURLOPT_POSTFIELDS, $query);
+    curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "POST");
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
+    $request = curl_exec($curl);
+    $return = ($request === FALSE) ? curl_error($curl) : $request;
+    curl_close($curl);
+
+    return json_decode($return);
+  }
+
+  public function cek_ongkir($kode='MXG10000', $berat = '1')
+  {
+  	$params['username'] = $this->username;
+  	$params['api_key'] = $this->api_key;
+  	$params['from'] = $this->FROM;
+  	$params['thru'] = $kode;
+  	$params['weight'] = $berat;
+  	$out = $this->post('pricedev', $params);
+  	foreach ($out->price as $data) {
+  		if (($data->service_display == 'OKE') || ($data->service_display == 'REG')|| ($data->service_display == 'YES')){
+  			$output[$data->service_display] = $data;
+  		}
+  	}
+  	return $output;
+  }
+
+  public function lacak()
+  {
+  	$resi = '4808012000000159';
+  	$params['username'] = $this->username;
+  	$params['api_key'] = $this->api_key;
+  	$output = $this->post('list/v1/cnote/'.$resi, $params);
+
+  	return array_reverse($output->history, true);
+  }
+
+  public function get_destination($kode='')
+  {
+  	$exp = explode('-',$kode);
+  	$this->db->where('city_id', $exp[0]);
+  	$get = $this->db->get('master_city')->row();
+  	$destination['code'] = $get->city_jnecode;
+  	$destination['name'] = $get->city_name;
+  	$destination['zip'] = $get->city_postalcode;
+  	return $destination;
+  }
+
+  public function create_resi($sale_id = '1')
+  {
+  	$this->db->where('sale_id', $sale_id);
+  	$sale = $this->db->get('master_sale')->row();
+  	$weight = 0;
+  	$qty = 0;
+  	foreach (json_decode($sale->sale_datapembelian) as $items => $data_item){
+			$weight += $data_item->weight * $data_item->qty;
+			$qty += $data_item->qty;
+			if (isset($data_item->promo)){
+        if ($data_item->promo == 'BUY1GET1'){
+        	$weight += $data_item->weight * $data_item->qty;
+        	$qty += $data_item->qty;
+        }
+      }
+		}
+		$weight = $weight / 1000;
+		$sale_datamember = json_decode($sale->sale_datamember);
+		$sale_datapengiriman = json_decode($sale->sale_datapengiriman);
+  	$destination = $this->get_destination($sale_datamember->member_kota);
+
+  	$params['username'] = $this->username;
+  	$params['api_key'] = $this->api_key;
+  	$params['OLSHOP_BRANCH'] = $this->BRANCH;
+  	$params['OLSHOP_CUST'] = '10950700';
+  	$params['OLSHOP_ORDERID'] = $sale->sale_id;
+  	$params['OLSHOP_SHIPPER_NAME'] = 'IWS UNITED';
+  	$params['OLSHOP_SHIPPER_ADDR1'] = 'JALAN TAMBANGAN NO.11';
+  	$params['OLSHOP_SHIPPER_ADDR2'] = 'IWS UNITED';
+  	$params['OLSHOP_SHIPPER_CITY'] = 'KEDIRI';
+  	$params['OLSHOP_SHIPPER_ZIP'] = '64171';
+  	$params['OLSHOP_SHIPPER_PHONE'] = '08334096660';
+  	$params['OLSHOP_RECEIVER_NAME'] = $sale_datamember->member_name;
+  	$params['OLSHOP_RECEIVER_ADDR1'] = $sale_datamember->member_alamat;
+  	$params['OLSHOP_RECEIVER_ADDR2'] = $sale->sale_notes;
+  	$params['OLSHOP_RECEIVER_CITY'] = $destination['name'];
+  	$params['OLSHOP_RECEIVER_ZIP'] = $destination['zip'];
+  	$params['OLSHOP_RECEIVER_PHONE'] = '0'.$sale_datamember->member_telf;
+  	$params['OLSHOP_QTY'] = '2';
+  	$params['OLSHOP_WEIGHT'] = $weight;
+  	$params['OLSHOP_GOODSDESC'] = 'IWS UNITED';
+  	$params['OLSHOP_GOODSVALUE'] = '2500000';
+  	$params['OLSHOP_GOODSTYPE'] = '1';
+  	$params['OLSHOP_INS_FLAG'] = 'N';
+  	$params['OLSHOP_ORIG'] = $this->FROM;
+  	$params['OLSHOP_DEST'] = $destination['code'];
+  	$params['OLSHOP_SERVICE'] = $sale_datapengiriman->kirim_service;
+  	$params['OLSHOP_COD_FLAG'] = 'N';
+  	$params['OLSHOP_COD_AMOUNT'] = '0';
+  	$out = $this->post('generatecnote', $params);
+
+  	return $out;
+  }
+
+}
+
+/* End of file  */
+/* Location: ./application/models/ */
