@@ -7,6 +7,9 @@
 		$lacak = $this->jnemodel->lacak($shop->sale_resi);
 		$desc = 'asd';
 		$status = (isset($lacak->error))? false : true;
+		echo "<pre>";
+		print_r ($lacak);
+		echo "</pre>";
 		if ($status){
 			$track = array_reverse($lacak->history, true);
 		}
