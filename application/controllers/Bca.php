@@ -201,6 +201,14 @@ class Bca extends CI_Controller {
 				}
 			}
 
+			$ret["CustomerName"] = "";
+	    $ret["TotalAmount"] = "";
+	    $ret["CurrencyCode"] = "IDR";
+	    $ret["SubCompany"] = "00000";
+	    $ret["DetailBills"] = [];
+	    $ret["FreeTexts"] = [];
+	    $ret["AdditionalData"] = "";
+
 			if ($status){
 
 				// 8 digit + nomer secure_id $num_padded = sprintf("%08s", $num);
@@ -419,16 +427,16 @@ class Bca extends CI_Controller {
 				$this->db->where('sale_id', $post->CustomerNumber);
 				$get = $this->db->get('master_sale');
 
-				$ret["CompanyCode"] = $this->CompanyCode;
+				$ret["CompanyCode"] = '';
 		    $ret["CustomerNumber"] = $post->CustomerNumber;
 		    $ret["RequestID"] = $post->RequestID;
 		    $ret["PaymentFlagStatus"] = "01";
 		    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 		    $ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
-		    $ret["CustomerName"] = "-";
+		    $ret["CustomerName"] = "";
 		    $ret["CurrencyCode"] = "IDR";
-		    $ret["PaidAmount"] = "0.00";
-		    $ret["TotalAmount"] = "0.00";
+		    $ret["PaidAmount"] = "0";
+		    $ret["TotalAmount"] = "0";
 
 				if ($get->num_rows() == 1){
 					// Return True
@@ -458,6 +466,7 @@ class Bca extends CI_Controller {
 					    $ret["PaidAmount"] = "";
 					    $ret["TotalAmount"] = "";
 						}else{
+							$ret["CompanyCode"] = $this->CompanyCode;
 					    $ret["PaymentFlagStatus"] = "00";
 					    $ret["PaymentFlagReason"]["Indonesian"] = 'Sukses';
 					    $ret["PaymentFlagReason"]["English"] = 'Success';
