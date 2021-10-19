@@ -6,7 +6,7 @@ class Jnemodel extends CI_Model {
 	public $api_key = '50dc73091f886a66046a9e86c7cde56e';
 	public $FROM = 'KDR10000';
 	public $BRANCH = 'KDR000';
-	public $URL = 'http://apiv2.jne.co.id:10101/tracing/api/';
+	public $URL = 'https://apiv2.jne.co.id:10101/tracing/api/';
 
 	public function __construct()
 	{
