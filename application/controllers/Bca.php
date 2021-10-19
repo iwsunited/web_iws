@@ -192,7 +192,8 @@ class Bca extends CI_Controller {
 		    	$ret["InquiryReason"]["English"] = 'Failed, Date Format is not Match';
 				}
 			}
-
+			$ret["RequestID"] = $post->RequestID;
+			$ret["CustomerNumber"] = $post->CustomerNumber;
 			$ret["CustomerName"] = "";
 	    $ret["TotalAmount"] = "";
 	    $ret["CurrencyCode"] = "IDR";
