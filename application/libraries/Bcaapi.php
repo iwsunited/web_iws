@@ -106,7 +106,7 @@ class Bcaapi {
 		$header['X-BCA-Key'] = $this->api_key;
 		$header['X-BCA-Signature'] = $signature;
 		$header['Content-Type'] = "application/json";
-		$header['origin'] = '172.67.208.250';
+		$header['origin'] = '5.181.217.171';
 		// $header = ["Content-Type: application/json", "X-BCA-Timestamp: ".$this->timestamp , "X-BCA-Key: ".$this->api_key , "X-BCA-Signature: ".$signature , "Authorization: Bearer ".$this->token ];
 		$rs = $this->bca_get($header, $url, json_encode($payload) );
 
