@@ -10,6 +10,22 @@ class Jaringanmodel extends CI_Model {
 		
 	}
 
+	public function percobaan($id='')
+	{
+		$get = $this->db->query('
+			SELECT
+				`secure_id`,
+				`secure_username`,
+				`secure_upline`,
+				`secure_posisi`
+			FROM(SELECT	* FROM master_secure 
+			ORDER BY secure_id,secure_upline) tb_users_sorted, (SELECT @pv := '.$id.') initialisation WHERE find_in_set(`secure_upline`, @pv) > 0
+			AND @pv := concat(@pv, ",", `secure_upline`) ORDER BY secure_upline DESC
+		');
+
+		return $get->result();
+	}
+
 	public function get_upline_keatas_mode_baru( $user_id = null, $where = '')
 	{
 
