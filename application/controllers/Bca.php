@@ -284,7 +284,7 @@ class Bca extends CI_Controller {
 				if ($post->CompanyCode != $this->CompanyCode){
 					$status = false;
 		    	$ret["PaymentFlagStatus"] = "01";
-		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal,  Tidak Ditemukan';
+		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Company Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Company Not Found';
 				}
 			}
@@ -395,6 +395,18 @@ class Bca extends CI_Controller {
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Payment Not Match';
 				}
 			}
+
+			$ret["CompanyCode"] = '';
+	    $ret["CustomerNumber"] = $post->CustomerNumber;
+	    $ret["RequestID"] = $post->RequestID;
+	    $ret["CustomerName"] = "";
+	    $ret["CurrencyCode"] = "IDR";
+	    $ret["PaidAmount"] = "0";
+	    $ret["TotalAmount"] = "0";
+	    $ret["TransactionDate"] = $post->TransactionDate;
+		  $ret["DetailBills"] = [];
+	    $ret["FreeTexts"] = [];
+	    $ret["AdditionalData"] = "";
 
 			if ($status){
 
