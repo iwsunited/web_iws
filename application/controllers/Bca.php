@@ -22,7 +22,7 @@ class Bca extends CI_Controller {
 		// echo "<pre>";
 		// print_r ($data);
 		// echo "</pre>";
-		return $data;
+		return json_encode($data);
 		// Nanti diganti return agar bisa dibaca
 	}
 
