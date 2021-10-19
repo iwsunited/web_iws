@@ -53,11 +53,9 @@ class Jnemodel extends CI_Model {
   	$params['username'] = $this->username;
   	$params['api_key'] = $this->api_key;
   	$output = $this->post('list/v1/cnote/'.$resi, $params);
-    if (isset($output)){
-  	 return $output;
-    }else{
-      return false;
-    }
+    
+  	return $output;
+    
   }
 
   public function get_destination($kode='')
