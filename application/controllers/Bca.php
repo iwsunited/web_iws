@@ -10,7 +10,6 @@ class Bca extends CI_Controller {
 	{
 		parent::__construct();
 		header('Access-Control-Allow-Origin: *');
-		$this->output->set_content_type('application/json');
 		// require 'bca-api-sdk-php.phar';
 	}
 
@@ -79,7 +78,7 @@ class Bca extends CI_Controller {
 			$return['error_description'] = 'Invalid ID or Secrets';
 		}
 		$this->output->set_content_type('application/json'); 
-		return json_encode($return);
+		echo json_encode($return);
 	}
 
 	public function check_token($token='')
