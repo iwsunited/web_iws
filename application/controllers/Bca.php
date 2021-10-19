@@ -135,7 +135,7 @@ class Bca extends CI_Controller {
 			$post = json_decode($json);
 			// Validasi Input Post
 			$status = true;
-
+			$ret["CompanyCode"] = '';
 			if (isset($post->CompanyCode)){
 				if ($post->CompanyCode == ''){
 					$status = false;
@@ -215,9 +215,9 @@ class Bca extends CI_Controller {
 		    $ret["InquiryStatus"] = "01";
 		    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 		    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-		    $ret["CustomerName"] = "-";
+		    $ret["CustomerName"] = "";
 		    $ret["CurrencyCode"] = "IDR";
-		    $ret["TotalAmount"] = "0.00";
+		    $ret["TotalAmount"] = "";
 
 				if ($get->num_rows() == 1){
 					// Return True
