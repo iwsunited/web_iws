@@ -15,6 +15,17 @@ class Main extends CI_Controller {
 		}
 	}
 
+	public function JNE($function='', $param1 = '', $param2 = '')
+	{
+		$this->load->model('jnemodel');
+		$data 	= $this->jnemodel->$function($param1,$param2);
+		$this->output->set_content_type('application/json');
+		echo "<pre>";
+		print_r ($data);
+		echo "</pre>";
+		// Nanti diganti return agar bisa dibaca
+	}
+
 	function check_login($value='')
 	{
 		if ( $this->session->userdata('logged_in') == FALSE ) {
