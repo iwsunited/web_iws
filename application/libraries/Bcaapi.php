@@ -2,11 +2,11 @@
 
 class Bcaapi {
 
-	public $corp = "UATCORP001"; 
-	public $url = "https://devapi.klikbca.com:9443"; 
-	public $nomer_rekening = "0611104625"; 
-	public $api_key = "a16c5bb4-49d1-4a12-9194-db3df367d893";
-	public $api_secret = "2ad77de8-7f0e-4379-bce5-71d70529a611";
+	public $corp = "IBSINWISEA"; 
+	public $url = "https://api.klikbca.com:443"; 
+	public $nomer_rekening = "0333816706"; 
+	public $api_key = "b77cbfce-6f49-4ee5-a18d-859ce06011ef";
+	public $api_secret = "edc9d02f-19b1-4425-a852-7abdc37fb643";
 	public $timestamp = '';
 
 	public function bca_curl($header='', $url='', $post='', $get='')
@@ -62,7 +62,7 @@ class Bcaapi {
 
   public function get_token($value='')
 	{
-		$header = ["Content-Type: application/x-www-form-urlencoded", "Authorization: Basic ZTMwNWE3NmEtNzhkMy00ZjkyLWI3MzQtYzIzYWU1OGM5N2Q4OjA0MDMxNzQzLTk2NDUtNGJjNy04NGU1LWM4OTQzNjE4YzJjOA=="];
+		$header = ["Content-Type: application/x-www-form-urlencoded", "Authorization: Basic M2VkM2E3NDItYjNiYy00MmYyLTk2OWMtZmExYjhlYjFiYTYyOmM1YjkzYWQ2LWRkNWEtNDUzZC04YjRlLWEwN2MwMjk5ZGJkYg=="];
 		$url = '/api/oauth/token';
 		$post = "grant_type=client_credentials";
 		$rs = $this->bca_curl($header,$url,$post);
@@ -93,7 +93,7 @@ class Bcaapi {
 	public function get_balance($sourceAccountId = [])
 	{
 		// $this->token = 'sgRx4rGwyCEOUdWM8OP8HMdap5sg8pjZgBmIqA1RjtR8zyvTVLrx2l';
-		$sourceAccountId = array('0611104625', '0611111231');
+		$sourceAccountId = array('0333816706');
 		ksort($sourceAccountId);
     $arraySplit = implode(",", $sourceAccountId);
     $arraySplit = urlencode($arraySplit);
@@ -106,7 +106,7 @@ class Bcaapi {
 		$header['X-BCA-Key'] = $this->api_key;
 		$header['X-BCA-Signature'] = $signature;
 		$header['Content-Type'] = "application/json";
-		$header['origin'] = '127.0.0.1';
+		$header['origin'] = '172.67.208.250';
 		// $header = ["Content-Type: application/json", "X-BCA-Timestamp: ".$this->timestamp , "X-BCA-Key: ".$this->api_key , "X-BCA-Signature: ".$signature , "Authorization: Bearer ".$this->token ];
 		$rs = $this->bca_get($header, $url, json_encode($payload) );
 
