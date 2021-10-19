@@ -120,7 +120,8 @@ class Bca extends CI_Controller {
 	}
 
 	function validateDate($date, $format = 'd/m/Y H:i:s'){
-    return (DateTime::createFromFormat($format, $date) !== false);
+    $d = DateTime::createFromFormat($format, $date);
+    return ($d && $d->format($format) === $date);
 	}
 
 	public function inquiry()
@@ -451,7 +452,6 @@ class Bca extends CI_Controller {
 			    }
 			  }
 			  // default output
-			  $ret["SubCompany"] = "00000";
 			  $ret["TransactionDate"] = $post->TransactionDate;
 			  $ret["DetailBills"] = [];
 		    $ret["FreeTexts"] = [];
