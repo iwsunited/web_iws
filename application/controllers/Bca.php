@@ -138,15 +138,13 @@ class Bca extends CI_Controller {
 			$ret["CompanyCode"] = '';
 			if (isset($post->CompanyCode)){
 				if ($post->CompanyCode == ''){
-					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
+					$status = false; 
 					$ret['InquiryStatus'] = '01';
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
 				}
 				if ($post->CompanyCode != $this->CompanyCode){
 					$status = false;
-					$ret['code'] = 'IWS-API-011'; 
 					$ret['InquiryStatus'] = '01';
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Company Tidak Ditemukan';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Company Not Found';
@@ -154,14 +152,12 @@ class Bca extends CI_Controller {
 			}
 			if (isset($post->CustomerNumber)){
 				if ($post->CustomerNumber == ''){
-					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
+					$status = false; 
 					$ret['InquiryStatus'] = '01';
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
 				}else if (strlen($post->CustomerNumber) != 8){
-					$status = false;
-					$ret['code'] = 'IWS-API-011'; 
+					$status = false; 
 					$ret['InquiryStatus'] = '01';
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
@@ -170,7 +166,6 @@ class Bca extends CI_Controller {
 			if (isset($post->RequestID)){
 				if ($post->RequestID == ''){
 					$status = false;
-					$ret['code'] = 'IWS-API-010';
 					$ret['InquiryStatus'] = '01'; 
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
@@ -179,7 +174,6 @@ class Bca extends CI_Controller {
 			if (isset($post->ChannelType)){
 				if ($post->ChannelType == ''){
 					$status = false;
-					$ret['code'] = 'IWS-API-010';
 					$ret['InquiryStatus'] = '01'; 
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
@@ -188,13 +182,11 @@ class Bca extends CI_Controller {
 			if (isset($post->TransactionDate)){
 				if ($post->TransactionDate == ''){
 					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
 					$ret['InquiryStatus'] = '01';
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
 				}else if ($this->validateDate($post->TransactionDate) == false) {
 					$status = false;
-					$ret['code'] = 'IWS-API-013'; 
 					$ret['InquiryStatus'] = '01';
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Tanggal Tidak Sesuai Format';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Date Format is not Match';
@@ -283,15 +275,13 @@ class Bca extends CI_Controller {
 
 			if (isset($post->CompanyCode)){
 				if ($post->CompanyCode == ''){
-					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
+					$status = false; 
 					$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
 				}
 				if ($post->CompanyCode != $this->CompanyCode){
 					$status = false;
-					$ret['code'] = 'IWS-API-011'; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal,  Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Company Not Found';
@@ -299,14 +289,12 @@ class Bca extends CI_Controller {
 			}
 			if (isset($post->CustomerNumber)){
 				if ($post->CustomerNumber == ''){
-					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
+					$status = false; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
 				}else if (strlen($post->CustomerNumber) != 8){
 					$status = false;
-					$ret['code'] = 'IWS-API-011'; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Customer Number Tidak Ditemkan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Customer Number Not Found';
@@ -315,7 +303,6 @@ class Bca extends CI_Controller {
 			if (isset($post->RequestID)){
 				if ($post->RequestID == ''){
 					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
@@ -323,14 +310,12 @@ class Bca extends CI_Controller {
 			}
 			if (isset($post->FlagAdvice)){
 				if ($post->FlagAdvice == ''){
-					$status = false;
-					$ret['code'] = 'IWS-API-015'; 
+					$status = false; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Flag Advice Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Flag Advice Not Found';
 				}else if (($post->FlagAdvice != 'Y') && ($post->FlagAdvice != 'N')){
-					$status = false;
-					$ret['code'] = 'IWS-API-015'; 
+					$status = false; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Flag Advice Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Flag Advice Not Found';
@@ -340,7 +325,6 @@ class Bca extends CI_Controller {
 			if (isset($post->ChannelType)){
 				if ($post->ChannelType == ''){
 					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
@@ -349,8 +333,7 @@ class Bca extends CI_Controller {
 
 			if (isset($post->CustomerName)){
 				if ($post->CustomerName == ''){
-					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
+					$status = false; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
@@ -360,7 +343,6 @@ class Bca extends CI_Controller {
 			if (isset($post->CurrencyCode)){
 				if ($post->CurrencyCode == ''){
 					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
@@ -370,7 +352,6 @@ class Bca extends CI_Controller {
 			if (isset($post->SubCompany)){
 				if ($post->SubCompany == ''){
 					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
@@ -379,8 +360,7 @@ class Bca extends CI_Controller {
 
 			if (isset($post->Reference)){
 				if ($post->Reference == ''){
-					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
+					$status = false; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
@@ -389,20 +369,17 @@ class Bca extends CI_Controller {
 
 			if (isset($post->TransactionDate)){
 				if ($post->TransactionDate == ''){
-					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
+					$status = false; 
 					$ret['PaymentFlagStatus'] = '01';
 					$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Complete';
 				}else if ($this->validateDate($post->TransactionDate) == false) {
 					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
 					$ret['PaymentFlagStatus'] = '01';
 					$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Tanggal Tidak Sesuai Format';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Date Format is not Match';
 				}else if (date('Y-m-d H:i:s', strtotime($post->TransactionDate)) > date('Y-m-d H:i:s')){
 					$status = false;
-					$ret['code'] = 'IWS-API-012'; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Tanggal Tidak Boleh melebihi hari ini';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Date Cannot more then today';
@@ -412,7 +389,6 @@ class Bca extends CI_Controller {
 			if ((isset($post->PaidAmount)) && (isset($post->TotalAmount))){
 				if ($post->PaidAmount != $post->TotalAmount){
 					$status = false;
-					$ret['code'] = 'IWS-API-009'; 
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembayaran Tidak Sesuai';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Payment Not Match';
