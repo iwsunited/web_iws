@@ -194,7 +194,7 @@ class Bca extends CI_Controller {
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
 				}else if ($this->validateDate($post->TransactionDate) == false) {
 					$status = false;
-					$ret['code'] = 'IWS-API-010'; 
+					$ret['code'] = 'IWS-API-013'; 
 					$ret['InquiryStatus'] = '01';
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Tanggal Tidak Sesuai Format';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Date Format is not Match';
