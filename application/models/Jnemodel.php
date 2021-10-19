@@ -2,11 +2,11 @@
 
 class Jnemodel extends CI_Model {
 
-	public $username = 'TESTAPI';
-	public $api_key = '25c898a9faea1a100859ecd9ef674548';
+	public $username = 'IWS';
+	public $api_key = '50dc73091f886a66046a9e86c7cde56e';
 	public $FROM = 'KDR10000';
 	public $BRANCH = 'KDR000';
-	public $URL = 'http://apiv2.jne.co.id:10102/tracing/api/';
+	public $URL = 'http://apiv2.jne.co.id:10101/tracing/api/';
 
 	public function __construct()
 	{
@@ -48,14 +48,16 @@ class Jnemodel extends CI_Model {
   	return $output;
   }
 
-  public function lacak()
+  public function lacak($resi = '')
   {
-  	$resi = '4808012000000159';
   	$params['username'] = $this->username;
   	$params['api_key'] = $this->api_key;
   	$output = $this->post('list/v1/cnote/'.$resi, $params);
-
-  	return array_reverse($output->history, true);
+    if (isset($output)){
+  	 return $output;
+    }else{
+      return false;
+    }
   }
 
   public function get_destination($kode='')
@@ -93,7 +95,7 @@ class Jnemodel extends CI_Model {
   	$params['username'] = $this->username;
   	$params['api_key'] = $this->api_key;
   	$params['OLSHOP_BRANCH'] = $this->BRANCH;
-  	$params['OLSHOP_CUST'] = '10950700';
+  	$params['OLSHOP_CUST'] = $sale->sale_id.''.$sale->sale_secureid;
   	$params['OLSHOP_ORDERID'] = $sale->sale_id;
   	$params['OLSHOP_SHIPPER_NAME'] = 'IWS UNITED';
   	$params['OLSHOP_SHIPPER_ADDR1'] = 'JALAN TAMBANGAN NO.11';

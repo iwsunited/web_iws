@@ -6,13 +6,17 @@
 	if ($kurir->kirim_kurir == 'jne'){
 		$lacak = $this->jnemodel->lacak($shop->sale_resi);
 		$desc = 'asd';
-		$status = true;
-		$track = array_reverse($lacak->history, true);
+		$status = (isset($lacak->error))? false : true;
+		if ($status){
+			$track = array_reverse($lacak->history, true);
+		}
 	}else{
 		$lacak = $this->ongkir->lacak($shop->sale_resi,$kurir->kirim_kurir);
 		$desc = $lacak->rajaongkir->status->description;
 		$status = ($lacak->rajaongkir->status->code == 200)? true :false;
-		$manifests = array_reverse($lacak->rajaongkir->result->manifest, true);
+		if ($status){
+			$manifests = array_reverse($lacak->rajaongkir->result->manifest, true);
+		}
 	}
 ?>
 
