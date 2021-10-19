@@ -5,7 +5,7 @@
 	$track = null;
 	if ($kurir->kirim_kurir == 'jne'){
 		$lacak = $this->jnemodel->lacak($shop->sale_resi);
-		$desc = 'asd';
+		$desc = 'Invalid waybill. Resi yang Anda masukkan salah atau belum terdaftar.';
 		$status = (isset($lacak->error))? false : true;
 		echo "<pre>";
 		print_r ($lacak);
