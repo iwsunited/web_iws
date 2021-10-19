@@ -10,8 +10,6 @@ class Bca extends CI_Controller {
 	{
 		parent::__construct();
 		header('Access-Control-Allow-Origin: *');
-		header('Content-Type: application/json');
-		// require 'bca-api-sdk-php.phar';
 	}
 
 	public function main($function='')
@@ -47,6 +45,7 @@ class Bca extends CI_Controller {
 
 	public function token()
 	{
+		header('Content-Type: application/json');
 		$this->output->set_content_type('application/json');
 		if ($_SERVER['REDIRECT_HTTP_AUTHORIZATION'] == 'Basic SVdTQVBJQkNBMjAyMTpqZDc0MGRqNi1ocms1LWpmZzQtNzRvZC1nZGZrNGRzMDVkeWo='){
 			if (post('grant_type') == 'client_credentials'){
@@ -79,6 +78,7 @@ class Bca extends CI_Controller {
 
 	public function check_token($token='')
 	{
+		header('Content-Type: application/json');
 		$this->output->set_content_type('application/json');
 		$this->db->where('token_expires<', date('Y-m-d H:i:s'));
 		$this->db->delete('master_api_token');
@@ -99,6 +99,7 @@ class Bca extends CI_Controller {
 
 	public function cek_auth($value='')
 	{
+		header('Content-Type: application/json');
 		$this->output->set_content_type('application/json');
 		if (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])){
 			if ($this->check_token($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
@@ -124,6 +125,7 @@ class Bca extends CI_Controller {
 
 	public function inquiry()
 	{
+		header('Content-Type: application/json');
 		$this->output->set_content_type('application/json');
 		$cek_auth = $this->cek_auth();
 		if (json_decode($cek_auth)->status){
@@ -260,6 +262,7 @@ class Bca extends CI_Controller {
 
 	public function pay()
 	{
+		header('Content-Type: application/json');
 		$this->output->set_content_type('application/json');
 		$cek_auth = $this->cek_auth();
 		if (json_decode($cek_auth)->status){
