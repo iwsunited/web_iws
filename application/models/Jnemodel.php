@@ -24,7 +24,7 @@ class Jnemodel extends CI_Model {
     curl_setopt($curl, CURLOPT_POSTFIELDS, $query);
     curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "POST");
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
-    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, TRUE);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
     $request = curl_exec($curl);
     $return = ($request === FALSE) ? curl_error($curl) : $request;
     curl_close($curl);
