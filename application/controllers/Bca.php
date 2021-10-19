@@ -396,7 +396,7 @@ class Bca extends CI_Controller {
 				}
 			}
 
-			$ret["CompanyCode"] = '';
+			$ret["CompanyCode"] = $post->CompanyCode;
 	    $ret["CustomerNumber"] = $post->CustomerNumber;
 	    $ret["RequestID"] = $post->RequestID;
 	    $ret["CustomerName"] = "";
@@ -416,7 +416,7 @@ class Bca extends CI_Controller {
 				$this->db->where('sale_id', $post->CustomerNumber);
 				$get = $this->db->get('master_sale');
 
-				$ret["CompanyCode"] = '';
+				$ret["CompanyCode"] = $post->CompanyCode;
 		    $ret["CustomerNumber"] = $post->CustomerNumber;
 		    $ret["RequestID"] = $post->RequestID;
 		    $ret["PaymentFlagStatus"] = "01";
