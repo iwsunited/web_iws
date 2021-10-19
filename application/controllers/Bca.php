@@ -2,7 +2,7 @@
 
 class Bca extends CI_Controller {
 
-	public $CompanyCode = '12345';
+	public $CompanyCode = '13769';
 
 	
 
