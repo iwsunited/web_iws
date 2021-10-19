@@ -78,7 +78,7 @@ class Bca extends CI_Controller {
 			$return['error_description'] = 'Invalid ID or Secrets';
 		}
 		$this->output->set_content_type('application/json'); 
-		echo json_encode($return);
+		echo json_encode($return, JSON_PRETTY_PRINT);
 	}
 
 	public function check_token($token='')
