@@ -38,7 +38,7 @@ class Bca extends CI_Controller {
 		$config = $builder->build();
 
 		$businessBankingApi = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApi($config);
-		$response = $businessBankingApi->getBalance(['0613005827']);
+		$response = $businessBankingApi->getBalance(['0333816706']);
 
 		echo "<pre>";
 		print_r ($response);
