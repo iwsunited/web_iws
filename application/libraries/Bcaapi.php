@@ -71,9 +71,7 @@ class Bcaapi {
 
 	public function signature($method='',$url = '',$payloads=null){
 		$this->token = $this->get_token();
-		// $this->token = 'sgRx4rGwyCEOUdWM8OP8HMdap5sg8pjZgBmIqA1RjtR8zyvTVLrx2l';
 		$this->timestamp = $this->generateIsoTime();
-		// $this->timestamp = '2021-10-15T06:18:12.553Z';
 		
 		$hash = hash("sha256", "");
     if (is_array($payloads)) {
@@ -84,7 +82,6 @@ class Bcaapi {
     $stringToSign = $method . ":" . $url . ":" . $this->token . ":" . $hash . ":" . $this->timestamp;
     
     $auth_signature = hash_hmac('sha256', $stringToSign, $this->api_secret);
-    // $auth_signature = '5e9b7714cb1f7a0ffdc3cde413aa7d11e73fe5b75075cd7912c86088c83dbb94';
 
     return $auth_signature;
 
@@ -92,12 +89,11 @@ class Bcaapi {
 
 	public function get_balance($sourceAccountId = [])
 	{
-		// $this->token = 'sgRx4rGwyCEOUdWM8OP8HMdap5sg8pjZgBmIqA1RjtR8zyvTVLrx2l';
 		$sourceAccountId = array('0333816706');
 		ksort($sourceAccountId);
     $arraySplit = implode(",", $sourceAccountId);
     $arraySplit = urlencode($arraySplit);
-		$url = '/banking/v3/corporates/UATCORP001/accounts/'.$arraySplit;
+		$url = '/banking/v3/corporates/IBSINWISEA/accounts/'.$arraySplit;
 		$payload[] = null;
 		$signature = $this->signature('GET', $url);
 
@@ -107,7 +103,6 @@ class Bcaapi {
 		$header['X-BCA-Signature'] = $signature;
 		$header['Content-Type'] = "application/json";
 		$header['origin'] = '5.181.217.171';
-		// $header = ["Content-Type: application/json", "X-BCA-Timestamp: ".$this->timestamp , "X-BCA-Key: ".$this->api_key , "X-BCA-Signature: ".$signature , "Authorization: Bearer ".$this->token ];
 		$rs = $this->bca_get($header, $url, json_encode($payload) );
 
 		$ci =& get_instance();
