@@ -10,6 +10,7 @@ class Bca extends CI_Controller {
 	{
 		parent::__construct();
 		header('Access-Control-Allow-Origin: *');
+		header('Content-Type: application/json');
 		// require 'bca-api-sdk-php.phar';
 	}
 
@@ -18,25 +19,21 @@ class Bca extends CI_Controller {
 		$this->load->library('bcaapi');
 		$data 	= $this->bcaapi->$function();
 		$this->output->set_content_type('application/json');
-		// echo "<pre>";
-		// print_r ($data);
-		// echo "</pre>";
 		return json_encode($data);
-		// Nanti diganti return agar bisa dibaca
 	}
 
 	public function main2($value='')
 	{
 		require 'bca-api-sdk-php.phar';
 		$builder = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApiConfigBuilder();
-		$builder->baseApiUri('https://devapi.klikbca.com:9443');
-		$builder->baseOAuth2Uri('https://devapi.klikbca.com:9443');
-		$builder->clientId('e305a76a-78d3-4f92-b734-c23ae58c97d8');
-		$builder->clientSecret('04031743-9645-4bc7-84e5-c8943618c2c8');
-		$builder->apiKey('a16c5bb4-49d1-4a12-9194-db3df367d893');
-		$builder->apiSecret('2ad77de8-7f0e-4379-bce5-71d70529a611');
-		$builder->origin('127.0.0.1');
-		$builder->corporateID('UATCORP001');
+		$builder->baseApiUri('https://api.klikbca.com:443');
+		$builder->baseOAuth2Uri('https://api.klikbca.com:443');
+		$builder->clientId('3ed3a742-b3bc-42f2-969c-fa1b8eb1ba62');
+		$builder->clientSecret('c5b93ad6-dd5a-453d-8b4e-a07c0299dbdb');
+		$builder->apiKey('b77cbfce-6f49-4ee5-a18d-859ce06011ef');
+		$builder->apiSecret('edc9d02f-19b1-4425-a852-7abdc37fb643');
+		$builder->origin('5.181.217.171');
+		$builder->corporateID('IBSINWISEA');
 
 		$config = $builder->build();
 
@@ -50,7 +47,7 @@ class Bca extends CI_Controller {
 
 	public function token()
 	{
-
+		$this->output->set_content_type('application/json');
 		if ($_SERVER['REDIRECT_HTTP_AUTHORIZATION'] == 'Basic SVdTQVBJQkNBMjAyMTpqZDc0MGRqNi1ocms1LWpmZzQtNzRvZC1nZGZrNGRzMDVkeWo='){
 			if (post('grant_type') == 'client_credentials'){
 				$hash = hash('sha256',date('c'));
@@ -76,13 +73,13 @@ class Bca extends CI_Controller {
 		}else{
 			$return['error'] = 'Invalid OAuth';
 			$return['error_description'] = 'Invalid ID or Secrets';
-		}
-		$this->output->set_content_type('application/json'); 
+		} 
 		echo json_encode($return, JSON_PRETTY_PRINT);
 	}
 
 	public function check_token($token='')
 	{
+		$this->output->set_content_type('application/json');
 		$this->db->where('token_expires<', date('Y-m-d H:i:s'));
 		$this->db->delete('master_api_token');
 
@@ -102,6 +99,7 @@ class Bca extends CI_Controller {
 
 	public function cek_auth($value='')
 	{
+		$this->output->set_content_type('application/json');
 		if (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])){
 			if ($this->check_token($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
 				$ret['status'] = true; 
@@ -126,6 +124,7 @@ class Bca extends CI_Controller {
 
 	public function inquiry()
 	{
+		$this->output->set_content_type('application/json');
 		$cek_auth = $this->cek_auth();
 		if (json_decode($cek_auth)->status){
 			$json = file_get_contents('php://input');
@@ -253,7 +252,6 @@ class Bca extends CI_Controller {
 		    $ret["FreeTexts"] = [];
 		    $ret["AdditionalData"] = "";
 			}
-
 			echo json_encode($ret);
 		}else{
 			echo $cek_auth;
@@ -262,6 +260,7 @@ class Bca extends CI_Controller {
 
 	public function pay()
 	{
+		$this->output->set_content_type('application/json');
 		$cek_auth = $this->cek_auth();
 		if (json_decode($cek_auth)->status){
 			$json = file_get_contents('php://input');
