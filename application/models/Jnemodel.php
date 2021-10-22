@@ -123,8 +123,8 @@ class Jnemodel extends CI_Model {
   	$params['username'] = $this->username;
   	$params['api_key'] = $this->api_key;
   	$params['OLSHOP_BRANCH'] = $this->BRANCH;
-  	$params['OLSHOP_CUST'] = $sale->sale_id.''.$sale->sale_secureid;
-  	$params['OLSHOP_ORDERID'] = $sale->sale_id;
+  	$params['OLSHOP_CUST'] = '10931300';
+  	$params['OLSHOP_ORDERID'] = explode('shop-',$sale->sale_orderid)[1];
   	$params['OLSHOP_SHIPPER_NAME'] = 'IWS UNITED';
   	$params['OLSHOP_SHIPPER_ADDR1'] = 'JALAN TAMBANGAN NO.11';
   	$params['OLSHOP_SHIPPER_ADDR2'] = 'IWS UNITED';
@@ -140,7 +140,7 @@ class Jnemodel extends CI_Model {
   	$params['OLSHOP_QTY'] = '2';
   	$params['OLSHOP_WEIGHT'] = $weight;
   	$params['OLSHOP_GOODSDESC'] = 'IWS UNITED';
-  	$params['OLSHOP_GOODSVALUE'] = '2500000';
+  	$params['OLSHOP_GOODSVALUE'] = $sale->sale_price;
   	$params['OLSHOP_GOODSTYPE'] = '1';
   	$params['OLSHOP_INS_FLAG'] = 'N';
   	$params['OLSHOP_ORIG'] = $this->FROM;
