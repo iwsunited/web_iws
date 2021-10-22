@@ -101,8 +101,8 @@ class Bca extends CI_Controller {
 	{
 		header('Content-Type: application/json');
 		$this->output->set_content_type('application/json');
-		if (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])){
-			if ($this->check_token($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
+		if (isset($_SERVER['HTTP_AUTHORIZATION'])){
+			if ($this->check_token($_SERVER['HTTP_AUTHORIZATION'])) {
 				$ret['status'] = true; 
 			}else{
 				$ret['status'] = false; 
