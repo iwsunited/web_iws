@@ -248,6 +248,7 @@ class Shopmodel extends CI_Model {
 			$object['sale_datapembelian'] = json_encode($this->cart->contents());
 			$object['sale_datelimit'] 		= date('Y-m-d H:i:s', strtotime("+4 Hours"));
 			$object['sale_discount']			= $diskonnnn; 
+			$object['sale_checkoutby']		= 'web';
 			if (post('pengiriman') == 2){
 				$sale_datamember['member_name']  			= post('penerima');
 				$sale_datamember['member_alamat']  		= post('alamat');
