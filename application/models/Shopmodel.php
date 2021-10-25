@@ -428,12 +428,7 @@ class Shopmodel extends CI_Model {
 			$data_email['additional']['confirm_total'] = $shop_total;
 			// $this->mainmodel->send_email(option('email_server'), 'KONFIRMASI PEMBAYARAN', $this->load->view('app_email', $data_email, TRUE));
 
-			$text_wa = 'User *'.$userdata->secure_username.'* Melakukan konfirmasi Pembayaran dengan sale id : *'.$getShop->sale_orderid.'*';
-			$this->db->where('wa_text', $text_wa);
-			$cek_wa = $this->db->get('master_wa');
-			if ($cek_wa->num_rows() == 0){
-				$this->smsmodel->send_wa(option('wa_server'), $text_wa);
-			}
+			$this->smsmodel->send_wa(option('wa_server'), 'User *'.$userdata->secure_username.'* Melakukan konfirmasi Pembayaran dengan sale id : *'.$getShop->sale_orderid.'*');
 
 			$text = 'User '.$userdata->secure_username.' Melakukan konfirmasi Pembayaran dengan sale id : '.$getShop->sale_orderid;
 			$this->androidmodel->sendPushNotif($text);
