@@ -660,6 +660,7 @@ class Adminmodel extends CI_Model {
 							$kirim_wa = true;
 						}else{
 							$return['message'] = 'Bonus Gagal Transfer'.' Mohon Cek Mutasi Rekening!';
+							$kirim_wa = false;
 						}
 					}else{
 						$cek = $this->bni->transfer_berbeda($data_trf_bni->member_no_rekening, $nominal, $data_trf_bni->bank_kode, 'admin_operating', 'ret');
@@ -673,6 +674,7 @@ class Adminmodel extends CI_Model {
 							$pinmember = $data_trf_bni->secure_username;
 							$kirim_wa = true;
 						}else{
+							$kirim_wa = true;
 							$return['message'] = 'Bonus Gagal Transfer, Mohon Cek Mutasi Rekening!';
 						}
 					}
