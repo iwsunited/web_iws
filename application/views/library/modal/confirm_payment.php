@@ -57,7 +57,7 @@
   </div>
   <input type="hidden" name="shop_id" value="<?=get('id')?>">
 
-  <button type="submit" class="btn btn-success float-right">SIMPAN</button>
+  <button type="submit" id="submit_btn" class="btn btn-success float-right">SIMPAN</button>
 <?php echo form_close(); ?>
 
 <script type="text/javascript">
@@ -81,6 +81,7 @@
 
   $('#konfirm_bayar').on('submit',(function(e) {
     e.preventDefault();
+    $('#submit_btn').prop('disabled', true);
     var formData = new FormData(this);
     $('body').loading();
     $.ajax({
@@ -100,6 +101,7 @@
       }).then(function(){
         if (data.status){location.href='<?=base_url('page/shop_history?type=3')?>';}
       });
+      $('#submit_btn').prop('disabled', false);
     })
     .always(function(){
       $('body').loading('stop');
