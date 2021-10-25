@@ -226,6 +226,9 @@ class Bni {
 			}else{
 				$return = $rs->doPaymentResponse;
 				echo "<pre>";
+				print_r ($payload);
+				echo "</pre>";
+				echo "<pre>";
 				print_r ($return);
 				echo "</pre>";
 				if ($return->parameters->responseCode == '001'){
@@ -237,7 +240,7 @@ class Bni {
 					$insertt['trbank_kode'] = $nomer_ref;
 					$insertt['trbank_desc'] = $pesan;
 					$insertt['trbank_tujuan'] = 'BNI';
-					$insertt['trbank_no_rekening'] = 'BNI';
+					$insertt['trbank_no_rekening'] = $no_rekening;
 					$insertt['trbank_nama_rekening'] = '';
 					$insertt['trbank_created'] = date('Y-m-d H:i:s');
 					$insertt['trbank_date'] = date('Y-m-d H:i:s');
