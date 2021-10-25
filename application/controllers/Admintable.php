@@ -639,6 +639,7 @@ class Admintable extends CI_Controller {
               data: {tgl,user,mode,bank,nominal},
               type: 'post',
               success: function(data){
+                console.log(data);
                 Swal.fire({
                   position: 'top-end',
                   type: data.type,
