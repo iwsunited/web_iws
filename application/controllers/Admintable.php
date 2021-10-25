@@ -726,7 +726,7 @@ class Admintable extends CI_Controller {
       $uang = $sale_price+$sale_ongkir+$sale_biayalain;
       $row[] = uang($uang);
       $kurir = json_decode($view->sale_datapengiriman);
-      $row[] = strtoupper($kurir->kirim_kurir).' - '.$kurir->kirim_service;
+      $row[] = '<center>'.strtoupper($kurir->kirim_kurir).' - '.$kurir->kirim_service.'<br> '.$view->sale_resi.'</center>';
       if ($view->sale_statuskurir == 'cetak'){
         $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button> <button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button></center>";
       }else if ($view->sale_statuskurir == 'resi'){
