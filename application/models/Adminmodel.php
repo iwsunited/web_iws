@@ -680,6 +680,7 @@ class Adminmodel extends CI_Model {
 					}
 				}else{
 					$return['message'] = 'Transfer Gagal karena nomer rekening / kode bank tidak valid';
+					$kirim_wa = false;
 				}
 			}
 

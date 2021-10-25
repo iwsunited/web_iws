@@ -225,6 +225,9 @@ class Bni {
 				$hasil = $rs->getInHouseInquiryResponse->parameters->errorMessage;
 			}else{
 				$return = $rs->doPaymentResponse;
+				echo "<pre>";
+				print_r ($return);
+				echo "</pre>";
 				if ($return->parameters->responseCode == '001'){
 					$hasil = $return->parameters;
 					$hasil->customerReferenceNumber = $nomer_ref;
