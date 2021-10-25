@@ -620,7 +620,6 @@ class Adminmodel extends CI_Model {
 		$return['type'] = 'error';
 		$return['message'] = '';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
-		$nominal = 0;
 	
 		if ($return['status']){
 			$tanggal = ($tanggal == '')? post('tgl') : $tanggal;
