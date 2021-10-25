@@ -73,6 +73,10 @@
 								}
 							?> </td>
 						</tr>
+						<tr>
+							<td>No Resi</td>
+							<td><b><?=$shop->sale_resi;?></b></td>
+						</tr>
 					</table>
 				</td>
 			</tr>

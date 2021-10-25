@@ -2,18 +2,33 @@
 	<!-- <button class="btn btn-success hidden_button" id="cetak_dong">CETAK</button> -->
 	<?php 
 		$sale_id = get('id');
+		$cetak = true;
+		$resi = '';
 		// update ke cetak resi
 		$this->db->where('sale_id', get('id'));
 		if (get('mode_ambil') != 'ambil'){
-			$object['sale_statuskurir'] = 'resi';
+			$this->db->where('sale_id', $sale_id);
+			$sale = $this->db->get('master_sale')->row();
+			if (strtolower(json_decode($sale->sale_datapengiriman)->kirim_kurir) == 'jne'){
+				$JNE = json_decode($this->jnemodel->create_resi($sale_id));
+				if ($JNE->status_resi){
+					$cetak = true;
+					$object['sale_resi'] = $JNE->sale_resi;
+          $object['sale_statuskurir'] = 'on_transit';
+          $resi = $JNE->sale_resi;
+				}else{
+					$cetak = false;
+				}
+			}else{
+				$object['sale_statuskurir'] = 'resi';
+			}
 		}else{
 			$object['sale_statuskurir'] = 'sukses';
 		}
-		$this->db->update('master_sale', $object);
 		
-	?>
-
-	<?php 
+	if ($cetak){
+		$this->db->where('sale_id', get('id'));
+		$this->db->update('master_sale', $object);
 	if (get('mode_ambil') != 'ambil'){ 
 		$this->load->view('admin/modal/stiker_kirim', ['sale_id' => get('id'), 'ambil_id' => $no_pengambilan], FALSE);
 		echo '<br><br>';
@@ -40,3 +55,4 @@
 		location.reload();
 	});
 </script>
+<?php }else{ echo 'GAGAL MENDAPATKAN NOMER RESI, KLICK CETAK LAGI!';} ?>
