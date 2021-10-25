@@ -31,8 +31,8 @@
       }
 
     ?>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.2.2/css/swiper.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.2.2/js/swiper.min.js"></script>
+    <link rel="stylesheet" href="<?=base_url('assets/css/swiper.min.css')?>">
+    <script src="<?=base_url('assets/js/swiper.min.js')?>"></script>
     <!-- <script src="<?=MIDTRANS_SNAP?>" data-client-key="<?=MIDTRANS_CLIENT_KEY?>"></script> -->
     <style type="text/css">
       @media (min-width: 992px){
@@ -444,7 +444,7 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
             });
             console.log(data.redirect);
             if (data.redirect != ''){
-              window.location.href = '<?=base_url('page/shop')?>';
+              window.location.href = '<?=base_url('page/edit_profile')?>';
             }else{
               location.reload();
             }
