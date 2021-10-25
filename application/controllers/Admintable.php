@@ -37,6 +37,7 @@ class Admintable extends CI_Controller {
             url: '".base_url('admindata/update_status')."' ,
             data: 'table=access&status=' + status +'&id=' + id,
             type: 'get',
+            dataType: 'json',
             success: function(data){
               $('#data_table').DataTable().ajax.reload(null, false);
             }
@@ -500,6 +501,7 @@ class Admintable extends CI_Controller {
               url: '".base_url('admindata/transfer_bonus')."' ,
               data: {tgl,user,mode,bank},
               type: 'post',
+              dataType: 'json',
               success: function(data){
                 Swal.fire({
                   position: 'top-end',
@@ -524,6 +526,7 @@ class Admintable extends CI_Controller {
               url: '".base_url('admindata/kirim_notif')."' ,
               data: {secure_id:".$view->bonus_secureid."},
               type: 'get',
+              dataType: 'json',
               success: function(data){
                 Swal.fire({
                   position: 'top-end',
@@ -638,8 +641,8 @@ class Admintable extends CI_Controller {
               url: '".base_url('admindata/transfer_bonus')."' ,
               data: {tgl,user,mode,bank,nominal},
               type: 'post',
+              dataType: 'json',
               success: function(data){
-                console.log(data);
                 Swal.fire({
                   position: 'top-end',
                   type: data.type,
@@ -663,6 +666,7 @@ class Admintable extends CI_Controller {
               url: '".base_url('admindata/kirim_notif')."' ,
               data: {secure_id:".$view->bonus_secureid."},
               type: 'get',
+              dataType: 'json',
               success: function(data){
                 Swal.fire({
                   position: 'top-end',
@@ -981,6 +985,7 @@ class Admintable extends CI_Controller {
             url: '".base_url('admindata/update_status')."' ,
             data: 'table=produk&status=' + status +'&id=' + id,
             type: 'get',
+            dataType: 'json',
             success: function(data){
               $('#data_table').DataTable().ajax.reload(null, false);
             }
@@ -1095,6 +1100,7 @@ class Admintable extends CI_Controller {
             url: '".base_url('admindata/status_view_notif')."' ,
             data: 'submit=true&view=' + view +'&id=' + id,
             type: 'get',
+            dataType: 'json',
             success: function(data){
               $('#data_table_notif').DataTable().ajax.reload(null, false);  
               $('.notifikasi').load(' .notifikasi > *');
@@ -1206,6 +1212,7 @@ class Admintable extends CI_Controller {
             url: '".base_url('admintable/update_status')."' ,
             data: 'table=karyawan&status=' + status +'&id=' + id,
             type: 'get',
+            dataType: 'json',
             success: function(data){
               $('#data_table').DataTable().ajax.reload(null, false);
             }
