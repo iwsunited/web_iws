@@ -66,15 +66,15 @@ class Bonusmodel extends CI_Model {
 		if ($user->secure_status == 'aktif'){
 			$this->bonus_sponsor($user->secure_sponsor, $nominal);
 
-			makeNotif('Selamat Anda mendapatkan Bonus Sponsor sebesar '.uang($nominal).' dari pendaftaran member '.$user->secure_username, $user->secure_sponsor);
+			makeNotif('Selamat '.$user->secure_username.', Anda mendapatkan Bonus Sponsor sebesar '.uang($nominal).' dari pendaftaran member '.$user->secure_username, $user->secure_sponsor);
 
 			$token = $user->secure_tokenweb;
 			$token2 = $user->secure_token;
 			if ($token != ''){
-				$this->androidmodel->sendPushWeb($token, 'Selamat Anda mendapatkan Bonus Sponsor sebesar '.uang($nominal).' dari pendaftaran member '.$user->secure_username);
+				$this->androidmodel->sendPushWeb($token, 'Selamat '.$user->secure_username.', Anda mendapatkan Bonus Sponsor sebesar '.uang($nominal).' dari pendaftaran member '.$user->secure_username);
 			}
 			if ($token2 != ''){
-				$this->androidmodel->sendPushNotification($token2, 'Selamat Anda mendapatkan Bonus Sponsor sebesar '.uang($nominal).' dari pendaftaran member '.$user->secure_username, 'false', 'notif');
+				$this->androidmodel->sendPushNotification($token2, 'Selamat '.$user->secure_username.', Anda mendapatkan Bonus Sponsor sebesar '.uang($nominal).' dari pendaftaran member '.$user->secure_username, 'false', 'notif');
 			}
 		}
 	}
