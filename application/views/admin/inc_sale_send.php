@@ -100,7 +100,7 @@
           title: results.value.message,
         }).then(() => {
           if (results.value.status){
-            location.reload();
+            $('#data_table').DataTable().ajax.reload(null, false);
           }
         });
 
