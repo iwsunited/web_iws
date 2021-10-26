@@ -150,7 +150,7 @@ class Jnemodel extends CI_Model {
   	$params['OLSHOP_COD_AMOUNT'] = '0';
   	$out = $this->post('generatecnote', $params);
     $resi['status_resi'] = false;
-    $resi['resi_data'] = $out;
+    $resi['resi_data'] = json_encode($out);
     if (isset($out->detail)){
       foreach ($out->detail as $output){
         if (isset($output->cnote_no)){
