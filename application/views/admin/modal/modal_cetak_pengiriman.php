@@ -20,6 +20,8 @@
 					$cetak = false;
 					if ($sale->sale_resi != ''){
 						$cetak = true;
+						$object['sale_resi'] = $sale->sale_resi;
+          	$object['sale_statuskurir'] = 'on_transit';
 					}
 				}
 			}else{
