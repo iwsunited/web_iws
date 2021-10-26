@@ -730,9 +730,25 @@ class Admintable extends CI_Controller {
       $uang = $sale_price+$sale_ongkir+$sale_biayalain;
       $row[] = uang($uang);
       $kurir = json_decode($view->sale_datapengiriman);
-      $row[] = '<center>'.strtoupper($kurir->kirim_kurir).' - '.$kurir->kirim_service.'<br> '.$view->sale_resi.'</center>';
+      $out_kurir = '<center>'.strtoupper($kurir->kirim_kurir).' - '.$kurir->kirim_service;
+      if ($view->sale_realkurir != ''){
+        $realkurir = json_decode($view->sale_realkurir);
+        $out_kurir .= '<p style="border-top:1px solid #ebebeb">'.strtoupper($realkurir->kirim_kurir).' - '.$realkurir->kirim_service.'</p></center>';
+      }else{
+        $out_kurir .= '<br> '.$view->sale_resi.'</center>';
+      }
+      $row[] = $out_kurir;
       if ($view->sale_statuskurir == 'cetak'){
-        $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button> <button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button></center>";
+        $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button> ";
+        if (strtolower(json_decode($view->sale_datapengiriman)->kirim_kurir) == 'iws'){
+          if ($view->sale_realkurir == ''){
+            $button .= "<button title='PINDAH KURIR' type='button' data-toggle='modal' data-modalsize='modal-sm' data-title='Pindah Kurir'  data-href='".base_url('adminmodal/pindahkurir?&id=').$view->sale_id."' class='btn btn-sm btn-default' data-target='#ajax-modal'><i class='mdi mdi-bus'></i></button></center>";
+          }else{
+            $button .= "<button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button></center>";
+          }
+        }else{
+          $button .= "<button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button></center>";
+        }
       }else if ($view->sale_statuskurir == 'resi'){
         $button = "<center><button title='CETAK ULANG' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-printer'></i></button> <button type='button' onclick=input_resi('".$view->sale_id."','".$view->sale_orderid."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button></center>";
       }else if ($view->sale_statuskurir == 'on_transit'){
