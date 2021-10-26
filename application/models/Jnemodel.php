@@ -83,8 +83,16 @@ class Jnemodel extends CI_Model {
   	$params['username'] = $this->username;
   	$params['api_key'] = $this->api_key;
   	$output = $this->post('list/v1/cnote/'.$resi, $params);
-    
   	return $output;
+    
+  }public function lacak2($resi = '')
+  {
+    $params['username'] = $this->username;
+    $params['api_key'] = $this->api_key;
+    $output = $this->post('list/v1/cnote/'.$resi, $params);
+    $resi['resi_data'] = $output;
+    $resi['resi_payload'] = $params;
+    return $resi;
     
   }
 
@@ -151,7 +159,7 @@ class Jnemodel extends CI_Model {
   	$params['OLSHOP_COD_AMOUNT'] = '0';
   	$out = $this->post('generatecnote', $params);
     $resi['status_resi'] = false;
-    $resi['resi_data'] = json_encode($out);
+    $resi['resi_data'] = $out;
     $resi['resi_payload'] = $params;
     if (isset($out->detail)){
       foreach ($out->detail as $output){
