@@ -18,11 +18,6 @@
           $resi = $JNE->sale_resi;
 				}else{
 					$cetak = false;
-					if ($sale->sale_resi != ''){
-						$cetak = true;
-						$object['sale_resi'] = $sale->sale_resi;
-          	$object['sale_statuskurir'] = 'on_transit';
-					}
 				}
 			}else{
 				$object['sale_statuskurir'] = 'resi';
