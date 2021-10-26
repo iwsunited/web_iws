@@ -138,6 +138,7 @@ class Jnemodel extends CI_Model {
   	$params['OLSHOP_RECEIVER_ZIP'] = $destination['zip'];
   	$params['OLSHOP_RECEIVER_PHONE'] = '0'.$sale_datamember->member_telf;
   	$params['OLSHOP_QTY'] = '2';
+    $params['OLSHOP_INST'] = 'TEST';
   	$params['OLSHOP_WEIGHT'] = $weight;
   	$params['OLSHOP_GOODSDESC'] = 'IWS UNITED';
   	$params['OLSHOP_GOODSVALUE'] = $sale->sale_price;
@@ -148,7 +149,7 @@ class Jnemodel extends CI_Model {
   	$params['OLSHOP_SERVICE'] = $sale_datapengiriman->kirim_service;
   	$params['OLSHOP_COD_FLAG'] = 'N';
   	$params['OLSHOP_COD_AMOUNT'] = '0';
-  	$out = $this->post2('generatecnote', $params);
+  	$out = $this->post('generatecnote', $params);
     $resi['status_resi'] = false;
     $resi['resi_data'] = json_encode($out);
     $resi['resi_payload'] = json_encode($params);
