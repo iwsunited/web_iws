@@ -27,7 +27,6 @@ class Smsmodel extends CI_Model {
 			$this->db->where('wa_text', $message);
 			$cek_wa = $this->db->get('master_wa');
 			if ($cek_wa->num_rows() == 0){
-				
 				if ($tel[0] == '0'){
 					$telepon = $tel;
 				}else if ($tel[0] == '+'){

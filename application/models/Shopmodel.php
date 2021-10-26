@@ -255,6 +255,7 @@ class Shopmodel extends CI_Model {
 				$sale_datamember['member_email'] 			= strtolower(post('email'));
 				$sale_datamember['member_telf'] 			= ltrim(post('telp'), '0');
 				$sale_datamember['member_kota']  			= post('kota');
+				$sale_datamember['member_kecamatan']  = post('kecamatan');
 				$sale_datamember['member_provinsi']		= post('provinsi');
 				$sale_datamember['member_pos']				= post('kodepos');
 
