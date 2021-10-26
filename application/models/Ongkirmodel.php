@@ -200,16 +200,8 @@ class Ongkirmodel extends CI_Model {
 		if ($return['status']){
 			$return['type'] = 'success';
 
-			$weight = 0;
+			$weight = get('weight');
 
-			foreach ($this->cart->contents() as $items){
-				$weight += $items['weight'] * $items['qty'];
-				if (isset($items['promo'])){
-          if ($items['promo'] == 'BUY1GET1'){
-          	$weight += $items['weight'] * $items['qty'];
-          }
-        }
-			}
 			$view = '';
 			$view .= '<select name="service" class="form-control text-uppercase" required="" id="service">';
 			$view .= '<option value="" selected="" disabled="">PILIH</option>';

@@ -173,6 +173,7 @@
         }).then(() => {
           if (results.value.status){
             $('#data_table').DataTable().ajax.reload();
+            $('#ajax-modal').modal('hide');
           }
         });
 
@@ -197,6 +198,7 @@
 	      icon: data.type
 	    }).then(function(){
 	      if (data.status){$('#data_table').DataTable().ajax.reload();}
+	      $('#ajax-modal').modal('hide');
 	    });
     })
     .always(function(){

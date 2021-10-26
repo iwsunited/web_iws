@@ -1228,6 +1228,23 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function pindah_kurir()
+	{
+		$return['status'] = true;
+		$return['type'] = 'success';
+		$return['message'] = 'Sukses ganti kurir';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+
+		$obj['kirim_kurir'] = post('kurir');
+		$obj['kirim_service'] = explode('-', post('service'))[0];
+
+		$data['sale_realkurir'] = json_encode($obj);
+		$this->db->where('sale_id', post('shop_id'));
+		$this->db->update('master_sale', $data);
+
+		return $return;
+	}
+
 }
 
 /* End of file  */
