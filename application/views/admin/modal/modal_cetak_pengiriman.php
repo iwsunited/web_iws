@@ -17,10 +17,10 @@
           $object['sale_statuskurir'] = 'on_transit';
           $resi = $JNE->sale_resi;
 				}else{
-					echo "<pre>";
-					print_r ($JNE);
-					echo "</pre>";
 					$cetak = false;
+					if ($sale->sale_resi != ''){
+						$cetak = true;
+					}
 				}
 			}else{
 				$object['sale_statuskurir'] = 'resi';
