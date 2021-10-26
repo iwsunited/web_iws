@@ -140,7 +140,7 @@ class Jnemodel extends CI_Model {
     $params['OLSHOP_SHIPPER_ZIP'] = '64171';
     $params['OLSHOP_SHIPPER_PHONE'] = '08334096660';
     $params['OLSHOP_RECEIVER_NAME'] = $sale_datamember->member_name;
-    $params['OLSHOP_RECEIVER_ADDR1'] = $sale_datamember->member_alamat;
+    $params['OLSHOP_RECEIVER_ADDR1'] = str_replace(array("\n", "\r"), '', $sale_datamember->member_alamat);
     $params['OLSHOP_RECEIVER_ADDR2'] = str_replace(array("\n", "\r"), '', $sale->sale_notes);
     $params['OLSHOP_RECEIVER_CITY'] = $destination['name'];
     $params['OLSHOP_RECEIVER_ZIP'] = $destination['zip'];
