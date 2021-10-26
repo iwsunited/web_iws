@@ -110,7 +110,7 @@ class Bvmodel extends CI_Model {
 						if ( $flashout == TRUE ) {
 							if ($data->secure_status == 'aktif'){
 								$this->bonusmodel->insert_pasangan( $data->secure_id, $presentase_bonus);
-								$text = 'Selamat Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru;
+								$text = 'Selamat '.$data->secure_username.' Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru;
 								makeNotif($text,$data->secure_id);
 								if ($data->secure_tokenweb != ''){
 									$this->androidmodel->sendPushWeb($data->secure_tokenweb, $text);
