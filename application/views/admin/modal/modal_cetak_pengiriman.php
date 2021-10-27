@@ -68,4 +68,7 @@
 		location.reload();
 	});
 </script>
-<?php }else{ echo 'GAGAL MENDAPATKAN NOMER RESI, KLICK CETAK LAGI!';} ?>
+<?php }else{ 
+	$array_text = ['MAAF ANDA KURANG BERUNTUNG','GAGAL MENDAPATKAN NOMER RESI', 'SEMANGAT QAQA', 'GANBATEEEEE', 'KAMU BISAAA YUKKKK...', 'COBA LAGIIIII...','MUNGKIN KAMU LELAHH'];
+		echo $array_text[rand(0,6)];
+		echo ', KLICK CETAK LAGI!';} ?>
