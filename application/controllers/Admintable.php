@@ -733,9 +733,9 @@ class Admintable extends CI_Controller {
       $out_kurir = '<center>'.strtoupper($kurir->kirim_kurir).' - '.$kurir->kirim_service;
       if ($view->sale_realkurir != ''){
         $realkurir = json_decode($view->sale_realkurir);
-        $out_kurir .= '<p style="border-top:1px solid #ebebeb">'.strtoupper($realkurir->kirim_kurir).' - '.$realkurir->kirim_service.'</p>';
+        $out_kurir .= '<br>'.strtoupper($realkurir->kirim_kurir).' - '.$realkurir->kirim_service;
       }
-      $out_kurir .= '<br> '.$view->sale_resi;
+      $out_kurir .= '<br>'.$view->sale_resi;
       $row[] = $out_kurir.'</center>';
       if ($view->sale_statuskurir == 'cetak'){
         $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button>";
