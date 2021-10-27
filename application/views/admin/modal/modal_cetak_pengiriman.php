@@ -10,15 +10,23 @@
 			$this->db->where('sale_id', $sale_id);
 			$sale = $this->db->get('master_sale')->row();
 			if ((strtolower(json_decode($sale->sale_datapengiriman)->kirim_kurir) == 'jne')){
-				if ($sale->sale_realkurir != ''){
-					if (strtolower(json_decode($sale->sale_realkurir)->kirim_kurir) == 'jne'){
-						$JNE = json_decode($this->jnemodel->create_resi($sale_id));
-						if ($JNE->status_resi){
-							$cetak = true;
-							$object['sale_resi'] = $JNE->sale_resi;
-		          $object['sale_statuskurir'] = 'on_transit';
-		          $resi = $JNE->sale_resi;
-						}
+				$JNE = json_decode($this->jnemodel->create_resi($sale_id));
+				if ($JNE->status_resi){
+					$cetak = true;
+					$object['sale_resi'] = $JNE->sale_resi;
+          $object['sale_statuskurir'] = 'on_transit';
+          $resi = $JNE->sale_resi;
+        }else{
+					$cetak = false;
+				}
+			}else if ($sale->sale_realkurir != ''){
+				if (strtolower(json_decode($sale->sale_realkurir)->kirim_kurir) == 'jne'){
+					$JNE = json_decode($this->jnemodel->create_resi($sale_id));
+					if ($JNE->status_resi){
+						$cetak = true;
+						$object['sale_resi'] = $JNE->sale_resi;
+	          $object['sale_statuskurir'] = 'on_transit';
+	          $resi = $JNE->sale_resi;
 					}
 				}else{
 					$cetak = false;
