@@ -10,7 +10,7 @@
 			$this->db->where('sale_id', $sale_id);
 			$sale = $this->db->get('master_sale')->row();
 			if ((strtolower(json_decode($sale->sale_datapengiriman)->kirim_kurir) == 'jne') || (strtolower(json_decode($sale->sale_realkurir)->kirim_kurir) == 'jne')){
-				$JNE = json_decode($this->jnemodel->create_resi($sale_id));
+				$JNE = json_decode($this->jnemodel->create_resi22($sale_id));
 				if ($JNE->status_resi){
 					$cetak = true;
 					$object['sale_resi'] = $JNE->sale_resi;
