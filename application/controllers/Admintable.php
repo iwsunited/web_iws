@@ -733,10 +733,10 @@ class Admintable extends CI_Controller {
       $uang = $sale_price+$sale_ongkir+$sale_biayalain;
       $row[] = uang($uang);
       $kurir = json_decode($view->sale_datapengiriman);
-      $out_kurir = '<center>'.strtoupper($kurir->kirim_kurir).' - '.$kurir->kirim_service;
+      $out_kurir = '<center>'.strtoupper($kurir->kirim_kurir).' - '.$kurir->kirim_service.' ';
       if ($view->sale_realkurir != ''){
         $realkurir = json_decode($view->sale_realkurir);
-        $out_kurir .= '<br>'.strtoupper($realkurir->kirim_kurir).' - '.$realkurir->kirim_service;
+        $out_kurir .= '<br>'.strtoupper($realkurir->kirim_kurir).' - '.$realkurir->kirim_service.' ';
       }
       $out_kurir .= '<br>'.$view->sale_resi;
       $row[] = $out_kurir.'</center>';
