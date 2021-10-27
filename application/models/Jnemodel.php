@@ -186,7 +186,7 @@ class Jnemodel extends CI_Model {
     $weight = $weight / 1000;
     $sale_datamember = json_decode($sale->sale_datamember);
     $sale_datapengiriman = json_decode($sale->sale_datapengiriman);
-    if ($sale_realkurir != ''){
+    if ($sale->sale_realkurir != ''){
       if (strtolower(json_decode($sale->sale_realkurir)->kirim_kurir) == 'jne'){
         $sale_datapengiriman = json_decode($sale->sale_realkurir);
       }
