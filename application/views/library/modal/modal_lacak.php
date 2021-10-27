@@ -1,21 +1,31 @@
 <?php 
 	$shop = $this->db->get_where('master_sale', ['sale_id' => get('id')])->row();
 
-	$kurir = json_decode($shop->sale_datapengiriman);
 	$track = null;
-	if ($kurir->kirim_kurir == 'jne'){
+	$traking_jne = false;
+	$kurir = json_decode($shop->sale_datapengiriman);
+	if ($shop->sale_realkurir != ''){
+		if (json_decode($shop->sale_realkurir)->kirim_kurir == 'jne'){
+			$traking_jne = true;
+		}
+	}else{
+		if ($kurir->kirim_kurir == 'jne'){
+			$traking_jne = true;
+		}else{
+			$lacak = $this->ongkir->lacak($shop->sale_resi,$kurir->kirim_kurir);
+			$desc = $lacak->rajaongkir->status->description;
+			$status = ($lacak->rajaongkir->status->code == 200)? true :false;
+			if ($status){
+				$manifests = array_reverse($lacak->rajaongkir->result->manifest, true);
+			}
+		}
+	}
+	if ($traking_jne){
 		$lacak = $this->jnemodel->lacak($shop->sale_resi);
 		$desc = 'Invalid waybill. Resi yang Anda masukkan salah atau belum terdaftar.';
 		$status = (isset($lacak->cnote->cnote_no))? true : false;
 		if ($status){
 			$track = array_reverse($lacak->history, true);
-		}
-	}else{
-		$lacak = $this->ongkir->lacak($shop->sale_resi,$kurir->kirim_kurir);
-		$desc = $lacak->rajaongkir->status->description;
-		$status = ($lacak->rajaongkir->status->code == 200)? true :false;
-		if ($status){
-			$manifests = array_reverse($lacak->rajaongkir->result->manifest, true);
 		}
 	}
 ?>
