@@ -167,6 +167,80 @@ class Jnemodel extends CI_Model {
   	return json_encode($resi);
   }
 
+  public function create_resi22($sale_id = '1')
+  {
+    $this->db->where('sale_id', $sale_id);
+    $sale = $this->db->get('master_sale')->row();
+    $weight = 0;
+    $qty = 0;
+    foreach (json_decode($sale->sale_datapembelian) as $items => $data_item){
+      $weight += $data_item->weight * $data_item->qty;
+      $qty += $data_item->qty;
+      if (isset($data_item->promo)){
+        if ($data_item->promo == 'BUY1GET1'){
+          $weight += $data_item->weight * $data_item->qty;
+          $qty += $data_item->qty;
+        }
+      }
+    }
+    $weight = $weight / 1000;
+    $sale_datamember = json_decode($sale->sale_datamember);
+    $sale_datapengiriman = json_decode($sale->sale_datapengiriman);
+    $destination = $this->get_destination($sale_datamember->member_kota);
+
+    $params['username'] = $this->username;
+    $params['api_key'] = $this->api_key;
+    $params['OLSHOP_BRANCH'] = $this->BRANCH;
+    $params['OLSHOP_CUST'] = '10931300';
+    $params['OLSHOP_ORDERID'] = explode('shop-',$sale->sale_orderid)[1];
+    $params['OLSHOP_SHIPPER_NAME'] = 'IWS UNITED';
+    $params['OLSHOP_SHIPPER_ADDR1'] = 'JALAN TAMBANGAN NO.11';
+    $params['OLSHOP_SHIPPER_ADDR2'] = 'IWS UNITED';
+    $params['OLSHOP_SHIPPER_CITY'] = 'KEDIRI';
+    $params['OLSHOP_SHIPPER_ZIP'] = '64171';
+    $params['OLSHOP_SHIPPER_PHONE'] = '08334096660';
+    $params['OLSHOP_RECEIVER_NAME'] = $sale_datamember->member_name;
+    $params['OLSHOP_RECEIVER_ADDR1'] = str_replace(array("\n", "\r"), '', $sale_datamember->member_alamat);
+    $params['OLSHOP_RECEIVER_ADDR2'] = str_replace(array("\n", "\r"), '', $sale->sale_notes);
+    $params['OLSHOP_RECEIVER_CITY'] = $destination['name'];
+    $params['OLSHOP_RECEIVER_ZIP'] = $destination['zip'];
+    $params['OLSHOP_RECEIVER_PHONE'] = '0'.$sale_datamember->member_telf;
+    $params['OLSHOP_QTY'] = '2';
+    $params['OLSHOP_INST'] = 'TEST';
+    $params['OLSHOP_WEIGHT'] = $weight;
+    $params['OLSHOP_GOODSDESC'] = 'IWS UNITED';
+    $params['OLSHOP_GOODSVALUE'] = $sale->sale_price;
+    $params['OLSHOP_GOODSTYPE'] = '1';
+    $params['OLSHOP_INS_FLAG'] = 'N';
+    $params['OLSHOP_ORIG'] = $this->FROM;
+    $params['OLSHOP_DEST'] = $destination['code'];
+    $params['OLSHOP_SERVICE'] = $sale_datapengiriman->kirim_service;
+    $params['OLSHOP_COD_FLAG'] = 'N';
+    $params['OLSHOP_COD_AMOUNT'] = '0';
+    $out = $this->post('generatecnote', $params);
+    $resi['status_resi'] = false;
+    $resi['resi_data'] = $out;
+    $resi['resi_payload'] = $params;
+    if (isset($out->detail)){
+      foreach ($out->detail as $output){
+        if (isset($output->cnote_no)){
+          $resi['status_resi'] = true;
+          $resi['sale_resi'] = $output->cnote_no;
+          $resi['sale_statuskurir'] = 'on_transit';
+        }else{
+          $resi['status_resi'] = false;
+        }
+      }
+    }
+
+    echo "<pre>";
+    print_r ($params);
+    echo "</pre>";
+    echo "<pre>";
+    print_r ($out);
+    echo "</pre>";
+  }
+
 }
 
 /* End of file  */

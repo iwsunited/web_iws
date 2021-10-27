@@ -19,15 +19,164 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function cek_iws($admin = 'KDREC00563035321', $kurir = 'jne')
+	public function asdhbasd($value='')
 	{
-		
-		echo date('c', time() + 1 * 3);
+		$this->db->where('sale_id', '9162');
+		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+		$this->db->join('master_member', 'secure_member_id = secure_id', 'left');
+		$get_sale = $this->db->get('master_sale');
 
-	  	// $ok = $this->ongkir->lacak($admin,$kurir);
-	  	// echo "<pre>";
-	  	// print_r ($ok);
-	  	// echo "</pre>";
+		foreach ($get_sale->result() as $member ) {
+			$thedata['sale_datamember']= $member->sale_secureid;
+	    $this->db->where('sale_id', $member->sale_id);
+	    $this->db->update('master_sale', $thedata);
+		}
+	}
+
+
+	function validateDates(){
+
+		$this->db->where('sale_id >=', '10162');
+		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+		$get_sale = $this->db->get('master_sale');
+
+		
+		foreach ($get_sale->result() as $member ) {
+			if ($member->sale_pengiriman == 'kirim'){
+		    $data['member_name'] = $member->member_nama;
+		    $data['member_alamat'] = $member->member_alamat;
+		    $data['member_email'] = $member->member_email;
+		    $data['member_telf'] = $member->member_telf;
+		    $data['member_kota'] = $member->member_kota;
+		    $data['member_provinsi'] = $member->member_provinsi;
+		    $data['member_pos'] = $member->member_kodepost;
+		    $thedata['sale_datamember']=json_encode($data);
+		    $this->db->where('sale_id', $member->sale_id);
+		    $this->db->update('master_sale', $thedata);
+		  }
+	  }
+	}
+	
+	public function create_resi($payloads='shop-1838344142')
+	{
+		$ok = $this->jnemodel->create_resi('2');
+		echo "<pre>";
+		print_r ($ok);
+		echo "</pre>";
+	}
+
+	public function create_token()
+	{
+
+		$url = "https://devapi.klikbca.com:9443/api/oauth/token";
+
+		$curl = curl_init($url);
+		curl_setopt($curl, CURLOPT_URL, $url);
+		curl_setopt($curl, CURLOPT_POST, true);
+		curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+
+		$headers = array(
+		   "Authorization: Basic ZTMwNWE3NmEtNzhkMy00ZjkyLWI3MzQtYzIzYWU1OGM5N2Q4OjA0MDMxNzQzLTk2NDUtNGJjNy04NGU1LWM4OTQzNjE4YzJjOA==",
+		   "Content-Type: application/x-www-form-urlencoded",
+		);
+		curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+
+		$data = "grant_type=client_credentials";
+
+		curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
+
+		//for debug only!
+		curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+		curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+
+		$return = curl_exec($curl);
+		curl_close($curl);
+
+		return json_decode($return)->access_token;
+	}
+
+	public function cek_resi($shop_id='10338')
+	{
+		$this->load->model('jnemodel');
+		$ok = $this->jnemodel->create_resi22($shop_id);
+	}
+
+	public function makeSignature($method='',$post='',$token='',$URL='/banking/corporates/transfers')
+	{
+		$timestamp = date('c');
+		
+		$hash = hash('sha256', $post);
+
+		
+		$StringToSign = $method.":".$URL.":".$token.":".$hash.":".$timestamp;
+		
+
+		$Secret = '2ad77de8-7f0e-4379-bce5-71d70529a611';
+		$signature = hash_hmac('sha256', $StringToSign, $Secret);
+	
+		$return['timestamp'] = $timestamp;
+		$return['signature'] = $signature;
+		return $return;
+		
+	}
+
+	public function cek_iws()
+	{
+		$token = $this->create_token();
+		$url = "https://devapi.klikbca.com:9443/banking/corporates/transfers";
+
+		$curl = curl_init($url);
+		curl_setopt($curl, CURLOPT_URL, $url);
+		curl_setopt($curl, CURLOPT_POST, true);
+		curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+
+		$data = [
+		  "CorporateID"=> "UATCORP001",
+		  "SourceAccountNumber"=> "0613005827",
+		  "TransactionID"=> "00000003",
+		  "TransactionDate"=> "2021-10-08",
+		  "ReferenceID"=> "12345/PO/2021",
+		  "CurrencyCode"=> "IDR",
+		  "Amount"=> "10000.00",
+		  "BeneficiaryAccountNumber"=> "0611111231",
+		  "Remark1"=> "TransferTest",
+		  "Remark2"=> "OnlineTransfer"
+		];
+
+		$sign = $this->makeSignature('POST',json_encode($data),$token);
+
+		$headers = [
+		   "Authorization"=> "Bearer ".$token,
+		   "Content-Type"=> "application/json",
+		   "X-BCA-Timestamp"=> $sign['timestamp'],
+		   "X-BCA-Signature"=> $sign['signature'],
+		   "X-BCA-Key" => "a16c5bb4-49d1-4a12-9194-db3df367d893",
+		];
+		curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+
+		curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
+
+		//for debug only!
+		curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+		curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+
+		$return = curl_exec($curl);
+		curl_close($curl);
+
+		$OPTION['token'] = $token;
+		$OPTION['timestamp'] = $sign['timestamp'];
+		$OPTION['signature'] = $sign['signature'];
+		$OPTION['data'] = $data;
+		$OPTION['hash'] = hash('sha256', json_encode($data));
+		
+
+		echo "<pre>";
+		print_r ($return);
+		echo "</pre>";
+		echo "<pre>";
+		print_r ($OPTION);
+		echo "</pre>";
 	}
 
 	public function cek_saldo($mode = 'saldobni')
