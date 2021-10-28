@@ -24,14 +24,20 @@ class Welcome extends CI_Controller {
 		require 'assets/bcaphar/bca-api-sdk-php.phar';
 
 		$builder = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApiConfigBuilder();
-		$builder->baseApiUri('https://api.klikbca.com/');
-		$builder->baseOAuth2Uri('https://api.klikbca.com/');
-		$builder->clientId('3ed3a742-b3bc-42f2-969c-fa1b8eb1ba62');
-		$builder->clientSecret('c5b93ad6-dd5a-453d-8b4e-a07c0299dbdb');
-		$builder->apiKey('b77cbfce-6f49-4ee5-a18d-859ce06011ef');
-		$builder->apiSecret('edc9d02f-19b1-4425-a852-7abdc37fb643');
+		$builder->baseApiUri('https://devapi.klikbca.com:9443/');
+		$builder->baseOAuth2Uri('https://devapi.klikbca.com:9443/');
+
+		$builder->clientId('e305a76a-78d3-4f92-b734-c23ae58c97d8');
+		$builder->clientSecret('04031743-9645-4bc7-84e5-c8943618c2c8');
+		$builder->apiKey('a16c5bb4-49d1-4a12-9194-db3df367d893');
+		$builder->apiSecret('2ad77de8-7f0e-4379-bce5-71d70529a611');
+		// $builder->clientId('3ed3a742-b3bc-42f2-969c-fa1b8eb1ba62'); //Production
+		// $builder->clientSecret('c5b93ad6-dd5a-453d-8b4e-a07c0299dbdb'); //Production
+		// $builder->apiKey('b77cbfce-6f49-4ee5-a18d-859ce06011ef'); //Production
+		// $builder->apiSecret('edc9d02f-19b1-4425-a852-7abdc37fb643'); //Production
 		$builder->origin('login.iwsunited.net');
-		$builder->corporateID('IBSINWISEA');
+		$builder->corporateID('UATCORP001');
+		// $builder->corporateID('IBSINWISEA'); // Production
 
 		$config = $builder->build();
 
@@ -46,7 +52,7 @@ class Welcome extends CI_Controller {
 		$params->setStartDate('2016-01-29');
 		$params->setEndDate('2016-01-30');
 
-		$response = $businessBankingApi->getStatement('0333816706', $params);
+		$response = $businessBankingApi->getStatement('0613005827', $params);
 		echo "<pre>";
 		print_r ($response);
 		echo "</pre>";
@@ -56,7 +62,7 @@ class Welcome extends CI_Controller {
 	{
 		
 		$businessBankingApi = $this->init_bca();
-		$response = $businessBankingApi->getBalance(['0333816706','111111']);
+		$response = $businessBankingApi->getBalance(['0613005827','111111']);
 		  foreach ($response->getAccountDetailDataSuccess() as $data) {
 			  $data->getAccountNumber();
 			  $data->getCurrency();
