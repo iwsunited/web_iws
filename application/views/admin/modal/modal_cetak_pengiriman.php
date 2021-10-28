@@ -29,9 +29,9 @@
 							$object['sale_resi'] = $JNE->sale_resi;
 		          $object['sale_statuskurir'] = 'on_transit';
 		          $resi = $JNE->sale_resi;
+						}else{
+							$cetak = false;
 						}
-					}else{
-						$cetak = false;
 					}
 				}else{
 					$object['sale_statuskurir'] = 'resi';
