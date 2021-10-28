@@ -105,6 +105,7 @@ class Bcaapi {
 		$header['Authorization'] = 'Bearer u1jqyrq5KzfTVEjQ7mJfkl2wdDbMzf4O8sahsiu541LSTFursWdQvT';//.$generate_signature['token'];
 		$header['X-BCA-Timestamp'] = '2021-10-28T09:46:34.232Z';$generate_signature['timestamp'];
 		$header['X-BCA-Key'] = $this->api_key;
+		$header['X-CorrelationID'] = 'Id-15717a6119431c7e5b0acf03 0; Id-15717a611a43ea132aa0cfa0 0';
 		$header['X-BCA-Signature'] = '3f0b145f957bf5014922e4e03dc081d5aded9d976163e4650f0c09d67fcc61da'; //$generate_signature['signature'];
 		$header['Content-Type'] = "application/json";
 		$rs = $this->bca_get($header, $url, json_encode($payload) );
