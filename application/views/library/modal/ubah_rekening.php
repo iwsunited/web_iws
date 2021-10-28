@@ -100,6 +100,7 @@
       type:'POST',
       url: '<?=base_url('userdata/ubah_rekening')?>',
       data:formData,
+      dataType: 'json',
       cache:false,
       contentType: false,
       processData: false

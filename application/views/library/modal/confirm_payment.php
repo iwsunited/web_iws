@@ -89,6 +89,7 @@
       url: '<?=base_url('shopdata/user_confirm')?>',
       data:formData,
       cache:false,
+      dataType: 'json',
       contentType: false,
       processData: false
     })

@@ -94,6 +94,7 @@
       type:'POST',
       url: '<?=base_url('userdata/save_image_upload')?>',
       data:formData,
+      dataType: 'json',
       cache:false,
       contentType: false,
       processData: false

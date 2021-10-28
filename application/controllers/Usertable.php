@@ -116,6 +116,7 @@ class Usertable extends CI_Controller {
             url: '".base_url('userdata/status_view_notif')."' ,
             data: 'submit=true&view=' + view +'&id=' + id,
             type: 'get',
+            dataType: 'json',
             success: function(data){
               $('#data_table_notif').DataTable().ajax.reload(null, false);  
             }
