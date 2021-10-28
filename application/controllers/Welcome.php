@@ -37,9 +37,7 @@ class Welcome extends CI_Controller {
 
 		$businessBankingApi = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApi($config);
 
-
-		try {
-		  $response = $businessBankingApi->getBalance(['0333816706']);
+		$response = $businessBankingApi->getBalance(['0333816706']);
 		  foreach ($response->getAccountDetailDataSuccess() as $data) {
 			  $data->getAccountNumber();
 			  $data->getCurrency();
@@ -54,28 +52,45 @@ class Welcome extends CI_Controller {
 			  $data->getIndonesian();
 			  $data->getAccountNumber();
 			}
-		} catch (\Bca\Api\Sdk\Common\Exceptions\ApiRequestException $e) {
-		  // the API response with non 2xx http status code
-		  echo $e->getBody()->getErrorCode();
-		  echo $e->getBody()->getErrorMessage()->getEnglish();
-		  echo $e->getBody()->getErrorMessage()->getIndonesian();
-		} catch (\Bca\Api\Sdk\Common\Exceptions\OAuth2Exception $e) {
-		  // error during access token request
-		  echo 'Error Token<br>';
-		  echo $e->getMessage();
-		} catch (\Bca\Api\Sdk\Common\Exceptions\HttpRequestException $e) {
-		  // problem with http connection
-		  echo 'Error Internet<br>';
-		  echo $e->getMessage();
-		} catch (\Bca\Api\Sdk\Common\Exceptions\JsonParsingException $e) {
-		  // error when parsing payload to json
-		  echo 'Error payload<br>';
-		  echo $e->getMessage();
-		} catch (\Exception $e) {
-		  echo "<pre>";
-		  print_r ($e);
-		  echo "</pre>";
-		}
+
+		// try {
+		//   $response = $businessBankingApi->getBalance(['0333816706']);
+		//   foreach ($response->getAccountDetailDataSuccess() as $data) {
+		// 	  $data->getAccountNumber();
+		// 	  $data->getCurrency();
+		// 	  $data->getBalance();
+		// 	  $data->getAvailableBalance();
+		// 	  $data->getFloatAmount();
+		// 	  $data->getHoldAmount();
+		// 	  $data->getPlafon();
+		// 	}
+		// 	foreach ($response->getAccountDetailDataFailed() as $data) {
+		// 	  $data->getEnglish();
+		// 	  $data->getIndonesian();
+		// 	  $data->getAccountNumber();
+		// 	}
+		// } catch (\Bca\Api\Sdk\Common\Exceptions\ApiRequestException $e) {
+		//   // the API response with non 2xx http status code
+		//   echo $e->getBody()->getErrorCode();
+		//   echo $e->getBody()->getErrorMessage()->getEnglish();
+		//   echo $e->getBody()->getErrorMessage()->getIndonesian();
+		// } catch (\Bca\Api\Sdk\Common\Exceptions\OAuth2Exception $e) {
+		//   // error during access token request
+		//   echo 'Error Token<br>';
+		//   echo $e->getMessage();
+		// } catch (\Bca\Api\Sdk\Common\Exceptions\HttpRequestException $e) {
+		//   // problem with http connection
+		//   echo 'Error Internet<br>';
+		//   echo $e->getMessage();
+		// } catch (\Bca\Api\Sdk\Common\Exceptions\JsonParsingException $e) {
+		//   // error when parsing payload to json
+		//   echo 'Error payload<br>';
+		//   echo $e->getMessage();
+		// } catch (\Exception $e) {
+		//   echo "<pre>";
+		//   print_r ($e);
+		//   echo "</pre>";
+		// }
 	}
 
 	public function create_token()
