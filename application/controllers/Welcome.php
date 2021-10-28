@@ -105,7 +105,10 @@ class Welcome extends CI_Controller {
 		$return = curl_exec($curl);
 		curl_close($curl);
 
-		return json_decode($return)->access_token;
+		// return json_decode($return)->access_token;
+		echo "<pre>";
+		print_r ($return);
+		echo "</pre>";
 	}
 
 	public function cek_resi($shop_id='10338')
