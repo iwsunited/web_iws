@@ -24,8 +24,8 @@ class Welcome extends CI_Controller {
 		require 'bca-api-sdk-php.phar';
 
 		$builder = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApiConfigBuilder();
-		$builder->baseApiUri('https://api.klikbca.com/');
-		$builder->baseOAuth2Uri('https://api.klikbca.com/');
+		$builder->baseApiUri('https://api.klikbca.com');
+		$builder->baseOAuth2Uri('https://api.klikbca.com');
 		$builder->clientId('3ed3a742-b3bc-42f2-969c-fa1b8eb1ba62');
 		$builder->clientSecret('c5b93ad6-dd5a-453d-8b4e-a07c0299dbdb');
 		$builder->apiKey('b77cbfce-6f49-4ee5-a18d-859ce06011ef');
