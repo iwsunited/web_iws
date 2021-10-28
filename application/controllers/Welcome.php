@@ -37,21 +37,21 @@ class Welcome extends CI_Controller {
 
 		$businessBankingApi = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApi($config);
 
-		$response = $businessBankingApi->getBalance(['0333816706']);
-		  foreach ($response->getAccountDetailDataSuccess() as $data) {
-			  $data->getAccountNumber();
-			  $data->getCurrency();
-			  $data->getBalance();
-			  $data->getAvailableBalance();
-			  $data->getFloatAmount();
-			  $data->getHoldAmount();
-			  $data->getPlafon();
-			}
-			foreach ($response->getAccountDetailDataFailed() as $data) {
-			  $data->getEnglish();
-			  $data->getIndonesian();
-			  $data->getAccountNumber();
-			}
+		// $response = $businessBankingApi->getBalance(['0333816706']);
+		//   foreach ($response->getAccountDetailDataSuccess() as $data) {
+		// 	  $data->getAccountNumber();
+		// 	  $data->getCurrency();
+		// 	  $data->getBalance();
+		// 	  $data->getAvailableBalance();
+		// 	  $data->getFloatAmount();
+		// 	  $data->getHoldAmount();
+		// 	  $data->getPlafon();
+		// 	}
+		// 	foreach ($response->getAccountDetailDataFailed() as $data) {
+		// 	  $data->getEnglish();
+		// 	  $data->getIndonesian();
+		// 	  $data->getAccountNumber();
+		// 	}
 
 		// try {
 		//   $response = $businessBankingApi->getBalance(['0333816706']);
