@@ -19,57 +19,70 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function asdhbasd($value='')
+	public function bca_api($value='')
 	{
-		$this->db->where('sale_id', '9162');
-		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
-		$this->db->join('master_member', 'secure_member_id = secure_id', 'left');
-		$get_sale = $this->db->get('master_sale');
+		require 'bca-api-sdk-php.phar';
 
-		foreach ($get_sale->result() as $member ) {
-			$thedata['sale_datamember']= $member->sale_secureid;
-	    $this->db->where('sale_id', $member->sale_id);
-	    $this->db->update('master_sale', $thedata);
+		$builder = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApiConfigBuilder();
+		$builder->baseApiUri('https://api.klikbca.com/');
+		$builder->baseOAuth2Uri('https://api.klikbca.com/');
+		$builder->clientId('3ed3a742-b3bc-42f2-969c-fa1b8eb1ba62');
+		$builder->clientSecret('c5b93ad6-dd5a-453d-8b4e-a07c0299dbdb');
+		$builder->apiKey('b77cbfce-6f49-4ee5-a18d-859ce06011ef');
+		$builder->apiSecret('edc9d02f-19b1-4425-a852-7abdc37fb643');
+		$builder->origin('iwsunited.net');
+		$builder->corporateID('IBSINWISEA');
+
+		$config = $builder->build();
+
+		$businessBankingApi = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApi($config);
+
+
+		try {
+		  $response = $businessBankingApi->getBalance(['0333816706']);
+		  foreach ($response->getAccountDetailDataSuccess() as $data) {
+			  $data->getAccountNumber();
+			  $data->getCurrency();
+			  $data->getBalance();
+			  $data->getAvailableBalance();
+			  $data->getFloatAmount();
+			  $data->getHoldAmount();
+			  $data->getPlafon();
+			}
+			foreach ($response->getAccountDetailDataFailed() as $data) {
+			  $data->getEnglish();
+			  $data->getIndonesian();
+			  $data->getAccountNumber();
+			}
+		} catch (\Bca\Api\Sdk\Common\Exceptions\ApiRequestException $e) {
+		  // the API response with non 2xx http status code
+		  echo $e->getBody()->getErrorCode();
+		  echo $e->getBody()->getErrorMessage()->getEnglish();
+		  echo $e->getBody()->getErrorMessage()->getIndonesian();
+		} catch (\Bca\Api\Sdk\Common\Exceptions\OAuth2Exception $e) {
+		  // error during access token request
+		  echo 'Error Token<br>';
+		  echo $e->getMessage();
+		} catch (\Bca\Api\Sdk\Common\Exceptions\HttpRequestException $e) {
+		  // problem with http connection
+		  echo 'Error Internet<br>';
+		  echo $e->getMessage();
+		} catch (\Bca\Api\Sdk\Common\Exceptions\JsonParsingException $e) {
+		  // error when parsing payload to json
+		  echo 'Error payload<br>';
+		  echo $e->getMessage();
+		} catch (\Exception $e) {
+		  echo "<pre>";
+		  print_r ($e);
+		  echo "</pre>";
 		}
-	}
-
-
-	function validateDates(){
-
-		$this->db->where('sale_id >=', '10162');
-		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
-		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
-		$get_sale = $this->db->get('master_sale');
-
-		
-		foreach ($get_sale->result() as $member ) {
-			if ($member->sale_pengiriman == 'kirim'){
-		    $data['member_name'] = $member->member_nama;
-		    $data['member_alamat'] = $member->member_alamat;
-		    $data['member_email'] = $member->member_email;
-		    $data['member_telf'] = $member->member_telf;
-		    $data['member_kota'] = $member->member_kota;
-		    $data['member_provinsi'] = $member->member_provinsi;
-		    $data['member_pos'] = $member->member_kodepost;
-		    $thedata['sale_datamember']=json_encode($data);
-		    $this->db->where('sale_id', $member->sale_id);
-		    $this->db->update('master_sale', $thedata);
-		  }
-	  }
-	}
-	
-	public function create_resi($payloads='shop-1838344142')
-	{
-		$ok = $this->jnemodel->create_resi('2');
-		echo "<pre>";
-		print_r ($ok);
-		echo "</pre>";
 	}
 
 	public function create_token()
 	{
+		require 'bca-api-sdk-php.phar';
 
-		$url = "https://devapi.klikbca.com:9443/api/oauth/token";
+		$url = "https://api.klikbca.com:9443/api/oauth/token";
 
 		$curl = curl_init($url);
 		curl_setopt($curl, CURLOPT_URL, $url);
