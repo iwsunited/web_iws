@@ -86,7 +86,7 @@ class Bcaapi {
     $output['token'] = $this->token;
     $output['timestamp'] = $this->timestamp;
 
-    return $auth_signature;
+    return $output;
 
 	}
 
