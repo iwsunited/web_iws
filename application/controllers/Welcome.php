@@ -85,11 +85,6 @@ class Welcome extends CI_Controller {
 		$get = $this->bcaapi->get_balance();
 	}
 
-	public function get_balance($value='')
-	{
-		// code...
-	}
-
 	public function cek_resi($shop_id='10338')
 	{
 		$this->load->model('jnemodel');
