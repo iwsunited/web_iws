@@ -82,7 +82,9 @@ class Bcaapi {
     }
     $stringToSign = $method . ":" . $url . ":" . $this->token . ":" . $hash . ":" . $this->timestamp;
     
-    $auth_signature = hash_hmac('sha256', $stringToSign, $this->api_secret);
+    $output['signature'] = hash_hmac('sha256', $stringToSign, $this->api_secret);
+    $output['token'] = $this->token;
+    $output['timestamp'] = $this->timestamp;
 
     return $auth_signature;
 
@@ -96,14 +98,13 @@ class Bcaapi {
     $arraySplit = urlencode($arraySplit);
 		$url = '/banking/v3/corporates/'.$this->corp.'/accounts/'.$arraySplit;
 		$payload[] = null;
-		$signature = $this->signature('GET', $url);
+		$generate_signature = $this->signature('GET', $url);
 
-		$header['Authorization'] = 'Bearer '.$this->token;
-		$header['X-BCA-Timestamp'] = $this->timestamp;
+		$header['Authorization'] = 'Bearer '.$generate_signature['token'];
+		$header['X-BCA-Timestamp'] = $generate_signature['timestamp'];
 		$header['X-BCA-Key'] = $this->api_key;
-		$header['X-BCA-Signature'] = $signature;
+		$header['X-BCA-Signature'] = $generate_signature['signature'];
 		$header['Content-Type'] = "application/json";
-		$header['origin'] = '5.181.217.171';
 		$rs = $this->bca_get($header, $url, json_encode($payload) );
 
 		$ci =& get_instance();
