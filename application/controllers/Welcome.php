@@ -81,7 +81,7 @@ class Welcome extends CI_Controller {
 
 	public function create_token()
 	{
-		$url = "https://devapi.klikbca.com:9443/api/oauth/token";
+		$url = "https://devapi.klikbca.com:9443/api/oauth/token"; 
 
 		$curl = curl_init($url);
 		curl_setopt($curl, CURLOPT_URL, $url);
