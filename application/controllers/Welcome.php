@@ -30,7 +30,7 @@ class Welcome extends CI_Controller {
 		$builder->clientSecret('c5b93ad6-dd5a-453d-8b4e-a07c0299dbdb');
 		$builder->apiKey('b77cbfce-6f49-4ee5-a18d-859ce06011ef');
 		$builder->apiSecret('edc9d02f-19b1-4425-a852-7abdc37fb643');
-		$builder->origin('iwsunited.net');
+		$builder->origin('login.iwsunited.net');
 		$builder->corporateID('IBSINWISEA');
 
 		$config = $builder->build();
