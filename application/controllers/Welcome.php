@@ -19,7 +19,7 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function bca_api($value='')
+	public function init_bca($value='')
 	{
 		require 'bca-api-sdk-php.phar';
 
@@ -36,25 +36,41 @@ class Welcome extends CI_Controller {
 		$config = $builder->build();
 
 		$businessBankingApi = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApi($config);
+		return $businessBankingApi;
+	}
 
-		$response = $businessBankingApi->getBalance(['0333816706','111111']);
+	public function get_mutasi($value='')
+	{
+		$businessBankingApi = $this->init_bca();
+		$params = new \Bca\Api\Sdk\BusinessBanking\Models\Requests\StatementParams();
+		$params->setStartDate('2016-01-29');
+		$params->setEndDate('2016-01-30');
+
+		$response = $businessBankingApi->getStatement('0333816706', $params);
 		echo "<pre>";
 		print_r ($response);
 		echo "</pre>";
-		//   foreach ($response->getAccountDetailDataSuccess() as $data) {
-		// 	  $data->getAccountNumber();
-		// 	  $data->getCurrency();
-		// 	  $data->getBalance();
-		// 	  $data->getAvailableBalance();
-		// 	  $data->getFloatAmount();
-		// 	  $data->getHoldAmount();
-		// 	  $data->getPlafon();
-		// 	}
-		// 	foreach ($response->getAccountDetailDataFailed() as $data) {
-		// 	  $data->getEnglish();
-		// 	  $data->getIndonesian();
-		// 	  $data->getAccountNumber();
-		// 	}
+	}
+
+	public function get_balance($value='')
+	{
+		
+		$businessBankingApi = $this->init_bca();
+		$response = $businessBankingApi->getBalance(['0333816706','111111']);
+		  foreach ($response->getAccountDetailDataSuccess() as $data) {
+			  $data->getAccountNumber();
+			  $data->getCurrency();
+			  $data->getBalance();
+			  $data->getAvailableBalance();
+			  $data->getFloatAmount();
+			  $data->getHoldAmount();
+			  $data->getPlafon();
+			}
+			foreach ($response->getAccountDetailDataFailed() as $data) {
+			  $data->getEnglish();
+			  $data->getIndonesian();
+			  $data->getAccountNumber();
+			}
 
 		// try {
 		//   $response = $businessBankingApi->getBalance(['0333816706']);
