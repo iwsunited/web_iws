@@ -2,12 +2,13 @@
 
 class Bcaapi {
 
-	public $corp = "IBSINWISEA"; 
-	public $url = "https://api.klikbca.com:443"; 
-	public $nomer_rekening = "0333816706"; 
-	public $api_key = "b77cbfce-6f49-4ee5-a18d-859ce06011ef";
-	public $api_secret = "edc9d02f-19b1-4425-a852-7abdc37fb643";
+	public $corp = "UATCORP001"; 
+	public $url = "https://devapi.klikbca.com:9443"; 
+	public $nomer_rekening = "0613005827"; 
+	public $api_key = "a16c5bb4-49d1-4a12-9194-db3df367d893";
+	public $api_secret = "2ad77de8-7f0e-4379-bce5-71d70529a611";
 	public $timestamp = '';
+	public $authen = 'Basic ZTMwNWE3NmEtNzhkMy00ZjkyLWI3MzQtYzIzYWU1OGM5N2Q4OjA0MDMxNzQzLTk2NDUtNGJjNy04NGU1LWM4OTQzNjE4YzJjOA==';
 
 	public function bca_curl($header='', $url='', $post='', $get='')
 	{
@@ -62,7 +63,7 @@ class Bcaapi {
 
   public function get_token($value='')
 	{
-		$header = ["Content-Type: application/x-www-form-urlencoded", "Authorization: Basic M2VkM2E3NDItYjNiYy00MmYyLTk2OWMtZmExYjhlYjFiYTYyOmM1YjkzYWQ2LWRkNWEtNDUzZC04YjRlLWEwN2MwMjk5ZGJkYg=="];
+		$header = ["Content-Type: application/x-www-form-urlencoded", "Authorization: ".$this->authen." "];
 		$url = '/api/oauth/token';
 		$post = "grant_type=client_credentials";
 		$rs = $this->bca_curl($header,$url,$post);
@@ -89,11 +90,11 @@ class Bcaapi {
 
 	public function get_balance($sourceAccountId = [])
 	{
-		$sourceAccountId = array('0333816706');
+		$sourceAccountId = array('0613005827','1111111111');
 		ksort($sourceAccountId);
     $arraySplit = implode(",", $sourceAccountId);
     $arraySplit = urlencode($arraySplit);
-		$url = '/banking/v3/corporates/IBSINWISEA/accounts/'.$arraySplit;
+		$url = '/banking/v3/corporates/'.$this->corp.'/accounts/'.$arraySplit;
 		$payload[] = null;
 		$signature = $this->signature('GET', $url);
 

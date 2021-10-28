@@ -79,36 +79,15 @@ class Welcome extends CI_Controller {
 			}
 	}
 
-	public function create_token()
+	public function bca_get_balance()
 	{
-		$url = "https://devapi.klikbca.com:9443/api/oauth/token"; 
+		$this->load->library('bcaapi');
+		$get = $this->bcaapi->get_balance();
+	}
 
-		$curl = curl_init($url);
-		curl_setopt($curl, CURLOPT_URL, $url);
-		curl_setopt($curl, CURLOPT_POST, true);
-		curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-
-		$headers = array(
-		   "Authorization: Basic ZTMwNWE3NmEtNzhkMy00ZjkyLWI3MzQtYzIzYWU1OGM5N2Q4OjA0MDMxNzQzLTk2NDUtNGJjNy04NGU1LWM4OTQzNjE4YzJjOA==",
-		   "Content-Type: application/x-www-form-urlencoded",
-		);
-		curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-
-		$data = "grant_type=client_credentials";
-
-		curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
-
-		//for debug only!
-		curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
-		curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
-
-		$return = curl_exec($curl);
-		curl_close($curl);
-
-		// return json_decode($return)->access_token;
-		echo "<pre>";
-		print_r ($return);
-		echo "</pre>";
+	public function get_balance($value='')
+	{
+		// code...
 	}
 
 	public function cek_resi($shop_id='10338')
