@@ -6,7 +6,7 @@
 		$resi = '';
 		// update ke cetak resi
 		$this->db->where('sale_id', get('id'));
-		$object['sale_statuskurir'] = 'sukses';
+		$object['sale_statuskurir'] = 'resi';
 		if (get('mode_ambil') != 'ambil'){
 			$this->db->where('sale_id', $sale_id);
 			$sale = $this->db->get('master_sale')->row();
