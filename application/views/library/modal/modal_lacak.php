@@ -6,18 +6,21 @@
 	$traking_lain = false;
 	$status = false;
 	$desc = '';
+	$pilihan_kurir = '';
 	$kurir = json_decode($shop->sale_datapengiriman);
 	if ($shop->sale_realkurir != ''){
 		if (json_decode($shop->sale_realkurir)->kirim_kurir == 'jne'){
 			$traking_jne = true;
 		}else{
 			$traking_lain = true;
+			$pilihan_kurir = json_decode($shop->sale_realkurir)->kirim_kurir;
 		}
 	}else{
 		if ($kurir->kirim_kurir == 'jne'){
 			$traking_jne = true;
 		}else{
 			$traking_lain = true;
+			$pilihan_kurir = $kurir->kirim_kurir
 		}
 	}
 	if ($traking_jne){
@@ -29,7 +32,7 @@
 		}
 	}
 	if ($traking_lain){
-		$lacak = $this->ongkir->lacak($shop->sale_resi,$kurir->kirim_kurir);
+		$lacak = $this->ongkir->lacak($shop->sale_resi,$pilihan_kurir);
 		$desc = $lacak->rajaongkir->status->description;
 		$status = ($lacak->rajaongkir->status->code == 200)? true :false;
 		if ($status){
