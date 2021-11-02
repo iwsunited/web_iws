@@ -3,6 +3,7 @@
 
 	$track = null;
 	$traking_jne = false;
+	$status = false;
 	$kurir = json_decode($shop->sale_datapengiriman);
 	if ($shop->sale_realkurir != ''){
 		if (json_decode($shop->sale_realkurir)->kirim_kurir == 'jne'){
@@ -15,8 +16,10 @@
 			$lacak = $this->ongkir->lacak($shop->sale_resi,$kurir->kirim_kurir);
 			$desc = $lacak->rajaongkir->status->description;
 			$status = ($lacak->rajaongkir->status->code == 200)? true :false;
+			echo '1';
 			if ($status){
 				$manifests = array_reverse($lacak->rajaongkir->result->manifest, true);
+				echo '2';
 			}
 		}
 	}
