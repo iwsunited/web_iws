@@ -25,7 +25,7 @@
 	}
 	if ($traking_jne){
 		$lacak = $this->jnemodel->lacak($shop->sale_resi);
-		$desc = 'Invalid waybill. Resi yang Anda masukkan salah atau belum terdaftar.';
+		$desc = 'Riwayat pengiriman belum dapat ditampilkan, mohon menunggu 1*24 jam';
 		$status = (isset($lacak->cnote->cnote_no))? true : false;
 		if ($status){
 			$track = array_reverse($lacak->history, true);
