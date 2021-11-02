@@ -25,7 +25,7 @@
 	}
 	if ($traking_jne){
 		$lacak = $this->jnemodel->lacak($shop->sale_resi);
-		$desc = 'Riwayat pengiriman belum dapat ditampilkan, mohon menunggu 1*24 jam';
+		$desc = 'Saat ini status tidak tersedia. Harap coba lagi nanti.';
 		$status = (isset($lacak->cnote->cnote_no))? true : false;
 		if ($status){
 			$track = array_reverse($lacak->history, true);
