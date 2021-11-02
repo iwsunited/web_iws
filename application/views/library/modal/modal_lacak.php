@@ -4,22 +4,27 @@
 	$track = null;
 	$traking_jne = false;
 	$status = false;
+	$desc = '';
 	$kurir = json_decode($shop->sale_datapengiriman);
 	if ($shop->sale_realkurir != ''){
 		if (json_decode($shop->sale_realkurir)->kirim_kurir == 'jne'){
 			$traking_jne = true;
 		}
 	}else{
+		echo '1';
 		if ($kurir->kirim_kurir == 'jne'){
 			$traking_jne = true;
 		}else{
 			$lacak = $this->ongkir->lacak($shop->sale_resi,$kurir->kirim_kurir);
 			$desc = $lacak->rajaongkir->status->description;
+			echo "<pre>";
+			print_r ($lacak);
+			echo "</pre>";
 			$status = ($lacak->rajaongkir->status->code == 200)? true :false;
-			echo '1';
+			echo '2';
 			if ($status){
 				$manifests = array_reverse($lacak->rajaongkir->result->manifest, true);
-				echo '2';
+				echo '3';
 			}
 		}
 	}
