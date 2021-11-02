@@ -36,7 +36,7 @@
 		$desc = $lacak->rajaongkir->status->description;
 		$status = ($lacak->rajaongkir->status->code == 200)? true :false;
 		if ($status){
-			$manifests = array_reverse($lacak->rajaongkir->result->manifest, true);
+			$manifests = $lacak->rajaongkir->result->manifest;
 		}
 	}
 ?>
@@ -46,7 +46,7 @@
 <?php 
 	
 	if (!$status){
-		echo '<h4 class="text-center">';
+		echo '<br><br><br><h4 class="text-center">';
 		echo $desc;
 		echo '</h4>';
 	}else{
