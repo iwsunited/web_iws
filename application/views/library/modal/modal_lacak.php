@@ -20,7 +20,7 @@
 			$traking_jne = true;
 		}else{
 			$traking_lain = true;
-			$pilihan_kurir = $kurir->kirim_kurir
+			$pilihan_kurir = $kurir->kirim_kurir;
 		}
 	}
 	if ($traking_jne){
