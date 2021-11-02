@@ -16,7 +16,7 @@
   }
   .text-actionable-caption{
     font-weight: 400;
-    font-size: 0.6em;
+    font-size: 0.8em;
     color: #666666;
     margin: 0;
     line-height: 1;
@@ -173,7 +173,7 @@
             <div class="row">
               <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="border-right: 1px solid #ebebeb">
               <span class="header-title">Automatic Payment </span><br>
-              <span class="desc-title">Pembayaran akan dicek secara otomatis oleh system</span>
+              <span class="desc-title">Pembayaran akan dicek secara otomatis oleh system</span><br><br>
                 <?php 
                   $this->db->where('payment_status', 'T');
                   $this->db->where('payment_mode', 'o');
@@ -197,7 +197,7 @@
               </div>
               <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
                 <span class="header-title">Manual Payment </span><br>
-                <span class="desc-title">Anda harus melakukan konfirmasi pembayaran</span>
+                <span class="desc-title">Anda harus melakukan konfirmasi pembayaran</span><br><br>
                 <?php 
                   $this->db->where('payment_status', 'T');
                   $this->db->where('payment_mode', 'm');
