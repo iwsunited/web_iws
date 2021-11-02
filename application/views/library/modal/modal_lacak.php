@@ -3,29 +3,21 @@
 
 	$track = null;
 	$traking_jne = false;
+	$traking_lain = false;
 	$status = false;
 	$desc = '';
 	$kurir = json_decode($shop->sale_datapengiriman);
 	if ($shop->sale_realkurir != ''){
 		if (json_decode($shop->sale_realkurir)->kirim_kurir == 'jne'){
 			$traking_jne = true;
+		}else{
+			$traking_lain = true;
 		}
 	}else{
-		echo '1';
 		if ($kurir->kirim_kurir == 'jne'){
 			$traking_jne = true;
 		}else{
-			$lacak = $this->ongkir->lacak($shop->sale_resi,$kurir->kirim_kurir);
-			$desc = $lacak->rajaongkir->status->description;
-			echo "<pre>";
-			print_r ($lacak);
-			echo "</pre>";
-			$status = ($lacak->rajaongkir->status->code == 200)? true :false;
-			echo '2';
-			if ($status){
-				$manifests = array_reverse($lacak->rajaongkir->result->manifest, true);
-				echo '3';
-			}
+			$traking_lain = true;
 		}
 	}
 	if ($traking_jne){
@@ -34,6 +26,14 @@
 		$status = (isset($lacak->cnote->cnote_no))? true : false;
 		if ($status){
 			$track = array_reverse($lacak->history, true);
+		}
+	}
+	if ($traking_lain){
+		$lacak = $this->ongkir->lacak($shop->sale_resi,$kurir->kirim_kurir);
+		$desc = $lacak->rajaongkir->status->description;
+		$status = ($lacak->rajaongkir->status->code == 200)? true :false;
+		if ($status){
+			$manifests = array_reverse($lacak->rajaongkir->result->manifest, true);
 		}
 	}
 ?>
