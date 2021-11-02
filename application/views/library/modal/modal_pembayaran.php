@@ -262,7 +262,7 @@
               </div>
               <div class="col-12 text-center mt-2">
                 Silahkan lakukan pembayaran sebelum jam<br>
-                <span class="date_limit"><?=date('H:i:s', strtotime($sale->sale_datelimit));?></span>
+                <span class="date_limit"><?=date('H:i', strtotime($sale->sale_datelimit));?></span>
               </div>
               <div class="col-12 text-center">
                 <a href="javascript:void(0)" id="back" class="text-muted">Ubah Cara Pembayaran</a>
