@@ -36,7 +36,7 @@
 				$object['sale_statuskurir'] = 'resi';
 			}
 		}else{
-			$object['sale_statuskurir'] = 'success';
+			$object['sale_statuskurir'] = 'sukses';
 		}
 		
 	if ($cetak){
