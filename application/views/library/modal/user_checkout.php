@@ -115,17 +115,19 @@
 						$('#kecamatan').html('<select class="form-control" ><option value=""> - </option>;</select>');
 						$('#kurir').html('<select class="form-control" ><option value=""> - </option>;</select>');
 						$('#service').html('<select class="form-control" ><option value=""> - </option>;</select>');
+						$('#kodepos').val('');
 					});
 		    	$('#provinsi').change(function(event) {
 		    		$('#kota').html('<select class="form-control" ><option value=""> - </option>;</select>');
 		    		$('#kecamatan').html('<select class="form-control" ><option value=""> - </option>;</select>');
 		    		$('#kurir').html('<select class="form-control" ><option value=""> - </option>;</select>');
 		    		$('#service').html('<select class="form-control" ><option value=""> - </option>;</select>');
+		    		$('#kodepos').val('');
 				    $.ajax({
 				    	url: '<?=base_url('ongkirmodel/loadcity')?>',
 				    	type: 'get',
 				    	dataType: 'json',
-				    	data: {id: $(this).val()},
+				    	data: {provinsi: $(this).val()},
 				    })
 				    .done(function(data) {
 				    	$('#select_kota').html(data.view);
@@ -156,14 +158,16 @@
 		    		$('#kecamatan').html('<select class="form-control" ><option value=""> - </option>;</select>');
 		    		$('#kurir').html('<select class="form-control" ><option value=""> - </option>;</select>');
 		    		$('#service').html('<select class="form-control" ><option value=""> - </option>;</select>');
+		    		$('#kodepos').val('');
 				    $.ajax({
 				    	url: '<?=base_url('ongkirmodel/getkecamatan')?>',
 				    	type: 'get',
 				    	dataType: 'json',
-				    	data: {id: $(this).val()},
+				    	data: {provinsi: $('#provinsi').val(), city: $(this).val()},
 				    })
 				    .done(function(data) {
 				    	$('#select_kecamatan').html(data.view);
+				    	$('#kodepos').val(data.post);
 				    });
 
 		    	});
@@ -195,7 +199,7 @@
 						    	url: '<?=base_url('ongkirmodel/getkurir')?>',
 						    	type: 'get',
 						    	dataType: 'json',
-						    	data: {kecamatan: $(this).val(), $provinsi},
+						    	data: {kecamatan: $(this).val(), provinsi:<?=$provinsi?>},
 						    })
 						    .done(function(data) {
 						    	$('#select_kurir').html(data.view);
@@ -208,7 +212,7 @@
 		    		<div class="form-group">
 				      <label for="kodepos" >Kode Pos :</label>
 				      <div class="input-group">
-				      	<input type="text" name="kodepos" value="<?=$kodepos?>" class="form-control text-uppercase">
+				      	<input type="text" name="kodepos" id="kodepos" value="<?=$kodepos?>" class="form-control text-uppercase">
 				      </div>
 				    </div>
 		    	</div>

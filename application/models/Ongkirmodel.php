@@ -20,9 +20,9 @@ class Ongkirmodel extends CI_Model {
 		if ($return['status']){
 
 			$return['type'] = 'success';
-			$view = '<select name="kota" data-provinsi="'.get('id').'" class="form-control text-uppercase" id="kota">';
+			$view = '<select name="kota" data-provinsi="'.get('provinsi').'" class="form-control text-uppercase" id="kota">';
 				$view .= '<option value="" selected="" disabled="">PILIH</option>';
-				$this->db->where('city_provinceid', get('id'));
+				$this->db->where('city_provinceid', get('provinsi'));
 				$get_city = $this->db->get('master_city');
 				foreach ($get_city->result() as $city) {
 					$view .= '<option value="'.$city->city_id.'-'.$city->city_postalcode.'">'.$city->city_type.' '.$city->city_name.'</option>';
@@ -46,10 +46,11 @@ class Ongkirmodel extends CI_Model {
 	        			url: '".base_url('ongkirmodel/getkecamatan')."',
 	        			type: 'get',
 	        			dataType: 'json',
-	        			data: {id: res[0],provinsi},
+	        			data: {city: res[0],provinsi},
 	        		})
 	        		.done(function(data) {
 	        			$('#select_kecamatan').html(data.view);
+	        			$('#kodepos').val(data.post);
 	        		});
 	        		
 	        	});
@@ -79,7 +80,7 @@ class Ongkirmodel extends CI_Model {
 			$provinsi = get('provinsi');
 			$view = '<select name="kecamatan" data-provinsi="'.$provinsi.'" class="form-control text-uppercase" id="kecamatan">';
 				$view .= '<option value="" selected="" disabled="">PILIH</option>';
-				foreach ($this->ongkir->subdistrict(get('id')) as $subdistrict) {
+				foreach ($this->ongkir->subdistrict(get('city')) as $subdistrict) {
 					$view .= '<option value="'.$subdistrict->subdistrict_id.'">'.$subdistrict->subdistrict_name.'</option>';
       	}
       	$view .= '</select>';
@@ -108,6 +109,7 @@ class Ongkirmodel extends CI_Model {
 		    	</script>
       	";
 			$return['view'] = $view;
+			$return['post'] = '';
 		}
 	
 		return $return;
@@ -209,6 +211,11 @@ class Ongkirmodel extends CI_Model {
 				$this->db->where('expedisi_provinsi', get('provinsi'));
 				$get_exp = $this->db->get('master_expedisi')->row();
 				$view .= '<option value="EXPRESS-'.$get_exp->expedisi_cost.'">'.$get_exp->expedisi_day.' Hari Kerja - '.uang($get_exp->expedisi_cost).'</option>';
+			}else if (get('kurir') == 'jne'){
+				$get_exp = $this->jnemodel->cek_ongkir(get('tujuan'), $weight);
+				foreach (json_decode($get_exp) as $servis){
+					$view .= '<option value="'.$servis->service_display.'-'.$servis->price.'">'.$servis->etd_from.'-'.$servis->etd_thru.' Hari Kerja - '.uang($servis->price).'</option>';
+				}
 			}else{
 				foreach ($this->ongkir->cost(get('tujuan'), $weight, get('kurir'))->rajaongkir->results[0]->costs as $cost) {
 					$hari = ($cost->cost[0]->etd)? $cost->cost[0]->etd : '3-5 ';

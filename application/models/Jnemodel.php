@@ -61,21 +61,30 @@ class Jnemodel extends CI_Model {
     return json_decode($return);
   }
 
+  public function getCode($subdis='')
+  {
+    $this->db->join('master_city', 'subdistrict_cityid = city_id', 'left');
+    $this->db->where('subdistrict_id', $subdis);
+    $get = $this->db->get('master_subdistrict')->row();
+    return $get->city_jnecode;
+  }
+
 
   public function cek_ongkir($kode='MXG10000', $berat = '1')
   {
+    $tujuan = $this->getCode($kode);
   	$params['username'] = $this->username;
   	$params['api_key'] = $this->api_key;
   	$params['from'] = $this->FROM;
-  	$params['thru'] = $kode;
-  	$params['weight'] = $berat;
+  	$params['thru'] = $tujuan;
+  	$params['weight'] = ($berat/1000);
   	$out = $this->post('pricedev', $params);
   	foreach ($out->price as $data) {
   		if (($data->service_display == 'OKE') || ($data->service_display == 'REG')|| ($data->service_display == 'YES')){
   			$output[$data->service_display] = $data;
   		}
   	}
-  	return $output;
+  	return json_encode($output);
   }
 
   public function lacak($resi = '')
