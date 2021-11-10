@@ -67,6 +67,8 @@ class Payment extends CI_Controller {
 
 					$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
 					$object_update_sale['sale_price'] = $data_asli['payment_amount'];
+
+					// Ubah Kurir Kalau Pakai IWS Jadi Pakai JNE, buat resi sekalian kalau dikirim
 					$this->db->where('sale_id', $sale->sale_id);
 					$this->db->update('master_sale', $object_update_sale);
 
