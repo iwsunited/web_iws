@@ -104,7 +104,7 @@ class Bcaapi {
 		// }
 
 		$ci->output->set_content_type('application/json');
-		echo json_encode( $rs );
+		echo json_decode( $rs );
 	}
 
 	public function cek_nomer_sama($ret='echo', $rekening='')
