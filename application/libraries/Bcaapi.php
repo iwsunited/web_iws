@@ -99,7 +99,7 @@ class Bcaapi {
 		$header = ["Content-Type: application/x-www-form-urlencoded", "Authorization: ".$this->authen." "];
 		$url = '/api/oauth/token';
 		$post = "grant_type=client_credentials";
-		$rs = $this->bca_curl($header,$url,$post);
+		$rs = $this->bca_curl('POST',$header,$url,$post);
 		return $rs->access_token;
 	}
 
