@@ -245,7 +245,7 @@
 
 		      <div class="form-group">
 						<label>Alamat Lengkap :</label>
-						<textarea type="text" name="alamat"  class="form-control text-uppercase" required="required"></textarea>
+						<input type="text" name="alamat" required="required" class="form-control text-uppercase">
 					</div>
 					<div class="form-group">
 		        <label for="tlf" >No. Telfon :</label>

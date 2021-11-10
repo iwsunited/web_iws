@@ -251,7 +251,7 @@
               	
 						    <div class="form-group">
 									<label>Alamat Lengkap :</label>
-									<textarea type="text" name="alamat"  class="form-control text-uppercase" required="required"><?=$user->member_alamat?></textarea>
+									<input type="text" name="alamat" value="<?=$user->member_alamat?>" required="required" class="form-control text-uppercase">
 								</div>
 
               	<div class="row">
