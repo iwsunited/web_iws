@@ -88,7 +88,7 @@ class Bcaapi {
 		$header[] = 'X-BCA-Key : '.$this->api_key;
 		$header[] = 'X-BCA-Signature : '.$generate_signature['signature'];
 		$header[] = 'Content-Type : "application/json';
-		
+
 		$rs = $this->bca_curl('GET',$header, $url, json_encode($payload) );
 
 		$ci =& get_instance();
@@ -104,11 +104,7 @@ class Bcaapi {
 		// }
 
 		$ci->output->set_content_type('application/json');
-		// $data['url'] = $url;
-		// $data['headers'] = json_encode($header);
-		// $data['output'] = json_encode($rs);
-		
-		// echo json_encode( $data );
+		echo json_encode( $rs );
 	}
 
 	public function cek_nomer_sama($ret='echo', $rekening='')
