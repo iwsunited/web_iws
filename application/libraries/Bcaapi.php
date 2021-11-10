@@ -110,7 +110,6 @@ class Bcaapi {
 		$header['Authorization'] = 'Bearer '.$generate_signature['token'];
 		$header['X-BCA-Timestamp'] = $generate_signature['timestamp'];
 		$header['X-BCA-Key'] = $this->api_key;
-		$header['X-CorrelationID'] = 'Id-15717a6119431c7e5b0acf03 0; Id-15717a611a43ea132aa0cfa0 0';
 		$header['X-BCA-Signature'] = $generate_signature['signature'];
 		$header['Content-Type'] = "application/json";
 		$rs = $this->bca_curl($header, $url, json_encode($payload) );
