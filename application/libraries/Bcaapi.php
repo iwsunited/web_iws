@@ -99,7 +99,7 @@ class Bcaapi {
 
 	public function get_balance($sourceAccountId = [])
 	{
-		$sourceAccountId = array('0613005827','1111111111');
+		$sourceAccountId = array('0613005827');
 		ksort($sourceAccountId);
     $arraySplit = implode(",", $sourceAccountId);
     $arraySplit = urlencode($arraySplit);
