@@ -35,21 +35,21 @@ class Bcaapi {
 
 		echo "<pre>";
 		print_r ($header);
-		echo "</pre>";
+		echo "</pre>\n";
 
 		echo '-- End Of Header --'."\n";
 		echo '-- POST DATA --'."\n";
 		
 		echo "<pre>";
 		print_r ($post);
-		echo "</pre>";
+		echo "</pre>\n";
 		
 		echo '-- End Of POST DATA --'."\n";
 		echo '-- RETURN DATA --'."\n";
 		
 		echo "<pre>";
 		print_r ($return);
-		echo "</pre>";
+		echo "</pre>\n";
 		echo '-- End Of RETURN DATA --'."\n";
 		curl_close($ch);
 		// the_counter('BCA');
