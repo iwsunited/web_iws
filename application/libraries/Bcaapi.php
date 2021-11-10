@@ -32,6 +32,12 @@ class Bcaapi {
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$return = curl_exec($ch);
 		echo "<pre>";
+		print_r ($header);
+		echo "</pre>";
+		echo "<pre>";
+		print_r ($post);
+		echo "</pre>";
+		echo "<pre>";
 		print_r ($return);
 		echo "</pre>";
 		curl_close($ch);
