@@ -14,7 +14,7 @@ class Bcaapi {
 	{
 		$ch = curl_init();
 		$complete_url = $this->url . '' . $url;
-    echo $complete_url;
+    echo 'URL = '.$complete_url;
 		curl_setopt($ch, CURLOPT_URL, $complete_url);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
@@ -136,12 +136,7 @@ class Bcaapi {
 		// $data['url'] = $url;
 		// $data['headers'] = json_encode($header);
 		// $data['output'] = json_encode($rs);
-		echo "<pre>";
-		print_r ($header);
-		echo "</pre>";
-		echo "<pre>";
-		print_r ($rs);
-		echo "</pre>";
+		
 		// echo json_encode( $data );
 	}
 
