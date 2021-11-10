@@ -69,9 +69,9 @@ class Bcaapi {
 	public function generateIsoTime()
   {
      	$date = date('Y-m-d\TH:i:s');
-      // $ISO8601 = sprintf("$date.%s%s", substr(microtime(), 2, 3), date(''));
-      // return $ISO8601.'Z';
-      return date('Y-m-d\TH:i:s.v\Z');
+      $ISO8601 = sprintf("$date.%s%s", substr(microtime(), 2, 3), date(''));
+      return $ISO8601.'Z';
+      // return date('Y-m-d\TH:i:s.v\Z');
   }
 
   public function get_token($value='')
