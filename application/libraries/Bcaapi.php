@@ -13,8 +13,10 @@ class Bcaapi {
 	public function bca_curl($header='', $url='', $post='', $get='')
 	{
 		$ch = curl_init();
-		curl_setopt($ch, CURLOPT_URL, $this->url.''.$url);
-		curl_setopt($ch, CURLOPT_HTTPHEADER, json_decode($header));
+		$complete_url = $this->url . '' . $url;
+    echo $complete_url;
+		curl_setopt($ch, CURLOPT_URL, $complete_url);
+		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
 		curl_setopt($ch, CURLOPT_HEADER, false);
