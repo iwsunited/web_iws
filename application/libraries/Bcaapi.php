@@ -5,10 +5,20 @@ class Bcaapi {
 	public $corp = "UATCORP001"; 
 	public $url = "https://devapi.klikbca.com:9443"; 
 	public $nomer_rekening = "0613005827"; 
+	public $nomer_rekening2 = "0611111231"; 
 	public $api_key = "a16c5bb4-49d1-4a12-9194-db3df367d893";
 	public $api_secret = "2ad77de8-7f0e-4379-bce5-71d70529a611";
 	public $timestamp = '';
 	public $authen = 'Basic ZTMwNWE3NmEtNzhkMy00ZjkyLWI3MzQtYzIzYWU1OGM5N2Q4OjA0MDMxNzQzLTk2NDUtNGJjNy04NGU1LWM4OTQzNjE4YzJjOA==';
+
+	// $builder->baseApiUri('https://api.klikbca.com:443');
+	// $builder->baseOAuth2Uri('https://api.klikbca.com:443');
+	// $builder->clientId('3ed3a742-b3bc-42f2-969c-fa1b8eb1ba62');
+	// $builder->clientSecret('c5b93ad6-dd5a-453d-8b4e-a07c0299dbdb');
+	// $builder->apiKey('b77cbfce-6f49-4ee5-a18d-859ce06011ef');
+	// $builder->apiSecret('edc9d02f-19b1-4425-a852-7abdc37fb643');
+	// $builder->origin('5.181.217.171');
+	// $builder->corporateID('IBSINWISEA');
 
 	public function bca_curl($method ='', $header=[], $url='', $post='', $get='')
 	{
@@ -16,7 +26,10 @@ class Bcaapi {
 		$complete_url = $this->url . '' . $url;
 		curl_setopt($ch, CURLOPT_URL, $complete_url);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
-		curl_setopt($ch, CURLOPT_VERBOSE, true);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+		curl_setopt($ch, CURLOPT_HEADER, false);
+		curl_setopt($ch, CURLOPT_VERBOSE, false);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
 		curl_setopt($ch, CURLOPT_ENCODING, true);
@@ -31,6 +44,19 @@ class Bcaapi {
 		}
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$return = curl_exec($ch);
+
+		echo "<pre>";
+		print_r ($header);
+		echo "</pre>";
+
+		echo "<pre>";
+		print_r ($post);
+		echo "</pre>";
+
+		echo "<pre>";
+		print_r ($return);
+		echo "</pre>";
+
 		curl_close($ch);
 		// the_counter('BCA');
 
@@ -60,22 +86,26 @@ class Bcaapi {
 		
 		$hash = hash("sha256", "");
     if (is_array($payloads)) {
-        ksort($payloads);
+        // ksort($payloads);
         $encoderData = json_encode($payloads, JSON_UNESCAPED_SLASHES);
         $hash = hash("sha256", $encoderData);
     }
+    
     $stringToSign = $method . ":" . $url . ":" . $this->token . ":" . $hash . ":" . $this->timestamp;
+
     $output['signature'] = hash_hmac('sha256', $stringToSign, $this->api_secret);
     $output['token'] = $this->token;
     $output['timestamp'] = $this->timestamp;
-
+    echo "<pre>";
+    print_r ($output);
+    echo "</pre>";
     return $output;
 
 	}
 
-	public function get_balance($sourceAccountId = [])
+	public function get_balance($sourceAccountId = []) // AMAN dan SUKSES
 	{
-		$sourceAccountId = array('0613005827');
+		$sourceAccountId = array($this->nomer_rekening,$this->nomer_rekening2);
 		ksort($sourceAccountId);
     $arraySplit = implode(",", $sourceAccountId);
     $arraySplit = urlencode($arraySplit);
@@ -83,163 +113,92 @@ class Bcaapi {
 		$payload[] = null;
 		$generate_signature = $this->signature('GET', $url);
 
-		$header[] = 'Authorization : Bearer '.$generate_signature['token'];
-		$header[] = 'X-BCA-Timestamp : '.$generate_signature['timestamp'];
-		$header[] = 'X-BCA-Key : '.$this->api_key;
-		$header[] = 'X-BCA-Signature : '.$generate_signature['signature'];
-		$header[] = 'Content-Type : "application/json';
+		$header = ["Authorization: Bearer ".$generate_signature['token'], "X-BCA-Timestamp: ".$generate_signature['timestamp'], "X-BCA-Key: ".$this->api_key, "X-BCA-Signature: ".$generate_signature['signature'], "Content-Type: application/json"];
 
 		$rs = $this->bca_curl('GET',$header, $url, json_encode($payload) );
 
 		$ci =& get_instance();
-		// $return = $rs->getBalanceResponse;
-		// if ($return->parameters->responseCode == '001'){
-		// 	$hasil = $return->parameters;
-		// 	$insertt['keuangan_bank'] = 'BCA';
-		// 	$insertt['keuangan_saldo'] = $hasil->accountBalance;
-		// 	$insertt['keuangan_date'] = date('Y-m-d H:i:s');
-		// 	$ci->db->insert('master_keuangan', $insertt);
-		// }else{
-		// 	$hasil = $return->parameters->errorMessage;
-		// }
-
-		$ci->output->set_content_type('application/json');
-		echo json_decode( $rs );
-	}
-
-	public function cek_nomer_sama($ret='echo', $rekening='')
-	{
-		$ci =& get_instance();
-		$rek = ($rekening == '')? post('no_rekening') : $rekening;
-		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
-		$payload = [
-			"clientId" => $this->client_id, 
-	    "customerReferenceNumber" => date('YmdHis').random_int(100000, 999999),
-	    "accountNo" => $rek,
-		];
-		$signature = $this->signature($payload);
-		$token = $this->get_token();
-		$url = 'H2H/v2/getinhouseinquiry?access_token='.$token;
-		$post = ['signature' => $signature]; 
-		$posts = array_merge($payload,$post);
-		$rs = $this->bca_curl($header, $url, json_encode($posts) );
-		
-		$return = $rs->getInHouseInquiryResponse;
-		if ($return->parameters->responseCode == '001'){
-			$hasil = $return->parameters;
-		}else{
-			$hasil = $return->parameters->errorMessage;
-		}
-		if ($ret == 'echo'){
-			$ci->output->set_content_type('application/json');
-			echo json_encode( $hasil );
-		}else{
-			return $hasil;
-		}
-	}
-
-	public function cek_nomer_lain($ret='echo', $rekening='', $kode ='')
-	{
-		$ci =& get_instance();
-		$rek = ($rekening == '')? post('no_rekening') : $rekening;
-		$kode_bank = ($kode == '')? post('kode_bank') : $kode;
-		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
-		$payload = [
-			"clientId" => $this->client_id, 
-	    "customerReferenceNumber" => date('YmdHis').random_int(100000, 999999),
-	    "accountNum" => $this->nomer_rekening,
-	    "destinationBankCode" => $kode_bank,
-	    "destinationAccountNum" => $rek,
-		];
-		$signature = $this->signature($payload);
-		$token = $this->get_token();
-		$url = 'H2H/v2/getinterbankinquiry?access_token='.$token;
-		$post = ['signature' => $signature]; 
-		$posts = array_merge($payload,$post);
-		$rs = $this->bca_curl($header, $url, json_encode($posts) );
-		$return = $rs->getInterbankInquiryResponse;
-		if ($return->parameters->responseCode == '001'){
-			$hasil = $return->parameters;
-		}else{
-			$hasil = $return->parameters;
-		}
-		if ($ret == 'echo'){
-			$ci->output->set_content_type('application/json');
-			echo json_encode( $hasil );
-		}else{
-			return $hasil;
+		$out = json_encode($rs->AccountDetailDataSuccess);
+		foreach (json_decode($out) as $key ) {
+			echo $key->AvailableBalance;
+			$hasil = $key->AvailableBalance;
+			$insertt['keuangan_bank'] = 'BCA';
+			$insertt['keuangan_rekening'] = $key->AccountNumber;
+			$insertt['keuangan_saldo'] = $key->AvailableBalance;
+			$insertt['keuangan_date'] = date('Y-m-d H:i:s');
+			$ci->db->insert('master_keuangan', $insertt);
 		}
 	}
 
 	public function transfer_sesama($no_rekening='',$amount='',$pesan='', $cek = '',$ret='echo')
 	{
 		$ci =& get_instance();
-		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
-		$nomer_ref = date('YmdHis').random_int(100000, 999999);
+		$nomer_ref = random_int(10000000, 99999999);
 		if ($cek != 'admin_operating'){
 			$no_rekening = post('no_rekening');
 			$amount = post('amount');
 			$pesan = post('pesan');
 		}
 
-		if (($no_rekening == '') && ($amount == '') && ($pesan == '')){
-			$ci->output->set_content_type('application/json');
-			echo json_encode( $hasil['message'] = 'transfer Gagal' ); 
-		}else{
+		// if (($no_rekening == '') && ($amount == '') && ($pesan == '')){
+		// 	$ci->output->set_content_type('application/json');
+		// 	echo json_encode( $hasil['message'] = 'transfer Gagal' ); 
+		// }else{
 
+			$url = '/banking/corporates/transfers';
 			$payload = [
-				"clientId" => $this->client_id, 
-		    "customerReferenceNumber" => $nomer_ref,
-		    "paymentMethod" => "0", // ubah ke 2 jika ingin LLG atau 1 jika RTGS
-		    "debitAccountNo" => $this->nomer_rekening,
-		    "creditAccountNo" => $no_rekening,
-		    "valueDate" => date('YmdHis'),
-		    "valueCurrency" => "IDR",
-		    "valueAmount" => $amount,
-		    "remark" => $pesan,
-		    /* 
-					Tambahan jika ingin melakukan paymentMethod selain 0
-					"destinationBankCode" => 'KODE BANK LAIN',
-					"beneficiaryName" => 'NAMA PEMILIK REKENING',
-					"beneficiaryAddress1" => 'ALAMAT PEMILIK REKENING',
-					"chargingModelId" => 'OUR' // MEMANG SEPERTI INI
-		    */
-			];
-			$signature = $this->signature($payload);
-			$token = $this->get_token();
-			$url = 'H2H/v2/dopayment?access_token='.$token;
-			$post = ['signature' => $signature]; 
-			$posts = array_merge($payload,$post);
-			$rs = $this->bca_curl($header, $url, json_encode($posts) );
-			if (isset($rs->getInHouseInquiryResponse)){
-				$hasil = $rs->getInHouseInquiryResponse->parameters->errorMessage;
-			}else{
-				$return = $rs->doPaymentResponse;
-				if ($return->parameters->responseCode == '001'){
-					$hasil = $return->parameters;
-					$hasil->customerReferenceNumber = $nomer_ref;
-					$insertt['trbank_bank'] = 'BCA';
-					$insertt['trbank_masuk'] = '0';
-					$insertt['trbank_keluar'] = $amount;
-					$insertt['trbank_kode'] = $nomer_ref;
-					$insertt['trbank_desc'] = $pesan;
-					$insertt['trbank_tujuan'] = 'BCA';
-					$insertt['trbank_no_rekening'] = 'BCA';
-					$insertt['trbank_nama_rekening'] = '';
-					$insertt['trbank_created'] = date('Y-m-d H:i:s');
-					$insertt['trbank_date'] = date('Y-m-d H:i:s');
-					$ci->db->insert('master_trbank', $insertt);
-				}else{
-					$hasil = $return->parameters;
-				}
-			}
-			if ($ret == 'echo'){
-				$ci->output->set_content_type('application/json');
-				echo json_encode( $hasil );
-			}else{
-				return $hasil;
-			}
-		}
+			   "CorporateID" => "UATCORP001",
+			   "SourceAccountNumber" => "0613005827",
+			   "TransactionID" => $nomer_ref,
+			   "TransactionDate" => "2021-11-10",
+			   "ReferenceID" => $nomer_ref."/PO/".date('Y'),
+			   "CurrencyCode" => "IDR",
+			   "Amount" => "10000.00",
+			   "BeneficiaryAccountNumber" => "0611111231",
+			   "Remark1" => "Transfer Test",
+			   "Remark2" => "Online Transfer"
+				];
+
+			$generate_signature = $this->signature('POST', $url, $payload);
+			// $payload = http_build_query($payload);
+
+			$header = ["Authorization: Bearer ".$generate_signature['token'], "X-BCA-Timestamp: ".$generate_signature['timestamp'], "X-BCA-Key: ".$this->api_key, "X-BCA-Signature: ".$generate_signature['signature'], "Content-Type: application/json"];
+
+			$rs = $this->bca_curl('POST',$header, $url, $payload);
+
+			$ci->output->set_content_type('application/json');
+			// echo json_encode( $rs );
+
+
+			// if (isset($rs->getInHouseInquiryResponse)){
+			// 	$hasil = $rs->getInHouseInquiryResponse->parameters->errorMessage;
+			// }else{
+			// 	$return = $rs->doPaymentResponse;
+			// 	if ($return->parameters->responseCode == '001'){
+			// 		$hasil = $return->parameters;
+			// 		$hasil->customerReferenceNumber = $nomer_ref;
+			// 		$insertt['trbank_bank'] = 'BCA';
+			// 		$insertt['trbank_masuk'] = '0';
+			// 		$insertt['trbank_keluar'] = $amount;
+			// 		$insertt['trbank_kode'] = $nomer_ref;
+			// 		$insertt['trbank_desc'] = $pesan;
+			// 		$insertt['trbank_tujuan'] = 'BCA';
+			// 		$insertt['trbank_no_rekening'] = 'BCA';
+			// 		$insertt['trbank_nama_rekening'] = '';
+			// 		$insertt['trbank_created'] = date('Y-m-d H:i:s');
+			// 		$insertt['trbank_date'] = date('Y-m-d H:i:s');
+			// 		$ci->db->insert('master_trbank', $insertt);
+			// 	}else{
+			// 		$hasil = $return->parameters;
+			// 	}
+			// }
+			// if ($ret == 'echo'){
+			// 	$ci->output->set_content_type('application/json');
+			// 	echo json_encode( $hasil );
+			// }else{
+			// 	return $hasil;
+			// }
+		// }
 	}
 
 	public function transfer_berbeda($no_rekening = '',$amount = '',$kode_bank = '', $cek = '',$ret='echo')
