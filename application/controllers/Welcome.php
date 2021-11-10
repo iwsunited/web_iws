@@ -81,8 +81,8 @@ class Welcome extends CI_Controller {
 
 	public function isoTime()
 	{
-		$date = date('Y-m-d\TH:i:s\Z');
-    $ISO8601 = sprintf("$date.%s%s", substr(microtime(), 2, 3), date('P'));
+		$date = date('Y-m-d\TH:i:s');
+    $ISO8601 = sprintf("$date.%s%s", substr(microtime(), 2, 3), date('Z'));
 
     echo $ISO8601.'<br>';
 	}
