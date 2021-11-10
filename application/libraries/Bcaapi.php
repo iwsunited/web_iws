@@ -14,7 +14,7 @@ class Bcaapi {
 	{
 		$ch = curl_init();
 		curl_setopt($ch, CURLOPT_URL, $this->url.''.$url);
-		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
+		curl_setopt($ch, CURLOPT_HTTPHEADER, json_encode($header));
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
 		curl_setopt($ch, CURLOPT_HEADER, false);
