@@ -110,7 +110,7 @@ class Bcaapi {
     $arraySplit = implode(",", $sourceAccountId);
     $arraySplit = urlencode($arraySplit);
 		$url = '/banking/v3/corporates/'.$this->corp.'/accounts/'.$arraySplit;
-		$payload[] = null;
+		$payload[] = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
 		$generate_signature = $this->signature('GET', $url);
 
 		$header['Authorization'] = 'Bearer '.$generate_signature['token'];
