@@ -10,17 +10,15 @@ class Bcaapi {
 	public $timestamp = '';
 	public $authen = 'Basic ZTMwNWE3NmEtNzhkMy00ZjkyLWI3MzQtYzIzYWU1OGM5N2Q4OjA0MDMxNzQzLTk2NDUtNGJjNy04NGU1LWM4OTQzNjE4YzJjOA==';
 
-	public function bca_curl($method ='', $header='', $url='', $post='', $get='')
+	public function bca_curl($method ='', $header=[], $url='', $post='', $get='')
 	{
 		$ch = curl_init();
 		$complete_url = $this->url . '' . $url;
     echo 'URL = '.$complete_url;
 		curl_setopt($ch, CURLOPT_URL, $complete_url);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
-		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
 		curl_setopt($ch, CURLOPT_HEADER, true);
-		curl_setopt($ch, CURLOPT_VERBOSE, false);
+		curl_setopt($ch, CURLOPT_VERBOSE, true);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
 		curl_setopt($ch, CURLOPT_ENCODING, true);
@@ -52,39 +50,6 @@ class Bcaapi {
 
 		return json_decode($return);
 	}
-
-	function bca_get($header='', $url='', $post='', $get='')
-	{
-      $curl = curl_init();
-      $complete_url = $this->url . '' . $url;
-      echo $complete_url;
-      curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
-      curl_setopt($curl, CURLOPT_URL, $complete_url);
-      curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
-      curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
-      curl_setopt($curl, CURLOPT_ENCODING, "");
-      curl_setopt($curl, CURLOPT_MAXREDIRS,  10);
-      curl_setopt($curl, CURLOPT_TIMEOUT,  30);
-      curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
-      $request = curl_exec($curl);
-      $return = ($request === FALSE) ? curl_error($curl) : $request;
-      curl_close($curl);
-
-      echo "<pre>";
-			print_r ($header);
-			echo "</pre>";
-			
-			echo "<pre>";
-			print_r ($post);
-			echo "</pre>";
-			
-			echo "<pre>";
-			print_r ($return);
-			echo "</pre>";
-			curl_close($ch);
-      return json_decode($return);
-      
-  }
 
 	public function generateIsoTime()
   {
