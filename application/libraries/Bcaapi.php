@@ -94,7 +94,7 @@ class Bcaapi {
         $hash = hash("sha256", $encoderData);
     }
     $stringToSign = $method . ":" . $url . ":" . $this->token . ":" . $hash . ":" . $this->timestamp;
-    
+    echo 'stringToSign = '.$stringToSign;
     $output['signature'] = hash_hmac('sha256', $stringToSign, $this->api_secret);
     $output['token'] = $this->token;
     $output['timestamp'] = $this->timestamp;
@@ -110,7 +110,7 @@ class Bcaapi {
     $arraySplit = implode(",", $sourceAccountId);
     $arraySplit = urlencode($arraySplit);
 		$url = '/banking/v3/corporates/'.$this->corp.'/accounts/'.$arraySplit;
-		$payload[] = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+		$payload[] = null;
 		$generate_signature = $this->signature('GET', $url);
 
 		$header['Authorization'] = 'Bearer '.$generate_signature['token'];
