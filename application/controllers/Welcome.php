@@ -79,10 +79,13 @@ class Welcome extends CI_Controller {
 			}
 	}
 
-	public function bca_get_balance()
+	public function isoTime()
 	{
-		$this->load->library('bcaapi');
-		$get = $this->bcaapi->get_balance();
+		$date = date('Y-m-d\TH:i:s');
+    $ISO8601 = sprintf("$date.%s%s", substr(microtime(), 2, 3), date('P'));
+
+    echo $ISO8601;
+    echo date('Y-m-d\TH:i:sZ');
 	}
 
 	public function cek_resi($shop_id='10338')
