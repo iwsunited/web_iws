@@ -29,6 +29,9 @@ class Bcaapi {
 		curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$return = curl_exec($ch);
+		echo "<pre>";
+		print_r ($return);
+		echo "</pre>";
 		curl_close($ch);
 		// the_counter('BCA');
 
