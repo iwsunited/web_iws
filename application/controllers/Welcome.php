@@ -82,9 +82,10 @@ class Welcome extends CI_Controller {
 	public function isoTime()
 	{
 		$date = date('Y-m-d\TH:i:s');
-    $ISO8601 = sprintf("$date.%s%s", substr(microtime(), 2, 3), date('Z'));
+    $ISO8601 = sprintf("$date.%s%s", substr(microtime(), 2, 3));
 
     echo $ISO8601.'<br>';
+    echo $date->toIso8601ZuluString('millisecond');
 	}
 
 	public function cek_resi($shop_id='10338')
