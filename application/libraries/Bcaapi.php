@@ -14,7 +14,6 @@ class Bcaapi {
 	{
 		$ch = curl_init();
 		$complete_url = $this->url . '' . $url;
-    echo 'URL = '.$complete_url;
 		curl_setopt($ch, CURLOPT_URL, $complete_url);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
 		curl_setopt($ch, CURLOPT_VERBOSE, true);
@@ -32,18 +31,6 @@ class Bcaapi {
 		}
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$return = curl_exec($ch);
-
-		echo "<pre>";
-		print_r ($header);
-		echo "</pre>";
-		
-		echo "<pre>";
-		print_r ($post);
-		echo "</pre>";
-		
-		echo "<pre>";
-		print_r ($return);
-		echo "</pre>";
 		curl_close($ch);
 		// the_counter('BCA');
 
@@ -78,7 +65,6 @@ class Bcaapi {
         $hash = hash("sha256", $encoderData);
     }
     $stringToSign = $method . ":" . $url . ":" . $this->token . ":" . $hash . ":" . $this->timestamp;
-    echo 'stringToSign = '.$stringToSign.'<br>';
     $output['signature'] = hash_hmac('sha256', $stringToSign, $this->api_secret);
     $output['token'] = $this->token;
     $output['timestamp'] = $this->timestamp;
@@ -97,12 +83,12 @@ class Bcaapi {
 		$payload[] = null;
 		$generate_signature = $this->signature('GET', $url);
 
-		// $header['Authorization'] = 'Bearer '.$generate_signature['token'];
-		// $header['X-BCA-Timestamp'] = $generate_signature['timestamp'];
-		// $header['X-BCA-Key'] = $this->api_key;
-		// $header['X-BCA-Signature'] = $generate_signature['signature'];
-		// $header['Content-Type'] = "application/json";
-		$header = ["Authorization: Bearer ".$generate_signature['token'], "X-BCA-Timestamp: ".$generate_signature['timestamp'], "X-BCA-Key: ".$this->api_key, "X-BCA-Signature: ".$generate_signature['signature'], "Content-Type: application/json"];
+		$header[] = 'Authorization : Bearer '.$generate_signature['token'];
+		$header[] = 'X-BCA-Timestamp : '.$generate_signature['timestamp'];
+		$header[] = 'X-BCA-Key : '.$this->api_key;
+		$header[] = 'X-BCA-Signature : '.$generate_signature['signature'];
+		$header[] = 'Content-Type : "application/json';
+		
 		$rs = $this->bca_curl('GET',$header, $url, json_encode($payload) );
 
 		$ci =& get_instance();
