@@ -27,7 +27,7 @@ class Bcaapi {
 		curl_setopt($ch, CURLOPT_AUTOREFERER, true);
 		curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
 		curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2062.120 Safari/537.36");
-		curl_setopt($ch, CURLOPT_POST, true);
+		curl_setopt($ch, CURLOPT_POST, false);
 		curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$return = curl_exec($ch);
@@ -54,7 +54,7 @@ class Bcaapi {
       $curl = curl_init();
       $complete_url = $this->url . '' . $url;
       echo $complete_url;
-      curl_setopt($curl, CURLOPT_HTTPHEADER, json_encode($header));
+      curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
       curl_setopt($curl, CURLOPT_URL, $complete_url);
       curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
       curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
@@ -65,6 +65,19 @@ class Bcaapi {
       $request = curl_exec($curl);
       $return = ($request === FALSE) ? curl_error($curl) : $request;
       curl_close($curl);
+
+      echo "<pre>";
+			print_r ($header);
+			echo "</pre>";
+			
+			echo "<pre>";
+			print_r ($post);
+			echo "</pre>";
+			
+			echo "<pre>";
+			print_r ($return);
+			echo "</pre>";
+			curl_close($ch);
       return json_decode($return);
       
   }
