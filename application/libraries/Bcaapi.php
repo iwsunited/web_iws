@@ -40,7 +40,7 @@ class Bcaapi {
       $curl = curl_init();
       $complete_url = $this->url . '' . $url;
       echo $complete_url;
-      curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
+      curl_setopt($curl, CURLOPT_HTTPHEADER, json_encode($header));
       curl_setopt($curl, CURLOPT_URL, $complete_url);
       curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
       curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
@@ -108,7 +108,7 @@ class Bcaapi {
 		$header['X-CorrelationID'] = 'Id-15717a6119431c7e5b0acf03 0; Id-15717a611a43ea132aa0cfa0 0';
 		$header['X-BCA-Signature'] = $generate_signature['signature'];
 		$header['Content-Type'] = "application/json";
-		$rs = $this->bca_get(json_encode($header), $url, json_encode($payload) );
+		$rs = $this->bca_curl($header, $url, json_encode($payload) );
 
 		$ci =& get_instance();
 		// $return = $rs->getBalanceResponse;
