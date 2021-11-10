@@ -94,7 +94,7 @@ class Bcaapi {
         $hash = hash("sha256", $encoderData);
     }
     $stringToSign = $method . ":" . $url . ":" . $this->token . ":" . $hash . ":" . $this->timestamp;
-    echo 'stringToSign = '.$stringToSign;
+    echo 'stringToSign = '.$stringToSign.'<br>';
     $output['signature'] = hash_hmac('sha256', $stringToSign, $this->api_secret);
     $output['token'] = $this->token;
     $output['timestamp'] = $this->timestamp;
