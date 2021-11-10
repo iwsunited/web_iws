@@ -10,7 +10,7 @@ class Bcaapi {
 	public $timestamp = '';
 	public $authen = 'Basic ZTMwNWE3NmEtNzhkMy00ZjkyLWI3MzQtYzIzYWU1OGM5N2Q4OjA0MDMxNzQzLTk2NDUtNGJjNy04NGU1LWM4OTQzNjE4YzJjOA==';
 
-	public function bca_curl($header='', $url='', $post='', $get='')
+	public function bca_curl($method ='', $header='', $url='', $post='', $get='')
 	{
 		$ch = curl_init();
 		$complete_url = $this->url . '' . $url;
@@ -19,7 +19,7 @@ class Bcaapi {
 		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-		curl_setopt($ch, CURLOPT_HEADER, false);
+		curl_setopt($ch, CURLOPT_HEADER, true);
 		curl_setopt($ch, CURLOPT_VERBOSE, false);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
@@ -27,8 +27,12 @@ class Bcaapi {
 		curl_setopt($ch, CURLOPT_AUTOREFERER, true);
 		curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
 		curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2062.120 Safari/537.36");
-		curl_setopt($ch, CURLOPT_POST, false);
-		curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+		if ($method != 'GET'){
+			curl_setopt($ch, CURLOPT_POST, true);
+			curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+		}else{
+			curl_setopt($ch, CURLOPT_HTTPGET, true);
+		}
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$return = curl_exec($ch);
 
@@ -134,7 +138,7 @@ class Bcaapi {
 		$header['X-BCA-Key'] = $this->api_key;
 		$header['X-BCA-Signature'] = $generate_signature['signature'];
 		$header['Content-Type'] = "application/json";
-		$rs = $this->bca_curl($header, $url, json_encode($payload) );
+		$rs = $this->bca_curl('GET',$header, $url, json_encode($payload) );
 
 		$ci =& get_instance();
 		// $return = $rs->getBalanceResponse;
