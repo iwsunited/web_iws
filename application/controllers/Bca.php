@@ -24,19 +24,28 @@ class Bca extends CI_Controller {
 	{
 		require 'bca-api-sdk-php.phar';
 		$builder = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApiConfigBuilder();
-		$builder->baseApiUri('https://api.klikbca.com:443');
-		$builder->baseOAuth2Uri('https://api.klikbca.com:443');
-		$builder->clientId('3ed3a742-b3bc-42f2-969c-fa1b8eb1ba62');
-		$builder->clientSecret('c5b93ad6-dd5a-453d-8b4e-a07c0299dbdb');
-		$builder->apiKey('b77cbfce-6f49-4ee5-a18d-859ce06011ef');
-		$builder->apiSecret('edc9d02f-19b1-4425-a852-7abdc37fb643');
+		// $builder->baseApiUri('https://api.klikbca.com:443');
+		// $builder->baseOAuth2Uri('https://api.klikbca.com:443');
+		// $builder->clientId('3ed3a742-b3bc-42f2-969c-fa1b8eb1ba62');
+		// $builder->clientSecret('c5b93ad6-dd5a-453d-8b4e-a07c0299dbdb');
+		// $builder->apiKey('b77cbfce-6f49-4ee5-a18d-859ce06011ef');
+		// $builder->apiSecret('edc9d02f-19b1-4425-a852-7abdc37fb643');
+		// $builder->origin('5.181.217.171');
+		// $builder->corporateID('IBSINWISEA');
+
+		$builder->baseApiUri('https://devapi.klikbca.com:9443');
+		$builder->baseOAuth2Uri('https://devapi.klikbca.com:9443');
+		$builder->clientId('e305a76a-78d3-4f92-b734-c23ae58c97d8');
+		$builder->clientSecret('04031743-9645-4bc7-84e5-c8943618c2c8');
+		$builder->apiKey('a16c5bb4-49d1-4a12-9194-db3df367d893');
+		$builder->apiSecret('2ad77de8-7f0e-4379-bce5-71d70529a611');
 		$builder->origin('5.181.217.171');
-		$builder->corporateID('IBSINWISEA');
+		$builder->corporateID('UATCORP001');
 
 		$config = $builder->build();
 
 		$businessBankingApi = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApi($config);
-		$response = $businessBankingApi->getBalance(['0333816706']);
+		$response = $businessBankingApi->getBalance(['0611104625','111111111']);
 
 		echo "<pre>";
 		print_r ($response);
