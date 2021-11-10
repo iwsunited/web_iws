@@ -14,7 +14,7 @@ class Bcaapi {
 	{
 		$ch = curl_init();
 		$complete_url = $this->url . '' . $url;
-    echo 'URL = '.$complete_url;
+    echo 'URL = '.$complete_url."\n";
 		curl_setopt($ch, CURLOPT_URL, $complete_url);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
@@ -31,15 +31,26 @@ class Bcaapi {
 		curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$return = curl_exec($ch);
+		echo '-- Header --'."\n";
+
 		echo "<pre>";
 		print_r ($header);
 		echo "</pre>";
+
+		echo '-- End Of Header --'."\n";
+		echo '-- POST DATA --'."\n";
+		
 		echo "<pre>";
 		print_r ($post);
 		echo "</pre>";
+		
+		echo '-- End Of POST DATA --'."\n";
+		echo '-- RETURN DATA --'."\n";
+		
 		echo "<pre>";
 		print_r ($return);
 		echo "</pre>";
+		echo '-- End Of RETURN DATA --'."\n";
 		curl_close($ch);
 		// the_counter('BCA');
 
