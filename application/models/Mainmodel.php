@@ -10,6 +10,17 @@ class Mainmodel extends CI_Model {
 		
 	}
 
+	public function cek_produk($value='')
+	{
+		$this->db->where('member_produk >','0');
+		$get = $this->db->get('master_member');
+		foreach ($get->result() as $data) {
+			$object['secure_produk'] = $data->member_produk;
+			$this->db->where('secure_member_id', $data->member_id);
+			$this->db->update('master_secure', $object);
+		}
+	}
+
 	public function checkPengirimanProduk()
 	{
 		$this->db->where('sale_pengiriman', 'kirim');
@@ -22,6 +33,13 @@ class Mainmodel extends CI_Model {
 					$upd['sale_statuskurir'] = 'sukses';
 					$this->db->where('sale_id', $data->sale_id);
 					$this->db->update('master_sale', $upd);
+					if ($data->sale_type == 'Aktivasi'){
+						foreach (json_decode($data->sale_datapembelian) as $item) {
+							$update_member['secure_produk'] = $item->id;	
+							$this->db->where('secure_id', $data->sale_secureid);
+							$this->db->update('master_secure', $update_member);
+						}
+					}
 				}
 			}else{
 				$tgl = date('Y-m-d', strtotime('+10 Day', strtotime($data->sale_datesuccess)));
@@ -29,6 +47,13 @@ class Mainmodel extends CI_Model {
 					$upd['sale_statuskurir'] = 'sukses';
 					$this->db->where('sale_id', $data->sale_id);
 					$this->db->update('master_sale', $upd);
+					if ($data->sale_type == 'Aktivasi'){
+						foreach (json_decode($data->sale_datapembelian) as $item) {
+							$update_member['secure_produk'] = $item->id;	
+							$this->db->where('secure_id', $data->sale_secureid);
+							$this->db->update('master_secure', $update_member);
+						}
+					}
 				}
 			}
 		}
