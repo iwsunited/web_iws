@@ -15,6 +15,7 @@ class Mainmodel extends CI_Model {
 		$this->db->where('member_id >', $value);
 		$this->db->where('member_id <', $value2);
 		$this->db->where('member_produk >','0');
+		$this->db->select('member_id,member_produk');
 		$get = $this->db->get('master_member');
 		foreach ($get->result() as $data) {
 			$object['secure_produk'] = $data->member_produk;
