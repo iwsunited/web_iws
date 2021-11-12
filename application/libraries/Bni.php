@@ -106,6 +106,7 @@ class Bni {
 		if ($return->parameters->responseCode == '001'){
 			$hasil = $return->parameters;
 			$insertt['keuangan_bank'] = 'BNI';
+			$insertt['keuangan_rekening'] = '8005758596';
 			$insertt['keuangan_saldo'] = $hasil->accountBalance;
 			$insertt['keuangan_date'] = date('Y-m-d H:i:s');
 			$ci->db->insert('master_keuangan', $insertt);

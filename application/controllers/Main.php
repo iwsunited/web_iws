@@ -11,7 +11,9 @@ class Main extends CI_Controller {
 			$this->mainmodel->checkRegisterJaringan();
 			// Proses arsip bonus kemarin
 			$this->bonusmodel->antrikan_bonus_kemarin();
+			$this->mainmodel->checkPengirimanProduk();
 			option_update('running_modul', $date);
+
 		}
 	}
 

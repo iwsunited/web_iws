@@ -946,6 +946,7 @@ class Adminmodel extends CI_Model {
 			$this->db->where('sale_id', $data['shopID']);
 			$object['sale_resi'] = $data['resi'];
 			$object['sale_statuskurir'] = 'on_transit';
+			$object['sale_datekirim'] = date('Y-m-d H:i:s');
 			$this->db->update('master_sale', $object);
 			$return['message'] = 'Resi Ditambahkan';
 			//$data_sale = $this->db->get_where('master_sale', ['sale_id' => $sale_id])->row();
