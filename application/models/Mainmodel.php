@@ -26,38 +26,15 @@ class Mainmodel extends CI_Model {
 
 	public function checkPengirimanProduk()
 	{
-		$this->db->where('sale_pengiriman', 'kirim');
-		$this->db->where('sale_statuskurir', 'on_transit');
+		$this->db->where('sale_pengiriman', 'ambil');
+		$this->db->where('sale_statuskurir', 'sukses');
+		$this->db->where('sale_type', 'Aktivasi');
 		$cek = $this->db->get('master_sale');
 		foreach ($cek->result() as $data) {
-			if ($data->sale_datekirim != ''){
-				echo $tgl = date('Y-m-d', strtotime('+7 Day', strtotime($data->sale_datekirim)));
-				if ( $tgl < date('Y-m-d')  ){
-					$upd['sale_statuskurir'] = 'sukses';
-					$this->db->where('sale_id', $data->sale_id);
-					$this->db->update('master_sale', $upd);
-					if ($data->sale_type == 'Aktivasi'){
-						foreach (json_decode($data->sale_datapembelian) as $item) {
-							$update_member['secure_produk'] = $item->id;	
-							$this->db->where('secure_id', $data->sale_secureid);
-							$this->db->update('master_secure', $update_member);
-						}
-					}
-				}
-			}else{
-				$tgl = date('Y-m-d', strtotime('+10 Day', strtotime($data->sale_datesuccess)));
-				if ( $tgl < date('Y-m-d')  ){
-					$upd['sale_statuskurir'] = 'sukses';
-					$this->db->where('sale_id', $data->sale_id);
-					$this->db->update('master_sale', $upd);
-					if ($data->sale_type == 'Aktivasi'){
-						foreach (json_decode($data->sale_datapembelian) as $item) {
-							$update_member['secure_produk'] = $item->id;	
-							$this->db->where('secure_id', $data->sale_secureid);
-							$this->db->update('master_secure', $update_member);
-						}
-					}
-				}
+			foreach (json_decode($data->sale_datapembelian) as $item) {
+				$update_member['secure_produk'] = $item->id;	
+				$this->db->where('secure_id', $data->sale_secureid);
+				$this->db->update('master_secure', $update_member);
 			}
 		}
 		
