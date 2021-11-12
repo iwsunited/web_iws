@@ -10,8 +10,10 @@ class Mainmodel extends CI_Model {
 		
 	}
 
-	public function cek_produk($value='')
+	public function cek_produk($value='0',$value2='1000')
 	{
+		$this->db->where('member_id >', $value);
+		$this->db->where('member_id <', $value2);
 		$this->db->where('member_produk >','0');
 		$get = $this->db->get('master_member');
 		foreach ($get->result() as $data) {

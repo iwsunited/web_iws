@@ -15,6 +15,7 @@ $route['chatdata/(:any)']				 		= 'user/getmodel/chatmodel/$1';
 $route['admindata/(:any)']				 	= 'admin/postdata/adminmodel/$1';
 $route['kode_etik']									= 'main/index/kode_etik/page';
 $route['cek_upline/(:any)']					= 'main/getmodel/jaringanmodel/get_upline_keatas/$1';
+$route['cek_produk/(:any)/(:any)']					= 'admin/postdata/mainmodel/cek_produk/$1/$2';
 
 $route['paymentdata/(:any)'] 				= 'payment/apis/paymentsmodel/$1';
 $route['adminmodal/(:any)'] 					= 'admin/modal/$1';
