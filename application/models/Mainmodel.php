@@ -22,6 +22,11 @@ class Mainmodel extends CI_Model {
 					$upd['sale_statuskurir'] = 'sukses';
 					$this->db->where('sale_id', $data->sale_id);
 					$this->db->update('master_sale', $upd);
+					foreach (json_decode($data->sale_datapembelian) as $items) {
+						$object['secure_produk'] = $items->id;
+						$this->db->where('secure_member_id', $data->sale_secureid);
+						$this->db->update('master_secure', $object);
+					}
 				}
 			}else{
 				$tgl = date('Y-m-d', strtotime('+10 Day', strtotime($data->sale_datesuccess)));
@@ -29,6 +34,11 @@ class Mainmodel extends CI_Model {
 					$upd['sale_statuskurir'] = 'sukses';
 					$this->db->where('sale_id', $data->sale_id);
 					$this->db->update('master_sale', $upd);
+					foreach (json_decode($data->sale_datapembelian) as $items) {
+						$object['secure_produk'] = $items->id;
+						$this->db->where('secure_member_id', $data->sale_secureid);
+						$this->db->update('master_secure', $object);
+					}
 				}
 			}
 		}

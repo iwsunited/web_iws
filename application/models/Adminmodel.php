@@ -1239,6 +1239,7 @@ class Adminmodel extends CI_Model {
 		$obj['kirim_kurir'] = post('kurir');
 		$obj['kirim_service'] = explode('-', post('service'))[0];
 
+		$data['sale_datekirim'] = date('Y-m-d H:i:s');
 		$data['sale_realkurir'] = json_encode($obj);
 		$this->db->where('sale_id', post('shop_id'));
 		$this->db->update('master_sale', $data);
