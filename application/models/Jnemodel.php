@@ -163,7 +163,7 @@ class Jnemodel extends CI_Model {
   	$params['OLSHOP_COD_FLAG'] = 'N';
   	$params['OLSHOP_COD_AMOUNT'] = '0';
   	$out = $this->post('generatecnote', $params);
-    $resi['status_resi'] = false;
+    $resi['status_resi'] = false; 
     $resi['resi_data'] = $out;
     $resi['resi_payload'] = $params;
     if (isset($out->detail)){

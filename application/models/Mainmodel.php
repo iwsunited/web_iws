@@ -10,31 +10,26 @@ class Mainmodel extends CI_Model {
 		
 	}
 
-	public function cek_produk($value='11375')
-	{
-		$this->db->limit(10);
-		$this->db->where('member_id >', $value);
-		$this->db->where('member_produk >','0');
-		$this->db->select('member_id,member_produk');
-		$get = $this->db->get('master_member');
-		foreach ($get->result() as $data) {
-			$object['secure_produk'] = $data->member_produk;
-			$this->db->where('secure_member_id', $data->member_id);
-			$this->db->update('master_secure', $object);
-		}
-	}
-
 	public function checkPengirimanProduk()
 	{
-		$this->db->where('sale_pengiriman', 'ambil');
-		$this->db->where('sale_statuskurir', 'sukses');
-		$this->db->where('sale_type', 'Aktivasi');
+		$this->db->where('sale_pengiriman', 'kirim');
+		$this->db->where('sale_statuskurir', 'on_transit');
 		$cek = $this->db->get('master_sale');
 		foreach ($cek->result() as $data) {
-			foreach (json_decode($data->sale_datapembelian) as $item) {
-				$update_member['secure_produk'] = $item->id;	
-				$this->db->where('secure_id', $data->sale_secureid);
-				$this->db->update('master_secure', $update_member);
+			if ($data->sale_datekirim != ''){
+				$tgl = date('Y-m-d', strtotime('+7 Day', strtotime($data->sale_datekirim)));
+				if ( $tgl < date('Y-m-d')  ){
+					$upd['sale_statuskurir'] = 'sukses';
+					$this->db->where('sale_id', $data->sale_id);
+					$this->db->update('master_sale', $upd);
+				}
+			}else{
+				$tgl = date('Y-m-d', strtotime('+10 Day', strtotime($data->sale_datesuccess)));
+				if ( $tgl < date('Y-m-d')  ){
+					$upd['sale_statuskurir'] = 'sukses';
+					$this->db->where('sale_id', $data->sale_id);
+					$this->db->update('master_sale', $upd);
+				}
 			}
 		}
 		
