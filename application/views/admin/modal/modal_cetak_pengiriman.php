@@ -43,9 +43,9 @@
 			$sale = $this->db->get('master_sale')->row();
 			if ($sale->sale_type == 'Aktivasi'){
 				foreach (json_decode($sale->sale_datapembelian) as $items) {
-					$object['secure_produk'] = $items->id;
+					$oke['secure_produk'] = $items->id;
 					$this->db->where('secure_member_id', $sale->sale_secureid);
-					$this->db->update('master_secure', $object);
+					$this->db->update('master_secure', $oke);
 				}
 			}
 		}
