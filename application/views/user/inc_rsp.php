@@ -1,4 +1,35 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css">
+<style type="text/css">
+  .bg-image {
+    filter: blur(50px);
+    -webkit-filter: blur(50px);
+
+    /* Full height */
+    height: 100%;
+
+    /* Center and scale the image nicely */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  /* Position text in the middle of the page/image */
+  .bg-text {
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0, 0.4); /* Black w/opacity/see-through */
+    color: white;
+    font-weight: bold;
+    border: 3px solid #f1f1f1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 80%;
+    padding: 20px;
+    text-align: center;
+  }
+</style>
 <div class="card gredient-info-bg m-t-0 mb-0">
   <div class="card-body card-reload" >
     <h4 class="card-title text-white" style="width: 50%">My RSP</h4>
@@ -14,7 +45,7 @@
                 <h3 class="text-white mb-0">
                 	<?php 
                     $get = $this->db->get_where('master_bv', ['bv_userid' => secureid()])->row();
-                    echo angka($get->bv_rsp);
+                    echo angka($get->bv_rsp).' RSP';
                 	?>
                 </h3>
                 <span class="text-white op-5">Credit</span>
@@ -27,7 +58,7 @@
                 <i class="mdi mdi-credit-card-minus text-white display-6"></i>
               </div>
               <div>
-                <h3 class="text-white mb-0">0</h3>
+                <h3 class="text-white mb-0">0 RSP</h3>
                 <span class="text-white op-5">Debit</span>
               </div>
             </div>
@@ -51,6 +82,7 @@
 </div>
 
 <br>
+
 <div class="row small-spacing">
   <div class="col-md-12 col-xs-12" >
     <div class="card">
@@ -59,42 +91,11 @@
           <div class="col-sm-9">
             <div>
               <h4 class="card-title">Tukarkan RSP</h4>
+              <h7 class="text-dark">Untuk info withdrawl RSP atau penukaran dapat menghubungi Admin melalui fitur Tiket dengan topik RSP</h7>
             </div>
           </div>
         </div>
       </div>
-
-      <style type="text/css">
-        .bg-image {
-          filter: blur(70px);
-          -webkit-filter: blur(70px);
-
-          /* Full height */
-          height: 100%;
-
-          /* Center and scale the image nicely */
-          background-position: center;
-          background-repeat: no-repeat;
-          background-size: cover;
-        }
-
-        /* Position text in the middle of the page/image */
-        .bg-text {
-          background-color: rgb(0,0,0); /* Fallback color */
-          background-color: rgba(0,0,0, 0.4); /* Black w/opacity/see-through */
-          color: white;
-          font-weight: bold;
-          border: 3px solid #f1f1f1;
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          z-index: 2;
-          width: 80%;
-          padding: 20px;
-          text-align: center;
-        }
-      </style>
 
       <div class="card-body">
         <div class="card-deck">
