@@ -64,39 +64,71 @@
         </div>
       </div>
 
+      <style type="text/css">
+        .bg-image {
+          filter: blur(70px);
+          -webkit-filter: blur(70px);
+
+          /* Full height */
+          height: 100%;
+
+          /* Center and scale the image nicely */
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+
+        /* Position text in the middle of the page/image */
+        .bg-text {
+          background-color: rgb(0,0,0); /* Fallback color */
+          background-color: rgba(0,0,0, 0.4); /* Black w/opacity/see-through */
+          color: white;
+          font-weight: bold;
+          border: 3px solid #f1f1f1;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 2;
+          width: 80%;
+          padding: 20px;
+          text-align: center;
+        }
+      </style>
+
       <div class="card-body">
         <div class="card-deck">
           <div class="card" style="border:1px solid #ebebeb">
-            <img src="<?=base_url('assets/uploads/rsp/bali.jpg')?>" class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Trip 3D 2N Untuk 2 Orang</h5>
-              <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
-              <p class="card-text"><span class="text-muted">1.000.000 RSP</span></p>
-              <p class="text-right">
-                <button class="btn btn-primary">Tukarkan</button>
-              </p>
+            <img src="<?=base_url('assets/uploads/rsp/bali.jpg')?>" class="card-img-top bg-image" alt="...">
+            <div class="card-body bg-text">
+              <h5 class="card-title">Comming Soon</h5>
+              <!-- <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p> -->
+              <!-- <p class="card-text"><span class="text-muted">1.000.000 RSP</span></p> -->
+              <!-- <p class="text-right"> -->
+                <!-- <button class="btn btn-primary">Tukarkan</button> -->
+              <!-- </p> -->
             </div>
           </div>
           <div class="card" style="border:1px solid #ebebeb">
-            <img src="<?=base_url('assets/uploads/rsp/disney.jpg')?>" class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Trip 3D 2N Untuk 1 Orang</h5>
-              <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
-              <p class="card-text"><span class="text-muted">1.000.000 RSP</span></p>
-              <p class="text-right">
-                <button class="btn btn-primary">Tukarkan</button>
-              </p>
+            <img src="<?=base_url('assets/uploads/rsp/disney.jpg')?>" class="card-img-top bg-image" alt="...">
+            <div class="card-body bg-text">
+              <h5 class="card-title">Comming Soon</h5>
+              <!-- <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p> -->
+              <!-- <p class="card-text"><span class="text-muted">1.000.000 RSP</span></p> -->
+              <!-- <p class="text-right"> -->
+                <!-- <button class="btn btn-primary">Tukarkan</button> -->
+              <!-- </p> -->
             </div>
           </div>
           <div class="card" style="border:1px solid #ebebeb">
-            <img src="<?=base_url('assets/uploads/rsp/rajaampat.jpg')?>" class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Trip 3D 2N Untuk 1 Orang</h5>
-              <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
-              <p class="card-text"><span class="text-muted">1.000.000 RSP</span></p>
-              <p class="text-right">
-                <button class="btn btn-primary">Tukarkan</button>
-              </p>
+            <img src="<?=base_url('assets/uploads/rsp/rajaampat.jpg')?>" class="card-img-top bg-image" alt="...">
+            <div class="card-body bg-text">
+              <h5 class="card-title">Comming Soon</h5>
+              <!-- <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p> -->
+              <!-- <p class="card-text"><span class="text-muted">1.000.000 RSP</span></p> -->
+              <!-- <p class="text-right"> -->
+                <!-- <button class="btn btn-primary">Tukarkan</button> -->
+              <!-- </p> -->
             </div>
           </div>
         </div>
