@@ -462,13 +462,12 @@ class Admintable extends CI_Controller {
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-info ml-1 transfer'.$no.'">Transfer</button>';
-        $kirim_notif = '<a
+        $kirim_notif = '<button
             type="button" 
             data-mode="arsip" 
-            href="javascript:void(0)" 
             class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
             Kirim Notif
-          </a>';
+          </button>';
       }else if ($view->bonus_status == 'arsip'){
         $transfer = '<button 
             type="button" 
@@ -477,13 +476,12 @@ class Admintable extends CI_Controller {
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-primary ml-1 transfer'.$no.'">Antrikan</button>';
-        $kirim_notif = '<a
+        $kirim_notif = '<button
             type="button"  
             data-mode="arsip"
-            href="javascript:void(0)" 
             class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
             Kirim Notif
-          </a>';
+          </button>';
       }
       
       
@@ -544,7 +542,7 @@ class Admintable extends CI_Controller {
           })   
           </script>
         ";
-      $row[] = '<center>'.$transfer.' '.$kirim_notif.' </center>'.$script;
+      $row[] = '<center><div class="btn-group btn-group-sm" role="group">'.$transfer.''.$kirim_notif.' </div></center>'.$script;
 
       $data[] = $row;
     }
@@ -1354,6 +1352,85 @@ class Admintable extends CI_Controller {
       "draw" => get('draw'),
       "recordsTotal" => $this->admintablemodel->count_filtered_bonus_harian_old($theusers, get('status')),
       "recordsFiltered" => $this->admintablemodel->count_filtered_bonus_harian_old($theusers, get('status')),
+      "data" => $data
+    );
+    echo json_encode($output);
+  }
+
+  public function member_rsp()
+  {
+    $theuser = strtolower(get('filter_pin'));
+    $theusers = 0;
+    if ($theuser != ''){
+      $exp = explode('iws', $theuser);
+      if ($exp[0] == ''){
+        $theusers = $exp[1];
+      }else{
+        $theusers = $exp[0];
+      }
+    }
+    $list = $this->admintablemodel->get_member_rsp($theusers, get('filter_nama'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+
+      $row[] = $no;
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = angka($view->bv_rsp);
+      
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member_rsp($theusers, get('filter_nama')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member_rsp($theusers, get('filter_nama')),
+      "data" => $data
+    );
+    echo json_encode($output);
+  }
+
+  public function member_rsp_withdrawl()
+  {
+    $theuser = strtolower(get('filter_pin'));
+    $theusers = 0;
+    if ($theuser != ''){
+      $exp = explode('iws', $theuser);
+      if ($exp[0] == ''){
+        $theusers = $exp[1];
+      }else{
+        $theusers = $exp[0];
+      }
+    }
+    $list = $this->admintablemodel->get_member_rsp_withdrawl($theusers, get('filter_nama'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+
+      $row[] = $no;
+      $row[] = strtoupper($view->rsp_status);
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = angka($view->rsp_amount);
+      $row[] = uang($view->rsp_amountrp);
+      $row[] = '<p>'.$view->bank_nama.'</p><p>'.$view->member_nama_rekening.'</p><p>'.$view->member_no_rekening.'</p>';
+      $row[] = date('d F Y H:i:s', strtotime($view->rsp_requestdate));
+      $button = '<div class="btn-group btn-group-sm" role="group"><button class="btn btn-success btn-sm" title="Approve"><i class="fa fa-check"></i></button>';
+      $button .= '<button class="btn btn-danger btn-sm" title="Cancel"><i class="fa fa-times"></i></button></div>';
+      $row[] = $button;
+      
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member_rsp_withdrawl($theusers, get('filter_nama')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member_rsp_withdrawl($theusers, get('filter_nama')),
       "data" => $data
     );
     echo json_encode($output);

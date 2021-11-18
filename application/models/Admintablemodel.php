@@ -1628,6 +1628,162 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// GET MEMBER RSP
+	  function get_member_rsp($pin='', $nama = '')
+	  {
+	  	if ($pin != ''){
+	  		$this->db->where('secure_username', 'IWS'.$pin);
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	$this->db->where('bv_rsp >', '0');
+	  	$this->db->join('master_secure', 'bv_userid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'bv_rsp';
+	  			break;
+	  		default:
+	  			$ordering = 'bv_rsp';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
+	  	$this->_get_datatables_query(['master_bv', 'master_secure', 'master_member']);
+
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_member_rsp($pin='', $nama = '')
+	  {	
+	  	if ($pin != ''){
+	  		$this->db->where('secure_username', 'IWS'.$pin);
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	$this->db->where('bv_rsp >', '0');
+	  	$this->db->join('master_secure', 'bv_userid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'bv_rsp';
+	  			break;
+	  		default:
+	  			$ordering = 'bv_rsp';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->_get_datatables_query(['master_bv', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// GET MEMBER WIDRAWL RSP
+	  function get_member_rsp_withdrawl($pin='', $nama = '')
+	  {
+	  	if ($pin != ''){
+	  		$this->db->where('secure_username', 'IWS'.$pin);
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	$this->db->join('master_secure', 'rsp_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'rsp_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'rsp_amount';
+	  			break;
+	  		case '5':
+	  			$ordering = 'rsp_amountrp';
+	  			break;
+	  		case '7':
+	  			$ordering = 'rsp_requestdate';
+	  			break;
+	  		default:
+	  			$ordering = 'rsp_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
+	  	$this->_get_datatables_query(['master_rsp', 'master_secure', 'master_member', 'master_bank']);
+
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_member_rsp_withdrawl($pin='', $nama = '')
+	  {	
+	  	if ($pin != ''){
+	  		$this->db->where('secure_username', 'IWS'.$pin);
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	$this->db->join('master_secure', 'rsp_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'rsp_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'rsp_amount';
+	  			break;
+	  		case '5':
+	  			$ordering = 'rsp_amountrp';
+	  			break;
+	  		case '7':
+	  			$ordering = 'rsp_requestdate';
+	  			break;
+	  		default:
+	  			$ordering = 'rsp_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->_get_datatables_query(['master_rsp', 'master_secure', 'master_member', 'master_bank']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 /* End of file Admintablemodel.php */
