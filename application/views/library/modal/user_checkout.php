@@ -392,7 +392,7 @@
 	});
 
 	$('#formShipping').submit(function(event) {
-		event.preventDefault();
+		event.preventDefault(); 
 
 		Swal.fire({
       title: 'Lanjutkan ke proses Pembayaran ?',
