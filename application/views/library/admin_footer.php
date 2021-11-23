@@ -49,7 +49,7 @@
     })
   }
 
-  function blacklist(id, user, mode='black'){
+  function blacklist(id='', user='', mode='black'){
     text =  (mode == 'unblack')? 'Hilangkan ' : '';
     Swal.fire({
       title: text + 'Blacklist User '+user+' ?',
