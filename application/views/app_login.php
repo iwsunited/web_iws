@@ -14,7 +14,7 @@
     <link href="<?=base_url('assets/plugin/bootstrap/css/bootstrap.min.css')?>" rel="stylesheet" id="bootstrap-css">
     <link href="<?=base_url()?>assets/plugin/sweet-alert/sweetalert.css" rel="stylesheet">
 
-    <script src="<?=base_url('assets/js/jquery-ui.js')?>"></script>
+    <script src="<?=base_url()?>assets/js/jquery-ui.js"></script>
     <script src="<?=base_url('assets/plugin/sweet-alert/sweetalert.min.js')?>"></script>
     <script src="<?=base_url('assets/plugin/jquery/jquery.min.js')?>"></script> 
     <script src="<?=base_url('assets/plugin/jquery-loading/jquery.loading.js')?>"></script> 
