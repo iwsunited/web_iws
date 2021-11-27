@@ -168,6 +168,25 @@
             text-align: left;
         }
     } 
+
+    @media only screen and (max-width: 300px) {
+        .line-3 {
+            display:none;
+        }
+        .text-responsive{
+            font-size: 2vw  !important;
+            margin-top: 0px !important;
+            text-align: left;
+        }
+        .line-2 li{
+            width: 50% !important;
+        }
+        .line-2 li a{
+            width: 100% !important;
+            height: 200px !important;
+            font-size: 7px;
+        }
+    } 
 </style>
  
 
@@ -286,7 +305,7 @@
                   <ul>
                     <li>
                       <?php echo $this->load->view('library/TreeUserBox', $main_user,true); ?>
-                      <ul>
+                      <ul class="line-2">
                         <li>
                           <?php 
                             $baris_2_kolom_1 = $this->jaringanmodel->userPosition(''.$main_user['userid'].'', '1');
