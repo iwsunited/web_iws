@@ -1456,10 +1456,10 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 	  	switch ($_GET['order'][0]['column']) {
 	  		case '1':
-	  			$ordering = 'bank_nama';
+	  			$ordering = 'bonus_date';
 	  			break;
 	  		case '2':
-	  			$ordering = 'bonus_date';
+	  			$ordering = 'bank_nama';
 	  			break;
 	  		case '3':
 	  			$ordering = 'total_terkirim';
