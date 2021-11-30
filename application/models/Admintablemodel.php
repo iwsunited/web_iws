@@ -1501,7 +1501,7 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_rekap_bonus($mindate='', $mode = '')
+	  function count_filtered_rekap_bonus($mindate='', $maxdate='', $mode = '')
 	  {	
 	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
