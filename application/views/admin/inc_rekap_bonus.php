@@ -43,9 +43,6 @@
                 <th width="10%">TOTAL ANTRI</th>
               </tr>
             </thead>
-            <tfoot>
-            	<tr><td colspan="5"></td><td class="text-right">Tanggal : <label id="mindate"><?php echo date('Y-m-d') ?></label></td></tr>
-            </tfoot>
        	 	</table>
       	</div>
     	</div>
