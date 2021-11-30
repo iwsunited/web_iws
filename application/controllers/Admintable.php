@@ -1267,6 +1267,7 @@ class Admintable extends CI_Controller {
       $no++;
       $row = array();
       $row[] = $no;
+      $row[] = date('Y-m-d', strtotime($view->bonus_date));
       $row[] = ($view->bank_nama == '')? ' - ' : $view->bank_nama;
       $row[] = uang($view->total_terkirim);
       $row[] = uang($view->total_arsip);

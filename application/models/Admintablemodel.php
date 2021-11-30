@@ -1459,15 +1459,18 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'bank_nama';
 	  			break;
 	  		case '2':
-	  			$ordering = 'total_terkirim';
+	  			$ordering = 'bonus_date';
 	  			break;
 	  		case '3':
-	  			$ordering = 'total_arsip';
+	  			$ordering = 'total_terkirim';
 	  			break;
 	  		case '4':
-	  			$ordering = 'total_pending';
+	  			$ordering = 'total_arsip';
 	  			break;
 	  		case '5':
+	  			$ordering = 'total_pending';
+	  			break;
+	  		case '6':
 	  			$ordering = 'total_antri';
 	  			break;
 	  		default:

@@ -35,6 +35,7 @@
             <thead>
               <tr> 
                 <th width="5%">NO</th>
+                <th width="5%">TANGGAL</th>
                 <th width="10%">NAMA BANK</th>
                 <th width="10%">TOTAL TERKIRIM</th>
                 <th width="10%">TOTAL ARSIP</th>
