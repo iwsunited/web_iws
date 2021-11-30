@@ -1286,7 +1286,7 @@ class Admintable extends CI_Controller {
   
   public function get_rekap_bonus_antri($value='')
   {
-    $list = $this->admintablemodel->get_rekap_bonus(get('mindate'), 'antri_only');
+    $list = $this->admintablemodel->get_rekap_bonus(get('mindate'),get('maxdate'), 'antri_only');
     $data = array();
     $no = get('start');
     $tot = 0;
@@ -1303,8 +1303,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'), 'antri_only'),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'), 'antri_only'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'),get('maxdate'), 'antri_only'),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'),get('maxdate'), 'antri_only'),
       "data" => $data,
       "total" => $tot
     );

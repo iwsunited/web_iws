@@ -1449,7 +1449,7 @@ class Admintablemodel extends CI_Model {
 
 	////////////////////////////////////////
 	// REKAP BONUS
-	  function get_rekap_bonus($mindate='', $mode = '')
+	  function get_rekap_bonus($mindate='',$maxdate='', $mode = '')
 	  {
 	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
@@ -1481,7 +1481,10 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->where('bonus_status', 'antri');
 	  	}else{
 	  		if ($mindate != ''){
-		  		$this->db->where('DATE(bonus_date)', date('Y-m-d', strtotime($mindate)));
+		  		$this->db->where('DATE(bonus_date) >=', date('Y-m-d', strtotime($mindate)));
+		  	}
+		  	if ($maxdate != ''){
+		  		$this->db->where('DATE(bonus_date) <=', date('Y-m-d', strtotime($maxdate)));
 		  	}
 	  	}
 	  	$this->db->select('bonus_amount, bonus_date, bonus_status, secure_id, secure_member_id, member_id, member_bank, bank_nama, bank_id');
@@ -1503,33 +1506,15 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
-	  	switch ($_GET['order'][0]['column']) {
-	  		case '1':
-	  			$ordering = 'bank_nama';
-	  			break;
-	  		case '2':
-	  			$ordering = 'total_terkirim';
-	  			break;
-	  		case '3':
-	  			$ordering = 'total_arsip';
-	  			break;
-	  		case '4':
-	  			$ordering = 'total_pending';
-	  			break;
-	  		case '5':
-	  			$ordering = 'total_antri';
-	  			break;
-	  		default:
-	  			$ordering = 'bank_nama';
-	  			break;
-	  	}
-	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	  	if ($mode == 'antri_only'){
 	  		$this->db->where('DATE(bonus_date) !=', date('Y-m-d', strtotime($mindate)));
 	  		$this->db->where('bonus_status', 'antri');
 	  	}else{
 	  		if ($mindate != ''){
-		  		$this->db->where('DATE(bonus_date)', date('Y-m-d', strtotime($mindate)));
+		  		$this->db->where('DATE(bonus_date) >=', date('Y-m-d', strtotime($mindate)));
+		  	}
+		  	if ($maxdate != ''){
+		  		$this->db->where('DATE(bonus_date) <=', date('Y-m-d', strtotime($maxdate)));
 		  	}
 	  	}
 	  	$this->db->select('bonus_amount, bonus_date, bonus_status, secure_id, secure_member_id, member_id, member_bank, bank_nama, bank_id');

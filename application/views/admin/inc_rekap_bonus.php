@@ -20,13 +20,16 @@
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
       <div class="card">
         <div class="card-body">
-        Filter Tanggal 
+        Filter Tanggal  
         <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
           <div class="form-group">
             <input type="date" name="dari_tanggal" id="min" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Dari tanggal" >
           </div>
-        <?= form_close(); ?>
-        
+          <i class="mdi mdi-minus"></i>
+          <div class="form-group">
+              <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
+          </div>
+        <?php echo form_close(); ?> 
         <div class="table-responsive ">
           <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/get_rekap_bonus')?>">
             <thead>
@@ -87,6 +90,7 @@
             "type": "GET",
             "data": function(data){
               data.mindate      = $('#min').val();
+              data.maxdate      = $('#max').val();
             }
         },
         "bFilter": true,
@@ -130,6 +134,7 @@
             "type": "GET",
             "data": function(data){
               data.mindate      = $('#min').val();
+              data.maxdate      = $('#max').val();
             }
         },
         "columnDefs": [ 
@@ -166,7 +171,7 @@
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
     table2.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
-    $('#min').change( function() {
+    $('#min, #max').change( function() {
         $('#data_table').DataTable().ajax.reload();  
         $('#data_table2').DataTable().ajax.reload();  
     } );
