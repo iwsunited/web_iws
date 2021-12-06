@@ -18,8 +18,6 @@
     <!-- Always force latest IE rendering engine (even in intranet) & Chrome Frame
        Remove this if you use the .htaccess -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-
-    <title></title>
     <meta name="description" content="">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,7 +26,8 @@
     <link rel="stylesheet" href="<?=base_url('assets/flipbook/')?>/style.css">
     <link rel="stylesheet" href="<?=base_url('assets/flipbook/')?>/wow_book.css" type="text/css" />
     <link rel="stylesheet" type="text/css" href="<?=base_url('assets/flipbook/')?>/preview.css?v=1">
-
+    <link rel="shortcut icon" href="<?=base_url('assets/img/logo-only.png')?>">
+    <title><?php echo CNF_APPNAME.   ' - '  .CNF_APPDESC; ?></title>
 	<link rel="stylesheet" media="handheld" href="<?=base_url('assets/flipbook/')?>/handheld.css?v=2"> 
 
     <link href='//fonts.googleapis.com/css?family=News+Cycle' rel='stylesheet' type='text/css'>
