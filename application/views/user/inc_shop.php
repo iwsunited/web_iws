@@ -182,6 +182,7 @@
 
           $total_semua_produk = $this->db->get('master_produk')->num_rows();
 
+
           if ($this->session->userdata('type') == 'member'){
             if (userdata()->secure_serial == 'no_serial'){
               $this->db->where('produk_type', 'join');
@@ -200,7 +201,7 @@
           if (get('q')){
             $this->db->like('produk_name', get('q'), 'BOTH');
           }
-          $this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
+          
           $this->db->where('produk_stock >', '0');
           $this->db->where('produk_status', 'T');
           $getDB = $this->db->get('master_produk');
