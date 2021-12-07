@@ -182,7 +182,7 @@
 
           $total_semua_produk = $this->db->get('master_produk')->num_rows();
 
-
+          $this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
           if ($this->session->userdata('type') == 'member'){
             if (userdata()->secure_serial == 'no_serial'){
               $this->db->where('produk_type', 'join');
@@ -190,11 +190,11 @@
               $this->db->where('produk_type', 'ro');
             }
           }
+
           if (get('cat')){
             $this->db->join('master_produkcategory', 'FIND_IN_SET(produkcategory_id,produk_cat) != 0', 'left');
             $this->db->where('produkcategory_id', get('cat'));
             if (get('cat') == '2'){
-              $this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
               $this->db->where('DATE(promo_end) >= ', date('Y-m-d'));
             }
           }
@@ -202,7 +202,7 @@
             $this->db->like('produk_name', get('q'), 'BOTH');
           }
           
-          $this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
+          
           $this->db->where('produk_stock >', '0');
           $this->db->where('produk_status', 'T');
           $getDB = $this->db->get('master_produk');
