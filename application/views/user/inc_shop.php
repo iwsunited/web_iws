@@ -202,6 +202,7 @@
             $this->db->like('produk_name', get('q'), 'BOTH');
           }
           
+          $this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
           $this->db->where('produk_stock >', '0');
           $this->db->where('produk_status', 'T');
           $getDB = $this->db->get('master_produk');
