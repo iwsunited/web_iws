@@ -43,7 +43,7 @@ class Officemodel extends CI_Model {
     $this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
     $this->db->join('master_member', 'member_id = secure_member_id', 'left');
     $sale = $this->db->get_where('master_sale', ['sale_id' => $idPembelian])->row();
-
+    $payment = $sale->sale_payment;
     if ($payment == '6'){
       $id = '5';
       $kode = '102.1';
