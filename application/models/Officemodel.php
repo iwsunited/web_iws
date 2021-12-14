@@ -120,15 +120,15 @@ class Officemodel extends CI_Model {
   
     $listuser = array();
     $total = 0;
-    foreach (json_decode($bonus_sponsor) as $data_user) {
-      $listuser[] = $data_user->username;
-      $total += $data_user->nominal;
-    }
+    
+    $sponsor = json_decode($bonus_sponsor);
+    $listuser[] = $sponsor->username;
+    $total += $sponsor->nominal;
+    
     foreach (json_decode($bonus_pasangan) as $data_user) {
       $listuser[] = $data_user->username;
       $total += $data_user->nominal;
     }
-    $sponsor = json_decode($bonus_sponsor);
 
     $dataPost['adminID']      = userid();
     $dataPost['cost_center']  = 'H1';
