@@ -128,6 +128,7 @@ class Officemodel extends CI_Model {
       $listuser[] = $data_user->username;
       $total += $data_user->nominal;
     }
+    $sponsor = json_decode($bonus_sponsor);
 
     $dataPost['adminID']      = userid();
     $dataPost['cost_center']  = 'H1';
@@ -142,8 +143,8 @@ class Officemodel extends CI_Model {
     $data_i[$no]['id'] = '24';
     $data_i[$no]['kode'] = '106.2';
     $data_i[$no]['name'] = 'POTONGAN PEMBELIAN';
-    $data_i[$no]['ket'] = 'SPONSOR '.$bonus_sponsor->username;
-    $data_i[$no]['debit'] = $bonus_sponsor->nominal;
+    $data_i[$no]['ket'] = 'SPONSOR '.$sponsor->username;
+    $data_i[$no]['debit'] = $sponsor->nominal;
     $data_i[$no]['kredit'] = 0;
     $no++;
 
