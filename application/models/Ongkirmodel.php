@@ -211,7 +211,7 @@ class Ongkirmodel extends CI_Model {
 				$this->db->where('expedisi_provinsi', get('provinsi'));
 				$get_exp = $this->db->get('master_expedisi')->row();
 				$view .= '<option value="EXPRESS-'.$get_exp->expedisi_cost.'">'.$get_exp->expedisi_day.' Hari Kerja - '.uang($get_exp->expedisi_cost).'</option>';
-			}else if (get('kurir') == 'jne'){
+			}else if (get('kurir') == 'jne'){ 
 				$get_exp = $this->jnemodel->cek_ongkir(get('tujuan'), $weight);
 				foreach (json_decode($get_exp) as $servis){
 					$view .= '<option value="'.$servis->service_display.'-'.$servis->price.'">'.$servis->etd_from.'-'.$servis->etd_thru.' Hari Kerja - '.uang($servis->price).'</option>';

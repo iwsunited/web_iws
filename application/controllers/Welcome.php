@@ -19,6 +19,12 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function jurnal($value='2')
+	{
+		$this->load->model('officemodel');
+		$this->officemodel->jurnalBKM($value);
+	}
+
 	public function init_bca($value='')
 	{
 		require 'assets/bcaphar/bca-api-sdk-php.phar';
