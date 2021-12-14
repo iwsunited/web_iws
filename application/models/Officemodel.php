@@ -96,22 +96,13 @@ class Officemodel extends CI_Model {
       $data_i[$no]['kredit'] = $sale->sale_ongkir;
     }
     $dataPost['theTables'] = json_encode($data_i);
-    echo "<pre>";
-    print_r ($dataPost);
-    echo "</pre>";
-    $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
-    echo "<pre>";
-    print_r ($the);
-    echo "</pre>";
 
-    // $return['status'] = true;
-    // $return['type'] = 'success';
-    // $return['message'] = 'Data Ditambahkan';
-  
-    // return $return;
+    $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
+
+    return true;
   }
 
-  public function jurnalBKK($idupline='',$bonus_sponsor='', $bonus_pasangan="")
+  public function jurnalBKK($bonus_sponsor='', $bonus_pasangan="")
   {
 
     $id = '6';
@@ -134,7 +125,7 @@ class Officemodel extends CI_Model {
     $dataPost['cost_center']  = 'H1';
     $dataPost['type']         = 'BKK';
     $dataPost['tgl_trx']      = date('Y-m-d');;
-    $dataPost['ket']          = 'Potongan Pembelian '.$idupline;
+    $dataPost['ket']          = 'Potongan Pembelian ';
     $dataPost['diberikan_ke'] = implode(',', $listuser); // diterima dari nama member;
     $dataPost['kodeatas']     = $id.'|'.$nama; // cek dulu member bayarnya lewat mana
     $dataPost['nominal']      = $total; //total Sale
@@ -148,14 +139,16 @@ class Officemodel extends CI_Model {
     $data_i[$no]['kredit'] = 0;
     $no++;
 
-    foreach(json_decode($bonus_pasangan) as $pasangan){
-      $data_i[$no]['id'] = '24';
-      $data_i[$no]['kode'] = '106.2';
-      $data_i[$no]['name'] = 'POTONGAN PEMBELIAN';
-      $data_i[$no]['ket'] = 'PASANGAN '.$pasangan->username;
-      $data_i[$no]['debit'] = $pasangan->nominal; // Nominal bonus pasangan
-      $data_i[$no]['kredit'] = 0;
-      $no++;
+    if ($bonus_pasangan != ''){
+      foreach(json_decode($bonus_pasangan) as $pasangan){
+        $data_i[$no]['id'] = '24';
+        $data_i[$no]['kode'] = '106.2';
+        $data_i[$no]['name'] = 'POTONGAN PEMBELIAN';
+        $data_i[$no]['ket'] = 'PASANGAN '.$pasangan->username;
+        $data_i[$no]['debit'] = $pasangan->nominal; // Nominal bonus pasangan
+        $data_i[$no]['kredit'] = 0;
+        $no++;
+      }
     }
     // Untuk BKK
     $data_i[$no]['id'] = $id;
@@ -166,19 +159,9 @@ class Officemodel extends CI_Model {
     $data_i[$no]['kredit'] = $total; // ini ada isinya
 
     $dataPost['theTables'] = json_encode($data_i);
-    echo "<pre>";
-    print_r ($dataPost);
-    echo "</pre>";
+    
     $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
-    echo "<pre>";
-    print_r ($the);
-    echo "</pre>";
-
-    // $return['status'] = true;
-    // $return['type'] = 'success';
-    // $return['message'] = 'Data Ditambahkan';
-  
-    // return $return;
+    return true;
   }
 
 }

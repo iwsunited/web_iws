@@ -19,7 +19,7 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function jurnal($value='2')
+	public function jurnal($value='10179')
 	{
 		$this->load->model('officemodel');
 		$this->officemodel->jurnalBKM($value);
