@@ -501,8 +501,6 @@ class Adminmodel extends CI_Model {
 
 				if ($status == 'sukses'){
 
-					// Create Jurnal Penjualan berdasarkan sale ID
-					$this->officemodel->jurnalBKM($sale_id);
 
 					$object['sale_datesuccess'] = date('Y-m-d H:i:s');
 					$object['sale_faktur'] = option('no_faktur');
@@ -575,6 +573,10 @@ class Adminmodel extends CI_Model {
 				}
 				$this->db->where('sale_id', $sale_id);
 				$this->db->update('master_sale', $object);
+				if ($status == 'sukses'){
+					// Create Jurnal Penjualan berdasarkan sale ID
+					$this->officemodel->jurnalBKM($sale_id);
+				}
 
 				$return['type'] = 'success';
 				$return['message'] = 'Status Berubah '.humanize($status);
