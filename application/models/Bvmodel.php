@@ -141,6 +141,11 @@ class Bvmodel extends CI_Model {
 									$this->bonusmodel->insert_reward($data->secure_id, $get_paket->paket_reward);
 								}
 							}
+							$flash['flashout_secureid'] = $data->secure_id;
+							$flash['flashout_secureusername'] = $data->secure_username;
+							$flash['flashout_nominal'] = $presentase_bonus;
+							$this->db->insert('master_flashout', $flash);
+							// insert ke table flashout
 						}
 					}
 				}
