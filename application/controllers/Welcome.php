@@ -18,7 +18,7 @@ class Welcome extends CI_Controller {
 	 * map to /index.php/welcome/<method_name>
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
-	
+
 	public function jurnal($value='2')
 	{
 		$this->load->model('officemodel');
@@ -27,8 +27,8 @@ class Welcome extends CI_Controller {
 	public function jurnalBKK($value='IWS0000003')
 	{
 		$this->load->model('officemodel');
-		$sponsor[0]['username'] = 'IWS0000002';
-		$sponsor[0]['nominal'] = '150000';
+		$sponsor['username'] = 'IWS0000002';
+		$sponsor['nominal'] = '150000';
 
 		$pasangan[0]['username'] = 'IWS0000002';
 		$pasangan[0]['nominal'] = '400000';
