@@ -39,16 +39,24 @@ class Officemodel extends CI_Model {
 	public function jurnalBKM($idPembelian='',$mode='BKM')
   {
 
+    $this->db->join('master_payment', 'payment_id = sale_payment', 'left');
     $this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
     $this->db->join('master_member', 'member_id = secure_member_id', 'left');
     $sale = $this->db->get_where('master_sale', ['sale_id' => $idPembelian])->row();
 
-    echo "<pre>";
-    print_r ($sale);
-    echo "</pre>";
-
-    $kode = '5';
-    $nama = 'BCA 706';
+    if ($payment == '6'){
+      $id = '5';
+      $kode = '102.1';
+      $nama = 'BCA 706';
+    }else if (($payment == '1') || ($payment == '9')){
+      $id = '7';
+      $kode = '102.3';
+      $nama = 'BNI';
+    }else if ($payment == '7'){
+      $id = '6';
+      $kode = '102.4';
+      $nama = 'BRI';
+    }
 
     $dataPost['adminID']      = userid();
     $dataPost['cost_center']  = 'H1';
@@ -56,12 +64,12 @@ class Officemodel extends CI_Model {
     $dataPost['tgl_trx']      = date('Y-m-d'); // tanggal di setujui admin;
     $dataPost['ket']          = 'Pembelian ID IWS'; //IWS member;
     $dataPost['diberikan_ke'] = $sale->member_nama; // diterima dari nama member;
-    $dataPost['kodeatas']     = $kode.'|'.$nama; // cek dulu member bayarnya lewat mana
+    $dataPost['kodeatas']     = $id.'|'.$nama; // cek dulu member bayarnya lewat mana
     $dataPost['nominal']      = $sale->sale_totalbayar; //total Sale
     
     $no = 0;
     if ($mode == 'BKM'){
-      $data_i[$no]['id'] = $kode;
+      $data_i[$no]['id'] = $id;
       $data_i[$no]['kode'] = $kode;
       $data_i[$no]['name'] = $nama;
       $data_i[$no]['ket'] = 'Kas';
