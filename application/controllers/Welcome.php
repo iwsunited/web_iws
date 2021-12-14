@@ -24,6 +24,18 @@ class Welcome extends CI_Controller {
 		$this->load->model('officemodel');
 		$this->officemodel->jurnalBKM($value);
 	}
+	public function jurnalBKK($value='IWS0000003')
+	{
+		$this->load->model('officemodel');
+		$sponsor['username'] = 'IWS0000002';
+		$sponsor['nominal'] = '150000';
+
+		$pasangan[0]['username'] = 'IWS0000002';
+		$pasangan[0]['nominal'] = '400000';
+		$pasangan[0]['username'] = 'IWS0000001';
+		$pasangan[0]['nominal'] = '400000';
+		$this->officemodel->jurnalBKK($value,json_encode($sponsor),json_encode($pasangan));
+	}
 
 	public function init_bca($value='')
 	{
