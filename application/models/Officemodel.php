@@ -119,11 +119,14 @@ class Officemodel extends CI_Model {
     $nama = 'BCA 444';
   
     $listuser = array();
+    $total = 0;
     foreach (json_decode($bonus_sponsor) as $data_user) {
       $listuser[] = $data_user->username;
+      $total += $data_user->nominal;
     }
     foreach (json_decode($bonus_pasangan) as $data_user) {
       $listuser[] = $data_user->username;
+      $total += $data_user->nominal;
     }
 
     $dataPost['adminID']      = userid();
@@ -156,22 +159,10 @@ class Officemodel extends CI_Model {
     $data_i[$no]['id'] = $id;
     $data_i[$no]['kode'] = $kode;
     $data_i[$no]['name'] = $nama;
-    $data_i[$no]['ket'] = 'Kas';
+    $data_i[$no]['ket'] = 'Potongan Pembelian';
     $data_i[$no]['debit'] = 0;
-    $data_i[$no]['kredit'] = 0; // ini ada isinya
+    $data_i[$no]['kredit'] = $total; // ini ada isinya
 
-    
-    
-
-    if ($sale->sale_pengiriman == 'kirim'){
-      $kurir = json_decode($sale->sale_datapengiriman);
-      $data_i[$no]['id'] = '100';
-      $data_i[$no]['kode'] = '602.2';
-      $data_i[$no]['name'] = 'Ongkos Kirim';
-      $data_i[$no]['ket'] = $kurir->kirim_kurir.' - '.$kurir->kirim_service;
-      $data_i[$no]['debit'] = 0;
-      $data_i[$no]['kredit'] = $sale->sale_ongkir;
-    }
     $dataPost['theTables'] = json_encode($data_i);
     echo "<pre>";
     print_r ($dataPost);
