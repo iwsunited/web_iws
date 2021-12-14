@@ -62,7 +62,7 @@ class Officemodel extends CI_Model {
     $dataPost['cost_center']  = 'H1';
     $dataPost['type']         = $mode; // BKM / BKK
     $dataPost['tgl_trx']      = date('Y-m-d'); // tanggal di setujui admin;
-    $dataPost['ket']          = 'Pembelian ID IWS'; //IWS member;
+    $dataPost['ket']          = 'Pembelian ID '.$sale->secure_username; //IWS member;
     $dataPost['diberikan_ke'] = $sale->member_nama; // diterima dari nama member;
     $dataPost['kodeatas']     = $id.'|'.$nama; // cek dulu member bayarnya lewat mana
     $dataPost['nominal']      = $sale->sale_totalbayar; //total Sale
