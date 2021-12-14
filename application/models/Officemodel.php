@@ -136,7 +136,7 @@ class Officemodel extends CI_Model {
     $dataPost['ket']          = 'Potongan Pembelian '.$idupline;
     $dataPost['diberikan_ke'] = implode(',', $listuser); // diterima dari nama member;
     $dataPost['kodeatas']     = $id.'|'.$nama; // cek dulu member bayarnya lewat mana
-    $dataPost['nominal']      = $sale->sale_totalbayar; //total Sale
+    $dataPost['nominal']      = $total; //total Sale
     
     $no = 0;
     $data_i[$no]['id'] = '24';
@@ -146,7 +146,7 @@ class Officemodel extends CI_Model {
     $data_i[$no]['debit'] = $bonus_sponsor->nominal;
     $data_i[$no]['kredit'] = 0;
     $no++;
-    
+
     foreach(json_decode($bonus_pasangan) as $pasangan){
       $data_i[$no]['id'] = '24';
       $data_i[$no]['kode'] = '106.2';
