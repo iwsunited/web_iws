@@ -145,7 +145,8 @@ class Officemodel extends CI_Model {
     $data_i[$no]['ket'] = 'SPONSOR '.$bonus_sponsor->username;
     $data_i[$no]['debit'] = $bonus_sponsor->nominal;
     $data_i[$no]['kredit'] = 0;
-    $no++
+    $no++;
+    
     foreach(json_decode($bonus_pasangan) as $pasangan){
       $data_i[$no]['id'] = '24';
       $data_i[$no]['kode'] = '106.2';
