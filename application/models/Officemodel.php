@@ -119,10 +119,10 @@ class Officemodel extends CI_Model {
     $nama = 'BCA 444';
   
     $listuser = array();
-    foreach (json_decode($bonus_sponsor) as $data_user {
+    foreach (json_decode($bonus_sponsor) as $data_user) {
       $listuser[] = $data_user->username;
     }
-    foreach (json_decode($bonus_pasangan) as $data_user {
+    foreach (json_decode($bonus_pasangan) as $data_user) {
       $listuser[] = $data_user->username;
     }
 
