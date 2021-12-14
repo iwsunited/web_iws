@@ -20,9 +20,17 @@ class Bvmodel extends CI_Model {
 	}
 
 
-	public function insertBv($jumlah_bv, $member_baru, $cek_pangkat='yes')
+	public function insertBv($jumlah_bv, $user, $cek_pangkat='yes',$nominal_bonus_sponsor='')
 	{
-		$pin_member_baru = userdata(['secure_id' => $member_baru])->secure_username;
+		$this->load->model('officemodel');
+		$member_baru = $user->secure_id;
+		$this->bonusmodel->add_bonus($user, $nominal_bonus_sponsor);
+
+		$sponsor['username'] = userdata(['secure_id' => $user->secure_sponsor])->secure_username;
+		$sponsor['nominal'] = $nominal_bonus_sponsor;
+		$pasangan = array();
+		
+		$pin_member_baru = $user->secure_username;
 
 		$jaringan = $this->jaringanmodel->get_upline_keatas($member_baru);
 		$nomer = 0;
@@ -93,6 +101,7 @@ class Bvmodel extends CI_Model {
 				
 				// Menentukan jumlah perkalian BV baru dengan regulasi paket
 				$perkalian = ceil($jumlah_bv/$regulasi_paket);
+				$nomer_pas = 0;
 				for ($i=0; $i < $perkalian; $i++) { 
 					$get_kaki = $this->db->get_where('master_kaki', ['kaki_userid' => $data->secure_id])->row();
 					// cek apakah semua kaki bisa dikurangi regulasi
@@ -110,6 +119,11 @@ class Bvmodel extends CI_Model {
 						if ( $flashout == TRUE ) {
 							if ($data->secure_status == 'aktif'){
 								$this->bonusmodel->insert_pasangan( $data->secure_id, $presentase_bonus);
+								if ($presentase_bonus > 0){
+									$nomer_acak = random_int(1, 100);
+									$pasangan[$data->secure_id.'-'.$nomer_acak]['username'] = $data->secure_username;
+									$pasangan[$data->secure_id.'-'.$nomer_acak]['nominal'] = $presentase_bonus;
+								}
 								$text = 'Selamat '.$data->secure_username.' Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru;
 								makeNotif($text,$data->secure_id);
 								if ($data->secure_tokenweb != ''){
@@ -142,6 +156,10 @@ class Bvmodel extends CI_Model {
 			$no++;
 		}
 		$this->db->insert_batch('master_bvhistori', $bv_history);
+		// insert Jurnal Bonus
+
+
+		$this->officemodel->jurnalBKK(json_encode($sponsor),json_encode($pasangan));
 	}
 
 

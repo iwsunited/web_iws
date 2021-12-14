@@ -454,6 +454,7 @@ class Adminmodel extends CI_Model {
 
 	public function konfirmasi_pembelian($get_saleid='', $get_status = '', $from = '')
 	{
+		$this->load->model('officemodel');
 		$return['status'] = true;
 		$return['type'] = 'error';
 		$return['message'] = '';
@@ -499,6 +500,10 @@ class Adminmodel extends CI_Model {
 				$tgl_trf = (post('tgl_trf') == '')? $user->sale_datetrf : post('tgl_trf');
 
 				if ($status == 'sukses'){
+
+					// Create Jurnal Penjualan berdasarkan sale ID
+					$this->officemodel->jurnalBKM($sale_id);
+
 					$object['sale_datesuccess'] = date('Y-m-d H:i:s');
 					$object['sale_faktur'] = option('no_faktur');
 					$object['sale_totalbayar'] = $total_bayar;
@@ -550,17 +555,12 @@ class Adminmodel extends CI_Model {
 						$insert_kaki['kaki_kanan'] = '0';
 						$insert_kaki['kaki_userid'] = $user->secure_id;
 						$this->db->insert('master_kaki', $insert_kaki);
-						// Insert BV sekaligus Bonus Pasangan
-						$this->bvmodel->insertBv($get_bv, $user->secure_id,'no');
-						// kirim bonus sponsor
-						
+						// Insert BV sekaligus Bonus Pasangan, dan Sponsor
 						$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv' => $get_bv])->row()->paket_sponsor;
-						
-						$this->bonusmodel->add_bonus($user, $nominal_bonus_sponsor);
+						$this->bvmodel->insertBv($get_bv, $user,'no',$nominal_bonus_sponsor);
 						$object['sale_type'] = 'Aktivasi';
 					}else{
-						// kirim bv
-						// $this->bvmodel->insertBv($get_bv, $user->secure_id);
+						// Kirim RSP
 						$this->bvmodel->insertRsp($get_rsp, $user->secure_id);
 						$object['sale_type'] = 'Repeat Order';
 						// ubah master_sale kalau ini adalah Repeat Order
