@@ -30,10 +30,7 @@ class Welcome extends CI_Controller {
 		$sponsor['username'] = 'IWS0000002';
 		$sponsor['nominal'] = '150000';
 
-		$pasangan[0]['username'] = 'IWS0000002';
-		$pasangan[0]['nominal'] = '400000';
-		$pasangan[1]['username'] = 'IWS0000001';
-		$pasangan[1]['nominal'] = '400000';
+		$pasangan = array();
 		$this->officemodel->jurnalBKK($value,json_encode($sponsor),json_encode($pasangan));
 	}
 
