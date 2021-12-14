@@ -618,6 +618,7 @@ class Adminmodel extends CI_Model {
 
 	public function transfer_bonus($tanggal = '', $secureid= '', $mode ='', $nominal= '')
 	{
+		$this->load->model('officemodel');
 		$return['status'] = true;
 		$return['type'] = 'error';
 		$return['message'] = '';
@@ -650,6 +651,7 @@ class Adminmodel extends CI_Model {
 				if (($data_trf_bni->member_no_rekening != '') && ($data_trf_bni->bank_kode != '') && ($data_trf_bni->bank_nama != '')){ // check kode bank, nama bank, dan nomer rekening
 					if (($data_trf_bni->bank_id == 3) && ($data_trf_bni->bank_nama == 'BNI')){
 						$cek = $this->bni->transfer_sesama($data_trf_bni->member_no_rekening, $nominal, $pesan, 'admin_operating', 'ret');
+
 						if ($cek->responseCode == '0001'){
 							$return['type'] = 'success';
 							$return['message'] = 'Bonus Di Transfer Oleh BNI, Mohon Cek Mutasi Rekening!';
@@ -683,6 +685,10 @@ class Adminmodel extends CI_Model {
 							$return['message'] = 'Bonus Gagal Transfer, Mohon Cek Mutasi Rekening!';
 						}
 					}
+
+					$jurnalbonus['username'] = $data_trf_bni->secure_username;
+					$jurnalbonus['nominal'] = $nominal;
+					$this->officemodel->jurnalBKKTotal(json_encode($jurnalbonus));
 				}else{
 					$return['type'] = 'error';
 					$return['message'] = 'Transfer Gagal karena nomer rekening / kode bank tidak valid';
@@ -719,6 +725,11 @@ class Adminmodel extends CI_Model {
 					$return['message'] = 'Bonus Di Arsipkan';
 					$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
 				}
+			}
+			if ($mode == 'terkirim'){
+				$jurnalbonus['username'] = $pinmember;
+				$jurnalbonus['nominal'] = $nominal;
+				$this->officemodel->jurnalBKKTotal(json_encode($jurnalbonus));
 			}
 
 			if ($kirim_wa){

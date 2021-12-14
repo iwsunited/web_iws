@@ -44,19 +44,10 @@ class Officemodel extends CI_Model {
     $this->db->join('master_member', 'member_id = secure_member_id', 'left');
     $sale = $this->db->get_where('master_sale', ['sale_id' => $idPembelian])->row();
     $payment = $sale->sale_payment;
-    if ($payment == '6'){
-      $id = '5';
-      $kode = '102.1';
-      $nama = 'BCA 706';
-    }else if (($payment == '1') || ($payment == '9')){
-      $id = '7';
-      $kode = '102.3';
-      $nama = 'BNI';
-    }else if ($payment == '7'){
-      $id = '6';
-      $kode = '102.4';
-      $nama = 'BRI';
-    }
+    
+    $id = '3';
+    $kode = '101.2';
+    $nama = 'KAS BESAR';
 
     $dataPost['adminID']      = userid();
     $dataPost['cost_center']  = 'H1';
@@ -105,9 +96,9 @@ class Officemodel extends CI_Model {
   public function jurnalBKK($bonus_sponsor='', $bonus_pasangan="")
   {
 
-    $id = '6';
-    $kode = '102.2';
-    $nama = 'BCA 444';
+    $id = '3';
+    $kode = '101.2';
+    $nama = 'KAS BESAR';
   
     $listuser = array();
     $total = 0;
@@ -159,6 +150,54 @@ class Officemodel extends CI_Model {
     $data_i[$no]['kredit'] = $total; // ini ada isinya
 
     $dataPost['theTables'] = json_encode($data_i);
+    
+    $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
+    return true;
+  }
+
+  public function jurnalBKKTotal($total_bonus='')
+  {
+    $id = '3';
+    $kode = '101.2';
+    $nama = 'KAS BESAR';
+  
+    $listuser = array();
+    $total = 0;
+
+    $bonus = json_decode($total_bonus);
+    $listuser[] = $bonus->username;
+    $total += $bonus->nominal;
+
+    $dataPost['adminID']      = userid();
+    $dataPost['cost_center']  = 'H1';
+    $dataPost['type']         = 'BKK';
+    $dataPost['tgl_trx']      = date('Y-m-d');;
+    $dataPost['ket']          = 'Potongan Pembelian';
+    $dataPost['diberikan_ke'] = implode(',', $listuser); 
+    $dataPost['kodeatas']     = $id.'|'.$nama; 
+    $dataPost['nominal']      = $total; 
+    
+    $no = 0;
+    if ($total_bonus != ''){
+      $data_i[$no]['id'] = '24';
+      $data_i[$no]['kode'] = '106.2';
+      $data_i[$no]['name'] = 'POTONGAN PEMBELIAN';
+      $data_i[$no]['ket'] = 'TOTAL BONUS '.$bonus->username;
+      $data_i[$no]['debit'] = $bonus->nominal;
+      $data_i[$no]['kredit'] = 0;
+      $no++;
+    }
+    // Untuk BKK
+    $data_i[$no]['id'] = $id;
+    $data_i[$no]['kode'] = $kode;
+    $data_i[$no]['name'] = $nama;
+    $data_i[$no]['ket'] = 'Potongan Pembelian';
+    $data_i[$no]['debit'] = 0;
+    $data_i[$no]['kredit'] = $total; // ini ada isinya
+
+    $dataPost['theTables'] = json_encode($data_i);
+
+    $dataPost['into_table']      = 'office_only';
     
     $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
     return true;
