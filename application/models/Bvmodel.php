@@ -143,6 +143,7 @@ class Bvmodel extends CI_Model {
 							}
 							$flash['flashout_secureid'] = $data->secure_id;
 							$flash['flashout_secureusername'] = $data->secure_username;
+							$flash['flashout_nama'] = $data->member_nama;
 							$flash['flashout_nominal'] = $presentase_bonus;
 							$this->db->insert('master_flashout', $flash);
 							// insert ke table flashout
