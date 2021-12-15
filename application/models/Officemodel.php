@@ -53,7 +53,7 @@ class Officemodel extends CI_Model {
     $dataPost['cost_center']  = 'H1';
     $dataPost['type']         = $mode; // BKM / BKK
     $dataPost['tgl_trx']      = date('Y-m-d'); // tanggal di setujui admin;
-    $dataPost['ket']          = 'Pembelian ID '.$sale->secure_username; //IWS member;
+    $dataPost['ket']          = 'Penjualan ID '.$sale->secure_username; //IWS member;
     $dataPost['diberikan_ke'] = $sale->member_nama; // diterima dari nama member;
     $dataPost['kodeatas']     = $id.'|'.$nama; // cek dulu member bayarnya lewat mana
     $dataPost['nominal']      = $sale->sale_totalbayar; //total Sale
@@ -116,7 +116,7 @@ class Officemodel extends CI_Model {
     $dataPost['cost_center']  = 'H1';
     $dataPost['type']         = 'BKK';
     $dataPost['tgl_trx']      = date('Y-m-d');;
-    $dataPost['ket']          = 'Potongan Pembelian ';
+    $dataPost['ket']          = 'Potongan Penjualan ';
     $dataPost['diberikan_ke'] = implode(',', $listuser); // diterima dari nama member;
     $dataPost['kodeatas']     = $id.'|'.$nama; // cek dulu member bayarnya lewat mana
     $dataPost['nominal']      = $total; //total Sale
@@ -124,7 +124,7 @@ class Officemodel extends CI_Model {
     $no = 0;
     $data_i[$no]['id'] = '24';
     $data_i[$no]['kode'] = '106.2';
-    $data_i[$no]['name'] = 'POTONGAN PEMBELIAN';
+    $data_i[$no]['name'] = 'POTONGAN PENJUALAN';
     $data_i[$no]['ket'] = 'SPONSOR '.$sponsor->username;
     $data_i[$no]['debit'] = $sponsor->nominal;
     $data_i[$no]['kredit'] = 0;
@@ -134,7 +134,7 @@ class Officemodel extends CI_Model {
       foreach(json_decode($bonus_pasangan) as $pasangan){
         $data_i[$no]['id'] = '24';
         $data_i[$no]['kode'] = '106.2';
-        $data_i[$no]['name'] = 'POTONGAN PEMBELIAN';
+        $data_i[$no]['name'] = 'POTONGAN PENJUALAN';
         $data_i[$no]['ket'] = 'PASANGAN '.$pasangan->username;
         $data_i[$no]['debit'] = $pasangan->nominal; // Nominal bonus pasangan
         $data_i[$no]['kredit'] = 0;
@@ -145,7 +145,7 @@ class Officemodel extends CI_Model {
     $data_i[$no]['id'] = $id;
     $data_i[$no]['kode'] = $kode;
     $data_i[$no]['name'] = $nama;
-    $data_i[$no]['ket'] = 'Potongan Pembelian';
+    $data_i[$no]['ket'] = 'Potongan Penjualan';
     $data_i[$no]['debit'] = 0;
     $data_i[$no]['kredit'] = $total; // ini ada isinya
 
@@ -172,7 +172,7 @@ class Officemodel extends CI_Model {
     $dataPost['cost_center']  = 'H1';
     $dataPost['type']         = 'BKK';
     $dataPost['tgl_trx']      = date('Y-m-d');;
-    $dataPost['ket']          = 'Potongan Pembelian';
+    $dataPost['ket']          = 'Potongan Penjualan';
     $dataPost['diberikan_ke'] = implode(',', $listuser); 
     $dataPost['kodeatas']     = $id.'|'.$nama; 
     $dataPost['nominal']      = $total; 
@@ -181,7 +181,7 @@ class Officemodel extends CI_Model {
     if ($total_bonus != ''){
       $data_i[$no]['id'] = '24';
       $data_i[$no]['kode'] = '106.2';
-      $data_i[$no]['name'] = 'POTONGAN PEMBELIAN';
+      $data_i[$no]['name'] = 'POTONGAN PENJUALAN';
       $data_i[$no]['ket'] = 'TOTAL BONUS '.$bonus->username;
       $data_i[$no]['debit'] = $bonus->nominal;
       $data_i[$no]['kredit'] = 0;
@@ -191,7 +191,7 @@ class Officemodel extends CI_Model {
     $data_i[$no]['id'] = $id;
     $data_i[$no]['kode'] = $kode;
     $data_i[$no]['name'] = $nama;
-    $data_i[$no]['ket'] = 'Potongan Pembelian';
+    $data_i[$no]['ket'] = 'Potongan Penjualan';
     $data_i[$no]['debit'] = 0;
     $data_i[$no]['kredit'] = $total; // ini ada isinya
 
