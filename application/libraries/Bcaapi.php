@@ -143,7 +143,7 @@ class Bcaapi {
 			$payload["SourceAccountNumber"] = $this->nomer_rekening;
 			$payload["TransactionID"] =  $nomer_ref;
 			$payload["TransactionDate"] = date('Y-m-d');
-			$payload["ReferenceID"] = "12345".date('Y');
+			$payload["ReferenceID"] = "0".date('Ymd');
 			$payload["CurrencyCode"] = "IDR";
 			$payload["Amount"] = $amount;
 			$payload["BeneficiaryAccountNumber"] = $no_rekening;

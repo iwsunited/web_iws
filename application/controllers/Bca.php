@@ -20,14 +20,14 @@ class Bca extends CI_Controller {
 		echo "</pre>";
 	}
 
-	public function cobatrf($value=['no_rekening' => '0611111231', 'amount' => '11000', 'pesan' => 'Bonus Hari ini', 'secureid' => '2'])
+	public function cobatrf($value=['no_rekening' => '0190546306', 'amount' => '10000', 'pesan' => 'Coba Trf API', 'secureid' => '2']) 
 	{
 		$rs = $this->main('transfer_sesama', $value);
 		echo "<pre>";
 		print_r ($rs);
 		echo "</pre>";
 	}
-	public function cobatrf2($value=['no_rekening' => '1112154440223', 'amount' => '11000', 'pesan' => 'Bonus Hari ini', 'kode_bank' => 'BRI', 'secureid' => '2'])
+	public function cobatrf2($value=['no_rekening' => '1281460481', 'amount' => '10000', 'pesan' => 'Coba Trf API', 'kode_bank' => 'BNI', 'secureid' => '2'])
 	{
 		$rs = $this->main('transfer_berbeda', $value);
 		echo "<pre>";
