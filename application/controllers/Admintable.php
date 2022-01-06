@@ -471,6 +471,7 @@ class Admintable extends CI_Controller {
             Kirim Notif
           </button>';
         if ( $this->session->userdata('hak_access') == '1' ){
+          if ($view->bank_id == 1){
           $transfer2 = '<button 
             type="button" 
             data-mode="transferbca"
@@ -479,6 +480,7 @@ class Admintable extends CI_Controller {
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-warning ml-1 transfer'.$no.'">Online Transfer</button>';
+          }
         }
       }else if ($view->bonus_status == 'arsip'){
         $transfer = '<button 
