@@ -50,7 +50,7 @@ class Bcaapi {
 		$return = curl_exec($ch);
 
 		curl_close($ch);
-		// the_counter('BCA');
+		the_counter('BCA');
 
 		return json_decode($return);
 	}
@@ -150,7 +150,7 @@ class Bcaapi {
 			$payload["Amount"] = $amount;
 			$payload["BeneficiaryAccountNumber"] = $no_rekening;
 			$payload["Remark1"] = $pesan;
-			$payload["Remark2"] = "Pembayaran Bonus";
+			$payload["Remark2"] = 'Bonus '.date('Y-m-d');
 
 			$generate_signature = $this->signature('POST', $url, json_encode($payload));
 			
@@ -158,7 +158,7 @@ class Bcaapi {
 
 			$rs = $this->bca_curl('POST',$header, $url, json_encode($payload));
 			if (isset($rs->ErrorCode)){
-				$hasil['status'] = false;
+				$hasil['Status'] = false;
 				$hasil['message'] = $rs->ErrorMessage->Indonesian;
 			}else{
 				$hasil = $rs;

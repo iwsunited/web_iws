@@ -4,8 +4,6 @@ class Bca extends CI_Controller {
 
 	public $CompanyCode = '13769';
 
-	
-
 	public function __construct()
 	{
 		parent::__construct();
@@ -20,7 +18,7 @@ class Bca extends CI_Controller {
 		echo "</pre>";
 	}
 
-	public function cobatrf($value=['no_rekening' => '0190546306', 'amount' => '10000', 'pesan' => 'Coba Trf API', 'secureid' => '2']) 
+	public function cobatrf($value=['no_rekening' => '0611111231', 'amount' => '10000', 'pesan' => 'Coba Trf API', 'secureid' => '2']) 
 	{
 		$rs = $this->main('transfer_sesama', $value);
 		echo "<pre>";
@@ -34,6 +32,8 @@ class Bca extends CI_Controller {
 		print_r ($rs);
 		echo "</pre>";
 	}
+
+	// ini hanya percobaan, yang real di BCAMODEL dan library BCAAPI
 
 	public function cek_mutasi($value='')
 	{

@@ -454,11 +454,13 @@ class Admintable extends CI_Controller {
       $row[] = humanize($view->bonus_status);
       $transfer = '';
       $kirim_notif = '';
+      $transfer2 = '';
       if ($view->bonus_status == 'antri'){
         $transfer = '<button 
             type="button" 
             data-mode="terkirim"
             data-bank="bni"
+            data-nominal=""
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-info ml-1 transfer'.$no.'">Transfer</button>';
@@ -468,6 +470,16 @@ class Admintable extends CI_Controller {
             class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
             Kirim Notif
           </button>';
+        if ( $this->session->userdata('hak_access') == '1' ){
+          $transfer2 = '<button 
+            type="button" 
+            data-mode="transferbca"
+            data-bank="bca"
+            data-nominal="'.$view->bonus_amount.'"
+            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+            data-user="'.$view->bonus_secureid.'"
+            class="btn btn-sm btn-warning ml-1 transfer'.$no.'">Online Transfer</button>';
+        }
       }else if ($view->bonus_status == 'arsip'){
         $transfer = '<button 
             type="button" 
@@ -492,12 +504,14 @@ class Admintable extends CI_Controller {
             tgl = $(this).data('tgl');
             mode = $(this).data('mode');
             bank = $(this).data('bank');
+            nominal = $(this).data('nominal');
+
             $('body').loading();
             status = $(this).data('status');
             event.preventDefault();
             $.ajax({
               url: '".base_url('admindata/transfer_bonus')."' ,
-              data: {tgl,user,mode,bank},
+              data: {tgl,user,mode,bank,nominal},
               type: 'post',
               dataType: 'json',
               success: function(data){
@@ -542,7 +556,7 @@ class Admintable extends CI_Controller {
           })   
           </script>
         ";
-      $row[] = '<center><div class="btn-group btn-group-sm" role="group">'.$transfer.''.$kirim_notif.' </div></center>'.$script;
+      $row[] = '<center><div class="btn-group btn-group-sm" role="group">'.$transfer.''.$kirim_notif."".$transfer2.' </div></center>'.$script;
 
       $data[] = $row;
     }
