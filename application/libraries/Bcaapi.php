@@ -252,7 +252,7 @@ class Bcaapi {
 			    "beneficiary_account_number" => $no_rekening, // Nomer Rekening Lain
 			    "beneficiary_bank_code" => $get_info_rekening['beneficiary_bank_code'], // Get Dari cek_nomer_lain
 			    "beneficiary_name" => $get_info_rekening['beneficiary_account_name'], // Get Dari cek_nomer_lain
-			    "Amount" => $amount.'.00',
+			    "amount" => $amount.'.00',
 			    "transfer_type" => 'ONL',
 			    "beneficiary_cust_type" => '1',
 			    "beneficiary_cust_residence" => '1',
