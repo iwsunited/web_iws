@@ -12,10 +12,41 @@ class Bca extends CI_Controller {
 		header('Access-Control-Allow-Origin: *');
 	}
 
-	public function main($function='')
+	public function getbalance($value='')
+	{
+		$re = $this->main('get_balance');
+		echo "<pre>";
+		print_r (json_decode($re));
+		echo "</pre>";
+	}
+
+	public function cobatrf($value=['no_rekening' => '0611111231', 'amount' => '11000', 'pesan' => 'Bonus Hari ini', 'secureid' => '2'])
+	{
+		$rs = $this->main('transfer_sesama', $value);
+		echo "<pre>";
+		print_r ($rs);
+		echo "</pre>";
+	}
+	public function cobatrf2($value=['no_rekening' => '1112154440223', 'amount' => '11000', 'pesan' => 'Bonus Hari ini', 'kode_bank' => 'BRI', 'secureid' => '2'])
+	{
+		$rs = $this->main('transfer_berbeda', $value);
+		echo "<pre>";
+		print_r ($rs);
+		echo "</pre>";
+	}
+
+	public function cek_mutasi($value='')
+	{
+		$rs = $this->main('cek_mutasi', ['start_date' => '2022-01-01','end_date' => '2022-01-06' ]);
+		echo "<pre>";
+		print_r ($rs);
+		echo "</pre>";
+	}
+
+	public function main($function='', $arrayData = []) // Untuk real API
 	{
 		$this->load->library('bcaapi');
-		$data 	= $this->bcaapi->$function();
+		$data 	= $this->bcaapi->$function($arrayData);
 		$this->output->set_content_type('application/json');
 		return json_encode($data);
 	}
