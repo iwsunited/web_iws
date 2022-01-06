@@ -3,24 +3,25 @@
 class Bcaapi {
 
 	// Sandbox
-	// public $corp = "UATCORP001"; 
-	// public $url = "https://devapi.klikbca.com:9443"; 
-	// public $nomer_rekening = "0613005827"; 
-	// public $nomer_rekening2 = "0611111231"; 
-	// public $api_key = "a16c5bb4-49d1-4a12-9194-db3df367d893";
-	// public $api_secret = "2ad77de8-7f0e-4379-bce5-71d70529a611";
-	// public $timestamp = '';
-	// public $authen = 'Basic ZTMwNWE3NmEtNzhkMy00ZjkyLWI3MzQtYzIzYWU1OGM5N2Q4OjA0MDMxNzQzLTk2NDUtNGJjNy04NGU1LWM4OTQzNjE4YzJjOA==';
+
+		// public $corp = "UATCORP001"; 
+		// public $url = "https://devapi.klikbca.com:9443"; 
+		// public $nomer_rekening = "0613005827"; 
+		// public $nomer_rekening2 = "0611111231"; 
+		// public $api_key = "a16c5bb4-49d1-4a12-9194-db3df367d893";
+		// public $api_secret = "2ad77de8-7f0e-4379-bce5-71d70529a611";
+		// public $timestamp = '';
+		// public $authen = 'Basic ZTMwNWE3NmEtNzhkMy00ZjkyLWI3MzQtYzIzYWU1OGM5N2Q4OjA0MDMxNzQzLTk2NDUtNGJjNy04NGU1LWM4OTQzNjE4YzJjOA==';
 
 	// Productions
-	public $corp = "IBSINWISEA"; 
-	public $url = "https://api.klikbca.com:443"; 
-	public $nomer_rekening = "0333044444"; // ini untuk trf bonus
-	public $nomer_rekening2 = "0333816706"; // ini 
-	public $api_key = "b77cbfce-6f49-4ee5-a18d-859ce06011ef";
-	public $api_secret = "edc9d02f-19b1-4425-a852-7abdc37fb643";
-	public $timestamp = '';
-	public $authen = 'Basic M2VkM2E3NDItYjNiYy00MmYyLTk2OWMtZmExYjhlYjFiYTYyOmM1YjkzYWQ2LWRkNWEtNDUzZC04YjRlLWEwN2MwMjk5ZGJkYg==';
+		public $corp = "IBSINWISEA"; 
+		public $url = "https://api.klikbca.com:443"; 
+		public $nomer_rekening = "0333044444"; // ini untuk trf bonus
+		public $nomer_rekening2 = "0333816706"; // ini 
+		public $api_key = "b77cbfce-6f49-4ee5-a18d-859ce06011ef";
+		public $api_secret = "edc9d02f-19b1-4425-a852-7abdc37fb643";
+		public $timestamp = '';
+		public $authen = 'Basic M2VkM2E3NDItYjNiYy00MmYyLTk2OWMtZmExYjhlYjFiYTYyOmM1YjkzYWQ2LWRkNWEtNDUzZC04YjRlLWEwN2MwMjk5ZGJkYg==';
 
 
 	public function bca_curl($method ='', $header=[], $url='', $post='', $get='')
@@ -251,7 +252,7 @@ class Bcaapi {
 			    "beneficiary_account_number" => $no_rekening, // Nomer Rekening Lain
 			    "beneficiary_bank_code" => $get_info_rekening['beneficiary_bank_code'], // Get Dari cek_nomer_lain
 			    "beneficiary_name" => $get_info_rekening['beneficiary_account_name'], // Get Dari cek_nomer_lain
-			    "amount" => $amount,
+			    "Amount" => $amount.'.00',
 			    "transfer_type" => 'ONL',
 			    "beneficiary_cust_type" => '1',
 			    "beneficiary_cust_residence" => '1',
