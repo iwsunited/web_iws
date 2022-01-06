@@ -68,6 +68,9 @@ class Bcaapi {
 		$post = "grant_type=client_credentials";
 		$rs = $this->bca_curl('POST',$header,$url,$post);
 		return $rs->access_token;
+		echo "<pre>";
+		print_r ($rs);
+		echo "</pre>";
 	}
 
 	public function signature($method='',$url = '',$payloads=""){
