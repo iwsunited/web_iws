@@ -67,9 +67,6 @@ class Bcaapi {
 		$url = '/api/oauth/token';
 		$post = "grant_type=client_credentials";
 		$rs = $this->bca_curl('POST',$header,$url,$post);
-		echo "<pre>";
-		print_r ($rs);
-		echo "</pre>";
 		return $rs->access_token;
 		
 	}
@@ -311,7 +308,7 @@ class Bcaapi {
 			endforeach;
 		endif;
 
-		$url = '/banking/v3/corporates/'.$this->corp.'/accounts/'.$this->nomer_rekening.'/statements?StartDate='.$start_date.'&EndDate='.$end_date;
+		$url = '/banking/v3/corporates/'.$this->corp.'/accounts/'.$this->nomer_rekening.'/statements?EndDate='.$end_date.'&StartDate='.$start_date;
 		$payload[] = null;
 		
 		$generate_signature = $this->signature('GET', $url);

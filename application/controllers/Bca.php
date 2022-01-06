@@ -27,7 +27,7 @@ class Bca extends CI_Controller {
 		print_r ($rs);
 		echo "</pre>";
 	}
-	public function cobatrf2($value=['no_rekening' => '1281460481', 'amount' => '10000', 'pesan' => 'Coba Trf API', 'kode_bank' => 'BNI', 'secureid' => '2'])
+	public function cobatrf2($value=['no_rekening' => '1281460481', 'amount' => '11000', 'pesan' => 'Coba Trf API', 'kode_bank' => 'BNI', 'secureid' => '2'])
 	{
 		$rs = $this->main('transfer_berbeda', $value);
 		echo "<pre>";
@@ -37,9 +37,9 @@ class Bca extends CI_Controller {
 
 	public function cek_mutasi($value='')
 	{
-		$rs = $this->main('cek_mutasi', ['start_date' => '2022-01-01','end_date' => '2022-01-06' ]);
+		$rs = $this->main('cek_mutasi', ['start_date' => '2022-01-06','end_date' => '2022-01-06' ]);
 		echo "<pre>";
-		print_r ($rs);
+		print_r (json_decode($rs));
 		echo "</pre>";
 	}
 
