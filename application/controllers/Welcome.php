@@ -1,0 +1,232 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class Welcome extends CI_Controller {
+
+	/**
+	 * Index Page for this controller.
+	 *
+	 * Maps to the following URL
+	 * 		http://example.com/index.php/welcome
+	 *	- or -
+	 * 		http://example.com/index.php/welcome/index
+	 *	- or -
+	 * Since this controller is set as the default controller in
+	 * config/routes.php, it's displayed at http://example.com/
+	 *
+	 * So any other public methods not prefixed with an underscore will
+	 * map to /index.php/welcome/<method_name>
+	 * @see https://codeigniter.com/user_guide/general/urls.html
+	 */
+
+	public function bri($value='')
+	{ 
+		$this->load->library('bri');
+		echo $this->bri->transfer_berbeda();
+	}
+
+	public function cek_bri($value='')
+	{
+		$this->load->library('bri');
+		echo $this->bri->cek_status_transfer($value);
+	}
+
+	public function get_balance($value='')
+	{
+		
+		$businessBankingApi = $this->init_bca();
+		$response = $businessBankingApi->getBalance(['0613005827','111111']);
+		  foreach ($response->getAccountDetailDataSuccess() as $data) {
+			  $data->getAccountNumber();
+			  $data->getCurrency();
+			  $data->getBalance();
+			  $data->getAvailableBalance();
+			  $data->getFloatAmount();
+			  $data->getHoldAmount();
+			  $data->getPlafon();
+			}
+			foreach ($response->getAccountDetailDataFailed() as $data) {
+			  $data->getEnglish();
+			  $data->getIndonesian();
+			  $data->getAccountNumber();
+			}
+	}
+
+	public function isoTime()
+	{
+		$date = date('Y-m-d\TH:i:s');
+    $ISO8601 = sprintf("$date.%s%s", substr(microtime(), 2, 3));
+
+    echo $ISO8601.'<br>';
+    echo $date->toIso8601ZuluString('millisecond');
+	}
+
+	public function cek_resi($shop_id='10338')
+	{
+		$this->load->model('jnemodel');
+		$ok = $this->jnemodel->create_resi22($shop_id);
+	}
+
+	public function makeSignature($method='',$post='',$token='',$URL='/banking/corporates/transfers')
+	{
+		$timestamp = date('c');
+		
+		$hash = hash('sha256', $post);
+	
+		$StringToSign = $method.":".$URL.":".$token.":".$hash.":".$timestamp;
+		
+
+		$Secret = '2ad77de8-7f0e-4379-bce5-71d70529a611';
+		$signature = hash_hmac('sha256', $StringToSign, $Secret);
+	
+		$return['timestamp'] = $timestamp;
+		$return['signature'] = $signature;
+		return $return;
+		
+	}
+
+	public function cek_iws()
+	{
+		$token = $this->create_token();
+		$url = "https://devapi.klikbca.com:9443/banking/corporates/transfers";
+
+		$curl = curl_init($url);
+		curl_setopt($curl, CURLOPT_URL, $url);
+		curl_setopt($curl, CURLOPT_POST, true);
+		curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+
+		$data = [
+		  "CorporateID"=> "UATCORP001",
+		  "SourceAccountNumber"=> "0613005827",
+		  "TransactionID"=> "00000003",
+		  "TransactionDate"=> "2021-10-08",
+		  "ReferenceID"=> "12345/PO/2021",
+		  "CurrencyCode"=> "IDR",
+		  "Amount"=> "10000.00",
+		  "BeneficiaryAccountNumber"=> "0611111231",
+		  "Remark1"=> "TransferTest",
+		  "Remark2"=> "OnlineTransfer"
+		];
+
+		$sign = $this->makeSignature('POST',json_encode($data),$token);
+
+		$headers = [
+		   "Authorization"=> "Bearer ".$token,
+		   "Content-Type"=> "application/json",
+		   "X-BCA-Timestamp"=> $sign['timestamp'],
+		   "X-BCA-Signature"=> $sign['signature'],
+		   "X-BCA-Key" => "a16c5bb4-49d1-4a12-9194-db3df367d893",
+		];
+		curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+
+		curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
+
+		//for debug only!
+		curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+		curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+
+		$return = curl_exec($curl);
+		curl_close($curl);
+
+		$OPTION['token'] = $token;
+		$OPTION['timestamp'] = $sign['timestamp'];
+		$OPTION['signature'] = $sign['signature'];
+		$OPTION['data'] = $data;
+		$OPTION['hash'] = hash('sha256', json_encode($data));
+		
+
+		echo "<pre>";
+		print_r ($return);
+		echo "</pre>";
+		echo "<pre>";
+		print_r ($OPTION);
+		echo "</pre>";
+	}
+
+	public function cek_saldo($mode = 'saldobni')
+	{
+		$this->load->library('bni');
+		
+		return $this->bni->get_balance();
+		
+	}
+
+	public function cek_rekening($mode='sesama', $norek = '', $kode = '')
+	{
+		$this->load->library('bni');
+		if ($mode == 'sesama'){
+			return $this->bni->cek_nomer_sama('echo', $norek);
+		}else{
+			return $this->bni->cek_nomer_lain('echo', $norek, $kode);
+		}
+	}
+
+	
+	public function get_token_bni($value='')
+	{
+
+		$header[] = "Content-Type: application/x-www-form-urlencoded";
+		$header[] = "Authorization: Basic NzBlMGIxYTctY2RkMC00NzYxLThiNzQtMWFmNTEzZWU5NDhiOjE4NWI4NDc3LWUwMWMtNGMwNS05NzM4LTViMTk2ZDEyY2M5ZQ==";
+		
+		$ch = curl_init();
+		curl_setopt($ch, CURLOPT_URL, 'https://apidev.bni.co.id:8067/api/oauth/token');
+		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+		curl_setopt($ch, CURLOPT_HEADER, false);
+		curl_setopt($ch, CURLOPT_VERBOSE, false);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+		curl_setopt($ch, CURLOPT_ENCODING, true);
+		curl_setopt($ch, CURLOPT_AUTOREFERER, true);
+		curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
+		curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2062.120 Safari/537.36");
+		curl_setopt($ch, CURLOPT_POST, true);
+		curl_setopt($ch, CURLOPT_POSTFIELDS, "grant_type=client_credentials");
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+		$rs = curl_exec($ch);
+		curl_close($ch);
+
+		echo "<pre>";
+		print_r (json_decode($rs)->access_token);
+		echo "</pre>";
+		
+	}
+
+	public function asdasd($value='')
+	{
+
+		$header[] = 'Content-Type: application/json';
+		$header[] = "Authorization: Bearer OPeAH0HgAr2OqFixw19W0j4AFhXX";
+		$header[] = "BRI-Signature: KoGSJm/zY06t8Ijt55h7S03Dy+44SggD46eLjx1vMCg=";
+		$header[] = "BRI-Timestamp: 2021-03-24T04:06:50.140Z";
+		$header[] = "Connection: keep-alive";
+		$header[] = "Accept-Language: en-US,en;q=0.8,id;q=0.6";
+
+		$payloads['institutionCode'] = 'J104408';
+		$payloads['brivaNo'] = '77777';
+		$payloads['custCode'] = '2234';
+		$payloads['nama'] = 'rose';
+		$payloads['amount'] = '10000';
+		$payloads['keterangan'] = 'sadsadasdsaasas';
+		$payloads['expiredDate'] = '2019-05-20 09:57:26';
+
+		$ch = curl_init();
+		curl_setopt($ch, CURLOPT_URL, 'https://sandbox.partner.api.bri.co.id/v1/briva/status/j104408/77777/222999800');
+		curl_setopt($ch, CURLOPT_HEADER, 0);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
+		curl_setopt($ch, CURLOPT_TIMEOUT,30);
+		// curl_setopt($ch, CURLOPT_POST, 1);
+		// curl_setopt($ch, CURLOPT_POSTFIELDS, $payloads);
+		$results = json_decode(curl_exec($ch), true);
+		curl_close($ch);
+
+		echo "<pre>";
+		print_r ($results);
+		echo "</pre>";
+		
+	}
+
+}

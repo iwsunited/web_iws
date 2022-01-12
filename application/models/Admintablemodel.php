@@ -1,0 +1,1778 @@
+<?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+
+class Admintablemodel extends CI_Model {
+
+	public $variable;
+
+	public function __construct()
+	{
+		parent::__construct();
+		
+	}
+
+	private function _get_datatables_query($table = ['master_member']){
+		$coloumn = [];
+
+		foreach ($table as $key => $value) :
+
+			$coloumn = array_merge($coloumn, $this->db->list_fields($value));
+
+		endforeach;
+
+    $this->db->from($table[0]);
+    $i = 0;
+    foreach ($coloumn as $item){
+      if($_GET['search']['value']){
+        if($i===0){
+            $this->db->group_start(); 
+            $this->db->like($item, $_GET['search']['value']);
+        }else{
+            $this->db->or_like($item, $_GET['search']['value']);
+        }
+        if(count($coloumn) - 1 == $i) 
+            $this->db->group_end(); 
+    	}
+      $i++;
+    }
+    if(isset($_GET['order'])) {
+      $this->db->order_by($coloumn[$_GET['order']['0']['column']], $_GET['order']['0']['dir']);
+    }else if(isset($this->order)){
+      $order = $this->order;
+      $this->db->order_by(key($order), $order[key($order)]);
+    }
+  }
+
+  ////////////////////////////////////////
+	// ALL HAK AKSES	
+	  function get_hakakses()
+	  {
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'access_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'access_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'access_created';
+	  			break;
+	  		case '4':
+	  			$ordering = 'access_updated';
+	  			break;
+	  		default:
+	  			$ordering = 'access_updated';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_access']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_hakakses()
+	  {	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'access_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'access_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'access_created';
+	  			break;
+	  		case '4':
+	  			$ordering = 'access_updated';
+	  			break;
+	  		default:
+	  			$ordering = 'access_updated';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_access']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+
+	  public function count_all_hakakses()
+	  {
+	    $this->db->from(['master_access']);
+	    return $this->db->count_all_results();
+	  }
+  ////////////////////////////////////////
+
+  ////////////////////////////////////////
+	// ALL PIN
+	  function get_pin($filter_pin= '', $filter_paket='')
+	  {
+	  	$this->db->join('master_paket', 'paket_id = pin_paket', 'left');
+	  	if ($filter_pin != 'all'){
+	  		$this->db->where('pin_jenis', $filter_pin);
+	  	}
+	  	if ($filter_paket != 'all'){
+	  		$this->db->where('paket_id', $filter_paket);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'pin_jenis';
+	  			break;
+	  		case '2':
+	  			$ordering = 'pin_id';
+	  			break;
+	  		case '3':
+	  			$ordering = 'pin_serial';
+	  			break;
+	  		case '4':
+	  			$ordering = 'pin_jenis';
+	  			break;
+	  		case '5':
+	  			$ordering = 'pin_created';
+	  			break;
+	  		default:
+	  			$ordering = 'pin_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_pin', 'master_paket']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_pin($filter_pin= '', $filter_paket='')
+	  {	
+	  	$this->db->join('master_paket', 'paket_id = pin_paket', 'left');
+	  	if ($filter_pin != 'all'){
+	  		$this->db->where('pin_jenis', $filter_pin);
+	  	}
+	  	if ($filter_paket != 'all'){
+	  		$this->db->where('paket_id', $filter_paket);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'pin_jenis';
+	  			break;
+	  		case '2':
+	  			$ordering = 'pin_id';
+	  			break;
+	  		case '3':
+	  			$ordering = 'pin_serial';
+	  			break;
+	  		case '4':
+	  			$ordering = 'pin_jenis';
+	  			break;
+	  		case '5':
+	  			$ordering = 'pin_created';
+	  			break;
+	  		default:
+	  			$ordering = 'pin_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_pin', 'master_paket']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+  ////////////////////////////////////////
+	// ALL MEMBER
+	  function get_member($filter_pin= '', $filter_nama='')
+	  {
+	  	// $this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	if ($filter_pin != ''){
+	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
+	  	}
+	  	if ($filter_nama != 'all'){
+	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_sponsor';
+	  			break;
+	  		case '5':
+	  			$ordering = 'secure_jmlkiri';
+	  			break;
+	  		case '6':
+	  			$ordering = 'secure_jmlkanan';
+	  			break;
+	  		case '7':
+	  			$ordering = 'secure_created';
+	  			break;
+	  		default:
+	  			$ordering = 'secure_username';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_member($filter_pin= '', $filter_nama='')
+	  {	
+	  	// $this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	if ($filter_pin != ''){
+	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
+	  	}
+	  	if ($filter_nama != 'all'){
+	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_sponsor';
+	  			break;
+	  		case '5':
+	  			$ordering = 'secure_jmlkiri';
+	  			break;
+	  		case '6':
+	  			$ordering = 'secure_jmlkanan';
+	  			break;
+	  		case '7':
+	  			$ordering = 'secure_created';
+	  			break;
+	  		default:
+	  			$ordering = 'secure_username';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// ALL MEMBER_REG
+	  function get_member_reg($filter_pin= '', $filter_nama='')
+	  {
+	  	$this->db->join('master_secure', 'secure_id = register_secureid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	if ($filter_pin != ''){
+	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
+	  	}
+	  	if ($filter_nama != 'all'){
+	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'register_statuspembayaran';
+	  			break;
+	  		case '2':
+	  			$ordering = 'register_secureid';
+	  			break;
+	  		case '3':
+	  			$ordering = 'register_upline';
+	  			break;
+	  		case '4':
+	  			$ordering = 'register_created';
+	  			break;
+	  		case '5':
+	  			$ordering = 'register_end';
+	  			break;
+	  		default:
+	  			$ordering = 'register_end';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_register', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_member_reg($filter_pin= '', $filter_nama='')
+	  {	
+	  	$this->db->join('master_secure', 'secure_id = register_secureid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	if ($filter_pin != ''){
+	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
+	  	}
+	  	if ($filter_nama != 'all'){
+	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'register_statuspembayaran';
+	  			break;
+	  		case '2':
+	  			$ordering = 'register_secureid';
+	  			break;
+	  		case '3':
+	  			$ordering = 'register_upline';
+	  			break;
+	  		case '4':
+	  			$ordering = 'register_created';
+	  			break;
+	  		case '5':
+	  			$ordering = 'register_end';
+	  			break;
+	  		default:
+	  			$ordering = 'register_end';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_register', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// ALL MEMBER_REKENING
+	  function get_member_rek($filter_pin= '', $filter_nama='', $status='')
+	  {
+	  	if ($status != ''){
+	  		$this->db->where('rekening_status', $status);
+	  	}
+	  	$this->db->join('master_secure', 'secure_id = rekening_userid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	if ($filter_pin != ''){
+	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
+	  	}
+	  	if ($filter_nama != 'all'){
+	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'rekening_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'rekening_created';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		default:
+	  			$ordering = 'rekening_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_rekening', 'master_secure', 'master_member','master_bank']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_member_rek($filter_pin= '', $filter_nama='', $status='')
+	  {	
+	  	if ($status != ''){
+	  		$this->db->where('rekening_status', $status);
+	  	}
+	  	$this->db->join('master_secure', 'secure_id = rekening_userid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	if ($filter_pin != ''){
+	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
+	  	}
+	  	if ($filter_nama != 'all'){
+	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'rekening_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'rekening_created';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		default:
+	  			$ordering = 'rekening_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_rekening', 'master_secure', 'master_member','master_bank']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+  ////////////////////////////////////////
+	// ALL SALE
+	  function get_sale($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='')
+	  {
+	  	if ($this->accessmodel->CheckHakAccess() == false){
+	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($metode_pembayaran != ''){
+	  		$this->db->where('sale_method', $metode_pembayaran);	
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(sale_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_status', $filter_status);
+	  	}
+	  	
+	  	$this->db->join('master_payment', 'payment_id = sale_payment', 'left');
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'sale_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '4':
+	  			$ordering = 'sale_price';
+	  			break;
+	  		case '5':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '6':
+	  			$ordering = 'sale_payment';
+	  			break;
+	  		case '7':
+	  			$ordering = 'sale_pengiriman';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_sale($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='')
+	  {	
+	  	if ($this->accessmodel->CheckHakAccess() == false){
+	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($metode_pembayaran != ''){
+	  		$this->db->where('sale_method', $metode_pembayaran);	
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(sale_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_status', $filter_status);
+	  	}
+	  	
+	  	$this->db->join('master_payment', 'payment_id = sale_payment', 'left');
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'sale_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '4':
+	  			$ordering = 'sale_price';
+	  			break;
+	  		case '5':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '6':
+	  			$ordering = 'sale_payment';
+	  			break;
+	  		case '7':
+	  			$ordering = 'sale_pengiriman';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+  ////////////////////////////////////////
+	// ALL PENGIRIMAN
+	  function get_pengiriman($filter_status= 'resi', $pin = '', $nama = '') 
+	  {
+	  	if ($pin != ''){
+	  		$this->db->like('secure_username', $pin, 'BOTH');
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_statuskurir', $filter_status);
+	  	}
+	  	$this->db->where('sale_status', 'sukses');
+	  	$this->db->where('sale_pengiriman', 'kirim');
+	  	$this->db->or_where('sale_status', 'kirim');
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_statuskurir';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_pengiriman($filter_status= 'resi', $pin = '', $nama = '')
+	  {	
+	  	if ($pin != ''){
+	  		$this->db->like('secure_username', $pin, 'BOTH');
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_statuskurir', $filter_status);
+	  	}
+	  	$this->db->where('sale_status', 'sukses');
+	  	$this->db->where('sale_pengiriman', 'kirim');
+	  	$this->db->or_where('sale_status', 'kirim');
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_statuskurir';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+  ////////////////////////////////////////
+	// ALL PENGAMBILAN
+	  function get_pengambilan($filter_status= 'cetak')
+	  {
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_statuskurir', $filter_status);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_id';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->db->where('sale_status', 'sukses');
+	  	$this->db->where('sale_pengiriman', 'ambil');
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_pengambilan($filter_status= 'cetak')
+	  {	
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_statuskurir', $filter_status);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->db->where('sale_status', 'sukses');
+	  	$this->db->where('sale_pengiriman', 'ambil');
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// ALL REPORT PENGAMBILAN
+	  function get_report_pengambilan()
+	  {
+  		$this->db->where('take_status', 'Y');
+  		$this->db->group_by('take_no');
+	  	$this->db->join('master_secure', 'take_from = secure_username', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->select('*');
+
+	  	$this->db->select('GROUP_CONCAT((take_serial) SEPARATOR "," ) as take_serial');
+	  	$this->db->select('COUNT(take_serial) as jml');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'take_no';
+	  			break;
+	  		case '2':
+	  			$ordering = 'take_for';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'take_date';
+	  			break;
+	  		default:
+	  			$ordering = 'take_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_take', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_report_pengambilan()
+	  {	
+  		$this->db->where('take_status', 'Y');	
+  		$this->db->group_by('take_no');  	
+	  	$this->db->join('master_secure', 'take_from = secure_username', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->select('*');
+
+	  	$this->db->select('GROUP_CONCAT((take_serial) SEPARATOR "," ) as take_serial');
+	  	$this->db->select('COUNT(take_serial) as jml');
+
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'take_no';
+	  			break;
+	  		case '2':
+	  			$ordering = 'take_for';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'take_date';
+	  			break;
+	  		default:
+	  			$ordering = 'take_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_take', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// DAILY BONUS
+	  function get_bonus($datemin = '', $datemax = '', $status = '', $bank = '', $khusus = 'false')
+	  {
+	  	$karyawandata = karyawandata();
+	  	$admin = $karyawandata->karyawan_allowed_bank;
+	  	$status_bonus = $karyawandata->karyawan_allowed_statusbonus;
+	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	if ($khusus == 'khusus_bni'){
+	  		$this->db->where('bank_id >', '2');
+	  	}
+
+	  	if (($datemin != '') && ($status != 'antri')){
+	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
+	  	}
+	  	if (($datemax != '') && ($status != 'antri')){
+	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
+	  	}
+
+	  	$this->db->where('bonus_status', $status);
+			
+			if ($admin!= 'ALL'){
+  			$data_admin = explode(',', $admin);
+  			$count = count($data_admin);
+  			if ($count > 1){
+	  			for ($i=0; $i < $count; $i++) { 
+	    			$this->db->or_where('member_bank', $data_admin[$i]);
+	  			}
+	  		}else{
+	  			$this->db->where('member_bank', $admin);
+	  		}
+  		}else{
+  			if ($bank != ''){
+					$this->db->where('member_bank', $bank);
+				}
+			}
+
+	  	$this->db->group_by('secure_id');
+	  	$this->db->group_by('date(bonus_date)');
+	  	$this->db->group_by('bonus_status');
+	  	$this->db->select('bonus_secureid,bonus_notes,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id,bank_nama,member_nama_rekening,member_no_rekening,bank_id,member_bank');
+
+	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
+	  	$this->db->select('COUNT(bonus_name) as jml');
+	  	$this->db->select_sum('bonus_amount');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		case '5':
+	  			$ordering = 'bonus_amount';
+	  			break;
+	  		case '7':
+	  			$ordering = 'bonus_status';
+	  			break;
+	  		default:
+	  			$ordering = 'member_nama';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_bonus($datemin = '', $datemax = '', $status = '', $bank = '', $khusus = 'false')
+	  {	
+	  	$karyawandata = karyawandata();
+	  	$admin = $karyawandata->karyawan_allowed_bank;
+	  	$status_bonus = $karyawandata->karyawan_allowed_statusbonus;
+	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	if ($khusus == 'khusus_bni'){
+	  		$this->db->where('bank_id >', '2');
+	  	}
+
+	  	if ($datemin != ''){
+	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
+	  	}
+	  	if ($datemax != ''){
+	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
+	  	}
+
+	  	$this->db->where('bonus_status', $status);
+			
+			if ($admin!= 'ALL'){
+  			$data_admin = explode(',', $admin);
+  			$count = count($data_admin);
+  			if ($count > 1){
+	  			for ($i=0; $i < $count; $i++) { 
+	    			$this->db->or_where('member_bank', $data_admin[$i]);
+	  			}
+	  		}else{
+	  			$this->db->where('member_bank', $admin);
+	  		}
+  		}else{
+  			if ($bank != ''){
+					$this->db->where('member_bank', $bank);
+				}
+			}
+
+	  	$this->db->group_by('secure_id');
+	  	$this->db->group_by('date(bonus_date)');
+	  	$this->db->group_by('bonus_status');
+	  	$this->db->select('bonus_secureid,bonus_notes,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id,bank_nama,member_nama_rekening,member_no_rekening,bank_id,member_bank');
+
+	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
+	  	$this->db->select('COUNT(bonus_name) as jml');
+	  	$this->db->select_sum('bonus_amount');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		case '5':
+	  			$ordering = 'bonus_amount';
+	  			break;
+	  		case '7':
+	  			$ordering = 'bonus_status';
+	  			break;
+	  		default:
+	  			$ordering = 'member_nama';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////// 
+
+	////////////////////////////////////////
+	// ALL SALE
+	  function get_report_sale($filter_status= 'sukses', $date_start='', $date_end='', $metode_pembayaran='')
+	  {
+	  	if ($this->accessmodel->CheckHakAccess() == false){
+	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
+	  		$this->db->where('Field / comparison', $Value);
+	  	}
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_status', $filter_status);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($metode_pembayaran != ''){
+	  		$this->db->where('sale_method', $metode_pembayaran);	
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(sale_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_faktur';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '6':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '7':
+	  			$ordering = 'sale_method';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_report_sale($filter_status= 'sukses', $date_start='', $date_end='', $metode_pembayaran='')
+	  {	
+	  	if ($this->accessmodel->CheckHakAccess() == false){
+	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
+	  		$this->db->where('Field / comparison', $Value);
+	  	}
+	  	if ($filter_status != ''){
+	  		$this->db->where('sale_status', $filter_status);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($metode_pembayaran != ''){
+	  		$this->db->where('sale_method', $metode_pembayaran);	
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(sale_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	
+	  	$this->db->join('master_secure', 'sale_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'sale_orderid';
+	  			break;
+	  		case '2':
+	  			$ordering = 'sale_faktur';
+	  			break;
+	  		case '3':
+	  			$ordering = 'sale_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '6':
+	  			$ordering = 'sale_status';
+	  			break;
+	  		case '7':
+	  			$ordering = 'sale_method';
+	  			break;
+	  		default:
+	  			$ordering = 'sale_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_sale', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// REPORT BONUS PENDING
+	  function get_report_bonus($status,$date_start='', $date_end='')
+	  {
+	  	$field = 'bonus_date';
+	  	if ($date_start != ''){
+	  		if ($status == 'terkirim'){
+	  			$field = 'bonus_senddate';
+	  		}
+	  		$this->db->where('DATE('.$field.') >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		if ($status == 'terkirim'){
+	  			$field = 'bonus_senddate';
+	  		}
+	  		$this->db->where('DATE('.$field.') <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	if ($status != 'terkirim'){
+	  		$this->db->where('bonus_status !=', 'terkirim');
+	  	}else{
+	  		$this->db->where('bonus_status', $status);
+	  	}
+	  	$this->db->group_by('bonus_secureid');
+	  	$this->db->group_by('date(bonus_date)');
+	  	$this->db->select('*,SUM(bonus_amount)');
+	  	$this->db->join('master_secure', 'bonus_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		case '2':
+	  			$ordering = ($status == 'terkirim')? 'bonus_senddate' : 'secure_username';
+	  			break;
+	  		case '3':
+	  			$ordering = ($status == 'terkirim')? 'secure_username' : 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = ($status == 'terkirim')? 'member_nama' : 'bank_nama';
+	  			break;
+	  		case '5':
+	  			$ordering = ($status == 'terkirim')? 'bank_nama' : 'member_nama_rekening';
+	  			break;
+	  		case '6':
+	  			$ordering = ($status == 'terkirim')? 'member_nama_rekening' : 'bonus_date';
+	  			break;
+	  		case '7':
+	  			$ordering = ($status == 'terkirim')? 'bonus_date' : 'bonus_amount';
+	  			break;
+	  		case '8':
+	  			$ordering = ($status == 'terkirim')? 'bonus_amount' : 'bonus_date';
+	  			break;
+	  		default:
+	  			$ordering = 'bonus_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_bonus', 'master_bank', 'master_secure', 'master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_report_bonus($status,$date_start='', $date_end='')
+	  {	
+	  	$field = 'bonus_date';
+	  	if ($date_start != ''){
+	  		if ($status == 'terkirim'){
+	  			$field = 'bonus_senddate';
+	  		}
+	  		$this->db->where('DATE('.$field.') >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		if ($status == 'terkirim'){
+	  			$field = 'bonus_senddate';
+	  		}
+	  		$this->db->where('DATE('.$field.') <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	
+	  	$this->db->where('bonus_status', $status);
+	  	$this->db->group_by('bonus_secureid');
+	  	$this->db->group_by('date(bonus_date)');
+	  	$this->db->select('*,SUM(bonus_amount)');
+	  	$this->db->join('master_secure', 'bonus_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		case '2':
+	  			$ordering = ($status == 'terkirim')? 'bonus_senddate' : 'secure_username';
+	  			break;
+	  		case '3':
+	  			$ordering = ($status == 'terkirim')? 'secure_username' : 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = ($status == 'terkirim')? 'member_nama' : 'bank_nama';
+	  			break;
+	  		case '5':
+	  			$ordering = ($status == 'terkirim')? 'bank_nama' : 'member_nama_rekening';
+	  			break;
+	  		case '6':
+	  			$ordering = ($status == 'terkirim')? 'member_nama_rekening' : 'bonus_amount';
+	  			break;
+	  		case '7':
+	  			$ordering = ($status == 'terkirim')? 'bonus_date' : 'bonus_amount';
+	  			break;
+	  		case '8':
+	  			$ordering = ($status == 'terkirim')? 'bonus_amount' : 'bonus_date';
+	  			break;
+	  		default:
+	  			$ordering = 'bonus_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_bonus', 'master_bank', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// REPORT BONUS PENDING
+	  function get_kategori_produk()
+	  {
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'produkcategory_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'produkcategory_name';
+	  			break;
+	  		default:
+	  			$ordering = 'produkcategory_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->db->where('produkcategory_id >', '2');
+	    $this->_get_datatables_query(['master_produkcategory']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_kategori_produk()
+	  {	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'produkcategory_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'produkcategory_name';
+	  			break;
+	  		default:
+	  			$ordering = 'produkcategory_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->db->where('produkcategory_id >', '2');
+	  	$this->_get_datatables_query(['master_produkcategory']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// REPORT BONUS PENDING
+	  function get_produk()
+	  {
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'produk_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'produk_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'produk_cat';
+	  			break;
+	  		case '4':
+	  			$ordering = 'produk_stock';
+	  			break;
+	  		case '5':
+	  			$ordering = 'produk_bv';
+	  			break;
+	  		case '6':
+	  			$ordering = 'produk_created';
+	  			break;
+	  		default:
+	  			$ordering = 'produk_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_produk']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_produk()
+	  {	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'produk_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'produk_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'produk_cat';
+	  			break;
+	  		case '4':
+	  			$ordering = 'produk_stock';
+	  			break;
+	  		case '5':
+	  			$ordering = 'produk_bv';
+	  			break;
+	  		case '6':
+	  			$ordering = 'produk_created';
+	  			break;
+	  		default:
+	  			$ordering = 'produk_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->_get_datatables_query(['master_produk']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// NOTIFIKASI
+	  function get_notifikasi($status = '')
+	  {
+	  	if ($status != ''){
+	  		$this->db->where('notif_statusadmin', $status);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'notif_statusadmin';
+	  			break;
+	  		case '2':
+	  			$ordering = 'notif_created';
+	  			break;
+	  		default:
+	  			$ordering = 'notif_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
+	  	$this->db->where('notif_adminid', '1');
+	    $this->_get_datatables_query(['master_notif']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_notifikasi($status = '')
+	  {	
+	  	if ($status != ''){
+	  		$this->db->where('notif_statusadmin', $status);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'notif_statusadmin';
+	  			break;
+	  		case '2':
+	  			$ordering = 'notif_created';
+	  			break;
+	  		default:
+	  			$ordering = 'notif_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
+	  	$this->db->where('notif_adminid', '1');
+	    $this->_get_datatables_query(['master_notif']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+  ////////////////////////////////////////
+	// TRANSAKSI_BNI
+	  function get_transaksi_bank($date_start = '', $date_end = '', $bank = '')
+	  {
+	  	if ($bank != ''){
+	  		$this->db->where('trbank_bank', $bank);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(trbank_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(trbank_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'trbank_date';
+	  			break;
+	  		case '1':
+	  			$ordering = 'trbank_bank';
+	  			break;
+	  		case '2':
+	  			$ordering = 'trbank_masuk';
+	  			break;
+	  		case '3':
+	  			$ordering = 'trbank_keluar';
+	  			break;
+	  		case '4':
+	  			$ordering = 'trbank_desc';
+	  			break;
+	  		default:
+	  			$ordering = 'trbank_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_trbank']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_transaksi_bank($date_start = '', $date_end = '', $bank = '')
+	  {	
+	  	if ($bank != ''){
+	  		$this->db->where('trbank_bank', $bank);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(trbank_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(trbank_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'trbank_date';
+	  			break;
+	  		case '1':
+	  			$ordering = 'trbank_bank';
+	  			break;
+	  		case '2':
+	  			$ordering = 'trbank_masuk';
+	  			break;
+	  		case '3':
+	  			$ordering = 'trbank_keluar';
+	  			break;
+	  		case '4':
+	  			$ordering = 'trbank_desc';
+	  			break;
+	  		default:
+	  			$ordering = 'trbank_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_trbank']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// NOTIFIKASI
+	  function get_karyawan($status = '')
+	  {
+	  	if ($status != ''){
+	  		$this->db->where('karyawan_status', $status);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'karyawan_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'access_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'karyawan_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'karyawan_username';
+	  			break;
+	  		case '5':
+	  			$ordering = 'karyawan_created';
+	  			break;
+	  		default:
+	  			$ordering = 'karyawan_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->db->join('master_access', 'access_id = karyawan_accessid', 'left');
+	    $this->_get_datatables_query(['master_karyawan', 'master_access']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_karyawan($status = '')
+	  {	
+	  	if ($status != ''){
+	  		$this->db->where('karyawan_status', $status);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'karyawan_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'access_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'karyawan_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'karyawan_username';
+	  			break;
+	  		case '5':
+	  			$ordering = 'karyawan_created';
+	  			break;
+	  		default:
+	  			$ordering = 'karyawan_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->db->join('master_access', 'access_id = karyawan_accessid', 'left');
+	    $this->_get_datatables_query(['master_karyawan', 'master_access']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// REKAP BONUS
+	  function get_rekap_bonus($mindate='',$maxdate='', $mode = '')
+	  {
+	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'bonus_date';
+	  			break;
+	  		case '2':
+	  			$ordering = 'bank_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'total_terkirim';
+	  			break;
+	  		case '4':
+	  			$ordering = 'total_arsip';
+	  			break;
+	  		case '5':
+	  			$ordering = 'total_pending';
+	  			break;
+	  		case '6':
+	  			$ordering = 'total_antri';
+	  			break;
+	  		default:
+	  			$ordering = 'bank_nama';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
+	  	if ($mode == 'antri_only'){
+	  		$this->db->where('DATE(bonus_date) !=', date('Y-m-d', strtotime($mindate)));
+	  		$this->db->where('bonus_status', 'antri');
+	  	}else{
+	  		if ($mindate != ''){
+		  		$this->db->where('DATE(bonus_date) >=', date('Y-m-d', strtotime($mindate)));
+		  	}
+		  	if ($maxdate != ''){
+		  		$this->db->where('DATE(bonus_date) <=', date('Y-m-d', strtotime($maxdate)));
+		  	}
+	  	}
+	  	$this->db->select('bonus_amount, bonus_date, bonus_status, secure_id, secure_member_id, member_id, member_bank, bank_nama, bank_id');
+	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("terkirim").' THEN bonus_amount END) as total_terkirim');
+	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("arsip").' THEN bonus_amount END) as total_arsip');
+	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("pending").' THEN bonus_amount END) as total_pending');
+	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("antri").' THEN bonus_amount END) as total_antri');
+	  	$this->db->group_by('DATE(bonus_date), bank_id');
+	  	$this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
+
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_rekap_bonus($mindate='', $maxdate='', $mode = '')
+	  {	
+	  	$this->db->join('master_secure', 'secure_id = bonus_secureid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	if ($mode == 'antri_only'){
+	  		$this->db->where('DATE(bonus_date) !=', date('Y-m-d', strtotime($mindate)));
+	  		$this->db->where('bonus_status', 'antri');
+	  	}else{
+	  		if ($mindate != ''){
+		  		$this->db->where('DATE(bonus_date) >=', date('Y-m-d', strtotime($mindate)));
+		  	}
+		  	if ($maxdate != ''){
+		  		$this->db->where('DATE(bonus_date) <=', date('Y-m-d', strtotime($maxdate)));
+		  	}
+	  	}
+	  	$this->db->select('bonus_amount, bonus_date, bonus_status, secure_id, secure_member_id, member_id, member_bank, bank_nama, bank_id');
+	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("terkirim").' THEN bonus_amount END) as total_terkirim');
+	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("arsip").' THEN bonus_amount END) as total_arsip');
+	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("pending").' THEN bonus_amount END) as total_pending');
+	  	$this->db->select('SUM(CASE WHEN bonus_status = '.$this->db->escape("antri").' THEN bonus_amount END) as total_antri');
+	  	$this->db->group_by('DATE(bonus_date), bank_id');
+	  	$this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// GET BONUS HARIAN OLD
+	  function get_bonus_harian_old($userid='1', $status = '')
+	  {
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('tb_saldo', 'tb_saldo.id = secure_id', 'left');
+	  	$this->db->join('tb_bonus', 'tb_bonus.no = bonus_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'jenis_bonus';
+	  			break;
+	  		case '4':
+	  			$ordering = 'tb_bonus.tgl';
+	  			break;
+	  		case '5':
+	  			$ordering = 'cash';
+	  			break;
+	  		default:
+	  			$ordering = 'secure_username';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
+	  	$this->db->where('secure_username', 'IWS'.$userid);
+	  	if ($status != ''){
+	  		if($status == '3'){
+	  			$this->db->where('type', 'data_arsip');
+	  		}else{
+	  			$this->db->where('status', $status);
+	  		}
+	  	}
+	  	$this->_get_datatables_query(['master_secure', 'tb_bonus', 'tb_saldo', 'master_member']);
+
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_bonus_harian_old($userid='1', $status = '')
+	  {	
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('tb_saldo', 'tb_saldo.id = secure_id', 'left');
+	  	$this->db->join('tb_bonus', 'tb_bonus.no = bonus_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'jenis_bonus';
+	  			break;
+	  		case '4':
+	  			$ordering = 'tb_bonus.tgl';
+	  			break;
+	  		case '5':
+	  			$ordering = 'cash';
+	  			break;
+	  		default:
+	  			$ordering = 'secure_username';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->db->where('secure_username', 'IWS'.$userid);
+	  	if ($status != ''){
+	  		if($status == '3'){
+	  			$this->db->where('type', 'data_arsip');
+	  		}else{
+	  			$this->db->where('status', $status);
+	  		}
+	  	}
+	  	$this->_get_datatables_query(['master_secure', 'tb_bonus', 'tb_saldo', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// GET MEMBER RSP
+	  function get_member_rsp($pin='', $nama = '')
+	  {
+	  	if ($pin != ''){
+	  		$this->db->where('secure_username', 'IWS'.$pin);
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	$this->db->where('bv_rsp >', '0');
+	  	$this->db->join('master_secure', 'bv_userid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'bv_rsp';
+	  			break;
+	  		default:
+	  			$ordering = 'bv_rsp';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
+	  	$this->_get_datatables_query(['master_bv', 'master_secure', 'master_member']);
+
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_member_rsp($pin='', $nama = '')
+	  {	
+	  	if ($pin != ''){
+	  		$this->db->where('secure_username', 'IWS'.$pin);
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	$this->db->where('bv_rsp >', '0');
+	  	$this->db->join('master_secure', 'bv_userid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'bv_rsp';
+	  			break;
+	  		default:
+	  			$ordering = 'bv_rsp';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->_get_datatables_query(['master_bv', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// GET MEMBER WIDRAWL RSP
+	  function get_member_rsp_withdrawl($pin='', $nama = '')
+	  {
+	  	if ($pin != ''){
+	  		$this->db->where('secure_username', 'IWS'.$pin);
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	$this->db->join('master_secure', 'rsp_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'rsp_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'rsp_amount';
+	  			break;
+	  		case '5':
+	  			$ordering = 'rsp_amountrp';
+	  			break;
+	  		case '7':
+	  			$ordering = 'rsp_requestdate';
+	  			break;
+	  		default:
+	  			$ordering = 'rsp_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
+	  	$this->_get_datatables_query(['master_rsp', 'master_secure', 'master_member', 'master_bank']);
+
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_member_rsp_withdrawl($pin='', $nama = '')
+	  {	
+	  	if ($pin != ''){
+	  		$this->db->where('secure_username', 'IWS'.$pin);
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	$this->db->join('master_secure', 'rsp_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'rsp_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'rsp_amount';
+	  			break;
+	  		case '5':
+	  			$ordering = 'rsp_amountrp';
+	  			break;
+	  		case '7':
+	  			$ordering = 'rsp_requestdate';
+	  			break;
+	  		default:
+	  			$ordering = 'rsp_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->_get_datatables_query(['master_rsp', 'master_secure', 'master_member', 'master_bank']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+}
+
+/* End of file Admintablemodel.php */
+/* Location: ./application/models/Admintablemodel.php */

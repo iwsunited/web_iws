@@ -1,0 +1,101 @@
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+        <div class="card">
+          <div class="card-body">
+          Filter Tanggal 
+          <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
+              <div class="form-group">
+                <input type="date" name="dari_tanggal" id="min" value="<?php echo date('Y-m-d', strtotime('-1 day')) ?>" class="form-control" placeholder="Dari tanggal" >
+              </div>&nbsp;<i class="mdi mdi-minus"></i>&nbsp;
+              <div class="form-group">
+                <input type="date" name="sampai_tanggal" id="max" value="<?php echo date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
+              </div>
+          <?= form_close(); ?>
+          
+          
+          
+          <div class="table-responsive ">
+            <table id="data_table2" class="display" style="width:100%">
+              <thead>
+                <tr> 
+                  <th width="2%">NO.</th> 
+                  <th width="15%">NAMA BONUS</th> 
+                  <th width="25%">TANGGAL DIDAPAT </th>
+                  <th width="24%">JUMLAH</th> 
+                </tr>
+              </thead>
+              <tfoot>
+                <?php 
+                  $bonus_terbentuk  = $this->bonusmodel->get_bonus('masuk', get('id'));
+                  $bonus_ditransfer = $this->bonusmodel->get_bonus('keluar', get('id'));
+                ?>
+                <tr>
+                  <th colspan="3" style="border-top:1px solid #000;" class="text-right">BONUS TERBENTUK : </th>
+                  <th colspan="1" style="border-top:1px solid #000;"><?php echo uang($bonus_terbentuk) ;?></th>
+                </tr>
+                <tr>
+                  <th colspan="3" class="text-right">BONUS DITRANSFER : </th>
+                  <th colspan="1">
+                    <span style="color:green;"><?php echo uang($bonus_ditransfer) ;?></span>
+                  </th>
+                </tr>
+                <tr>
+                  <th colspan="3" style="border-bottom:1px solid #000;" class="text-right">BONUS BELUM DITRANSFER : </th>
+                  <th colspan="1" style="border-bottom:1px solid #000;">
+                    <span style="color:orange;"><?php echo uang( $bonus_terbentuk - $bonus_ditransfer ) ;?></span>
+                  </th>
+                </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <script type="text/javascript">
+
+    var table;
+    $(document).ready(function() {
+      //datatables
+      table = $('#data_table2').DataTable({ 
+          "processing": true, 
+          "serverSide": true, 
+          "order": [[2, 'desc']], 
+          "orderMulti": false,
+          "ajax": {
+              "url": "<?php echo base_url('usertable/get_bonus_harian')?>",
+              "type": "GET",
+              "data": function(data){
+                data.mindate = $('#min').val();
+                data.maxdate = $('#max').val();
+                data.memberid = <?=get('id')?>;
+              }
+          },
+          "columnDefs": [{ 
+              "targets": [ 0 ], 
+              "orderable": false, 
+              "searchable": false,
+          }],
+
+          "bFilter": true,
+          "dom": 'lBfrtip', //lBfrtip
+          "buttons": [
+            {
+              "text": '<i class="fa fa-retweet" title="Reload"></i>',
+              "className": 'btn btn-success float-right ml-1',
+              "action": function ( e, dt, node, config ) {
+                $('#data_table2').DataTable().ajax.reload();  
+              }
+            }
+          ],
+            
+    });
+
+    table.buttons().container().appendTo( $('.placing', table.table().container() ) );
+
+    $('#min, #max').change( function() {
+        $('#data_table2').DataTable().ajax.reload();  
+    } );
+
+    });
+  </script>

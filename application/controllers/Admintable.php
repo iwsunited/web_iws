@@ -1,0 +1,1458 @@
+<?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+
+class Admintable extends CI_Controller {
+	public $allow_edit = true;
+  public $allow_update = true;
+  public $allow_create = true;
+  public $allow_delete = true;
+	public function __construct()
+	{
+		parent::__construct();
+		$this->load->model('admintablemodel');
+    
+	}
+
+  function all_hakakses(){
+
+    $list = $this->admintablemodel->get_hakakses();
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      
+      $status = ($view->access_status == 'T')? 'checked' : '';
+      $switch = '<div class="material-switch">
+                    <input id="access_view'.$view->access_id.'" name="access_view" '.$status.' type="checkbox"/>
+                    <label for="access_view'.$view->access_id.'" title="'.humanize($view->access_status).'" data-status="'.$view->access_status.'" data-id="'.$view->access_id.'" class="label-success access_view'.$view->access_id.'"></label>
+                </div>';
+      
+      $script = "
+        <script>
+        $('.access_view".$view->access_id."').click(function(event){
+          id = $(this).data('id');
+          status = $(this).data('status');
+          event.preventDefault();
+          $.ajax({
+            url: '".base_url('admindata/update_status')."' ,
+            data: 'table=access&status=' + status +'&id=' + id,
+            type: 'get',
+            dataType: 'json',
+            success: function(data){
+              $('#data_table').DataTable().ajax.reload(null, false);
+            }
+          }); 
+        })  
+        </script>
+      ";
+
+      $this->allow_update = $this->accessmodel->CheckHakAccess('update');
+      $script = ($this->allow_update)? $script : '';
+      $switch = ($this->allow_update)? $switch : $view->access_status;
+      $row[] = $no;
+      $row[] = $switch.$script;
+      $row[] = $view->access_name;
+      $row[] = date('d F Y H:i:s', strtotime($view->access_created));
+      $row[] = date('d F Y H:i:s', strtotime($view->access_updated));
+      
+      $this->allow_delete = $this->accessmodel->CheckHakAccess('delete');
+      $hapus = ($this->allow_delete)? '<a href="javascript:void(0);" onclick="hapus_data('.$view->access_id.', \'access\' )" title="Hapus" class="btn btn-danger btn-sm ml-1" data-id="'.$view->access_id.'"><i class="fas fa-trash"></i></a>' : '';
+
+      $this->allow_update = $this->accessmodel->CheckHakAccess('update');
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Edit Hak Akses" 
+          data-href="'.base_url('adminmodal/hakakses?id='.$view->access_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>' : '';
+      $row[] = $edit.' '.$hapus;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_hakakses(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_hakakses(),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function all_pin(){
+
+    $list = $this->admintablemodel->get_pin(get('filter_pin'), get('filter_paket') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->paket_nama;
+      $row[] = $view->pin_id;
+      $row[] = $view->pin_serial;
+      $row[] = $view->pin_jenis;
+
+      $row[] = date('d F Y H:i:s', strtotime($view->pin_created));
+      
+      $this->allow_delete = $this->accessmodel->CheckHakAccess('delete');
+
+      $this->allow_update = $this->accessmodel->CheckHakAccess('update');
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Edit Hak Akses" 
+          data-href="'.base_url('adminmodal/hakakses?id='.$view->pin_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>' : '';
+      $row[] = $edit;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_pin(get('filter_pin'), get('filter_paket') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_pin(get('filter_pin'), get('filter_paket') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
+
+  function userlist(){
+
+    $list = $this->admintablemodel->get_member(get('filter_pin'), get('filter_nama') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = '<span style="display:none">'.$view->secure_id.'</span>'.$view->secure_username;
+      $row[] = $view->member_nama;
+      if (($view->secure_sponsor != 0) || ($view->secure_upline != 0)){
+        $sponsor = userdata(['secure_id' => $view->secure_sponsor]);
+        $secure_username = $sponsor->secure_username;
+        $member_nama = $sponsor->member_nama;
+      }else{
+        $secure_username = 'SYSTEM';
+        $member_nama = 'SYSTEM';
+      }
+      $row[] = $secure_username.' <br>'.$member_nama;
+      $get_bv = $this->db->get_where('master_bv', ['bv_userid' => $view->secure_id]);
+      $cek_dulu = ($get_bv->num_rows() == 0)? '0' : number_format($get_bv->row()->bv_amount, 0, ',','.');
+      $row[] = $cek_dulu;
+      $this->db->where('bvjaringan_userid', $view->secure_id);
+      $bv_jaringan = $this->db->get('master_bvjaringan');
+      $kiri = $knan = 0;
+      if ($bv_jaringan->num_rows() != 0){
+        $thebv = $bv_jaringan->row();
+        $kiri = $thebv->bvjaringan_left;
+        $knan = $thebv->bvjaringan_right;
+      }
+      $row[] = number_format($kiri, 0, ',','.');
+      $row[] = number_format($knan, 0, ',','.');
+
+      $row[] = '<span style="display:none;">'.strtotime($view->secure_created).'</span>'.date('d F Y H:i:s', strtotime($view->secure_created));
+      
+      $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
+      $jaringan = '<a href="'.base_url('networktree/'.$view->secure_id).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="fas fa-sitemap"></i></a>';
+
+      $coba_notif = "<button title='Check Bonus' type='button' data-toggle='modal' data-title='Lihat Bonus' data-href='".base_url('adminmodal/lihat_bonus?id=').$view->secure_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-briefcase-check'></i></button>";
+
+      if (($view->member_nama_rekening == 'Pending by admin') || ($view->secure_access == '20')){
+        $blokir = '<a href="javascript:void(0);" onclick="blokir_sementara('.$view->secure_id.', \''.$view->secure_username.'\',\'unblack\')" title="Hilangkan Blokir Sementara" class="btn btn-warning btn-sm " data-id="'.$view->secure_id.'"><i class="fa fa-user-circle"></i></a>';
+      }else{
+        $blokir = '<a href="javascript:void(0);" onclick="blokir_sementara('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blokir Sementara" class="btn btn-default btn-sm " data-id="'.$view->secure_id.'"><i class="fa fa-window-close"></i></a>';
+      }
+
+      if ($view->secure_status == 'aktif'){
+        $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blacklist" class="btn btn-danger btn-sm " data-id="'.$view->secure_id.'"><i class="mdi mdi-account-remove"></i></a>';
+      }else{
+        $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\',\'unblack\')" title="Hilangkan Blacklist" class="btn btn-success btn-sm " data-id="'.$view->secure_id.'"><i class="mdi mdi-account-check"></i></a>';
+      }
+
+      $row[] = $edit.' '.$jaringan.' '.$coba_notif.' '.$blokir.' '.$hapus;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
+
+  function user_reg(){
+
+    $list = $this->admintablemodel->get_member_reg(get('filter_pin'), get('filter_nama') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = humanize($view->register_statuspembayaran);
+      $row[] = $view->secure_username.' <br>'.$view->member_nama;
+
+      $upline = userdata(['secure_id' => $view->register_upline]);
+      $secure_username = $upline->secure_username;
+      $member_nama = $upline->member_nama;
+      
+      $row[] = $secure_username.' <br>'.$member_nama;
+      $row[] = date('d F Y H:i:s', strtotime($view->register_created));
+
+      $row[] = date('d F Y H:i:s', strtotime($view->register_end));
+      
+      // $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
+      $jaringan = '<a href="'.base_url('networktree/'.$view->register_upline).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="fas fa-sitemap"></i></a>';
+      // $row[] = $edit.' '.$jaringan;
+      $row[] = $jaringan;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member_reg(get('filter_pin'), get('filter_nama') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member_reg(get('filter_pin'), get('filter_nama') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
+
+  function user_rekening(){
+
+    $list = $this->admintablemodel->get_member_rek(get('filter_pin'), get('filter_nama'), get('status') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = humanize($view->rekening_status);
+      $row[] = date('d F Y H:i:s', strtotime($view->rekening_created));
+      $row[] = $view->secure_username.'<br>'.$view->member_nama;
+      $nama_bank2 = '';
+      $nama_bank = '';
+      if (($view->rekening_bank != '') && ($view->rekening_bank != '0') && ($view->rekening_bank != '-')){
+        $nama_bank = $this->db->get_where('master_bank', ['bank_id' => $view->rekening_bank])->row()->bank_nama;
+      }
+      if (($view->rekening_bank_old != '') && ($view->rekening_bank_old != '0') && ($view->rekening_bank_old != '-')){
+        $nama_bank2 = $this->db->get_where('master_bank', ['bank_id' => $view->rekening_bank_old])->row()->bank_nama;
+      }
+      $row[] = 'Bank Lama : '.$nama_bank2.'<br>Bank Baru :'.$nama_bank;
+      $row[] = 'Nama Lama : '.$view->rekening_name_old.'<br>Nama Baru : '.$view->rekening_name;
+      $row[] = 'Nomor Lama : '.$view->rekening_nomer_old.'<br>Nomor Baru : '.$view->rekening_nomer;
+      
+      $histori = '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Lihat Histori Perubahan Rekening" 
+          data-href="'.base_url('adminmodal/historirekening?id='.$view->rekening_userid).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-history"></i>
+        </button>';
+      $lihat = '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Cek Perubahan Rekening" 
+          data-href="'.base_url('adminmodal/ubahrekening?id='.$view->rekening_id).'" 
+          class="btn btn-sm btn-warning ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>';
+        $btn = ($view->rekening_status == 'validasi')? $lihat : '';
+      $row[] = $histori.' '.$btn;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member_rek(get('filter_pin'), get('filter_nama'), get('status') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member_rek(get('filter_pin'), get('filter_nama'), get('status') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
+
+  function data_sale(){
+
+    $list = $this->admintablemodel->get_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->sale_orderid;
+      $row[] = date('d F Y H:i:s', strtotime($view->sale_date));
+      $row[] = $view->member_nama.' ('.$view->secure_username.')';
+      $sale_price = $view->sale_price;
+      $sale_ongkir = $view->sale_ongkir;
+      $sale_discount = $view->sale_discount;
+      $sale_biayalain = $view->sale_biayalain;
+
+      if ($view->sale_discount != 0){
+        $this->db->where('voucher_code', $view->sale_voucher);
+        $this->db->where('voucher_status', 'T');
+        $voucher = $this->db->get('master_voucher');
+        if ($voucher->num_rows() > 0){
+          $vouchers = $voucher->row();
+          if ($vouchers->voucher_type == 'free_ongkir'){
+            $hasil_ongkirx = $sale_ongkir - $view->sale_discount;
+            $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+          }else if ($vouchers->voucher_type == 'minus_sale'){
+            $sale_price = $sale_price - $view->sale_discount;
+          }
+        }
+      }
+
+      $uang = $sale_price+$sale_ongkir+$sale_biayalain;
+
+      $row[] = uang($uang);
+      $row[] = strtoupper(humanize($view->sale_status));
+      if ($view->sale_payment == ''){
+        $bank = 'BCA';
+      }else{
+        $bank = $view->payment_name;
+      }
+      $row[] = humanize($view->sale_method)." (".$bank.')';
+      $row[] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
+      $isi_produk = '';
+      foreach (json_decode($view->sale_datapembelian) as $key => $value) {
+        $isi_produk .= $value->name.' ('.$value->qty.')<br>';
+      }
+      $row[] = $isi_produk;
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Lihat Detail Pembelian" 
+          data-href="'.base_url('adminmodal/detailpembelian?id='.$view->sale_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-info"></i>
+        </button>' : '';
+      $row[] = $edit;
+      
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function data_sale_apparel(){
+
+    $list = $this->admintablemodel->get_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $row = array();
+      foreach (json_decode($view->sale_datapembelian) as $pembelian) {
+        if ($pembelian->id == 4){
+          $no++;
+          $row[] = $no;
+          $row[] = $view->sale_orderid;
+          $row[] = date('d F Y H:i:s', strtotime($view->sale_date));
+          $row[] = $view->member_nama.' ('.$view->secure_username.')';
+          $sale_price = $view->sale_price;
+          $sale_ongkir = $view->sale_ongkir;
+          $sale_discount = $view->sale_discount;
+          $sale_biayalain = $view->sale_biayalain;
+          if ($view->sale_discount != 0){
+            $this->db->where('voucher_code', $view->sale_voucher);
+            $this->db->where('voucher_status', 'T');
+            $voucher = $this->db->get('master_voucher')->row();
+            if ($voucher->voucher_type == 'free_ongkir'){
+              $hasil_ongkirx = $sale_ongkir - $view->sale_discount;
+              $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+            }else if ($voucher->voucher_type == 'minus_sale'){
+              $sale_price = $sale_price - $view->sale_discount;
+            }
+          }
+
+          $uang = $sale_price+$sale_ongkir+$sale_biayalain;
+          $row[] = uang($uang);
+          $row[] = strtoupper(humanize($view->sale_status));
+          $row[] = humanize($view->sale_method);
+          $row[] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
+          
+          $edit = ($this->allow_update)? '<button 
+              type="button" 
+              data-toggle="modal" 
+              data-title="Lihat Detail Pembelian" 
+              data-href="'.base_url('adminmodal/detailpembelian?id='.$view->sale_id).'" 
+              class="btn btn-sm btn-info ml-1" 
+              data-target="#ajax-modal">
+              <i class="fa fa-info"></i>
+            </button>' : '';
+          $row[] = $edit;
+        }
+      }
+      
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function get_bonus(){
+
+    $list = $this->admintablemodel->get_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = '<input value="'.date('Y-m-d', strtotime($view->bonus_date)).'|'.$view->bonus_secureid.'" type="hidden">';
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
+      $explode = explode(', ', $view->bonus_name);
+      $isi = '';
+      $content = '';
+      foreach (array_count_values($explode) as $key => $value) {
+        $isi .= $key.' ('.$value.') <br>';
+        $content = $key;
+      }
+      $det = $isi;
+      if ($view->bonus_notes != ''){
+        json_decode($view->bonus_notes);
+        if (json_last_error() === JSON_ERROR_NONE){
+          $det = $content.' <a href="javascript:void(0)" data-toggle="modal" 
+          data-title="Info Detail Pindahan Bonus" 
+          data-href="'.base_url('adminmodal/cek_detail_bonus?data='.$view->bonus_id).'" 
+          data-target="#ajax-modal" title="Cek Info"><i class="fa fa-info-circle"></i></a>';
+        }
+      }
+      $row[] = $det;
+      $row[] = uang($view->bonus_amount);
+      $row[] = $view->bank_nama.'<br>'.$view->member_nama_rekening.'<br>'.$view->member_no_rekening;
+      $row[] = humanize($view->bonus_status);
+      $transfer = '';
+      $kirim_notif = '';
+      $transfer2 = '';
+      if ($view->bonus_status == 'antri'){
+        $transfer = '<button 
+            type="button" 
+            data-mode="terkirim"
+            data-bank="bni"
+            data-nominal=""
+            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+            data-user="'.$view->bonus_secureid.'"
+            class="btn btn-sm btn-info ml-1 transfer'.$no.'">Transfer</button>';
+        $kirim_notif = '<button
+            type="button" 
+            data-mode="arsip" 
+            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
+            Kirim Notif
+          </button>';
+        if ( $this->session->userdata('hak_access') == '1' ){
+          if ($view->bank_id == 1){
+          $transfer2 = '<button 
+            type="button" 
+            data-mode="transferbca"
+            data-bank="bca"
+            data-nominal="'.$view->bonus_amount.'"
+            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+            data-user="'.$view->bonus_secureid.'"
+            class="btn btn-sm btn-warning ml-1 transfer'.$no.'">Online Transfer</button>';
+          }
+        }
+      }else if ($view->bonus_status == 'arsip'){
+        $transfer = '<button 
+            type="button" 
+            data-mode="antri"
+            data-bank=""
+            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+            data-user="'.$view->bonus_secureid.'"
+            class="btn btn-sm btn-primary ml-1 transfer'.$no.'">Antrikan</button>';
+        $kirim_notif = '<button
+            type="button"  
+            data-mode="arsip"
+            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
+            Kirim Notif
+          </button>';
+      }
+      
+      
+      $script = "
+          <script>
+          $('.transfer".$no."').click(function(event){
+            user = $(this).data('user');
+            tgl = $(this).data('tgl');
+            mode = $(this).data('mode');
+            bank = $(this).data('bank');
+            nominal = $(this).data('nominal');
+
+            $('body').loading();
+            status = $(this).data('status');
+            event.preventDefault();
+            $.ajax({
+              url: '".base_url('admindata/transfer_bonus')."' ,
+              data: {tgl,user,mode,bank,nominal},
+              type: 'post',
+              dataType: 'json',
+              success: function(data){
+                Swal.fire({
+                  position: 'top-end',
+                  type: data.type,
+                  icon: data.type,
+                  title: data.message,
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload(null, false);
+                })
+                $('body').loading('stop');
+              }
+            }); 
+          })  
+          $('.kirim_notif".$no."').click(function(event){
+            id = $(this).data('id');
+            $('body').loading();
+            status = $(this).data('status');
+            event.preventDefault();
+            $.ajax({
+              url: '".base_url('admindata/kirim_notif')."' ,
+              data: {secure_id:".$view->bonus_secureid."},
+              type: 'get',
+              dataType: 'json',
+              success: function(data){
+                Swal.fire({
+                  position: 'top-end',
+                  type: data.type,
+                  icon: data.type,
+                  title: data.message,
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload(null, false);
+                })
+                $('body').loading('stop');
+              }
+            }); 
+          })   
+          </script>
+        ";
+      $row[] = '<center><div class="btn-group btn-group-sm" role="group">'.$transfer.''.$kirim_notif."".$transfer2.' </div></center>'.$script;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function get_bonus_bni(){
+
+    $list = $this->admintablemodel->get_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bni');
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = '<input value="'.date('Y-m-d', strtotime($view->bonus_date)).'|'.$view->bonus_secureid.'" type="hidden">';
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
+      $explode = explode(', ', $view->bonus_name);
+      $isi = '';
+      foreach (array_count_values($explode) as $key => $value) {
+        $isi .= $key.' ('.$value.') <br>';
+      }
+      $row[] = $isi;
+      $row[] = uang($view->bonus_amount);
+      $row[] = $view->bank_nama.'<br>'.$view->member_nama_rekening.'<br>'.$view->member_no_rekening;
+      $row[] = humanize($view->bonus_status);
+      $transfer = '';
+      $kirim_notif = '';
+      if ($view->bonus_status == 'antri'){
+        $transfer = '<button 
+            type="button" 
+            data-mode="terkirim"
+            data-nominal="'.$view->bonus_amount.'"
+            data-bank="bni"
+            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+            data-user="'.$view->bonus_secureid.'"
+            class="btn btn-sm btn-info ml-1 transfer'.$no.'">Transfer</button>';
+        if ( $this->session->userdata('hak_access') == '1' ){
+          if (($view->bank_id != '1') && ($view->bank_id != '2')){
+            $transfer .= '<button 
+                type="button" 
+                data-mode="transferbni";
+                data-nominal="'.$view->bonus_amount.'"
+                data-bank="bni";
+                data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+                data-user="'.$view->bonus_secureid.'"
+                class="btn btn-sm btn-warning ml-1 transfer'.$no.'">KIRIM BONUS BNI</button>';
+          }
+        }
+        $kirim_notif = '<a
+            type="button"  
+            href="javascript:void(0)" 
+            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
+            Kirim Notif
+          </a>';
+      }else if ($view->bonus_status == 'arsip'){
+        $transfer = '<button 
+            type="button" 
+            data-mode="antri"
+            data-bank=""
+            data-nominal=""
+            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+            data-user="'.$view->bonus_secureid.'"
+            class="btn btn-sm btn-primary ml-1 transfer'.$no.'">Antrikan</button>';
+        $kirim_notif = '<a
+            type="button"  
+            href="javascript:void(0)" 
+            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
+            Kirim Notif
+          </a>';
+      }
+      
+      
+      $script = "
+          <script>
+          $('.transfer".$no."').click(function(event){
+            user = $(this).data('user');
+            tgl = $(this).data('tgl');
+            mode = $(this).data('mode');
+            bank = $(this).data('bank');
+            nominal = $(this).data('nominal');
+            $('body').loading();
+            status = $(this).data('status');
+            event.preventDefault();
+            $.ajax({
+              url: '".base_url('admindata/transfer_bonus')."' ,
+              data: {tgl,user,mode,bank,nominal},
+              type: 'post',
+              dataType: 'json',
+              success: function(data){
+                Swal.fire({
+                  position: 'top-end',
+                  type: data.type,
+                  icon: data.type,
+                  title: data.message,
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload(null, false);
+                })
+                $('body').loading('stop');
+              }
+            }); 
+          })   
+          $('.kirim_notif".$no."').click(function(event){
+            id = $(this).data('id');
+            $('body').loading();
+            status = $(this).data('status');
+            event.preventDefault();
+            $.ajax({
+              url: '".base_url('admindata/kirim_notif')."' ,
+              data: {secure_id:".$view->bonus_secureid."},
+              type: 'get',
+              dataType: 'json',
+              success: function(data){
+                Swal.fire({
+                  position: 'top-end',
+                  type: data.type,
+                  icon: data.type,
+                  title: data.message,
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload(null, false);
+                })
+                $('body').loading('stop');
+              }
+            }); 
+          })  
+          </script>
+        ";
+      $row[] = '<center>'.$transfer.' '.$kirim_notif.' </center>'.$script;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bni'),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bni'),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function sale_pengiriman(){
+
+    $list = $this->admintablemodel->get_pengiriman(get('status_kurir'), get('pin'), get('nama'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = humanize($view->sale_statuskurir);
+      $row[] = $view->sale_orderid;
+      $row[] = date('d F Y H:i:s', strtotime($view->sale_date));
+      $row[] = $view->member_nama.' ('.$view->secure_username.')';
+      $sale_price = $view->sale_price;
+      $sale_ongkir = $view->sale_ongkir;
+      $sale_discount = $view->sale_discount;
+      $sale_biayalain = $view->sale_biayalain;
+      if ($view->sale_discount != 0){
+        $this->db->where('voucher_code', $view->sale_voucher);
+        $this->db->where('voucher_status', 'T');
+        $vouchers = $this->db->get('master_voucher');
+        if ($vouchers->num_rows() > 0){
+          $voucher = $vouchers->row();
+          if ($voucher->voucher_type == 'free_ongkir'){
+            $hasil_ongkirx = $sale_ongkir - $view->sale_discount;
+            $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+          }else if ($voucher->voucher_type == 'minus_sale'){
+            $sale_price = $sale_price - $view->sale_discount;
+          }
+        }
+      }
+
+      $uang = $sale_price+$sale_ongkir+$sale_biayalain;
+      $row[] = uang($uang);
+      $kurir = json_decode($view->sale_datapengiriman);
+      $out_kurir = '<center>'.strtoupper($kurir->kirim_kurir).' - '.$kurir->kirim_service.' ';
+      if ($view->sale_realkurir != ''){
+        $realkurir = json_decode($view->sale_realkurir);
+        $out_kurir .= '<br>'.strtoupper($realkurir->kirim_kurir).' - '.$realkurir->kirim_service.' ';
+      }
+      $out_kurir .= '<br>'.$view->sale_resi;
+      $row[] = $out_kurir.'</center>';
+      if ($view->sale_statuskurir == 'cetak'){
+        $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button>";
+        if (strtolower(json_decode($view->sale_datapengiriman)->kirim_kurir) == 'iws'){
+          if ($view->sale_realkurir == ''){
+            $button .= "<button title='PINDAH KURIR' type='button' data-toggle='modal' data-modalsize='modal-sm' data-title='Pindah Kurir'  data-href='".base_url('adminmodal/pindahkurir?&id=').$view->sale_id."' class='btn btn-sm btn-dark' data-target='#ajax-modal'><i class='mdi mdi-bus'></i></button>";
+          }else{
+            $button .= "<button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-info' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button>";
+          }
+        }else{
+          $button .= "<button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-info' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button>";
+        }
+        $button .= '</center>';
+      }else if ($view->sale_statuskurir == 'resi'){
+        $button = "<center><button title='CETAK ULANG' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-info' data-target='#ajax-modal'> <i class='mdi mdi-printer'></i></button><button type='button' onclick=input_resi('".$view->sale_id."','".$view->sale_orderid."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button></center>";
+      }else if ($view->sale_statuskurir == 'on_transit'){
+        $button = "<center><button title='CETAK ULANG' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman?create_resi=no&create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-info' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button>";
+        $button .= "<button type='button' onclick=input_resi(".$view->sale_id.",'".$view->sale_orderid."','".$view->sale_resi."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button><button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'> Lacak</i></button></center>";
+
+      }else if ($view->sale_statuskurir == 'sukses'){
+        $button = "<center><button type='button' data-toggle='modal' data-title='Shop Detail' data-href='".base_url('adminmodal/detailpembelian?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button></center>";
+      }
+      $row[] = $button;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_pengiriman(get('status_kurir'), get('pin'), get('nama')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_pengiriman(get('status_kurir'), get('pin'), get('nama')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function sale_pengambilan(){
+
+    $list = $this->admintablemodel->get_pengambilan(get('status_kurir'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = humanize($view->sale_statuskurir);
+      $row[] = $view->sale_orderid;
+      $row[] = date('d F Y H:i:s', strtotime($view->sale_date));
+      $row[] = $view->member_nama.' ('.$view->secure_username.')';
+      $sale_price = $view->sale_price;
+      $sale_ongkir = $view->sale_ongkir;
+      $sale_discount = $view->sale_discount;
+      $sale_biayalain = $view->sale_biayalain;
+      if ($view->sale_discount != 0){
+        $this->db->where('voucher_code', $view->sale_voucher);
+        $this->db->where('voucher_status', 'T');
+        $vouchers = $this->db->get('master_voucher');
+
+        if ($vouchers->num_rows() > 0){
+          $voucher = $vouchers->row();
+          if ($voucher->voucher_type == 'free_ongkir'){
+            $hasil_ongkirx = $sale_ongkir - $view->sale_discount;
+            $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+          }else if ($voucher->voucher_type == 'minus_sale'){
+            $sale_price = $sale_price - $view->sale_discount;
+          }
+        }
+      }
+
+      $uang = $sale_price+$sale_ongkir+$sale_biayalain;
+      $row[] = uang($uang);
+
+      $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i></button> <button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&mode_ambil=ambil&id=').$view->sale_id."' class='btn btn-sm btn-warning' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button></center>";
+      
+      $row[] = $button;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_pengambilan(get('status_kurir')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_pengambilan(get('status_kurir')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function report_pengambilan(){
+
+    $list = $this->admintablemodel->get_report_pengambilan();
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = 'NO-BASTP-'.bastp($view->take_no);
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama.' ('.$view->secure_username.')';
+      $row[] = date('d F Y H:i:s', strtotime($view->take_date));
+      $row[] = $view->jml;
+      $row[] = $view->take_serial;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_report_pengambilan(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_report_pengambilan(),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function report_sale(){
+
+    $list = $this->admintablemodel->get_report_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->sale_orderid;
+      $row[] = $view->sale_faktur;
+      $row[] = date('d F Y H:i:s', strtotime($view->sale_date));
+      $row[] = $view->member_nama.' ('.$view->secure_username.')';
+      $sale_price = $view->sale_price;
+      $sale_ongkir = $view->sale_ongkir;
+      $sale_discount = $view->sale_discount;
+      $sale_biayalain = $view->sale_biayalain;
+      if ($view->sale_discount != 0){
+        $this->db->where('voucher_code', $view->sale_voucher);
+        $this->db->where('voucher_status', 'T');
+        $voucher = $this->db->get('master_voucher')->row();
+        if ($voucher->voucher_type == 'free_ongkir'){
+          $hasil_ongkirx = $sale_ongkir - $view->sale_discount;
+          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+        }else if ($voucher->voucher_type == 'minus_sale'){
+          $sale_price = $sale_price - $view->sale_discount;
+        }
+      }
+
+      $uang = $sale_price+$sale_ongkir+$sale_biayalain;
+      $row[] = uang($uang);
+      $row[] = strtoupper(humanize($view->sale_status));
+      $row[] = humanize($view->sale_method);
+      
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Lihat Detail Pembelian" 
+          data-href="'.base_url('adminmodal/detailpembelian?view=bastp&id='.$view->sale_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-info"></i>
+        </button>' : '';
+      $row[] = $edit;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_report_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_report_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function report_bonus(){
+
+    $list = $this->admintablemodel->get_report_bonus(get('status'), get('mindate'), get('maxdate') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
+      if (get('status') == 'terkirim'){
+        $row[] = date('d F Y H:i:s', strtotime($view->bonus_senddate));
+      }
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = $view->bank_nama;
+      $row[] = $view->member_nama_rekening;
+      $row[] = $view->member_no_rekening;
+      $row[] = uang($view->bonus_amount);
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_report_bonus(get('status'), get('mindate'), get('maxdate') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_report_bonus(get('status'), get('mindate'), get('maxdate') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function kategori_produk(){
+
+    $list = $this->admintablemodel->get_kategori_produk();
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->produkcategory_name;
+      $row[] = $view->produkcategory_desc;
+      $this->allow_update = $this->accessmodel->CheckHakAccess('edit');
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Edit Kategori Produk" 
+          data-href="'.base_url('adminmodal/produk_cat?id='.$view->produkcategory_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>' : '';
+
+
+      $this->allow_delete = $this->accessmodel->CheckHakAccess('delete');
+      $hapus = ($this->allow_delete)? '<a href="javascript:void(0);" onclick="hapus_data('.$view->produkcategory_id.', \'produkcategory\' )" title="Hapus" class="btn btn-danger btn-sm ml-1" data-id="'.$view->produkcategory_id.'"><i class="fas fa-trash"></i></a>' : '';
+      $row[] = $edit.' '.$hapus;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_kategori_produk(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_kategori_produk(),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function produk(){
+
+    $list = $this->admintablemodel->get_produk();
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $status = ($view->produk_status == 'T')? 'checked' : '';
+      $switch = '<div class="material-switch">
+                    <input id="access_view'.$view->produk_id.'" name="access_view" '.$status.' type="checkbox"/>
+                    <label for="access_view'.$view->produk_id.'" title="'.humanize($view->produk_status).'" data-status="'.$view->produk_status.'" data-id="'.$view->produk_id.'" class="label-success access_view'.$view->produk_id.'"></label>
+                </div>';
+      
+      $script = "
+        <script>
+        $('.access_view".$view->produk_id."').click(function(event){
+          id = $(this).data('id');
+          status = $(this).data('status');
+          event.preventDefault();
+          $.ajax({
+            url: '".base_url('admindata/update_status')."' ,
+            data: 'table=produk&status=' + status +'&id=' + id,
+            type: 'get',
+            dataType: 'json',
+            success: function(data){
+              $('#data_table').DataTable().ajax.reload(null, false);
+            }
+          }); 
+        })  
+        </script>
+      ";
+      $row[] = $switch.' '.$script;
+      $row[] = $view->produk_name;
+      $exp = explode(',', $view->produk_cat);
+      $cat = '';
+      for ($i=0; $i < count($exp); $i++) { 
+        if ($exp[$i] != '1'){
+          $this->db->where('produkcategory_id', $exp[$i]);
+          $cceekk = $this->db->get('master_produkcategory');
+          if ($cceekk->num_rows() > 0){
+            $produk_cat = $cceekk->row();
+            $cat .= $produk_cat->produkcategory_name;
+            if ($i < (count($exp) -1)){
+              $cat .= ',';
+            }
+          }
+        }
+      }
+
+      $script_add = '<script type="text/javascript">
+          $(".add-stok'.$view->produk_id.'").click(function(event) {
+            id_produk = $(this).data("id");
+            name = $(this).data("name");
+            Swal.fire({
+              title: "Tambahkan Stok",
+              html: "<b>"+name+"</b>",
+              input: "number",
+              inputAttributes: {
+                autocapitalize: "off"
+              },
+              showCancelButton: true,
+              showLoaderOnConfirm: true,
+              preConfirm: (login) => {
+                $.ajax({
+                  url: "'.base_url('admindata/add_stok').'",
+                  type: "get",
+                  dataType: "json",
+                  data: {id_produk, jumlah:login},
+                })
+                .done(function(result) {
+                  if (result.status) {
+                    $("#data_table").DataTable().ajax.reload(null, false);
+                  }
+                })
+                
+              },
+              allowOutsideClick: () => !Swal.isLoading()
+            })
+          });
+        </script>';
+      $row[] = $cat;
+      $row[] = '<label style="width:80px; text-align:right">'.angka($view->produk_stock).'</label> <button data-id="'.$view->produk_id.'" data-name="'.$view->produk_name.'" class="add-stok'.$view->produk_id.' btn btn-xs btn-success"><i class="mdi mdi-plus"></i></button>'.$script_add;
+      $row[] = $view->produk_bv;
+      $row[] = date('d F Y', strtotime($view->produk_created));
+
+      $this->allow_update = $this->accessmodel->CheckHakAccess('edit');
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Edit Produk" 
+          data-href="'.base_url('adminmodal/produk?id='.$view->produk_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>' : '';
+
+
+      $this->allow_delete = $this->accessmodel->CheckHakAccess('delete');
+      $hapus = ($this->allow_delete)? '<a href="javascript:void(0);" onclick="hapus_data('.$view->produk_id.', \'produk\' )" title="Hapus" class="btn btn-danger btn-sm ml-1" data-id="'.$view->produk_id.'"><i class="fas fa-trash"></i></a>' : '';
+      $row[] = $edit.' '.$hapus;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_produk(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_produk(),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function get_notifikasi(){
+
+    $list = $this->admintablemodel->get_notifikasi(get('status'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+
+      $row[] = '<input value="'.$view->notif_id.'" type="hidden">';
+      
+      $status = ($view->notif_statusadmin == 'unread')? 'checked' : '';
+      $switch = '<div class="material-switch">
+                    <input id="notif_view'.$view->notif_id.'" name="notif_view" '.$status.' type="checkbox"/>
+                    <label for="notif_view'.$view->notif_id.'" title="'.humanize($view->notif_statusadmin).'" data-view="'.$view->notif_statusadmin.'" data-id="'.$view->notif_id.'" class="label-success notif_view'.$view->notif_id.'"></label>
+                </div>';
+      $script = "
+        <script>
+        $('.notif_view".$view->notif_id."').click(function(event){
+          id = $(this).data('id');
+          view = $(this).data('view');
+          event.preventDefault();
+          $.ajax({
+            url: '".base_url('admindata/status_view_notif')."' ,
+            data: 'submit=true&view=' + view +'&id=' + id,
+            type: 'get',
+            dataType: 'json',
+            success: function(data){
+              $('#data_table_notif').DataTable().ajax.reload(null, false);  
+              $('.notifikasi').load(' .notifikasi > *');
+            }
+          }); 
+        })  
+        </script>
+      ";
+      
+      $row[] = $switch.''.$script;
+      // $row[] = '<input value="'.strtotime($view->notif_created).'" type="hidden">'.date('d F Y H:i:s', strtotime($view->notif_created));
+      $row[] = date('d F Y H:i:s', strtotime($view->notif_created));
+
+      $row[] = (strlen($view->notif_text) > 80 )? substr($view->notif_text, 0, 80).'...' : $view->notif_text;
+      $edit = '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Lihat Detail" 
+          data-href="'.base_url('user/modal/notifikasi?id='.$view->notif_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-window-restore"></i>
+        </button>';
+
+      $row[] = $edit;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_notifikasi(get('status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_notifikasi(get('status')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function transaksi_bank(){
+
+    $list = $this->admintablemodel->get_transaksi_bank(get('date_start'), get('date_end'), get('bank'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = date('d F Y H:i:s', strtotime($view->trbank_created));
+      $row[] = $view->trbank_bank;
+      $row[] = uang($view->trbank_masuk);
+      $row[] = uang($view->trbank_keluar);
+      $row[] = $view->trbank_desc;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_transaksi_bank(get('date_start'), get('date_end'), get('bank')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_transaksi_bank(get('date_start'), get('date_end'), get('bank')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
+
+  public function update_status()
+  {
+    $return['status'] = true;
+    $return['type'] = 'error';
+    $return['message'] = '';
+    $return['csrf_data'] = $this->security->get_csrf_hash();
+  
+    if ($return['status']){
+      $table = get('table');
+      $this->db->where($table.'_id', get('id'));
+      $object[$table.'_status'] = get('status');
+      $this->db->update('master_'.$table, $object);
+      $return['type'] = 'success';
+      $return['message'] = 'Success';
+    }
+  
+    return $return;
+  }
+
+  function get_karyawan(){
+
+    $list = $this->admintablemodel->get_karyawan(get('status'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $selactive = ($view->karyawan_status == 'active')? 'selected' : '';
+      $selblokir = ($view->karyawan_status == 'blokir')? 'selected' : '';
+      $selresign = ($view->karyawan_status == 'resign')? 'selected' : '';
+      $switch = '<div class="form-group">
+                    <select class="form-control change_status'.$no.'" data-id="'.$view->karyawan_id.'">
+                      <option '.$selactive.' value="active">Aktif</option>
+                      <option '.$selblokir.' value="blokir">Blokir</option>
+                      <option '.$selresign.' value="resign">Resign</option>
+                    </select>
+                </div>';
+      
+      $script = "
+        <script>
+        $('.change_status".$no."').change(function(event){
+          id = $(this).data('id');
+          status = $(this).val();
+          event.preventDefault();
+          $.ajax({
+            url: '".base_url('admintable/update_status')."' ,
+            data: 'table=karyawan&status=' + status +'&id=' + id,
+            type: 'get',
+            dataType: 'json',
+            success: function(data){
+              $('#data_table').DataTable().ajax.reload(null, false);
+            }
+          }); 
+        })  
+        </script>
+      ";
+      $row[] = $switch.''.$script;
+      $row[] = $view->access_name;
+      $row[] = $view->karyawan_nama;
+      $row[] = $view->karyawan_username;
+      $row[] = date('d F Y H:i:s', strtotime($view->karyawan_created));
+      $row[] = '-';
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_karyawan(get('status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_karyawan(get('status')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
+
+  public function get_rekap_bonus($value='')
+  {
+    $list = $this->admintablemodel->get_rekap_bonus(get('mindate'), get('maxdate'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('Y-m-d', strtotime($view->bonus_date));
+      $row[] = ($view->bank_nama == '')? ' - ' : $view->bank_nama;
+      $row[] = uang($view->total_terkirim);
+      $row[] = uang($view->total_arsip);
+      $row[] = uang($view->total_pending);
+      $row[] = uang($view->total_antri);
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'), get('maxdate')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'), get('maxdate')),
+      "data" => $data
+    );
+    echo json_encode($output);
+  }
+  
+  public function get_rekap_bonus_antri($value='')
+  {
+    $list = $this->admintablemodel->get_rekap_bonus(get('mindate'),get('maxdate'), 'antri_only');
+    $data = array();
+    $no = get('start');
+    $tot = 0;
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('Y-m-d', strtotime($view->bonus_date));
+      $row[] = ($view->bank_nama == '')? ' - ' : $view->bank_nama;
+      $row[] = uang($view->total_antri);
+      $tot +=$view->total_antri; 
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'),get('maxdate'), 'antri_only'),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_rekap_bonus(get('mindate'),get('maxdate'), 'antri_only'),
+      "data" => $data,
+      "total" => $tot
+    );
+    echo json_encode($output);
+  }
+
+  public function get_bonus_harian_old($value='')
+  {
+    $theuser = strtolower(get('pin'));
+    $theusers = 0;
+    if ($theuser != ''){
+      $exp = explode('iws', $theuser);
+      if ($exp[0] == ''){
+        $theusers = $exp[1];
+      }else{
+        $theusers = $exp[0];
+      }
+    }
+    $list = $this->admintablemodel->get_bonus_harian_old($theusers, get('status'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $untuk_select = '<input value="disable" type="hidden">';
+      if ($view->status == '2'){
+        $untuk_select = '<input value="'.$view->bonus_id.'" type="hidden">';
+      }
+      $row[] = $untuk_select;
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = $view->jenis_bonus;
+      $row[] = date('Y-m-d', strtotime($view->tgl));
+      $row[] = uang($view->cash);
+      $arsip = ($view->type == 'data_arsip')? '<span class="text-danger">(ARSIP)</span>' : '';
+      $status_bonus = '<span class="text-success">TERKIRIM </span>'.$arsip.'';
+      if ($view->status == '2'){
+        $status_bonus = '<span class="text-danger">PENDING </span>'.$arsip;
+      }
+      $row[] = $status_bonus;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_bonus_harian_old($theusers, get('status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_bonus_harian_old($theusers, get('status')),
+      "data" => $data
+    );
+    echo json_encode($output);
+  }
+
+  public function member_rsp()
+  {
+    $theuser = strtolower(get('filter_pin'));
+    $theusers = 0;
+    if ($theuser != ''){
+      $exp = explode('iws', $theuser);
+      if ($exp[0] == ''){
+        $theusers = $exp[1];
+      }else{
+        $theusers = $exp[0];
+      }
+    }
+    $list = $this->admintablemodel->get_member_rsp($theusers, get('filter_nama'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+
+      $row[] = $no;
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = angka($view->bv_rsp);
+      
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member_rsp($theusers, get('filter_nama')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member_rsp($theusers, get('filter_nama')),
+      "data" => $data
+    );
+    echo json_encode($output);
+  }
+
+  public function member_rsp_withdrawl()
+  {
+    $theuser = strtolower(get('filter_pin'));
+    $theusers = 0;
+    if ($theuser != ''){
+      $exp = explode('iws', $theuser);
+      if ($exp[0] == ''){
+        $theusers = $exp[1];
+      }else{
+        $theusers = $exp[0];
+      }
+    }
+    $list = $this->admintablemodel->get_member_rsp_withdrawl($theusers, get('filter_nama'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+
+      $row[] = $no;
+      $row[] = strtoupper($view->rsp_status);
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = angka($view->rsp_amount);
+      $row[] = uang($view->rsp_amountrp);
+      $row[] = '<p>'.$view->bank_nama.'</p><p>'.$view->member_nama_rekening.'</p><p>'.$view->member_no_rekening.'</p>';
+      $row[] = date('d F Y H:i:s', strtotime($view->rsp_requestdate));
+      $button = '<div class="btn-group btn-group-sm" role="group"><button class="btn btn-success btn-sm" title="Approve"><i class="fa fa-check"></i></button>';
+      $button .= '<button class="btn btn-danger btn-sm" title="Cancel"><i class="fa fa-times"></i></button></div>';
+      $row[] = $button;
+      
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member_rsp_withdrawl($theusers, get('filter_nama')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member_rsp_withdrawl($theusers, get('filter_nama')),
+      "data" => $data
+    );
+    echo json_encode($output);
+  }
+}
+
+/* End of file  */
+/* Location: ./application/controllers/ */
