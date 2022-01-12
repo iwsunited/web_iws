@@ -19,58 +19,16 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function jurnal($value='10179')
+	public function bri($value='')
 	{
-		$this->load->model('officemodel');
-		$this->officemodel->jurnalBKM($value);
-	}
-	public function jurnalBKK($value='IWS0000003')
-	{
-		$this->load->model('officemodel');
-		$sponsor['username'] = 'IWS0000002';
-		$sponsor['nominal'] = '150000';
-
-		$pasangan = array();
-		$this->officemodel->jurnalBKK($value,json_encode($sponsor),json_encode($pasangan));
+		$this->load->library('bri');
+		echo $this->bri->transfer_berbeda();
 	}
 
-	public function init_bca($value='')
+	public function cek_bri($value='')
 	{
-		require 'assets/bcaphar/bca-api-sdk-php.phar';
-
-		$builder = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApiConfigBuilder();
-		$builder->baseApiUri('https://devapi.klikbca.com:9443/');
-		$builder->baseOAuth2Uri('https://devapi.klikbca.com:9443/');
-
-		$builder->clientId('e305a76a-78d3-4f92-b734-c23ae58c97d8');
-		$builder->clientSecret('04031743-9645-4bc7-84e5-c8943618c2c8');
-		$builder->apiKey('a16c5bb4-49d1-4a12-9194-db3df367d893');
-		$builder->apiSecret('2ad77de8-7f0e-4379-bce5-71d70529a611');
-		// $builder->clientId('3ed3a742-b3bc-42f2-969c-fa1b8eb1ba62'); //Production
-		// $builder->clientSecret('c5b93ad6-dd5a-453d-8b4e-a07c0299dbdb'); //Production
-		// $builder->apiKey('b77cbfce-6f49-4ee5-a18d-859ce06011ef'); //Production
-		// $builder->apiSecret('edc9d02f-19b1-4425-a852-7abdc37fb643'); //Production
-		$builder->origin('login.iwsunited.net');
-		$builder->corporateID('UATCORP001');
-		// $builder->corporateID('IBSINWISEA'); // Production
-
-		$config = $builder->build();
-
-		$businessBankingApi = new \Bca\Api\Sdk\BusinessBanking\BusinessBankingApi($config);
-		return $businessBankingApi;
-	}
-
-	public function get_mutasi($value='')
-	{
-		$businessBankingApi = $this->init_bca();
-		$params = new \Bca\Api\Sdk\BusinessBanking\Models\Requests\StatementParams();
-		$params->setStartDate('2016-01-29');
-		$params->setEndDate('2016-01-30');
-
-		$response = $businessBankingApi->getStatement('0613005827', $params);
-		echo "<pre>";
-		print_r ($response);
-		echo "</pre>";
+		$this->load->library('bri');
+		echo $this->bri->cek_status_transfer($value);
 	}
 
 	public function get_balance($value='')
@@ -114,8 +72,7 @@ class Welcome extends CI_Controller {
 		$timestamp = date('c');
 		
 		$hash = hash('sha256', $post);
-
-		
+	
 		$StringToSign = $method.":".$URL.":".$token.":".$hash.":".$timestamp;
 		
 
