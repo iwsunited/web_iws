@@ -20,7 +20,7 @@ class Welcome extends CI_Controller {
 	 */
 
 	public function bri($value='')
-	{
+	{ 
 		$this->load->library('bri');
 		echo $this->bri->transfer_berbeda();
 	}
