@@ -479,8 +479,9 @@ class Bca extends CI_Controller {
 							); 
 
 							$this->load->model('adminmodel');
-							$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s', strtotime($post->TransactionDate));
+							$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s');
 							$object_update_sale['sale_price'] = $harga_total;
+							$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
 							$this->db->where('sale_id', $data_sale->sale_id);
 							$this->db->update('master_sale', $object_update_sale);
 							$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
