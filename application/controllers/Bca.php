@@ -496,7 +496,7 @@ class Bca extends CI_Controller {
 								$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
 								$this->db->insert('master_callback_bca', $data_aslixx);
 								$this->load->model('officemodel');
-								$this->officemodel->jurnalBKM($data_sale->sale_id);
+								$this->officemodel->jurnalBKM($data_sale->sale_id, 'BKM', 'true');
 						  }
 				    }else{
 				    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
