@@ -49,7 +49,7 @@ class Officemodel extends CI_Model {
     $kode = '101.2';
     $nama = 'KAS BESAR';
 
-    $dataPost['adminID']      = ($byapi == 'true')? '1' : userid());
+    $dataPost['adminID']      = ($byapi == 'true')? '1' : userid();
     $dataPost['cost_center']  = 'H1';
     $dataPost['type']         = $mode; // BKM / BKK
     $dataPost['tgl_trx']      = date('Y-m-d'); // tanggal di setujui admin;
