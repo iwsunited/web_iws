@@ -36,7 +36,7 @@ class Officemodel extends CI_Model {
     return json_decode($return);
   }
 
-	public function jurnalBKM($idPembelian='',$mode='BKM')
+	public function jurnalBKM($idPembelian='',$mode='BKM', $byapi = 'false')
   {
 
     $this->db->join('master_payment', 'payment_id = sale_payment', 'left');
@@ -49,7 +49,7 @@ class Officemodel extends CI_Model {
     $kode = '101.2';
     $nama = 'KAS BESAR';
 
-    $dataPost['adminID']      = userid();
+    $dataPost['adminID']      = ($byapi == 'true')? '1' : userid());
     $dataPost['cost_center']  = 'H1';
     $dataPost['type']         = $mode; // BKM / BKK
     $dataPost['tgl_trx']      = date('Y-m-d'); // tanggal di setujui admin;
