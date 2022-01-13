@@ -231,32 +231,37 @@ class Bca extends CI_Controller {
 				if ($get->num_rows() == 1){
 					// Return True
 					$data_sale = $get->row();
-					if ($data_sale->sale_status == 'belum_bayar'){
-						$sale_price = $data_sale->sale_price;
-			    	$sale_ongkir = $data_sale->sale_ongkir;
+					if (date('Y-m-d', strtotime($data_sale->sale_date)) != date('Y-m-d')){
+						$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+					}else{
+						if ($data_sale->sale_status == 'belum_bayar'){
+							$sale_price = $data_sale->sale_price;
+				    	$sale_ongkir = $data_sale->sale_ongkir;
 
-						if ($data_sale->sale_discount != 0){
-			        $this->db->where('voucher_code', $data_sale->sale_voucher);
-			        $this->db->where('voucher_status', 'T');
-			        $voucher = $this->db->get('master_voucher')->row();
-			        if ($voucher->voucher_type == 'free_ongkir'){
-			          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
-			          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
-			        }else if ($voucher->voucher_type == 'minus_sale'){
-			          $sale_price = $sale_price - $data_sale->sale_discount;
-			        }
-			      }
-						$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
-				    $ret["InquiryStatus"] = "00";
-				    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
-				    $ret["InquiryReason"]["English"] = 'Success';
-				    $ret["CustomerName"] = substr($data_sale->member_nama, 0, 30);
-				    $ret["CurrencyCode"] = "IDR";
-				    $ret["TotalAmount"] = $harga_total.".00";
-			    }else{
-			    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
-		    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
-			    }
+							if ($data_sale->sale_discount != 0){
+				        $this->db->where('voucher_code', $data_sale->sale_voucher);
+				        $this->db->where('voucher_status', 'T');
+				        $voucher = $this->db->get('master_voucher')->row();
+				        if ($voucher->voucher_type == 'free_ongkir'){
+				          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
+				          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+				        }else if ($voucher->voucher_type == 'minus_sale'){
+				          $sale_price = $sale_price - $data_sale->sale_discount;
+				        }
+				      }
+							$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
+					    $ret["InquiryStatus"] = "00";
+					    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
+					    $ret["InquiryReason"]["English"] = 'Success';
+					    $ret["CustomerName"] = substr($data_sale->member_nama, 0, 30);
+					    $ret["CurrencyCode"] = "IDR";
+					    $ret["TotalAmount"] = $harga_total.".00";
+				    }else{
+				    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
+			    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
+				    }
+				  }
 			  }
 			  // default output
 			  $ret["SubCompany"] = "00000";
