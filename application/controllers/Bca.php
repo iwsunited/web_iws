@@ -55,7 +55,7 @@ class Bca extends CI_Controller {
 	{
 		header('Content-Type: application/json');
 		$this->output->set_content_type('application/json');
-		if ($_SERVER['HTTP_AUTHORIZATION'] == 'Basic SVdTQVBJQkNBMjAyMTpqZDc0MGRqNi1ocms1LWpmZzQtNzRvZC1nZGZrNGRzMDVkeWo='){
+		if ($_SERVER['HTTP_AUTHORIZATION'] == 'Basic SVdTeEJDQTIyOnVma3V3NzJmLWNrM2Qta2pzZDktc2NsYS1oa2poODN1ZGg5MmU='){
 			if (post('grant_type') == 'client_credentials'){
 				$hash = hash('sha256',date('c'));
 				$return['access_token'] = $hash;
