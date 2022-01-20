@@ -135,6 +135,16 @@
               <?php } ?>
             </div>
           </div>  
+          <div>
+            <hr>
+            <h3>PANDUAN</h3>
+            <div class="row">
+              <div class="col-md-3 mb-2">
+                <a href="<?=base_url('main/panduan/iBca')?>" target="_blank"><img width="100%"  onmouseover="this.src='<?=base_url('assets/button/i-bca.png')?>';" onmouseout="this.src='<?=base_url('assets/button/i-bca.png')?>';" src="<?=base_url('assets/button/i-bca.png')?>"></a>
+              </div>  
+            </div>
+            
+          </div>
         </div>
         
       </div>

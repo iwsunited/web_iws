@@ -46,6 +46,14 @@ class Main extends CI_Controller {
 			}
 	}
 
+	function panduan($value='')
+	{
+			if ($this->check_login()){
+				$this->data['book']	= $value;
+				$this->load->view('app_panduan', $this->data);
+			}
+	}
+
 	function index( $filename = 'index', $pages = '', $userid='' )
 	{
 		
