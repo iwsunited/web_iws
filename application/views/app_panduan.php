@@ -84,13 +84,13 @@
 <script type="text/javascript">
     $(document).ready(function() {
         $('#features').wowBook({
-            height : 529
-            ,width  : 750,
-            ,centeredWhenClosed : true
-            ,hardcovers : true
-            ,turnPageDuration : 1000
-            ,numberedPages : [1]
-            ,controls : {
+            height : 529,
+            width  : 750,
+            centeredWhenClosed : true
+            hardcovers : true,
+            turnPageDuration : 1000,
+            numberedPages : [1],
+            controls : {
                 zoomIn    : '#zoomin',
                 zoomOut   : '#zoomout',
                 next      : '#next',
@@ -102,9 +102,9 @@
                 thumbnails : '#thumbs',
                 fullscreen : '#fullscreen'
             }
-            ,scaleToFit: "#container"
-            ,thumbnailsPosition : 'bottom'
-            ,onFullscreenError : function(){
+            scaleToFit: "#container",
+            thumbnailsPosition : 'bottom',
+            onFullscreenError : function(){
                 var msg="Fullscreen failed.";
                 if (self!=top) msg="The frame is blocking full screen mode. Click on 'remove frame' button above and try to go full screen again."
                 alert(msg);
