@@ -35,6 +35,22 @@ class Bca extends CI_Controller {
 
 	// ini hanya percobaan, yang real di BCAMODEL dan library BCAAPI
 
+	public function trfdaribigbos_bca($value=['no_rekening' => '0333044444', 'amount' => '10000', 'pesan' => 'API TRF ANTAR BISNIS']) 
+	{
+		$rs = $this->main('transfer_bisnis', $value);
+		echo "<pre>";
+		print_r ($rs);
+		echo "</pre>";
+	}
+
+	public function trfdaribigbos_lain($value=['no_rekening' => '0333816706', 'amount' => '10000', 'pesan' => 'API TRF ANTAR BISNIS', 'kode_bank' => '2']) 
+	{
+		$rs = $this->main('transfer_bisnis_lain', $value);
+		echo "<pre>";
+		print_r ($rs);
+		echo "</pre>";
+	}
+
 	public function cek_mutasi($value='')
 	{
 		$rs = $this->main('cek_mutasi', ['start_date' => '2022-01-06','end_date' => '2022-01-06' ]);
