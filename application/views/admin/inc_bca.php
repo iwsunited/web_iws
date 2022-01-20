@@ -68,38 +68,70 @@
 
 <div class="row">
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-      <div class="card">
-        <div class="card-body">
-          In / Out
-          <div class="table-responsive ">
-            <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
-            <div class="form-group">
-              <input type="date" name="dari_tanggal" id="min" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Dari tanggal" >
-            </div>
-            <i class="mdi mdi-minus"></i>
-            <div class="form-group">
-                <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
-            </div>
-            <div class="form-group">
-              <select class="form-control" name="filter_status" id="filter_status">
-                <option value="">Semua</option>
-                <option value="BNI">BNI</option>
-                <option value="BCA">BCA</option>
-              </select>
-            </div>
-          <?php echo form_close(); ?> 
-            <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/transaksi_bank')?>">
-              <thead>
-                <tr> 
-                  <th width="10%">TANGGAL</th>
-                  <th width="10%">BANK</th>
-                  <th width="15%">UANG MASUK</th>
-                  <th width="10%">UANG KELUAR</th>
-                  <th width="15%">DESKRIPSI</th> 
-                </tr>
-              </thead>
-            </table>
+    <div class="card">
+      <div class="card-body">
+        Transfer Ke Rekening <br>
+        <table class="table">
+          <tr>
+            <td width="40%">
+              <div class="form-group">
+                <label for="input" class="col-sm-2 control-label">Tujuan</label>
+                <select name="bank" class="form-control">
+                  <option value="bca">BCA 444</option>
+                  <option value="bni">BNI</option>
+                  <option value="bri">BRI</option>
+                </select>
+              </div>
+            </td>
+            <td width="50%">
+              <div class="form-group">
+                <label for="input" class="col-sm-2 control-label">Amount </label>
+                <div class="col-sm-10">
+                  <input type="text" name="" id="input" class="form-control" value="" required="required" pattern="" title="">
+                </div>
+              </div>
+            </td>
+            <td width="10%">
+              <div class="form-group">
+                <label for="input" class="col-sm-2 control-label">&nbsp;</label>
+                <button class="btn btn-success">KIRIM</button>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        In / Out
+        <div class="table-responsive ">
+          <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
+          <div class="form-group">
+            <input type="date" name="dari_tanggal" id="min" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Dari tanggal" >
           </div>
+          <i class="mdi mdi-minus"></i>
+          <div class="form-group">
+              <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
+          </div>
+          <div class="form-group">
+            <select class="form-control" name="filter_status" id="filter_status">
+              <option value="">Semua</option>
+              <option value="BNI">BNI</option>
+              <option value="BCA">BCA</option>
+            </select>
+          </div>
+        <?php echo form_close(); ?> 
+          <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/transaksi_bank')?>">
+            <thead>
+              <tr> 
+                <th width="10%">TANGGAL</th>
+                <th width="10%">BANK</th>
+                <th width="15%">UANG MASUK</th>
+                <th width="10%">UANG KELUAR</th>
+                <th width="15%">DESKRIPSI</th> 
+              </tr>
+            </thead>
+          </table>
         </div>
       </div>
     </div>
