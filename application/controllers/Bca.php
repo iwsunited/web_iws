@@ -59,6 +59,13 @@ class Bca extends CI_Controller {
 		echo "</pre>";
 	}
 
+	public function get_saldo($value='')
+	{
+		echo "<pre>";
+		print_r ($this->main('get_balance'));
+		echo "</pre>";
+	}
+
 	public function main($function='', $arrayData = []) // Untuk real API
 	{
 		$this->load->library('bcaapi');

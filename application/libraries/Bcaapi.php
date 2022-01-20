@@ -106,17 +106,18 @@ class Bcaapi {
 
 		$ci =& get_instance();
 		$out = json_encode($rs->AccountDetailDataSuccess);
-		foreach (json_decode($out) as $key ) {
-			$key->AvailableBalance;
-			$hasil = $key->AvailableBalance;
-			$insertt['keuangan_bank'] = 'BCA';
-			$insertt['keuangan_rekening'] = $key->AccountNumber;
-			$insertt['keuangan_saldo'] = $key->AvailableBalance;
-			$insertt['keuangan_date'] = date('Y-m-d H:i:s');
-			$ci->db->insert('master_keuangan', $insertt);
-		}
 
-		return json_decode($out);
+		// foreach (json_decode($out) as $key ) {
+		// 	$key->AvailableBalance;
+		// 	$hasil = $key->AvailableBalance;
+		// 	$insertt['keuangan_bank'] = 'BCA';
+		// 	$insertt['keuangan_rekening'] = $key->AccountNumber;
+		// 	$insertt['keuangan_saldo'] = $key->AvailableBalance;
+		// 	$insertt['keuangan_date'] = date('Y-m-d H:i:s');
+		// 	$ci->db->insert('master_keuangan', $insertt);
+		// }
+
+		return json_decode($rs);
 	}
 
 	public function transfer_sesama($where_data = array()) // AMAN
