@@ -1,11 +1,11 @@
 
-<link rel="stylesheet" href="<?=base_url('assets/flipbooks/')?>/style.css">
-<link rel="stylesheet" href="<?=base_url('assets/flipbooks/')?>/wow_book.css" type="text/css" />
-<link rel="stylesheet" type="text/css" href="<?=base_url('assets/flipbooks/')?>/preview.css">
-<link rel="stylesheet" media="handheld" href="<?=base_url('assets/flipbooks/')?>/handheld.css?v=2">
+<link rel="stylesheet" href="<?=base_url('assets/flipbook/')?>/style.css">
+<link rel="stylesheet" href="<?=base_url('assets/flipbook/')?>/wow_book.css" type="text/css" />
+<link rel="stylesheet" type="text/css" href="<?=base_url('assets/flipbook/')?>/preview.css">
+<link rel="stylesheet" media="handheld" href="<?=base_url('assets/flipbook/')?>/handheld.css?v=2">
 
 <link href='//fonts.googleapis.com/css?family=News+Cycle' rel='stylesheet' type='text/css'>
-<script src="<?=base_url('assets/flipbooks/')?>/modernizr-1.6.min.js"></script>
+<script src="<?=base_url('assets/flipbook/')?>/modernizr-1.6.min.js"></script>
 
 <div class="page-breadcrumb">
   <div class="row">
@@ -45,18 +45,18 @@
 <div id="main">
     <div id='features'>
         <div id='cover'>
-        	<img src="<?=base_url('assets/flipbooks/1.jpg')?>" width="100%" height="100%">
+        	<img src="<?=base_url('assets/flipbook/1.jpg')?>" width="100%" height="100%">
         </div>
 
         <div class='feature'>
-            <img src="<?=base_url('assets/flipbooks/2.jpg')?>" width="100%" height="100%">
+            <img src="<?=base_url('assets/flipbook/2.jpg')?>" width="100%" height="100%">
         </div>
         <div class='feature'>
-            <img src="<?=base_url('assets/flipbooks/3.jpg')?>" width="100%" height="100%">
+            <img src="<?=base_url('assets/flipbook/3.jpg')?>" width="100%" height="100%">
         </div>
         
         <div class='last_cover'>
-           <img src="<?=base_url('assets/flipbooks/1.jpg')?>" width="100%" height="100%">
+           <img src="<?=base_url('assets/flipbook/1.jpg')?>" width="100%" height="100%">
         </div>
 
     </div> <!-- features -->
@@ -78,7 +78,7 @@
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
 <script>!window.jQuery && document.write(unescape('%3Cscript src="./js/libs/jquery-1.9.1.min.js"%3E%3C/script%3E'))</script>
 
-<script type="text/javascript" src="<?=base_url('assets/flipbooks/')?>wow_book.min.js"></script>
+<script type="text/javascript" src="<?=base_url('assets/flipbook/')?>wow_book.min.js"></script>
 
 <script type="text/javascript">
     $(document).ready(function() {
@@ -152,4 +152,4 @@
 </script>
 
 <!-- scripts concatenated and minified via ant build script-->
-<script src="<?=base_url('assets/flipbooks/')?>/plugins.js"></script>
+<script src="<?=base_url('assets/flipbook/')?>/plugins.js"></script>
