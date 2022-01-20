@@ -90,12 +90,18 @@
 </style>
 
 <?php
+  $mode_bayar_bni = '';
+  $mode_bayar_bca = '';
   $this->db->join('master_payment', 'payment_id = sale_payment', 'left');
   $sale = $this->db->get_where('master_sale', ['sale_id' => get('id')])->row();
   if ($sale->sale_payment != ''){
     $show_chanel = ($sale->sale_payment == '')? 'show active' : '';
     $show_pay = ($sale->sale_payment != '')? 'show active' : '';
     $mode_va = ($sale->payment_mode != 'o')? 'display : none' : '';
+
+    $mode_bayar_bni = ($sale->sale_payment == 1)? 'display : block' : 'display: none';
+    $mode_bayar_bca = ($sale->sale_payment == 2)? 'display : block' : 'display: none';
+    
     $mode_manual = ($sale->payment_mode == 'o')? 'display : none' : '';
     $konfirmasi = ($mode_manual != '')? 'display : none' : '';
 
@@ -114,7 +120,12 @@
     }
 
     $uang = uang($harganya+$ongkirnya+$sale->sale_biayalain);
-    $no = json_decode($sale->payment_code)->no;
+    $kode_va = json_decode($sale->payment_code)->no;
+    if ($sale->sale_payment == 1){
+      $no_va = $kode_va.''.explode('IWS',userdata()->secure_username)[1];
+    }else{
+      $no_va = $kode_va.''.sprintf("%08d", $sale->sale_id);
+    }
     $nama = json_decode($sale->payment_code)->nama;
     if ($sale->sale_method == 'otomatis'){
       ?>
@@ -154,7 +165,7 @@
     $mode_manual = '';
     $konfirmasi = 'display : none';
     $uang = '';
-    $no = '';
+    $no_va = '';
     $nama = '';
   }
 ?>
@@ -176,6 +187,7 @@
               <span class="desc-title">Pembayaran akan dicek secara otomatis oleh system</span><br><br>
                 <?php 
                   $this->db->where('payment_status', 'T');
+                  $this->db->order_by('payment_id', 'desc');
                   $this->db->where('payment_mode', 'o');
                   $het = $this->db->get('master_payment');
                   if ($het->num_rows() == 0){ echo '<br><br><center>Belum Tersedia</center>'; }
@@ -244,7 +256,7 @@
               <div class="col-12 mode_va" style="<?=$mode_va?>">
                 <div class="text-center"> 
                   Nomer Virtual Akun <br>
-                  <input type="text" id="nomer_va" class="nomer_va" value="<?=$no.explode('IWS',userdata()->secure_username)[1]?>">
+                  <input type="text" id="nomer_va" class="nomer_va" value="<?=$no_va?>">
                 </div>
                 <div class="text-center" style="<?=$mode_va?>">
                   <span onclick="copy_text('nomer_va')" class="copy">COPY</span>
@@ -282,24 +294,91 @@
                 <?=$this->load->view('library/modal/confirm_payment', $data, true); ?>
               </div>
             </div>
-            <div class="mode_va row row-1" style="<?=$mode_va?>">
-              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                <label>Tata Cara Pembayaran</label>
-                <div class="row">
-                  <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                    <div class="tab text-center">
-                      <button class="tablinks active" onclick="openTabs(event, 'atm')">ATM BNI</button>
-                      <button class="tablinks" onclick="openTabs(event, 'mobile')">BNI Mobile</button>
-                      <button class="tablinks" onclick="openTabs(event, 'lain')">Cara Lain</button>
+            <div class="mode_va row row-1">
+              <div class="mode_va_bni row row-1" style="<?=$mode_bayar_bni?>">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                  <label>Tata Cara Pembayaran</label>
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                      <div class="tab text-center">
+                        <button class="tablinks active" onclick="openTabs(event, 'atm')">ATM BNI</button>
+                        <button class="tablinks" onclick="openTabs(event, 'mobile')">BNI Mobile</button>
+                        <button class="tablinks" onclick="openTabs(event, 'lain')">Cara Lain</button>
+                      </div>
+                      <div id="atm" class="tabcontent active text-center" style="display: block">
+                        <img class="img-fluid" src="<?=base_url('assets/uploads/payment/BNI_ATM.png')?>" />
+                      </div>
+                      <div id="mobile" class="tabcontent text-center">
+                        <img class="img-fluid" src="<?=base_url('assets/uploads/payment/BNI_mobile.png')?>" />
+                      </div>
+                      <div id="lain" class="tabcontent text-center">
+                        <img class="img-fluid" src="<?=base_url('assets/uploads/payment/BNI_lain.png')?>" />
+                      </div>
                     </div>
-                    <div id="atm" class="tabcontent active text-center" style="display: block">
-                      <img class="img-fluid" src="<?=base_url('assets/uploads/payment/BNI_ATM.png')?>" />
-                    </div>
-                    <div id="mobile" class="tabcontent text-center">
-                      <img class="img-fluid" src="<?=base_url('assets/uploads/payment/BNI_mobile.png')?>" />
-                    </div>
-                    <div id="lain" class="tabcontent text-center">
-                      <img class="img-fluid" src="<?=base_url('assets/uploads/payment/BNI_lain.png')?>" />
+                  </div>
+                </div>
+              </div>
+              <div class="mode_va_bca row row-1" style="<?=$mode_bayar_bca?>">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                  <label>Tata Cara Pembayaran BCA</label>
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                      <div class="tab text-center">
+                        <button class="tablinks active" onclick="openTabs(event, 'atmbca')">ATM BCA</button>
+                        <button class="tablinks" onclick="openTabs(event, 'mobilebca')">BCA Mobile</button>
+                        <button class="tablinks" onclick="openTabs(event, 'klikbca')">KlikBCA Individual</button>
+                        <button class="tablinks" onclick="openTabs(event, 'bisnis')">KlikBCA Bisnis</button>
+                      </div>
+                      <div id="atmbca" class="tabcontent active text-center" style="display: block">
+                        <ul class="list-style-none">
+                          <li>1. Masukkan kartu ATM BCA & PIN</li>
+                          <li>2. Pilih transaksi lainnya</li>
+                          <li>3. Pilih transfer</li>
+                          <li>4. Pilih rekening BCA Virtual Account</li>
+                          <li>5. Masukkan nomor BCA Virtual Account</li>
+                          <li>6. Masukkan jumlah yang ingin dibayarkan</li>
+                          <li>7. Validasi pembayaran anda</li>
+                          <li>8. Pembayaran selesai</li>
+                        </ul>
+                      </div>
+                      <div id="mobilebca" class="tabcontent text-center">
+                        <ul class="list-style-none">
+                          <li>1. Lakukan Log in pada aplikasi BCA Mobile</li>
+                          <li>2. Pilih m-BCA</li>
+                          <li>3. Masukkan kode akses m-BCA</li>
+                          <li>4. Pilih m-Transfer</li>
+                          <li>5. Pilih BCA Virtual Account</li>
+                          <li>6. Masukkan nomor BCA Virtual Account</li>
+                          <li>7. Masukkan PIN m-BCA</li>
+                          <li>8. Pembayaran selesai</li>
+                        </ul>
+                      </div>
+                      <div id="klikbca" class="tabcontent text-center">
+                        <ul class="list-style-none">
+                          <li>1. Lakukan Log In pada aplikasi KlikBCA Individual</li>
+                          <li>2. Masukkan User ID dan PIN</li>
+                          <li>3. Pilih transfer dana</li>
+                          <li>4. Pilih transfer ke BCA Virtual Account</li>
+                          <li>5. Masukkan nomor BCA Virtual Account</li>
+                          <li>6. Masukkan jumlah yang ingin dibayarkan</li>
+                          <li>7. Validasi pembayaran</li>
+                          <li>8. Pembayaran selesai</li>
+                        </ul>
+                      </div>
+                      <div id="bisnis" class="tabcontent text-center">
+                        <ul class="list-style-none">
+                          <li>1. Lakukan Log In pada aplikasi KlikBCA Bisnis</li>
+                          <li>2. Pilih Transfer Dana > Daftar Transfer > Tambah</li>
+                          <li>3. Masukkan nomor BCA Virtual Account kemudian kirim</li>
+                          <li>4. Pilih transfer dana ke Rekening Virtual Account</li>
+                          <li>5. Pilih rekening sumber dana dan rekening BCA Virtual Account Tujuan</li>
+                          <li>6. Masukkan jumlah yang ingin dibayarkan</li>
+                          <li>7. Validasi pembayaran</li>
+                          <li>8. Pilih transfer dana > Otorisasi transaksi</li>
+                          <li>9. Pilih transaksi yang ingin diotorisasi</li>
+                          <li>10. Pembayaran selesai</li>
+                        </ul>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -406,7 +485,13 @@
         $('.image_bank').attr('src', data.bank);
         $('.date_limit').html(data.date_limit);
         if (data.mode == 'mode_va'){
-          $('.mode_va').show();
+          if (payment == 1){
+            $('.mode_va_bni').show();
+            $('.mode_va_bca').hide();
+          }else{
+            $('.mode_va_bca').show();
+            $('.mode_va_bni').hide();
+          }
           $('.mode_manual').hide();
           $('#nomer_va').val(data.nomer_va);
           theInterval = setInterval(cek_bayar2, 5000);

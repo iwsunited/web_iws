@@ -101,6 +101,13 @@ class Paymentapi extends CI_Controller {
 							$data['message'] = 'Mohon selesaikan pembayaran Anda sebelumnya';
 						}
 					}
+				}if (post('payment') == '2'){
+					$pay = $this->db->get_where('master_payment', ['payment_id' => '2'])->row();
+					$nomer_va = json_decode($pay->payment_code)->no;
+					$num_padded = sprintf("%08d", $sale->sale_id);
+					$data['nomer_va'] = $nomer_va.''.$num_padded;
+					$data['date_limit'] = date('H:i:s', strtotime($sale->sale_datelimit));
+					$data['status'] = true;
 				}
 			}else{
 				$data['mode'] = 'mode_manual';
