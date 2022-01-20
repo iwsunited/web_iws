@@ -84,8 +84,8 @@
 <script type="text/javascript">
     $(document).ready(function() {
         $('#features').wowBook({
-            height : 600
-            ,width  : 1500
+            height : 529
+            ,width  : 750,
             ,centeredWhenClosed : true
             ,hardcovers : true
             ,turnPageDuration : 1000
