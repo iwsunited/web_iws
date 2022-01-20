@@ -117,7 +117,7 @@ class Bcaapi {
 		// 	$ci->db->insert('master_keuangan', $insertt);
 		// }
 
-		return json_decode($rs);
+		return $rs;
 	}
 
 	public function transfer_sesama($where_data = array()) // AMAN
