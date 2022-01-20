@@ -17,11 +17,11 @@
           <div class="col-sm-12 col-md-6">
             <div class="info d-flex align-items-center" id="bni-reload">
               <div class="mr-2">
-                <span class="text-big">BNI</span>
+                <span class="text-big">BCA 444</span>
               </div>
               <?php 
                 $this->db->order_by('keuangan_id', 'desc');
-                $this->db->where('keuangan_bank', 'BNI');
+                $this->db->where('keuangan_bank', 'BCA444');
                 $get = $this->db->get('master_keuangan')->row();
               ?>
               <div>
@@ -31,25 +31,17 @@
                   ?>
                 </h3>
                 <span class="text-white op-5"><?php echo $get->keuangan_date;?></span> <br>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-8 text-left text-white">
-                SISA API HIT : <?=angka(1000 - $this->bni->cekLimit())?>
-              </div>
-              <div class="col-4 text-right">
-                <button class="btn btn-reload bg-white" data-reload="bni-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
               </div>
             </div>
           </div> 
           <div class="col-sm-12 col-md-6">
             <div class="info d-flex align-items-center" id="bca-reload">
               <div class="mr-2">
-                <span class="text-big">BCA</span>
+                <span class="text-big">BCA 706</span>
               </div>
               <?php 
                 $this->db->order_by('keuangan_id', 'desc');
-                $this->db->where('keuangan_bank', 'BNI');
+                $this->db->where('keuangan_bank', 'BCA706');
                 $get = $this->db->get('master_keuangan')->row();
               ?>
               <div>
@@ -62,11 +54,8 @@
               </div>
             </div>
             <div class="row">
-              <div class="col-8 text-left text-white">
-                SISA API HIT : <?=angka(1000 - option('counter_bni'))?>
-              </div>
-              <div class="col-4 text-right">
-                <button class="btn btn-reload bg-white" data-reload="bca-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
+              <div class="col-12 text-right">
+                <button class="btn btn-reload bg-white" data-reload="bca-reload" style="float: right;"><i class="fa mdi mdi-reload"></i> Get Saldo</button>
               </div>
             </div>
           </div> 
@@ -120,8 +109,29 @@
   $('.btn-reload').click(function(event) {
     var theCard = $(this).data('reload');
     $(this).find('i').addClass('fa-spin');
-    $('#'+theCard).load(" #"+theCard+" > *");
-    setTimeout((e) => {$(this).find('i').removeClass('fa-spin');}, 4000);
+    event.preventDefault();
+    $('body').loading();
+    $.ajax({
+      url: '<?=base_url('bca/get_saldo') ?>',
+      type: 'post',
+      dataType: 'json',
+      data: {ok:'ok'},
+    })
+    .done(function( data ) {
+      Swal.fire({
+        title: data.heading,
+        html: data.message,
+        icon: data.type
+      }).then(function(){
+        if (data.status) {
+          $(this).find('i').removeClass('fa-spin');
+          $('#'+theCard).load(" #"+theCard+" > *");
+        }
+      })
+    })
+    .always(function(){
+      $('body').loading('stop');
+    });
   });
 
   var table;
