@@ -55,7 +55,8 @@
             </div>
             <div class="row">
               <div class="col-12 text-right">
-                <button class="btn btn-reload bg-white" data-reload="bca-reload" style="float: right;"><i class="fa mdi mdi-reload"></i> Get Saldo</button>
+                <button class="btn get_saldo bg-white ml-1" data-reload="bca-reload" style="float: right;">Get Saldo</button>
+                <button class="btn btn-reload bg-white" data-reload="bca-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
               </div>
             </div>
           </div> 
@@ -109,6 +110,11 @@
   $('.btn-reload').click(function(event) {
     var theCard = $(this).data('reload');
     $(this).find('i').addClass('fa-spin');
+    $('#'+theCard).load(" #"+theCard+" > *");
+    setTimeout((e) => {$(this).find('i').removeClass('fa-spin');}, 4000);
+  });
+
+  $('.get_saldo').click(function(event) {
     event.preventDefault();
     $('body').loading();
     $.ajax({
@@ -132,7 +138,7 @@
     .always(function(){
       $('body').loading('stop');
     });
-  });
+  })
 
   var table;
   $(document).ready(function() {
