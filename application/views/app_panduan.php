@@ -86,7 +86,7 @@
         $('#features').wowBook({
             height : 529,
             width  : 750,
-            centeredWhenClosed : true
+            centeredWhenClosed : true,
             hardcovers : true,
             turnPageDuration : 1000,
             numberedPages : [1],
@@ -101,7 +101,7 @@
                 flipSound : '#flipsound',
                 thumbnails : '#thumbs',
                 fullscreen : '#fullscreen'
-            }
+            },
             scaleToFit: "#container",
             thumbnailsPosition : 'bottom',
             onFullscreenError : function(){
