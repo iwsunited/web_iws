@@ -61,7 +61,7 @@ class Bca extends CI_Controller {
 
 	public function get_saldo($value='')
 	{
-		$this->main('get_balance'));
+		$this->main('get_balance');
 		$ret['status'] = true;
 		return json_encode($ret);
 	}
