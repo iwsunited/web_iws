@@ -1349,7 +1349,7 @@ class Adminmodel extends CI_Model {
 		$rs2 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333816706','start_date' => '2022-01-06','end_date' => '2022-01-06' ]);
 		
 
-		foreach (json_decode($rs1->Data) as $data){
+		foreach (json_decode($rs1)->Data as $data){
 			$insertt['mutasi_bank'] = 'BCA444';
 			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
 			$insertt['mutasi_type'] = $data->TransactionType;
@@ -1357,7 +1357,7 @@ class Adminmodel extends CI_Model {
 			$insertt['mutasi_desc'] = $data->Trailer;
 			$insertt['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
 		}
-		foreach (json_decode($rs2->Data) as $data){
+		foreach (json_decode($rs2)->Data as $data){
 			$insertt['mutasi_bank'] = 'BCA706';
 			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
 			$insertt['mutasi_type'] = $data->TransactionType;
