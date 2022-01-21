@@ -21,6 +21,7 @@ class Welcome extends CI_Controller {
 
 	public function cek_va($value='')
 	{
+		$this->load->model('bcamodel');
 		$rs1 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333044444','start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
 		echo "<pre>";
 		print_r ($rs1);
