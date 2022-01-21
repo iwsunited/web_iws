@@ -221,31 +221,6 @@
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [
           {
-            "text": '<i class="fa fa-list-alt" title="list-alt"> Get Mutasi</i>',
-            "className": 'btn btn-success float-right ml-1',
-            "action": function ( e, dt, node, config ) {
-              event.preventDefault();
-               $('body').loading();
-               $.ajax({
-                 url: '<?=base_url('admindata/get_mutasi_bca') ?>',
-                 type: 'post',
-                 dataType: 'json',
-                 data: {},
-               })
-               .done(function( data ) {
-                 Swal.fire({
-                   title: data.heading,
-                   html: data.message,
-                   icon: data.type
-                 }).then(function(){
-                   if (data.status) {$('#data_table').DataTable().ajax.reload();}
-                 })
-               })
-               .always(function(){
-                 $('body').loading('stop');
-               }); 
-            }
-          },{
             "text": '<i class="fa fa-retweet" title="Reload"></i>',
             "className": 'btn btn-success float-right ml-1',
             "action": function ( e, dt, node, config ) {
