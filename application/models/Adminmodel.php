@@ -1355,7 +1355,7 @@ class Adminmodel extends CI_Model {
 			$insertt[$no]['mutasi_type'] = $data->TransactionType;
 			$insertt[$no]['mutasi_jurnalid'] = '';
 			$insertt[$no]['mutasi_desc'] = $data->Trailer;
-			$insertt[$no]['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
+			$insertt[$no]['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
 			$no++;
 		}
 		foreach (json_decode($rs2)->Data as $data){
@@ -1364,7 +1364,7 @@ class Adminmodel extends CI_Model {
 			$insertt[$no]['mutasi_type'] = $data->TransactionType;
 			$insertt[$no]['mutasi_jurnalid'] = '';
 			$insertt[$no]['mutasi_desc'] = $data->Trailer;
-			$insertt[$no]['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
+			$insertt[$no]['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
 			$no++;
 		}
 

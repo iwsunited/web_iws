@@ -30,7 +30,7 @@ class Main extends CI_Controller {
 			$insertt['mutasi_type'] = $data->TransactionType;
 			$insertt['mutasi_jurnalid'] = '';
 			$insertt['mutasi_desc'] = $data->Trailer;
-			$insertt['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
+			$insertt['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
 		}
 		foreach (json_decode($rs2)->Data as $data){
 			$insertt['mutasi_bank'] = 'BCA706';
@@ -38,7 +38,7 @@ class Main extends CI_Controller {
 			$insertt['mutasi_type'] = $data->TransactionType;
 			$insertt['mutasi_jurnalid'] = '';
 			$insertt['mutasi_desc'] = $data->Trailer;
-			$insertt['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
+			$insertt['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
 		}
 
 		$this->db->insert_batch('master_mutasi', $insertt);
