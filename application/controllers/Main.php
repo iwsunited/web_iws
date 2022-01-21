@@ -21,8 +21,8 @@ class Main extends CI_Controller {
 	{
 		$this->load->model('bcamodel');
 
-		$rs1 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333044444','start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
-		$rs2 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333816706','start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
+		$rs1 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333044444','start_date' => date('Y-m-d', strtotime('-1 day')),'end_date' => date('Y-m-d', strtotime('-1 day')) ]);
+		$rs2 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333816706','start_date' => date('Y-m-d', strtotime('-1 day')),'end_date' => date('Y-m-d', strtotime('-1 day')) ]);
 
 		foreach (json_decode($rs1)->Data as $data){
 			$insertt['mutasi_bank'] = 'BCA444';
