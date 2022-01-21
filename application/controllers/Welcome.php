@@ -21,7 +21,7 @@ class Welcome extends CI_Controller {
 
 	public function cek_va($value='')
 	{
-		echo number_format('200.00', 0 , '','');
+		echo date('Y-m-d', strtotime('-1 day'));
 	}
 
 	public function bri($value='')
