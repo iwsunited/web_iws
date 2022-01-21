@@ -1341,38 +1341,6 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
-	public function get_mutasi_bca($value='')
-	{
-		$this->load->model('bcamodel');
-
-		$rs1 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333044444','start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
-		$rs2 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333816706','start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
-		
-		$no = 1;
-		foreach (json_decode($rs1)->Data as $data){
-			$insertt[$no]['mutasi_bank'] = 'BCA444';
-			$insertt[$no]['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
-			$insertt[$no]['mutasi_type'] = $data->TransactionType;
-			$insertt[$no]['mutasi_jurnalid'] = '';
-			$insertt[$no]['mutasi_desc'] = $data->Trailer;
-			$insertt[$no]['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
-			$no++;
-		}
-		foreach (json_decode($rs2)->Data as $data){
-			$insertt[$no]['mutasi_bank'] = 'BCA706';
-			$insertt[$no]['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
-			$insertt[$no]['mutasi_type'] = $data->TransactionType;
-			$insertt[$no]['mutasi_jurnalid'] = '';
-			$insertt[$no]['mutasi_desc'] = $data->Trailer;
-			$insertt[$no]['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
-			$no++;
-		}
-
-		$this->db->insert_batch('master_mutasi', $insertt);
-		$return['status'] = true;
-		return $return;
-	}
-
 }
 
 /* End of file  */
