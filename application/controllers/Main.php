@@ -13,8 +13,32 @@ class Main extends CI_Controller {
 			$this->bonusmodel->antrikan_bonus_kemarin();
 			$this->mainmodel->checkPengirimanProduk();
 			option_update('running_modul', $date);
-
+			$this->cek_mutasi();
 		}
+	}
+
+	public function cek_mutasi($value='')
+	{
+		$rs1 = $this->main('cek_mutasi', ['rek' => '0333044444','start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
+		$rs2 = $this->main('cek_mutasi', ['rek' => '0333816706','start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
+		foreach ($rs1->Data as $data){
+			$insertt['mutasi_bank'] = 'BCA444';
+			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
+			$insertt['mutasi_type'] = $data->TransactionType;
+			$insertt['mutasi_jurnalid'] = '';
+			$insertt['mutasi_desc'] = $data->Trailer;
+			$insertt['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
+		}
+		foreach ($rs2->Data as $data){
+			$insertt['mutasi_bank'] = 'BCA706';
+			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
+			$insertt['mutasi_type'] = $data->TransactionType;
+			$insertt['mutasi_jurnalid'] = '';
+			$insertt['mutasi_desc'] = $data->Trailer;
+			$insertt['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
+		}
+
+		$this->db->insert_batch('master_mutasi', $insertt);
 	}
 
 	public function JNE($function='', $param1 = '', $param2 = '')
