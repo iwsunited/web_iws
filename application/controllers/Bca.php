@@ -37,8 +37,8 @@ class Bca extends CI_Controller {
 
 	public function cek_mutasi($value='')
 	{
-		$rs1 = $this->main('cek_mutasi', ['rek' => '0333044444','start_date' => '2022-01-06','end_date' => '2022-01-06' ]);
-		$rs2 = $this->main('cek_mutasi', ['rek' => '0333816706','start_date' => '2022-01-06','end_date' => '2022-01-06' ]);
+		$rs1 = $this->main('cek_mutasi', ['rek' => '0333044444','start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
+		$rs2 = $this->main('cek_mutasi', ['rek' => '0333816706','start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
 		foreach ($rs1->Data as $data){
 			$insertt['mutasi_bank'] = 'BCA444';
 			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
