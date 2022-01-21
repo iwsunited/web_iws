@@ -147,7 +147,7 @@
             </select>
           </div>
         <?php echo form_close(); ?> 
-          <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/transaksi_bank')?>">
+          <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/mutasi_bca')?>">
             <thead>
               <tr> 
                 <th width="10%">TANGGAL</th>

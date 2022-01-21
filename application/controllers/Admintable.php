@@ -1198,6 +1198,33 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   }  
 
+  function mutasi_bca(){
+
+    $list = $this->admintablemodel->get_mutasi_bank(get('date_start'), get('date_end'), get('bank'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = date('d F Y', strtotime($view->mutasi_date));
+      $row[] = $view->mutasi_bank;
+      $masuk = ($view->mutasi_type == 'C')? $view->amount : 0;
+      $keluar = ($view->mutasi_type == 'D')? $view->amount : 0;
+      $row[] = uang($masuk);
+      $row[] = uang($keluar);
+      $row[] = $view->mutasi_desc;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_mutasi_bank(get('date_start'), get('date_end'), get('bank')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_mutasi_bank(get('date_start'), get('date_end'), get('bank')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
+
   public function update_status()
   {
     $return['status'] = true;
