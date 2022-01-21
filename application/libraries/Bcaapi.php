@@ -436,10 +436,11 @@ class Bcaapi {
 			foreach ($where_data as $key => $value) :
 				if ($key == 'start_date'){$start_date = $value;}
 				if ($key == 'end_date'){$end_date = $value;}
+				if ($key == 'rek'){$rek = $value;}
 			endforeach;
 		endif;
 
-		$url = '/banking/v3/corporates/'.$this->corp.'/accounts/'.$this->nomer_rekening.'/statements?EndDate='.$end_date.'&StartDate='.$start_date;
+		$url = '/banking/v3/corporates/'.$this->corp.'/accounts/'.$rek.'/statements?EndDate='.$end_date.'&StartDate='.$start_date;
 		$payload[] = null;
 		
 		$generate_signature = $this->signature('GET', $url);
@@ -447,16 +448,6 @@ class Bcaapi {
 		$header = ["Authorization: Bearer ".$generate_signature['token'], "X-BCA-Timestamp: ".$generate_signature['timestamp'], "X-BCA-Key: ".$this->api_key, "X-BCA-Signature: ".$generate_signature['signature'], "Content-Type: application/json"];
 
 		$rs = $this->bca_curl('GET',$header, $url, json_encode($payload) );
-		
-		// if (isset($rs->ErrorCode)){
-		// 	$hasil['responseCode'] = '000';
-		// 	$hasil['Output'] = 'Bank Salah';
-		// }else{
-		// 	$hasil['responseCode'] = '001';
-		// 	$hasil['beneficiary_bank_code'] = $rs->beneficiary_bank_code;
-		// 	$hasil['beneficiary_account_number'] = $rs->beneficiary_account_number;
-		// 	$hasil['beneficiary_account_name'] = $rs->beneficiary_account_name;
-		// }
 
 		return $rs;
 	}

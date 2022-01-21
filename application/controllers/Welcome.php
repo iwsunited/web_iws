@@ -19,10 +19,24 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function cek_va($value='')
+	{
+		echo number_format('200.00', 0 , '','');
+	}
+
 	public function bri($value='')
 	{ 
 		$this->load->library('bri');
 		echo $this->bri->transfer_berbeda();
+	}
+
+	public function dates($value='')
+	{
+		$mydate = '13/01';
+		echo $mydate;
+		echo '<br>';
+		$date = DateTime::createFromFormat('d/m', $mydate)->format('Y-m-d');
+		echo $date->format('Y-m-d');
 	}
 
 	public function cek_bri($value='')

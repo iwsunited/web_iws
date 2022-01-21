@@ -71,39 +71,65 @@
     <div class="card">
       <div class="card-body">
         Transfer Ke Rekening <br>
-        <table class="table">
+        <?=form_open('', ['id' => 'kirimuang']);?>
+        <table class="table table-sm" >
           <tr>
             <td width="40%">
               <div class="form-group">
                 <label for="input" class="col-sm-2 control-label">Tujuan</label>
                 <select name="bank" class="form-control">
                   <option value="bca">BCA 444</option>
-                  <option value="bni">BNI</option>
-                  <option value="bri">BRI</option>
+                  <option value="bni">BNI 8005758596</option>
+                  <option value="bri">BRI 003301004228306</option>
                 </select>
               </div>
             </td>
-            <td width="50%">
+            <td width="55%">
               <div class="form-group">
                 <label for="input" class="col-sm-2 control-label">Amount </label>
-                <div class="col-sm-10">
-                  <input type="text" name="" id="input" class="form-control" value="" required="required" pattern="" title="">
+                <div class="col-sm-12">
+                  <input type="text" name="amount" id="input" class="form-control" value="" required="required">
                 </div>
               </div>
             </td>
-            <td width="10%">
+            <td width="5%">
               <div class="form-group">
                 <label for="input" class="col-sm-2 control-label">&nbsp;</label>
-                <button class="btn btn-success">KIRIM</button>
+                <button type="submit" class="btn btn-success">KIRIM</button>
               </div>
             </td>
           </tr>
         </table>
+        <?=form_close();?>
+        <script type="text/javascript">
+          $('#kirimuang').submit(function(event) {
+            event.preventDefault();
+            $('body').loading();
+            $.ajax({
+              url: '<?=base_url('admindata/send_money') ?>',
+              type: 'post',
+              dataType: 'json',
+              data: $('#kirimuang').serialize(),
+            })
+            .done(function( data ) {
+              Swal.fire({
+                title: data.heading,
+                html: data.message,
+                icon: data.type
+              }).then(function(){
+                if (data.status) {location.reload();}
+              })
+            })
+            .always(function(){
+              $('body').loading('stop');
+            });
+          });
+        </script>
       </div>
     </div>
     <div class="card">
       <div class="card-body">
-        In / Out
+        Mutasi Rekening
         <div class="table-responsive ">
           <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
           <div class="form-group">
@@ -114,10 +140,10 @@
               <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
           </div>
           <div class="form-group">
-            <select class="form-control" name="filter_status" id="filter_status">
+            <select class="form-control" name="bank" id="bank">
               <option value="">Semua</option>
-              <option value="BNI">BNI</option>
-              <option value="BCA">BCA</option>
+              <option value="bca444">BCA 4444</option>
+              <option value="bca706">BCA 706</option>
             </select>
           </div>
         <?php echo form_close(); ?> 
@@ -185,8 +211,8 @@
             "url": $('#data_table').data('url'),
             "type": "GET",
             "data": function(data){
-              data.mindate      = $('#min').val();
-              data.maxdate      = $('#max').val();
+              data.date_start      = $('#min').val();
+              data.date_end      = $('#max').val();
               data.bank         = $('#bank').val();
             }
         },
@@ -195,6 +221,31 @@
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [
           {
+            "text": '<i class="fa fa-list-alt" title="list-alt"> Get Mutasi</i>',
+            "className": 'btn btn-success float-right ml-1',
+            "action": function ( e, dt, node, config ) {
+              event.preventDefault();
+               $('body').loading();
+               $.ajax({
+                 url: '<?=base_url('admindata/get_mutasi_bca') ?>',
+                 type: 'post',
+                 dataType: 'json',
+                 data: {},
+               })
+               .done(function( data ) {
+                 Swal.fire({
+                   title: data.heading,
+                   html: data.message,
+                   icon: data.type
+                 }).then(function(){
+                   if (data.status) {$('#data_table').DataTable().ajax.reload();}
+                 })
+               })
+               .always(function(){
+                 $('body').loading('stop');
+               }); 
+            }
+          },{
             "text": '<i class="fa fa-retweet" title="Reload"></i>',
             "className": 'btn btn-success float-right ml-1',
             "action": function ( e, dt, node, config ) {
@@ -232,6 +283,9 @@
 
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
+    $('#bank, #min, #max').change( function() {
+        $('#data_table').DataTable().ajax.reload();   
+    } );
   });
   
 </script>
