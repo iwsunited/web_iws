@@ -1208,8 +1208,8 @@ class Admintable extends CI_Controller {
       $row = array();
       $row[] = date('d F Y', strtotime($view->mutasi_date));
       $row[] = $view->mutasi_bank;
-      $masuk = ($view->mutasi_type == 'C')? $view->amount : 0;
-      $keluar = ($view->mutasi_type == 'D')? $view->amount : 0;
+      $masuk = ($view->mutasi_type == 'C')? $view->mutasi_amount : 0;
+      $keluar = ($view->mutasi_type == 'D')? $view->mutasi_amount : 0;
       $row[] = uang($masuk);
       $row[] = uang($keluar);
       $row[] = $view->mutasi_desc;
