@@ -8,31 +8,31 @@
 <!--[if IE 9 ]>    <html lang="en" class="no-js ie9"> <![endif]-->
 <!--[if (gt IE 9)|!(IE)]><!--> <html lang="en" class="no-js"> <!--<![endif]-->
 <head>
-    <script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
-    <meta charset="utf-8">
-    <style>
-        .js #features {
-            margin-left: -12000px; width: 100%;
-        }
-    </style>
-    <!-- Always force latest IE rendering engine (even in intranet) & Chrome Frame
-       Remove this if you use the .htaccess -->
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <meta name="description" content="">
+  <script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+  <meta charset="utf-8">
+  <style>
+      .js #features {
+          margin-left: -12000px; width: 100%;
+      }
+  </style>
+  <!-- Always force latest IE rendering engine (even in intranet) & Chrome Frame
+     Remove this if you use the .htaccess -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="description" content="">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- CSS : implied media="all" -->
-    <link rel="stylesheet" href="<?=base_url('assets/flipbook/')?>/style.css">
-    <link rel="stylesheet" href="<?=base_url('assets/flipbook/')?>/wow_book.css" type="text/css" />
-    <link rel="stylesheet" type="text/css" href="<?=base_url('assets/flipbook/')?>/preview.css?v=1.1">
-    <link rel="shortcut icon" href="<?=base_url('assets/img/logo-only.png')?>">
-    <title><?php echo CNF_APPNAME.   ' - '  .CNF_APPDESC; ?></title>
+  <!-- CSS : implied media="all" -->
+  <link rel="stylesheet" href="<?=base_url('assets/flipbook/')?>/style.css">
+  <link rel="stylesheet" href="<?=base_url('assets/flipbook/')?>/wow_book.css" type="text/css" />
+  <link rel="stylesheet" type="text/css" href="<?=base_url('assets/flipbook/')?>/preview.css?v=1.1">
+  <link rel="shortcut icon" href="<?=base_url('assets/img/logo-only.png')?>">
+  <title><?php echo CNF_APPNAME.   ' - '  .CNF_APPDESC; ?></title>
 	<link rel="stylesheet" media="handheld" href="<?=base_url('assets/flipbook/')?>/handheld.css?v=2"> 
 
-    <link href='//fonts.googleapis.com/css?family=News+Cycle' rel='stylesheet' type='text/css'>
-    <!-- All JavaScript at the bottom, except for Modernizr which enables HTML5 elements & feature detects -->
-    <script src="<?=base_url('assets/flipbook/')?>/modernizr-1.6.min.js"></script>
+  <link href='//fonts.googleapis.com/css?family=News+Cycle' rel='stylesheet' type='text/css'>
+  <!-- All JavaScript at the bottom, except for Modernizr which enables HTML5 elements & feature detects -->
+  <script src="<?=base_url('assets/flipbook/')?>/modernizr-1.6.min.js"></script>
 
 </head>
 <body>

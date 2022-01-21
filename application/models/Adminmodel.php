@@ -1306,6 +1306,49 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function send_money($value='')
+	{
+		$return['type'] = 'error';
+		$return['status'] = true;
+		$return['message'] = '';
+		
+		if (post('bank') == 'bri'){
+			$norek = '003301004228306';
+			$kodebank = '002';
+		}else if (post('bank') == 'bni'){
+			$norek = '8005758596';
+			$kodebank = '009';
+		}else{
+			$norek = '0333044444';
+		}
+
+		if (post('amount') < 9999){
+			$return['status'] = false;
+			$return['message'] = 'Amount harus lebih dari 10.000';
+		}
+	
+		if ($return['status']){
+			$this->load->model('bcamodel');
+			if (post('bank') == 'bca'){
+				$this->bcamodel->do('trfdaribigbos_bca', ['amount' => post('amount'), 'pesan' => 'API TRF ANTAR BISNIS','no_rekening' => $norek]);
+			}else{
+				$this->bcamodel->do('trfdaribigbos_lain', ['amount' => post('amount'), 'pesan' => 'API TRF ANTAR BISNIS','no_rekening' => $norek, 'kode_bank' => $kodebank]);
+			}
+			$return['type'] = 'success';
+			$return['message'] = 'Transfer Sukses';
+		}
+	
+		return $return;
+	}
+
+	public function get_mutasi_bca($value='')
+	{
+		$this->load->model('bcamodel');
+		$this->bcamodel->do('cek_mutasi', ['start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
+		$return['status'] = true;
+		return $return;
+	}
+
 }
 
 /* End of file  */

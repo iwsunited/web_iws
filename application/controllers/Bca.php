@@ -35,28 +35,28 @@ class Bca extends CI_Controller {
 
 	// ini hanya percobaan, yang real di BCAMODEL dan library BCAAPI
 
-	public function trfdaribigbos_bca($value=['no_rekening' => '0333044444', 'amount' => '10000', 'pesan' => 'API TRF ANTAR BISNIS']) 
-	{
-		$rs = $this->main('transfer_bisnis', $value);
-		echo "<pre>";
-		print_r ($rs);
-		echo "</pre>";
-	}
-
-	public function trfdaribigbos_lain($value=['no_rekening' => '0333816706', 'amount' => '10000', 'pesan' => 'API TRF ANTAR BISNIS', 'kode_bank' => '2']) 
-	{
-		$rs = $this->main('transfer_bisnis_lain', $value);
-		echo "<pre>";
-		print_r ($rs);
-		echo "</pre>";
-	}
-
 	public function cek_mutasi($value='')
 	{
-		$rs = $this->main('cek_mutasi', ['start_date' => '2022-01-06','end_date' => '2022-01-06' ]);
-		echo "<pre>";
-		print_r (json_decode($rs));
-		echo "</pre>";
+		$rs1 = $this->main('cek_mutasi', ['rek' => '0333044444','start_date' => '2022-01-06','end_date' => '2022-01-06' ]);
+		$rs2 = $this->main('cek_mutasi', ['rek' => '0333816706','start_date' => '2022-01-06','end_date' => '2022-01-06' ]);
+		foreach ($rs1->Data as $data){
+			$insertt['mutasi_bank'] = 'BCA444';
+			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
+			$insertt['mutasi_type'] = $data->TransactionType;
+			$insertt['mutasi_jurnalid'] = '';
+			$insertt['mutasi_desc'] = $data->Trailer;
+			$insertt['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
+		}
+		foreach ($rs2->Data as $data){
+			$insertt['mutasi_bank'] = 'BCA706';
+			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
+			$insertt['mutasi_type'] = $data->TransactionType;
+			$insertt['mutasi_jurnalid'] = '';
+			$insertt['mutasi_desc'] = $data->Trailer;
+			$insertt['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
+		}
+
+		$this->db->insert_batch('master_mutasi', $insertt);
 	}
 
 	public function get_saldo($value='')
