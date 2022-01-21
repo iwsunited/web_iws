@@ -21,7 +21,10 @@ class Welcome extends CI_Controller {
 
 	public function cek_va($value='')
 	{
-		echo date('Y-m-d', strtotime('-1 day'));
+		$rs1 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333044444','start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
+		echo "<pre>";
+		print_r ($rs1);
+		echo "</pre>";
 	}
 
 	public function bri($value='')
