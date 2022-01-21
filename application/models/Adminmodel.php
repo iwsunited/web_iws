@@ -1348,22 +1348,24 @@ class Adminmodel extends CI_Model {
 		$rs1 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333044444','start_date' => '2022-01-06','end_date' => '2022-01-06' ]);
 		$rs2 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333816706','start_date' => '2022-01-06','end_date' => '2022-01-06' ]);
 		
-
+		$no = 1;
 		foreach (json_decode($rs1)->Data as $data){
-			$insertt['mutasi_bank'] = 'BCA444';
-			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
-			$insertt['mutasi_type'] = $data->TransactionType;
-			$insertt['mutasi_jurnalid'] = '';
-			$insertt['mutasi_desc'] = $data->Trailer;
-			$insertt['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
+			$insertt[$no]['mutasi_bank'] = 'BCA444';
+			$insertt[$no]['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
+			$insertt[$no]['mutasi_type'] = $data->TransactionType;
+			$insertt[$no]['mutasi_jurnalid'] = '';
+			$insertt[$no]['mutasi_desc'] = $data->Trailer;
+			$insertt[$no]['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
+			$no++;
 		}
 		foreach (json_decode($rs2)->Data as $data){
-			$insertt['mutasi_bank'] = 'BCA706';
-			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
-			$insertt['mutasi_type'] = $data->TransactionType;
-			$insertt['mutasi_jurnalid'] = '';
-			$insertt['mutasi_desc'] = $data->Trailer;
-			$insertt['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
+			$insertt[$no]['mutasi_bank'] = 'BCA706';
+			$insertt[$no]['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
+			$insertt[$no]['mutasi_type'] = $data->TransactionType;
+			$insertt[$no]['mutasi_jurnalid'] = '';
+			$insertt[$no]['mutasi_desc'] = $data->Trailer;
+			$insertt[$no]['mutasi_date'] = DateTime::createFromFormat('d/m', $data->TransactionDate)->format('Y-m-d');
+			$no++;
 		}
 
 		$this->db->insert_batch('master_mutasi', $insertt);
