@@ -1378,6 +1378,85 @@ class Admintablemodel extends CI_Model {
 	  }
   ////////////////////////////////////////
 
+  ////////////////////////////////////////
+	// TRANSAKSI_BCA
+	  function get_mutasi_bank($date_start = '', $date_end = '', $bank = '')
+	  {
+	  	if ($bank != ''){
+	  		$this->db->where('mutasi_bank', $bank);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(mutasi_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(mutasi_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'mutasi_date';
+	  			break;
+	  		case '1':
+	  			$ordering = 'mutasi_bank';
+	  			break;
+	  		case '2':
+	  			$ordering = 'mutasi_amount';
+	  			break;
+	  		case '3':
+	  			$ordering = 'mutasi_amount';
+	  			break;
+	  		case '4':
+	  			$ordering = 'mutasi_desc';
+	  			break;
+	  		default:
+	  			$ordering = 'mutasi_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_mutasi']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_mutasi_bank($date_start = '', $date_end = '', $bank = '')
+	  {	
+	  	if ($bank != ''){
+	  		$this->db->where('mutasi_bank', $bank);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(mutasi_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(mutasi_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'mutasi_date';
+	  			break;
+	  		case '1':
+	  			$ordering = 'mutasi_bank';
+	  			break;
+	  		case '2':
+	  			$ordering = 'mutasi_amount';
+	  			break;
+	  		case '3':
+	  			$ordering = 'mutasi_amount';
+	  			break;
+	  		case '4':
+	  			$ordering = 'mutasi_desc';
+	  			break;
+	  		default:
+	  			$ordering = 'mutasi_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_mutasi']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
 	////////////////////////////////////////
 	// NOTIFIKASI
 	  function get_karyawan($status = '')
