@@ -188,9 +188,7 @@
         html: data.message,
         icon: data.type
       }).then(function(){
-        if (data.status) {
-          $('#'+theCard).load(" #"+theCard+" > *");
-        }
+        $('#'+theCard).load(" #"+theCard+" > *");
       })
     })
     .always(function(){
