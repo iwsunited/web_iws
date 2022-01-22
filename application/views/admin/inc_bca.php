@@ -183,15 +183,10 @@
       data: {ok:'ok'},
     })
     .done(function( data ) {
-      Swal.fire({
-        title: data.heading,
-        html: data.message,
-        icon: data.type
-      }).then(function(){
-        $('#'+theCard).load(" #"+theCard+" > *");
-      })
+      
     })
     .always(function(){
+      $('#'+theCard).load(" #"+theCard+" > *");
       $('body').loading('stop');
     });
   })
