@@ -21,7 +21,7 @@ class Welcome extends CI_Controller {
 
 	public function cek_va($value='')
 	{
-		$this->smsmodel->send_wa('085157511818', 'Hallo *127368716283*.'."\n".'Baris \n baru');
+		// $this->smsmodel->send_wa('085157511818', 'Hallo *127368716283*.'."\n".'Baris \n baru');
 	}
 
 	public function bri($value='')
