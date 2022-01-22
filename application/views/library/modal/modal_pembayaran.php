@@ -472,6 +472,7 @@
   }
 
   function click_payment(payment) {
+    $('body').loading();
     orderid = '<?=$sale->sale_orderid?>';
     $.ajax({
       url: '<?=base_url('paymentapi/choose') ?>',
@@ -515,7 +516,7 @@
       }
     })
     .always(function(){
-      $('.nav-show').loading('stop');
+      $('body').loading('stop');
     });
   }
 
