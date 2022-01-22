@@ -58,7 +58,6 @@
                 <button class="btn get_saldo bg-white ml-1" data-reload="bca-reload" style="float: right;">Get Saldo</button>
 
                 <button class="btn btn-reload bg-white" id="relll" data-reload="bca-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
-                <button class="btn btah bg-white" data-reload="bca-reload" style="float: right;"><i class="fa mdi mdi-reload"></i>Coba</button>
               </div>
             </div>
           </div> 
