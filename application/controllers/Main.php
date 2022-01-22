@@ -13,7 +13,9 @@ class Main extends CI_Controller {
 			$this->bonusmodel->antrikan_bonus_kemarin();
 			$this->mainmodel->checkPengirimanProduk();
 			option_update('running_modul', $date);
-			$this->cek_mutasi();
+			if ($_SERVER['HTTP_HOST'] != 'localhost'){
+				$this->cek_mutasi();
+			}
 		}
 	}
 
