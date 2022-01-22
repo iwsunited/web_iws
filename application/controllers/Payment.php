@@ -67,20 +67,12 @@ class Payment extends CI_Controller {
 
 					$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
 					$object_update_sale['sale_price'] = $data_asli['payment_amount'];
-
-					// Ubah Kurir Kalau Pakai IWS Jadi Pakai JNE, buat resi sekalian kalau dikirim
 					$this->db->where('sale_id', $sale->sale_id);
 					$this->db->update('master_sale', $object_update_sale);
 
 					$this->load->model('adminmodel');
 					$this->adminmodel->konfirmasi_pembelian($sale->sale_id, 'sukses', 'callback');
 
-					// send notif pembayaran berhasil ke member
-					$data_user = userdata(['secure_id' => $sale->sale_secureid]);
-					if ($data_user->secure_token != ''){
-						$this->load->model('androidmodel');
-						$this->androidmodel->sendPushNotification($token, 'Pembayaran '.$data_asli['trx_id'].' Berhasil', 'false', 'VA');	
-					}
 					$this->db->insert('master_callback_bni', $data_aslixx);
 					echo '{"status":"000"}';
 					exit;

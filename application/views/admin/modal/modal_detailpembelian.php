@@ -203,7 +203,6 @@ Data Pembelian
 				<select <?=$disabled?> required id="status_pembelian" name="status_pembelian" class="form-control">
 					<option selected="" disabled="">PILIH</option>
 					<option <?=($sale->sale_status == 'sukses')? 'selected' : ''?> value="sukses">Pembelian Sukses</option>
-					<option <?=($sale->sale_status == 'belum_bayar')? 'selected' : ''?> value="belum_bayar">Pembayaran Salah</option>
 					<option <?=($sale->sale_status == 'batal')? 'selected' : ''?> value="batal">Batalkan Pembelian</option>
 				</select> <br>
 				<b><h4>Note :</h4></b> 
