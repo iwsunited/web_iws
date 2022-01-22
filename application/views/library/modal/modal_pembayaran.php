@@ -126,6 +126,8 @@
     }else{
       $no_va = $kode_va.''.sprintf("%08d", $sale->sale_id);
     }
+    
+    $no = json_decode($sale->payment_code)->no;
     $nama = json_decode($sale->payment_code)->nama;
     if ($sale->sale_method == 'otomatis'){
       ?>
@@ -166,6 +168,7 @@
     $konfirmasi = 'display : none';
     $uang = '';
     $no_va = '';
+    $no = '';
     $nama = '';
   }
 ?>
