@@ -30,22 +30,26 @@ class Main extends CI_Controller {
 		echo "<pre>";
 		print_r (json_decode($rs2));
 		echo "</pre>";
-		// foreach (json_decode($rs1)->Data as $data){
-		// 	$insertt['mutasi_bank'] = 'BCA444';
-		// 	$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
-		// 	$insertt['mutasi_type'] = $data->TransactionType;
-		// 	$insertt['mutasi_jurnalid'] = '';
-		// 	$insertt['mutasi_desc'] = $data->Trailer;
-		// 	$insertt['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
-		// }
-		// foreach (json_decode($rs2)->Data as $data){
-		// 	$insertt['mutasi_bank'] = 'BCA706';
-		// 	$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
-		// 	$insertt['mutasi_type'] = $data->TransactionType;
-		// 	$insertt['mutasi_jurnalid'] = '';
-		// 	$insertt['mutasi_desc'] = $data->Trailer;
-		// 	$insertt['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
-		// }
+		foreach (json_decode($rs1)->Data as $data){
+			$insertt['mutasi_bank'] = 'BCA444';
+			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
+			$insertt['mutasi_type'] = $data->TransactionType;
+			$insertt['mutasi_jurnalid'] = '';
+			$insertt['mutasi_desc'] = $data->Trailer;
+			$insertt['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
+		}
+		foreach (json_decode($rs2)->Data as $data){
+			$insertt['mutasi_bank'] = 'BCA706';
+			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
+			$insertt['mutasi_type'] = $data->TransactionType;
+			$insertt['mutasi_jurnalid'] = '';
+			$insertt['mutasi_desc'] = $data->Trailer;
+			$insertt['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
+		}
+
+		echo "<pre>";
+		print_r ($insertt);
+		echo "</pre>";
 
 		// $this->db->insert_batch('master_mutasi', $insertt);
 	}
