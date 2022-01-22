@@ -119,7 +119,7 @@ class Paymentapi extends CI_Controller {
 				$data['nomer_rekening'] = $decode->no;
 				$data['atas_nama'] = $decode->nama;
 				$data['status'] = true;
-				$text_wa .= "\nBank : ".$payment->payment_name."\nNomer Rekening : *".$decode->no.'*.'."\nAtas Nama : *".$decode->nama."*\n".'Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\n*Terima Kasih*";
+				$text_wa .= "\nBank : *".$payment->payment_name."* \nNomer Rekening : *".$decode->no.'*.'."\nAtas Nama : *".$decode->nama."*\n".'Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\n*Terima Kasih*";
 			}
 
 			if ($data['status']){
