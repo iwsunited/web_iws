@@ -39,6 +39,7 @@ class Bca extends CI_Controller {
 	{
 		$this->main('get_balance');
 		$ret['status'] = true;
+		$this->output->set_content_type('application/json');
 		return json_encode($ret);
 	}
 
