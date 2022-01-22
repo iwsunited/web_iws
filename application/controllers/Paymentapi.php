@@ -48,6 +48,7 @@ class Paymentapi extends CI_Controller {
 		$sale = $this->db->get_where('master_sale', ['sale_orderid' => post('orderid')])->row();
 		$date_limit = date('H:i:s', strtotime("+3 Hours"));
 		$data['status'] = true;
+		$text_wa = 'Silahkan lakukan pembayaran Anda melalui Portal pilihan Anda.';
 
 		// cek limit pembayaran
 		if (date('Y-m-d H:i:s') > $sale->sale_datelimit) {
@@ -87,8 +88,10 @@ class Paymentapi extends CI_Controller {
 				if (post('payment') == '1'){
 					if ($this->BNI_CREATE_VA(explode('IWS',$sale->secure_username)[1], $sale->member_nama, $harga_total, post('orderid'))){
 						$decode = json_decode($payment->payment_code);
-						$data['nomer_va'] = $decode->no.explode('IWS',$sale->secure_username)[1];
+						$nomer_vaaaa = $decode->no.explode('IWS',$sale->secure_username)[1];
+						$data['nomer_va'] = $nomer_vaaaa;
 						$data['status'] = true;
+						$text_wa .= "\nNomer BNI VA : *".$nomer_vaaaa.'*. Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\nTerima Kasih";
 					}else{
 						$cek_inquiry = $this->BNI_CEK_VA(post('orderid'));
 						if ($cek_inquiry['status']){
@@ -108,6 +111,7 @@ class Paymentapi extends CI_Controller {
 					$data['nomer_va'] = $nomer_va.''.$num_padded;
 					$data['date_limit'] = date('H:i:s', strtotime($sale->sale_datelimit));
 					$data['status'] = true;
+					$text_wa .= "\nNomer BCA VA : *".$nomer_va.''.$num_padded.'*. Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\nTerima Kasih";
 				}
 			}else{
 				$data['mode'] = 'mode_manual';
@@ -116,6 +120,7 @@ class Paymentapi extends CI_Controller {
 				$data['nomer_rekening'] = $decode->no;
 				$data['atas_nama'] = $decode->nama;
 				$data['status'] = true;
+				$text_wa .= "\nNomer Rekening : *".$decode->no.'*.'."\nAtas Nama : *".$decode->nama."*\n".' Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\nTerima Kasih";
 			}
 
 			if ($data['status']){
@@ -123,6 +128,9 @@ class Paymentapi extends CI_Controller {
 				$object['sale_payment'] = post('payment');
 				$object['sale_method'] = ($payment->payment_mode == 'o')? 'otomatis' : 'manual';
 				$this->db->update('master_sale', $object);
+				if ($sale->member_wa != ''){
+					$this->smsmodel->send_wa($sale->member_wa, $text_wa);
+				}
 			}
 		}
 
