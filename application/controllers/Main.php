@@ -24,24 +24,30 @@ class Main extends CI_Controller {
 		$rs1 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333044444','start_date' => date('Y-m-d', strtotime('-1 day')),'end_date' => date('Y-m-d', strtotime('-1 day')) ]);
 		$rs2 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333816706','start_date' => date('Y-m-d', strtotime('-1 day')),'end_date' => date('Y-m-d', strtotime('-1 day')) ]);
 
-		foreach (json_decode($rs1)->Data as $data){
-			$insertt['mutasi_bank'] = 'BCA444';
-			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
-			$insertt['mutasi_type'] = $data->TransactionType;
-			$insertt['mutasi_jurnalid'] = '';
-			$insertt['mutasi_desc'] = $data->Trailer;
-			$insertt['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
-		}
-		foreach (json_decode($rs2)->Data as $data){
-			$insertt['mutasi_bank'] = 'BCA706';
-			$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
-			$insertt['mutasi_type'] = $data->TransactionType;
-			$insertt['mutasi_jurnalid'] = '';
-			$insertt['mutasi_desc'] = $data->Trailer;
-			$insertt['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
-		}
+		echo "<pre>";
+		print_r (json_decode($rs1));
+		echo "</pre>";
+		echo "<pre>";
+		print_r (json_decode($rs2));
+		echo "</pre>";
+		// foreach (json_decode($rs1)->Data as $data){
+		// 	$insertt['mutasi_bank'] = 'BCA444';
+		// 	$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
+		// 	$insertt['mutasi_type'] = $data->TransactionType;
+		// 	$insertt['mutasi_jurnalid'] = '';
+		// 	$insertt['mutasi_desc'] = $data->Trailer;
+		// 	$insertt['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
+		// }
+		// foreach (json_decode($rs2)->Data as $data){
+		// 	$insertt['mutasi_bank'] = 'BCA706';
+		// 	$insertt['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
+		// 	$insertt['mutasi_type'] = $data->TransactionType;
+		// 	$insertt['mutasi_jurnalid'] = '';
+		// 	$insertt['mutasi_desc'] = $data->Trailer;
+		// 	$insertt['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
+		// }
 
-		$this->db->insert_batch('master_mutasi', $insertt);
+		// $this->db->insert_batch('master_mutasi', $insertt);
 	}
 
 	public function JNE($function='', $param1 = '', $param2 = '')
