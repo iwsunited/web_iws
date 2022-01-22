@@ -34,7 +34,7 @@ class Paymentapi extends CI_Controller {
 				$this->BNI_UPDATE_VA(post('orderid'));
 			}
 			$this->db->where('sale_orderid', post('orderid'));
-			$this->db->update('master_sale', ['sale_payment' => '']);
+			$this->db->update('master_sale', ['sale_payment' => '','sale_method' => 'otomatis']);
 		}
 	
 		echo json_encode($return);
@@ -77,7 +77,6 @@ class Paymentapi extends CI_Controller {
         }
       }
 
-
 			$harga_total = $sale_price+$sale_ongkir+$sale->sale_biayalain;
 			$data['price'] = uang($harga_total);
 			$data['date_limit'] = date('H:i:s', strtotime($sale->sale_datelimit));
@@ -111,7 +110,7 @@ class Paymentapi extends CI_Controller {
 					$data['nomer_va'] = $nomer_va.''.$num_padded;
 					$data['date_limit'] = date('H:i:s', strtotime($sale->sale_datelimit));
 					$data['status'] = true;
-					$text_wa .= "\nNomer BCA VA : *".$nomer_va.''.$num_padded.'*. Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\nTerima Kasih";
+					$text_wa .= "\nNomer BCA VA : *".$nomer_va.''.$num_padded.'*. '."\n".'Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\n*Terima Kasih*";
 				}
 			}else{
 				$data['mode'] = 'mode_manual';
@@ -120,7 +119,7 @@ class Paymentapi extends CI_Controller {
 				$data['nomer_rekening'] = $decode->no;
 				$data['atas_nama'] = $decode->nama;
 				$data['status'] = true;
-				$text_wa .= "\nNomer Rekening : *".$decode->no.'*.'."\nAtas Nama : *".$decode->nama."*\n".' Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\nTerima Kasih";
+				$text_wa .= "\nBank : ".$payment->payment_name."\nNomer Rekening : *".$decode->no.'*.'."\nAtas Nama : *".$decode->nama."*\n".'Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\n*Terima Kasih*";
 			}
 
 			if ($data['status']){
