@@ -56,7 +56,8 @@
             <div class="row">
               <div class="col-12 text-right">
                 <button class="btn get_saldo bg-white ml-1" data-reload="bca-reload" style="float: right;">Get Saldo</button>
-                <button class="btn btn-reload bg-white" data-reload="bca-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
+
+                <button class="btn btn-reload bg-white" id="relll" data-reload="bca-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
               </div>
             </div>
           </div> 
@@ -142,7 +143,7 @@
           <div class="form-group">
             <select class="form-control" name="bank" id="bank">
               <option value="">Semua</option>
-              <option value="bca444">BCA 4444</option>
+              <option value="bca444">BCA 444</option>
               <option value="bca706">BCA 706</option>
             </select>
           </div>
@@ -188,7 +189,7 @@
         icon: data.type
       }).then(function(){
         if (data.status) {
-          $('.btn-reload').click();
+          document.getElementById("relll").click();
         }
       })
     })
