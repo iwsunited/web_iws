@@ -188,8 +188,7 @@
         icon: data.type
       }).then(function(){
         if (data.status) {
-          $(this).find('i').removeClass('fa-spin');
-          $('#'+theCard).load(" #"+theCard+" > *");
+          $('.btn-reload').click();
         }
       })
     })
