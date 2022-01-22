@@ -571,20 +571,24 @@ class Adminmodel extends CI_Model {
 						$object['sale_type'] = 'Repeat Order';
 						// ubah master_sale kalau ini adalah Repeat Order
 					}
+
+					// Create Jurnal Penjualan berdasarkan sale ID
+					$this->officemodel->jurnalBKM($sale_id, 'BKM', 'true');
+					if ($user->secure_token != ''){
+						$this->androidmodel->sendPushNotification($token, 'Pembayaran Anda Berhasil', 'false', 'VA');	
+					}
+					if ($user->member_wa != ''){
+						$this->smsmodel->send_wa($user->member_wa, 'Pembayaran Anda Berhasil');
+					}
 						
 				}else{
 					$object['sale_datefailed'] = date('Y-m-d H:i:s');
-
 					if ($user->member_wa != ''){
 						$this->smsmodel->send_wa($user->member_wa, 'Pembelian Anda Gagal, mohon cek kembali di virtual office Anda');
 					}
 				}
 				$this->db->where('sale_id', $sale_id);
 				$this->db->update('master_sale', $object);
-				if ($status == 'sukses'){
-					// Create Jurnal Penjualan berdasarkan sale ID
-					$this->officemodel->jurnalBKM($sale_id);
-				}
 
 				$return['type'] = 'success';
 				$return['message'] = 'Status Berubah '.humanize($status);
