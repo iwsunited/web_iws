@@ -49,19 +49,16 @@
   .nomer_va{
     font-weight: bold;
     font-size: 1.5rem;
-    text-decoration: underline;
     font-family: monospace;
-    border: none;
-    outline: none;
+    border: 3px solid #ebebeb;
     background-color: transparent;
-    border-color: transparent;
     text-align: center;
   }
   .copy{
     cursor: pointer;
     font-weight: 700;
     font-family: sans-serif;
-    font-size: smaller;
+    font-size: 15px;
   }
   .header-title{
     font-weight: bold;
@@ -80,6 +77,15 @@
   }
   #back:hover{
     text-decoration: underline;
+  }
+  .text-blink{
+    animation: blinker 1s linear infinite;
+    color:  red;
+  }
+  @keyframes blinker {
+    50% {
+      opacity: 0;
+    }
   }
   .tab {overflow: hidden; border: 1px solid #ccc; background-color: #f1f1f1;}
   .tabcontent {display: none; padding: 6px 12px; border: 1px solid #ccc;border-top: none;}
@@ -258,10 +264,9 @@
               
               <div class="col-12 mode_va" style="<?=$mode_va?>">
                 <div class="text-center"> 
-                  Nomer Virtual Akun <br>
+                  <b><h4>Nomer Virtual Akun</h4></b> <br>
                   <input type="text" id="nomer_va" class="nomer_va" value="<?=$no_va?>">
-                </div>
-                <div class="text-center" style="<?=$mode_va?>">
+                  <br>
                   <span onclick="copy_text('nomer_va')" class="copy">COPY</span>
                 </div>
               </div>
@@ -272,6 +277,7 @@
               </div>
 
               <div class="col-12 text-center">
+                <br>
                 Total Pembayaran <br>
                 <span class="text-right text-price" id="payment_total_price"><?=$uang?></span>
               </div>
@@ -280,7 +286,7 @@
                 <span class="date_limit"><?=date('H:i', strtotime($sale->sale_datelimit));?></span>
               </div>
               <div class="col-12 text-center">
-                <a href="javascript:void(0)" id="back" class="text-muted">Ubah Cara Pembayaran</a>
+                <a href="javascript:void(0)" id="back" class="text-blink">Ubah Cara Pembayaran</a>
               </div>
             </div>
 
