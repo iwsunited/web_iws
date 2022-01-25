@@ -137,7 +137,7 @@ class Paymentapi extends CI_Controller {
 		echo json_encode($data);
 	}
 
-	public function BNI_CEK_VA($trx_id='shop-1838344142')
+	public function BNI_CEK_VA($trx_id='shop-1838344142', $ope = 'ret')
 	{	
 		include_once APPPATH."/libraries/BniEnc.php";
 		$client_id = $this->cid_bni;
@@ -174,7 +174,13 @@ class Paymentapi extends CI_Controller {
 			$ret['virtual_account'] = $data_response['virtual_account'];
 			$ret['datetime_expired'] = $data_response['datetime_expired'];
 		}
-		return $ret;
+		if ($ope != 'ret'){
+			return $ret;
+		}else{
+			echo "<pre>";
+			print_r ($ret);
+			echo "</pre>";
+		}
 	}
 
 	public function BNI_CEK_VA_sand($trx_id='shop-1838344142')
