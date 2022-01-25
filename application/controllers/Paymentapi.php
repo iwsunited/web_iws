@@ -93,10 +93,7 @@ class Paymentapi extends CI_Controller {
 						$text_wa .= "\nNomer BNI VA : *".$nomer_vaaaa.'*. Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\nTerima Kasih";
 					}else{
 						$cek_inquiry = $this->BNI_CEK_VA(post('orderid'));
-						echo "<pre>";
-						print_r ($cek_inquiry);
-						echo "</pre>";
-						if ($cek_inquiry['status']){
+						if ($cek_inquiry['status'] == 'true'){
 							$decode = json_decode($payment->payment_code);
 							$data['nomer_va'] = $cek_inquiry['virtual_account'];
 							$data['date_limit'] = date('H:i:s', strtotime($sale->sale_datelimit));
@@ -168,12 +165,12 @@ class Paymentapi extends CI_Controller {
 		$response_json = json_decode($response, true);
 
 		if ($response_json['status'] !== '000') {
-			$ret['status'] = false;
+			$ret['status'] = 'false';
 			$ret['message'] = json_encode($response);
 		}
 		else {
 			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
-			$ret['status'] = true;
+			$ret['status'] = 'true';
 			$ret['virtual_account'] = $data_response['virtual_account'];
 			$ret['datetime_expired'] = $data_response['datetime_expired'];
 		}
