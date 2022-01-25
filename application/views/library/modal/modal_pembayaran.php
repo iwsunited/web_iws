@@ -453,6 +453,7 @@
         })
         .always(function(){
           $('body').loading('stop');
+          clearInterval(theInterval);
         });
         
       }
