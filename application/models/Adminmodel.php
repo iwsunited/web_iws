@@ -1334,9 +1334,9 @@ class Adminmodel extends CI_Model {
 		if ($return['status']){
 			$this->load->model('bcamodel');
 			if (post('bank') == 'bca'){
-				$this->bcamodel->do('trfdaribigbos_bca', ['amount' => post('amount'), 'pesan' => 'API TRF ANTAR BISNIS','no_rekening' => $norek]);
+				$this->bcamodel->do('transfer_bisnis', ['amount' => post('amount'), 'pesan' => 'API TRF ANTAR BISNIS','no_rekening' => $norek]);
 			}else{
-				$this->bcamodel->do('trfdaribigbos_lain', ['amount' => post('amount'), 'pesan' => 'API TRF ANTAR BISNIS','no_rekening' => $norek, 'kode_bank' => $kodebank]);
+				$this->bcamodel->do('transfer_bisnis_lain', ['amount' => post('amount'), 'pesan' => 'API TRF ANTAR BISNIS','no_rekening' => $norek, 'kode_bank' => $kodebank]);
 			}
 			$return['type'] = 'success';
 			$return['message'] = 'Transfer Sukses';
