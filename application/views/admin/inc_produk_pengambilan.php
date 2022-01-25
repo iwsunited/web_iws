@@ -22,6 +22,15 @@
       <div class="card-body">
         <div class="table-responsive">
           Status Pengambilan :  <br>
+          <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
+            <div class="form-group">
+              <input type="date" name="dari_tanggal" id="min" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Dari tanggal" >
+            </div>
+            <i class="mdi mdi-minus"></i>
+            <div class="form-group">
+                <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
+            </div>
+          <?php echo form_close(); ?> 
           <button type=" button" class="change_status btn btn-info btn-sm" data-status="cetak">Cetak BASTP</button>
           <button type=" button" class="change_status btn btn-success btn-sm" data-status="sukses">Sukses</button>
           <br><br>

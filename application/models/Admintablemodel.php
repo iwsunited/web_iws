@@ -619,10 +619,16 @@ class Admintablemodel extends CI_Model {
 
   ////////////////////////////////////////
 	// ALL PENGAMBILAN
-	  function get_pengambilan($filter_status= 'cetak')
+	  function get_pengambilan($filter_status= 'cetak', $date_start='', $date_end='')
 	  {
 	  	if ($filter_status != ''){
 	  		$this->db->where('sale_statuskurir', $filter_status);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(sale_date) <= ', date('Y-m-d', strtotime($date_end)));
 	  	}
 	  	switch ($_GET['order'][0]['column']) {
 	  		case '1':
@@ -653,10 +659,16 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_pengambilan($filter_status= 'cetak')
+	  function count_filtered_pengambilan($filter_status= 'cetak', $date_start='', $date_end='')
 	  {	
 	  	if ($filter_status != ''){
 	  		$this->db->where('sale_statuskurir', $filter_status);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(sale_date) <= ', date('Y-m-d', strtotime($date_end)));
 	  	}
 	  	switch ($_GET['order'][0]['column']) {
 	  		case '1':

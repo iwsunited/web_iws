@@ -800,7 +800,7 @@ class Admintable extends CI_Controller {
 
   function sale_pengambilan(){
 
-    $list = $this->admintablemodel->get_pengambilan(get('status_kurir'));
+    $list = $this->admintablemodel->get_pengambilan(get('status_kurir'), get('mindate'), get('maxdate'));
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -843,8 +843,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_pengambilan(get('status_kurir')),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_pengambilan(get('status_kurir')),
+      "recordsTotal" => $this->admintablemodel->count_filtered_pengambilan(get('status_kurir'), get('mindate'), get('maxdate')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_pengambilan(get('status_kurir'), get('mindate'), get('maxdate')),
       "data" => $data,
     );
     echo json_encode($output);
