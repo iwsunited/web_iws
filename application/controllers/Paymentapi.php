@@ -166,7 +166,7 @@ class Paymentapi extends CI_Controller {
 
 		if ($response_json['status'] !== '000') {
 			$ret['status'] = false;
-			
+			$ret['message'] = json_encode($response);
 		}
 		else {
 			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
