@@ -291,7 +291,11 @@
             </div>
 
             <div class="mode_va row row-1" style="<?=$mode_va?>">
-              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-center">
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-center butx">
+                <i>Klick Jika Anda Sudah Melakukan Transfer dengan Virtual Account</i> <br><br>
+                <button class="btn btn-success" id="kliktunggu">CEK PEMBAYARAN</button>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-center spix" style="display:none">
                 <i class="fa fa-spinner fa-spin"></i> <br>
                 System Sedang Cek Pembayaran Anda, Mohon menunggu.
               </div>
@@ -401,6 +405,10 @@
 </div>
 
 <script type="text/javascript">
+  $('#kliktunggu').click(function(event) {
+    $('.spix').show();
+    $('.butx').hide();
+  });
   $('.type').click(function(event) {
     data = $(this).data('id');
     window.history.replaceState(null, null, "?type="+data);
