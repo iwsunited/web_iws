@@ -21,7 +21,7 @@
     <div class="card">
       <div class="card-body">
         <div class="table-responsive">
-          Status Pengambilan :  <br>
+          Filter Data: <br>
           <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
             <div class="form-group">
               <input type="date" name="dari_tanggal" id="min" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Dari tanggal" >
@@ -30,9 +30,13 @@
             <div class="form-group">
                 <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
             </div>
+            <div class="form-group">&nbsp;<i class="mdi mdi-minus"></i>&nbsp;
+            <button type=" button" class="change_status btn btn-info btn-sm" data-status="cetak">Cetak BASTP</button>&nbsp;
+            <button type=" button" class="change_status btn btn-success btn-sm" data-status="sukses">Sukses</button>
+          </div>
           <?php echo form_close(); ?> 
-          <button type=" button" class="change_status btn btn-info btn-sm" data-status="cetak">Cetak BASTP</button>
-          <button type=" button" class="change_status btn btn-success btn-sm" data-status="sukses">Sukses</button>
+          
+          
           <br><br>
           <table class="table table-hover" id="data_table" >
             <thead>
