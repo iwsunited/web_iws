@@ -85,9 +85,9 @@ class Paymentapi extends CI_Controller {
 			if ($payment->payment_mode == 'o'){
 				$data['mode'] = 'mode_va';
 				if (post('payment') == '1'){
-					if ($this->BNI_CREATE_VA(explode('IWS',$sale->secure_username)[1], $sale->member_nama, $harga_total, post('orderid'))){
+					if ($this->BNI_CREATE_VA(sprintf("%08d", $sale->sale_id), $sale->member_nama, $harga_total, post('orderid'))){
 						$decode = json_decode($payment->payment_code);
-						$nomer_vaaaa = $decode->no.explode('IWS',$sale->secure_username)[1];
+						$nomer_vaaaa = $decode->no.''.sprintf("%08d", $sale->sale_id);
 						$data['nomer_va'] = $nomer_vaaaa;
 						$data['status'] = true;
 						$text_wa .= "\nNomer BNI VA : *".$nomer_vaaaa.'*. Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\nTerima Kasih";
@@ -115,7 +115,7 @@ class Paymentapi extends CI_Controller {
 			}else{
 				$data['mode'] = 'mode_manual';
 				$decode = json_decode($payment->payment_code);
-				$data['nomer_va'] = $decode->no.explode('IWS',$sale->secure_username)[1];
+				$data['nomer_va'] = $decode->no.''.sprintf("%08d", $sale->sale_id);
 				$data['nomer_rekening'] = $decode->no;
 				$data['atas_nama'] = $decode->nama;
 				$data['status'] = true;
@@ -217,7 +217,7 @@ class Paymentapi extends CI_Controller {
 		}
 	}
 
-	public function BNI_CREATE_VA($va,$name,$price, $orderid)
+	public function BNI_CREATE_VA($va='',$name='',$price='', $orderid='')
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
@@ -232,7 +232,7 @@ class Paymentapi extends CI_Controller {
 			'trx_amount' => $price,
 			'billing_type' => 'c',
 			'datetime_expired' => date('c', time() + 4 * 3600), 
-			'virtual_account' => '988'.$client_id.'0'.$va,
+			'virtual_account' => '98816003'.$va, 
 			'customer_name' => $name,
 		);
 
