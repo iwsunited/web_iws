@@ -295,6 +295,7 @@ class Bcaapi {
 
 	public function insert_trf_bisnis($amount='',$nomer_ref='',$no_rekening='',$tujuan='BCA')
 	{
+		$ci =& get_instance();
 		$insertt['trbank_bank'] = 'BCA 706';
 		$insertt['trbank_masuk'] = '0';
 		$insertt['trbank_keluar'] = $amount;
