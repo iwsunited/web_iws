@@ -259,9 +259,6 @@ class Paymentapi extends CI_Controller {
 
 		if ($response_json['status'] !== '000') {
 			$data_response = $response_json;
-			echo "<pre>";
-			print_r ($data_response);
-			echo "</pre>";
 			return false;
 		}
 		else {
