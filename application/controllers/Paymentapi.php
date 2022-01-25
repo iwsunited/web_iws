@@ -85,7 +85,8 @@ class Paymentapi extends CI_Controller {
 			if ($payment->payment_mode == 'o'){
 				$data['mode'] = 'mode_va';
 				if (post('payment') == '1'){
-					if ($this->BNI_CREATE_VA(sprintf("%08d", $sale->sale_id), $sale->member_nama, $harga_total, post('orderid'))){
+					$nomer_va_bni = sprintf("%08d", $sale->sale_id);
+					if ($this->BNI_CREATE_VA($nomer_va_bni, $sale->member_nama, $harga_total, post('orderid'))){
 						$decode = json_decode($payment->payment_code);
 						$nomer_vaaaa = $decode->no.''.sprintf("%08d", $sale->sale_id);
 						$data['nomer_va'] = $nomer_vaaaa;
@@ -223,7 +224,7 @@ class Paymentapi extends CI_Controller {
 		}
 	}
 
-	public function BNI_CREATE_VA($va='',$name='',$price='', $orderid='')
+	public function BNI_CREATE_VA($va,$name,$price, $orderid)
 	{
 		
 		include_once APPPATH."/libraries/BniEnc.php";
