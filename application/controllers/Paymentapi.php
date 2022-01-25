@@ -93,7 +93,8 @@ class Paymentapi extends CI_Controller {
 						$text_wa .= "\nNomer BNI VA : *".$nomer_vaaaa.'*. Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\nTerima Kasih";
 					}else{
 						$cek_inquiry = $this->BNI_CEK_VA(post('orderid'));
-						if ($cek_inquiry['status'] == 'true'){
+						echo $cek_inquiry['status'];
+						if ($cek_inquiry['status']){
 							$decode = json_decode($payment->payment_code);
 							$data['nomer_va'] = $cek_inquiry['virtual_account'];
 							$data['date_limit'] = date('H:i:s', strtotime($sale->sale_datelimit));
