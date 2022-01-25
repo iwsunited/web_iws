@@ -174,7 +174,7 @@ class Paymentapi extends CI_Controller {
 			$ret['virtual_account'] = $data_response['virtual_account'];
 			$ret['datetime_expired'] = $data_response['datetime_expired'];
 		}
-		if ($ope != 'ret'){
+		if ($ope == 'ret'){
 			return $ret;
 		}else{
 			echo "<pre>";
