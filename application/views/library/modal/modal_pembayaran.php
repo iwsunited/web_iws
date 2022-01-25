@@ -127,11 +127,7 @@
 
     $uang = uang($harganya+$ongkirnya+$sale->sale_biayalain);
     $kode_va = json_decode($sale->payment_code)->no;
-    if ($sale->sale_payment == 1){
-      $no_va = $kode_va.''.explode('IWS',userdata()->secure_username)[1];
-    }else{
-      $no_va = $kode_va.''.sprintf("%08d", $sale->sale_id);
-    }
+    $no_va = $kode_va.''.sprintf("%08d", $sale->sale_id);
     
     $no = json_decode($sale->payment_code)->no;
     $nama = json_decode($sale->payment_code)->nama;

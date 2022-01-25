@@ -330,10 +330,11 @@ class Admintable extends CI_Controller {
       $pembayaran = humanize($view->sale_method)." (".$bank.')';
       if ($view->sale_method == 'otomatis'){
         if ($bank == 'BCA'){
-          $pembayaran .= '<br>13769'.sprintf("%08d", $view->sale_id);
+          $pembayaran .= '<br>13769';
         }else if ($bank == 'BNI'){
-          $pembayaran .= '<br>988160030'.explode('IWS',$view->secure_username)[1];
+          $pembayaran .= '<br>988160030';
         }
+        $pembayaran .= sprintf("%08d", $view->sale_id);
       }
       $row[] = $pembayaran;
       $row[] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
