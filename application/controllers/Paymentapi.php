@@ -99,6 +99,7 @@ class Paymentapi extends CI_Controller {
 							$data['date_limit'] = date('H:i:s', strtotime($sale->sale_datelimit));
 							$data['status'] = true;
 						}else{
+							$this->BNI_UPDATE_VA(post('orderid'));
 							$data['status'] = false;
 							$data['message'] = 'Mohon selesaikan pembayaran Anda sebelumnya';
 						}
