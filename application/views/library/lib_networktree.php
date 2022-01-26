@@ -289,123 +289,123 @@
                 <div class="row">
                     <div class="col-lg-4 col-sm-1"></div>
                     <div class="col-lg-4 col-sm-10">
-                    <label for="search">Pencarian Berdasar PIN:</label>
-                    <div class="input-group">
-                        <span class="input-group-text" id="basic-addon1">IWS</span>
-                        <input type="number" name="q" id="search" class="form-control text-center text-uppercase" placeholder="XXXXXXX" required="required">
-                        <button class="input-group-text btn-success" style="cursor: pointer;" id="basic-addon1">CARI</button>
-                    </div>
+                      <label for="search">Pencarian Berdasar PIN:</label>
+                      <div class="input-group">
+                          <span class="input-group-text" id="basic-addon1">IWS</span>
+                          <input type="number" name="q" id="search" class="form-control text-center text-uppercase" placeholder="XXXXXXX" required="required">
+                          <button class="input-group-text btn-success" style="cursor: pointer;" id="basic-addon1">CARI</button>
+                      </div>
                     </div>
                     <div class="col-lg-4 col-sm-1"></div>
                 </div>
                 <?php echo form_close(); ?>
                 <?php $this->load->model('jaringanmodel'); ?>
                 <center>
-                <div class="tree">
-                  <ul>
-                    <li>
-                      <?php echo $this->load->view('library/TreeUserBox', $main_user,true); ?>
-                      <ul class="line-2">
-                        <li>
-                          <?php 
-                            $baris_2_kolom_1 = $this->jaringanmodel->userPosition(''.$main_user['userid'].'', '1');
-                            echo $this->load->view('library/TreeUserBox', $baris_2_kolom_1, true); 
-                            ?>
-                          <ul class="line-3">
-                            <li>
-                              <?php 
-                                $baris_3_kolom_1 = $this->jaringanmodel->userPosition(''.$baris_2_kolom_1['userid'].'', '1');
-                                echo $this->load->view('library/TreeUserBox', $baris_3_kolom_1, true); 
-                                ?>
-                              <ul class="line-4">
-                                <li>
-                                  <?php 
-                                    $baris_4_kolom_1 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_1['userid'].'', '1');
-                                    echo $this->load->view('library/TreeUserBox', $baris_4_kolom_1, true); 
-                                    ?> 
-                                </li>
-                                <li>
-                                  <?php 
-                                    $baris_4_kolom_2 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_1['userid'].'', '2');
-                                    echo $this->load->view('library/TreeUserBox', $baris_4_kolom_2, true); 
-                                    ?>
-                                </li>
-                              </ul>
-                            </li>
-                            <li>
-                              <?php 
-                                $baris_3_kolom_2 = $this->jaringanmodel->userPosition(''.$baris_2_kolom_1['userid'].'', '2');
-                                echo $this->load->view('library/TreeUserBox', $baris_3_kolom_2, true); 
-                                ?> 
-                              <ul class="line-4">
-                                <li>
-                                  <?php 
-                                    $baris_4_kolom_3 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_2['userid'].'', '1');
-                                    echo $this->load->view('library/TreeUserBox', $baris_4_kolom_3, true); 
-                                    ?> 
-                                </li>
-                                <li>
-                                  <?php 
-                                    $baris_4_kolom_4 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_2['userid'].'', '2');
-                                    echo $this->load->view('library/TreeUserBox', $baris_4_kolom_4, true); 
-                                    ?> 
-                                </li>
-                              </ul>
-                            </li>
-                          </ul>
-                        </li>
-                        <li>
-                          <?php 
-                            $baris_2_kolom_2 = $this->jaringanmodel->userPosition(''.$main_user['userid'].'', '2');
-                            echo $this->load->view('library/TreeUserBox', $baris_2_kolom_2, true); 
-                            ?> 
-                          <ul class="line-3">
-                            <li>
-                              <?php 
-                                $baris_3_kolom_3 = $this->jaringanmodel->userPosition(''.$baris_2_kolom_2['userid'].'', '1');
-                                echo $this->load->view('library/TreeUserBox', $baris_3_kolom_3, true); 
-                                ?>
-                              <ul class="line-4">
-                                <li>
-                                  <?php 
-                                    $baris_4_kolom_5 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_3['userid'].'', '1');
-                                    echo $this->load->view('library/TreeUserBox', $baris_4_kolom_5, true); 
-                                    ?>
-                                </li>
-                                <li>
-                                  <?php 
-                                    $baris_4_kolom_6 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_3['userid'].'', '2');
-                                    echo $this->load->view('library/TreeUserBox', $baris_4_kolom_6, true); 
-                                    ?>
-                                </li>
-                              </ul>
-                            </li>
-                            <li>
-                              <?php 
-                                $baris_3_kolom_4 = $this->jaringanmodel->userPosition(''.$baris_2_kolom_2['userid'].'', '2');
-                                echo $this->load->view('library/TreeUserBox', $baris_3_kolom_4, true); 
-                                ?>
-                              <ul class="line-4">
-                                <li>
-                                  <?php 
-                                    $baris_4_kolom_7 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_4['userid'].'', '1');
-                                    echo $this->load->view('library/TreeUserBox', $baris_4_kolom_7, true); 
-                                    ?>
-                                </li>
-                                <li>
-                                  <?php 
-                                    $baris_4_kolom_8 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_4['userid'].'', '2');
-                                    echo $this->load->view('library/TreeUserBox', $baris_4_kolom_8, true); 
-                                    ?>
-                                </li>
-                              </ul>
-                            </li>
-                          </ul>
-                        </li>
-                      </ul>
-                    </li>
-                  </ul>
-                </div>
+                  <div class="tree">
+                    <ul>
+                      <li>
+                        <?php echo $this->load->view('library/TreeUserBox', $main_user,true); ?>
+                        <ul class="line-2">
+                          <li>
+                            <?php 
+                              $baris_2_kolom_1 = $this->jaringanmodel->userPosition(''.$main_user['userid'].'', '1');
+                              echo $this->load->view('library/TreeUserBox', $baris_2_kolom_1, true); 
+                              ?>
+                            <ul class="line-3">
+                              <li>
+                                <?php 
+                                  $baris_3_kolom_1 = $this->jaringanmodel->userPosition(''.$baris_2_kolom_1['userid'].'', '1');
+                                  echo $this->load->view('library/TreeUserBox', $baris_3_kolom_1, true); 
+                                  ?>
+                                <ul class="line-4">
+                                  <li>
+                                    <?php 
+                                      $baris_4_kolom_1 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_1['userid'].'', '1');
+                                      echo $this->load->view('library/TreeUserBox', $baris_4_kolom_1, true); 
+                                      ?> 
+                                  </li>
+                                  <li>
+                                    <?php 
+                                      $baris_4_kolom_2 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_1['userid'].'', '2');
+                                      echo $this->load->view('library/TreeUserBox', $baris_4_kolom_2, true); 
+                                      ?>
+                                  </li>
+                                </ul>
+                              </li>
+                              <li>
+                                <?php 
+                                  $baris_3_kolom_2 = $this->jaringanmodel->userPosition(''.$baris_2_kolom_1['userid'].'', '2');
+                                  echo $this->load->view('library/TreeUserBox', $baris_3_kolom_2, true); 
+                                  ?> 
+                                <ul class="line-4">
+                                  <li>
+                                    <?php 
+                                      $baris_4_kolom_3 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_2['userid'].'', '1');
+                                      echo $this->load->view('library/TreeUserBox', $baris_4_kolom_3, true); 
+                                      ?> 
+                                  </li>
+                                  <li>
+                                    <?php 
+                                      $baris_4_kolom_4 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_2['userid'].'', '2');
+                                      echo $this->load->view('library/TreeUserBox', $baris_4_kolom_4, true); 
+                                      ?> 
+                                  </li>
+                                </ul>
+                              </li>
+                            </ul>
+                          </li>
+                          <li>
+                            <?php 
+                              $baris_2_kolom_2 = $this->jaringanmodel->userPosition(''.$main_user['userid'].'', '2');
+                              echo $this->load->view('library/TreeUserBox', $baris_2_kolom_2, true); 
+                              ?> 
+                            <ul class="line-3">
+                              <li>
+                                <?php 
+                                  $baris_3_kolom_3 = $this->jaringanmodel->userPosition(''.$baris_2_kolom_2['userid'].'', '1');
+                                  echo $this->load->view('library/TreeUserBox', $baris_3_kolom_3, true); 
+                                  ?>
+                                <ul class="line-4">
+                                  <li>
+                                    <?php 
+                                      $baris_4_kolom_5 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_3['userid'].'', '1');
+                                      echo $this->load->view('library/TreeUserBox', $baris_4_kolom_5, true); 
+                                      ?>
+                                  </li>
+                                  <li>
+                                    <?php 
+                                      $baris_4_kolom_6 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_3['userid'].'', '2');
+                                      echo $this->load->view('library/TreeUserBox', $baris_4_kolom_6, true); 
+                                      ?>
+                                  </li>
+                                </ul>
+                              </li>
+                              <li>
+                                <?php 
+                                  $baris_3_kolom_4 = $this->jaringanmodel->userPosition(''.$baris_2_kolom_2['userid'].'', '2');
+                                  echo $this->load->view('library/TreeUserBox', $baris_3_kolom_4, true); 
+                                  ?>
+                                <ul class="line-4">
+                                  <li>
+                                    <?php 
+                                      $baris_4_kolom_7 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_4['userid'].'', '1');
+                                      echo $this->load->view('library/TreeUserBox', $baris_4_kolom_7, true); 
+                                      ?>
+                                  </li>
+                                  <li>
+                                    <?php 
+                                      $baris_4_kolom_8 = $this->jaringanmodel->userPosition(''.$baris_3_kolom_4['userid'].'', '2');
+                                      echo $this->load->view('library/TreeUserBox', $baris_4_kolom_8, true); 
+                                      ?>
+                                  </li>
+                                </ul>
+                              </li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </div>
                 </center>
               </ul>
             </div>
@@ -415,11 +415,3 @@
     </div>
   </div>
 </div>
-    
-    
-<style type="text/css">
-    footer {
-            margin-left: 69px !important;
-        margin-top: 105px !important;
-    }
-</style>

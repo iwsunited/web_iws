@@ -16,7 +16,7 @@
     </div>
   </div>
     
-  <div class="row">
+  <div class="row" style="height: 100vh">
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
         <div class="card">
           <div class="card-body">
@@ -37,7 +37,7 @@
       	</div>
     	</div>
     </div>
-
+  </div>
 <script type="text/javascript">
   var table;
   $(document).ready(function() {

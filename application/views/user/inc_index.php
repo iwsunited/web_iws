@@ -1,6 +1,6 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css">
 
-  <div class="row">
+  <div class="row background-opaciti">
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
       <div class="row">
         <div class="col-12" style="padding: 1.5rem; background-color: #343a40; ">
@@ -58,7 +58,7 @@
     </div>
   </div>
 
-  <div class="row">
+  <div class="row" style="height: 100vh">
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="margin-bottom: 1rem">
       <div class="card">
         <div class="card-body">
@@ -202,7 +202,7 @@
         </div>
       </div>
   </div>
-</div>
+</div></div>
 
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
