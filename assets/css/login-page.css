@@ -1,6 +1,6 @@
 :root{
   /*--gradient-bg-login : linear-gradient(145deg, rgba(2,0,36,1) 0%, rgba(9,73,121,1) 0%, rgba(0,194,255,1) 49%, rgba(0,212,255,0.8438725832129726) 96%);*/
-  --gradient-bg-login : linear-gradient(145deg, rgba(2,0,36,1) 0%, rgb(121 9 9) 0%, rgb(255 0 0) 49%, rgb(255 0 0 / 84%) 96%);
+  --gradient-bg-login : linear-gradient(145deg, rgba(2,0,36,1) 0%, rgb(229 47 51) 0%, rgb(240 86 89) 49%, rgb(240 86 89) 96%);
 }
 @import url("//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css");
 .login-block{background: rgb(2,0,36);background: var(--gradient-bg-login); float:left;width:100%;padding : 50px 0;height: 100vh;}
