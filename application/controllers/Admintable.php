@@ -328,14 +328,14 @@ class Admintable extends CI_Controller {
         $bank = $view->payment_name;
       }
       $pembayaran = humanize($view->sale_method)." (".$bank.')';
-      if ($view->sale_method == 'otomatis'){
-        if ($bank == 'BCA'){
-          $pembayaran .= '<br>13769';
-        }else if ($bank == 'BNI'){
-          $pembayaran .= '<br>988160030';
-        }
-        $pembayaran .= sprintf("%08d", $view->sale_id);
-      }
+      // if ($view->sale_method == 'otomatis'){
+      //   if ($bank == 'BCA'){
+      //     $pembayaran .= '<br>13769';
+      //   }else if ($bank == 'BNI'){
+      //     $pembayaran .= '<br>988160030';
+      //   }
+      //   $pembayaran .= sprintf("%08d", $view->sale_id);
+      // }
       $row[] = $pembayaran;
       $row[] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
       $isi_produk = '';
