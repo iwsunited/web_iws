@@ -33,7 +33,6 @@
     ?>
     <link rel="stylesheet" href="<?=base_url('assets/css/swiper.min.css')?>">
     <script src="<?=base_url('assets/js/swiper.min.js')?>"></script>
-    <!-- <script src="<?=MIDTRANS_SNAP?>" data-client-key="<?=MIDTRANS_CLIENT_KEY?>"></script> -->
     <style type="text/css">
       @media (min-width: 992px){
         .dk-lg-block {
