@@ -55,6 +55,7 @@
     </div>
   </div>
 </div>
+</div>
 <script type="text/javascript">
   var table;
   $(document).ready(function() {
