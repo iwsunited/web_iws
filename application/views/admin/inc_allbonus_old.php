@@ -21,40 +21,39 @@
     
   <div class="row">
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-        <div class="card">
-          <div class="card-body">
-          Filter 
-          <?php echo form_open('', array('id' => 'the_form','class' => 'form-inline mb-2'), null); ?> 
-              <div class="form-group">
-                  <input type="text" name="pin" id="pin" class="form-control" placeholder="By PIN">
-              </div>
-              &nbsp;<i class="mdi mdi-minus"></i>&nbsp;
-              <div class="form-group">
-                <select id="status" class="form-control" name="status">
-                  <option value="">Semua</option> 
-                  <option value="1">Terkirim</option>
-                  <option value="2" selected="">Pending</option>
-                  <option value="3">Arsip</option>
-                </select>
-              </div>
-          <?= form_close(); ?>
-          <div class="table-responsive ">
-            <table id="data_table" class="display" style="width:100%">
-              <thead>
-                <tr> 
-                  <th width="2%">SELECT</th> 
-                  <th width="10%">ID</th> 
-                  <th width="15%">DATA MEMBER</th> 
-                  <th width="15%">NAMA BONUS</th> 
-                  <th width="25%">TANGGAL DIDAPAT </th>
-                  <th width="24%">JUMLAH</th> 
-                  <th width="24%">STATUS</th> 
-                </tr>
-              </thead>
-          </table>
-        </div>
+      <div class="card">
+        <div class="card-body">
+        Filter 
+        <?php echo form_open('', array('id' => 'the_form','class' => 'form-inline mb-2'), null); ?> 
+          <div class="form-group">
+              <input type="text" name="pin" id="pin" class="form-control" placeholder="By PIN">
+          </div>
+          &nbsp;<i class="mdi mdi-minus"></i>&nbsp;
+          <div class="form-group">
+            <select id="status" class="form-control" name="status">
+              <option value="">Semua</option> 
+              <option value="1">Terkirim</option>
+              <option value="2" selected="">Pending</option>
+              <option value="3">Arsip</option>
+            </select>
+          </div>
+        <?= form_close(); ?>
+        <div class="table-responsive ">
+          <table id="data_table" class="display" style="width:100%">
+            <thead>
+              <tr> 
+                <th width="2%">SELECT</th> 
+                <th width="10%">ID</th> 
+                <th width="15%">DATA MEMBER</th> 
+                <th width="15%">NAMA BONUS</th> 
+                <th width="25%">TANGGAL DIDAPAT </th>
+                <th width="24%">JUMLAH</th> 
+                <th width="24%">STATUS</th> 
+              </tr>
+            </thead>
+        </table>
       </div>
-    </div>
+    </div></div></div>
   </div>
 
   <script type="text/javascript">

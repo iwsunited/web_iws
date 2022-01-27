@@ -52,7 +52,7 @@
       <?=$this->load->view('library/chat', [], true)?>
   	</div>
   </div>
-
+</div>
 
 <script type="text/javascript">
   var table;
