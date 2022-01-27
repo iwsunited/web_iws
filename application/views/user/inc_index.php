@@ -1,5 +1,4 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css">
-
   <div class="row background-opaciti">
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
       <div class="row">
@@ -58,7 +57,7 @@
     </div>
   </div>
 
-  <div class="row" style="height: 100vh">
+  <div class="row">
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="margin-bottom: 1rem">
       <div class="card">
         <div class="card-body">
@@ -137,13 +136,29 @@
           </div>  
           <div>
             <hr>
-            <h3>PANDUAN</h3>
+            <div class="card-header bg-transparent text-center font-weight-bold"><h5>Panduan</h5></div>
+            <center><hr style="width: 20%;margin-top: -10px;" class="text-blink"></center>
             <div class="row">
               <div class="col-md-3 mb-2">
                 <a href="<?=base_url('main/panduan/iBca')?>" target="_blank"><img width="100%"  onmouseover="this.src='<?=base_url('assets/button/i-bca.png')?>';" onmouseout="this.src='<?=base_url('assets/button/i-bca.png')?>';" src="<?=base_url('assets/button/i-bca.png')?>"></a>
               </div>  
             </div>
-            
+            <div class="row mt-2">
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <hr>
+                <div class="card">
+                  <div class="card-header bg-transparent text-center font-weight-bold"><h5>Bilik Informasi</h5></div>
+                  <center><hr style="width: 20%;margin-top: -10px;" class="text-blink"></center>
+                  <div class="card-body">
+                    <?php 
+                      $pop = $this->db->get('master_popup')->row();
+                    ?>
+                    <h5 class="card-title"><?=$pop->popup_title?></h5>
+                    <p class="card-text"><?=$pop->popup_text?></p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         

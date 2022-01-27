@@ -82,6 +82,22 @@
             <h5 class="card-subtitle">Welcome Back Admin</h5>
           </div>
         </div>
+        <div class="row mt-2">
+          <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <hr>
+            <div class="card">
+              <div class="card-header bg-transparent text-center font-weight-bold"><h5>Bilik Informasi</h5></div>
+              <center><hr style="width: 20%;margin-top: -10px;" class="text-blink"></center>
+              <div class="card-body">
+                <?php 
+                  $pop = $this->db->get('master_popup')->row();
+                ?>
+                <h5 class="card-title"><?=$pop->popup_title?></h5>
+                <p class="card-text"><?=$pop->popup_text?></p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

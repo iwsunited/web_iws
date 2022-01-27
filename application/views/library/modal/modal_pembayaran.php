@@ -78,15 +78,6 @@
   #back:hover{
     text-decoration: underline;
   }
-  .text-blink{
-    animation: blinker 1s linear infinite;
-    color:  red;
-  }
-  @keyframes blinker {
-    50% {
-      opacity: 0;
-    }
-  }
   .tab {overflow: hidden; border: 1px solid #ccc; background-color: #f1f1f1;}
   .tabcontent {display: none; padding: 6px 12px; border: 1px solid #ccc;border-top: none;}
   .tab button {background-color: inherit; border: none;outline: none; cursor: pointer; padding: 14px 16px; transition: 0.3s;}
