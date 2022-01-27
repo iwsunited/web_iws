@@ -20,6 +20,16 @@
 	  cursor: pointer;
 	  text-align: center;
 	}
+	input::-webkit-outer-spin-button,
+	input::-webkit-inner-spin-button {
+	    /* display: none; <- Crashes Chrome on hover */
+	    -webkit-appearance: none;
+	    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+	}
+
+	input[type=number] {
+	    -moz-appearance:textfield; /* Firefox */
+	}
 
 	.img-container .i:hover {
 	  background-color: black;
@@ -43,9 +53,17 @@
 			<label>Nama Pada Rekening :</label>
 			<input type="text" name="nama_rekening" class="form-control" required="">
 		</div>
+		<script type="text/javascript">
+			function isNumberKey(evt){
+		    var charCode = (evt.which) ? evt.which : evt.keyCode;
+		    if (charCode > 31 && (charCode < 48 || charCode > 57))
+		        return false;
+		    return true;
+			}
+		</script>
 		<div class="form-group">
 			<label>Nomer Rekening :</label>
-			<input type="text" name="nomer_rekening" class="form-control" required="">
+			<input type="number" name="nomer_rekening" onblur="this.value=this.value.replace(/[^\d]/,'')" onkeypress="return isNumberKey(event)" class="form-control" required="">
 		</div>
 
 		<div class="form-group">
