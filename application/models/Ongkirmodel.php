@@ -214,7 +214,9 @@ class Ongkirmodel extends CI_Model {
 			}else if (get('kurir') == 'jne'){ 
 				$get_exp = $this->jnemodel->cek_ongkir(get('tujuan'), $weight);
 				foreach (json_decode($get_exp) as $servis){
-					$view .= '<option value="'.$servis->service_display.'-'.$servis->price.'">'.$servis->etd_from.'-'.$servis->etd_thru.' Hari Kerja - '.uang($servis->price).'</option>';
+					if ($servis->service_display != 'OKE'){
+						$view .= '<option value="'.$servis->service_display.'-'.$servis->price.'">'.$servis->etd_from.'-'.$servis->etd_thru.' Hari Kerja - '.uang($servis->price).'</option>';
+					}
 				}
 			}else{
 				foreach ($this->ongkir->cost(get('tujuan'), $weight, get('kurir'))->rajaongkir->results[0]->costs as $cost) {
