@@ -251,9 +251,15 @@ class Bcaapi {
 			$ci->output->set_content_type('application/json');
 			echo json_encode( $hasil['message'] = 'transfer Gagal' ); 
 		}else{
-			// 003301004228306 // BRI
-			// 8005758596 // BNI - INDONESIA WIJAYA SEJAHTERA G
+			if ($kode_bank == 'bni'){
+				$nama_bank = '- INDONESIA WIJAYA SEJAHTERA G';
+			}else if ($kode_bank == 'bri'){
+				$nama_bank = 'PT INDONESIA WIJAYA SEJAHTERA GLOBA';
+			}
 			$get_info_rekening = $this->cek_rekening_beda('return', $no_rekening, $kode_bank);
+			echo "<pre>";
+			print_r ($get_info_rekening);
+			echo "</pre>";
 			if ($get_info_rekening['responseCode'] == '001'){
 				$payload = [
 					"transaction_id" => $nomer_ref, 
@@ -328,7 +334,7 @@ class Bcaapi {
 		}
 	}
 
-	public function cek_rekening_beda($ret = 'echo', $no_rekening='003301004228306', $kode_banks='BRI') // aman
+	public function cek_rekening_beda($ret = 'echo', $no_rekening='', $kode_banks='') // aman
 	{
 		$ci =& get_instance();
 		// $nomer_rekening = ($rekening == '')? post('no_rekening') : $rekening;
