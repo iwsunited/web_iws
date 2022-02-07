@@ -1318,10 +1318,8 @@ class Adminmodel extends CI_Model {
 		
 		if (post('bank') == 'BRI'){
 			$norek = '003301004228306';
-			$kodebank = '002';
 		}else if (post('bank') == 'BNI'){
 			$norek = '8005758596';
-			$kodebank = '009';
 		}else{
 			$norek = '0333044444';
 		}
@@ -1336,7 +1334,7 @@ class Adminmodel extends CI_Model {
 			if (post('bank') == 'bca'){
 				$this->bcamodel->do('transfer_bisnis', ['amount' => post('amount'), 'pesan' => 'API BISNIS','no_rekening' => $norek]);
 			}else{
-				$this->bcamodel->do('transfer_bisnis_lain', ['amount' => post('amount'), 'pesan' => 'API BISNIS','no_rekening' => $norek, 'kode_bank' => $kodebank]);
+				$this->bcamodel->do('transfer_bisnis_lain', ['amount' => post('amount'), 'pesan' => 'API BISNIS','no_rekening' => $norek, 'kode_bank' => post('bank')]);
 			}
 			$return['type'] = 'success';
 			$return['message'] = 'Transfer Sukses';
