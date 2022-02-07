@@ -19,6 +19,20 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function kode_bank($bank='')
+	{
+		$ci =& get_instance();
+		$ci->db->where('bank_nama', $bank);
+		$cek = $ci->db->get('master_bank');
+		if ($cek->num_rows() == 0){
+			echo 'false';
+		}else{
+			echo "<pre>";
+			print_r ($cek->row());
+			echo "</pre>";
+		}
+	}
+
 	public function cek_va($value='')
 	{
 		$a = $this->paymentapi->BNI_CEK_VA('shop-487841643090201');

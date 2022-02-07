@@ -340,29 +340,30 @@ class Bcaapi {
 		$kode_bank = 0;
 		if ($this->kode_bank($kode_banks) != false){
 			$kode_bank = $this->kode_bank($kode_banks)->bank_bcacode;
-			echo $kode_bank;	
-		}
+			$url = '/banking/corporates/transfers/v2/domestic/beneficiaries/banks/'.$kode_bank.'/accounts/'.$nomer_rekening;
+			$payload[] = null;
+			
+			$generate_signature = $this->signature('GET', $url);
 
-		$url = '/banking/corporates/transfers/v2/domestic/beneficiaries/banks/'.$kode_bank.'/accounts/'.$nomer_rekening;
-		$payload[] = null;
-		
-		$generate_signature = $this->signature('GET', $url);
+			$header = ["Authorization: Bearer ".$generate_signature['token'], "X-BCA-Timestamp: ".$generate_signature['timestamp'], "X-BCA-Key: ".$this->api_key, "X-BCA-Signature: ".$generate_signature['signature'], "Content-Type: application/json", "channel-id : 95051", "credential-id: ".$this->corp];
 
-		$header = ["Authorization: Bearer ".$generate_signature['token'], "X-BCA-Timestamp: ".$generate_signature['timestamp'], "X-BCA-Key: ".$this->api_key, "X-BCA-Signature: ".$generate_signature['signature'], "Content-Type: application/json", "channel-id : 95051", "credential-id: ".$this->corp];
-
-		$rs = $this->bca_curl('GET',$header, $url, json_encode($payload) );
-		
-		if (isset($rs->ErrorCode)){
+			$rs = $this->bca_curl('GET',$header, $url, json_encode($payload) );
+			
+			if (isset($rs->ErrorCode)){
+				$hasil['responseCode'] = '000';
+				$hasil['Output'] = 'Bank Salah';
+				$hasil['rs'] = json_encode($rs);
+			}else{
+				$hasil['url'] = $url;
+				$hasil['rs'] = json_encode($rs);
+				$hasil['responseCode'] = '001';
+				$hasil['beneficiary_bank_code'] = $rs->beneficiary_bank_code;
+				$hasil['beneficiary_account_number'] = $rs->beneficiary_account_number;
+				$hasil['beneficiary_account_name'] = $rs->beneficiary_account_name;
+			}
+		}else{
 			$hasil['responseCode'] = '000';
 			$hasil['Output'] = 'Bank Salah';
-			$hasil['rs'] = json_encode($rs);
-		}else{
-			$hasil['url'] = $url;
-			$hasil['rs'] = json_encode($rs);
-			$hasil['responseCode'] = '001';
-			$hasil['beneficiary_bank_code'] = $rs->beneficiary_bank_code;
-			$hasil['beneficiary_account_number'] = $rs->beneficiary_account_number;
-			$hasil['beneficiary_account_name'] = $rs->beneficiary_account_name;
 		}
 		if ($ret == 'echo'){
 			echo "<pre>";
