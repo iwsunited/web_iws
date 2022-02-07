@@ -235,6 +235,7 @@ class Bni {
 					$insertt['trbank_kode'] = $nomer_ref;
 					$insertt['trbank_desc'] = $pesan;
 					$insertt['trbank_tujuan'] = 'BNI';
+					$insertt['trbank_kodetrf'] = $return->parameters->bankReference;
 					$insertt['trbank_no_rekening'] = $no_rekening;
 					$insertt['trbank_nama_rekening'] = '';
 					$insertt['trbank_created'] = date('Y-m-d H:i:s');
@@ -300,6 +301,7 @@ class Bni {
 						$insertt['trbank_desc'] = 'Transfer Keluar Bank';
 						$insertt['trbank_tujuan'] = strtoupper($get_info_rekening->destinationBankName);
 						$insertt['trbank_no_rekening'] = $no_rekening;
+						$insertt['trbank_kodetrf'] = $return->parameters->bankReference;
 						$insertt['trbank_nama_rekening'] = $get_info_rekening->destinationAccountName;
 						$insertt['trbank_created'] = date('Y-m-d H:i:s');
 						$insertt['trbank_date'] = date('Y-m-d H:i:s');
