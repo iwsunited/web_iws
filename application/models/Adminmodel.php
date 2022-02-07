@@ -1316,10 +1316,10 @@ class Adminmodel extends CI_Model {
 		$return['status'] = true;
 		$return['message'] = '';
 		
-		if (post('bank') == 'bri'){
+		if (post('bank') == 'BRI'){
 			$norek = '003301004228306';
 			$kodebank = '002';
-		}else if (post('bank') == 'bni'){
+		}else if (post('bank') == 'BNI'){
 			$norek = '8005758596';
 			$kodebank = '009';
 		}else{
