@@ -22,7 +22,7 @@ class Welcome extends CI_Controller {
 	public function cek_ip($value='')
 	{
 		echo "<pre>";
-		print_r ($this->mainmodel->ok());
+		print_r ($this->mainmodel->ok()->isp);
 		echo "</pre>";
 	}
 
