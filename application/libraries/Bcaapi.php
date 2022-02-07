@@ -353,6 +353,7 @@ class Bcaapi {
 			$hasil['Output'] = 'Bank Salah';
 			$hasil['rs'] = json_encode($rs);
 		}else{
+			$hasil['url'] = $url;
 			$hasil['rs'] = json_encode($rs);
 			$hasil['responseCode'] = '001';
 			$hasil['beneficiary_bank_code'] = $rs->beneficiary_bank_code;
