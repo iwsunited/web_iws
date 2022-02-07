@@ -245,8 +245,6 @@ class Bcaapi {
 			endforeach;
 		endif;
 
-		$userdata = userdata(['secure_id' => $secureid]);
-
 		if (($no_rekening == '') && ($amount == '') && ($kode_bank == '')){
 			$ci->output->set_content_type('application/json');
 			echo json_encode( $hasil['message'] = 'transfer Gagal' ); 
