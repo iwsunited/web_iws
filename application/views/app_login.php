@@ -129,7 +129,7 @@
                       <h2 class="text-center">Reset Password</h2>
                       <div class="form-group">
                         <label for="exampleInputEmail1">KODE PIN</label>
-                        <input type="text" name="kodepin" class="form-control" placeholder="PIN dari E-Mail">
+                        <input type="text" name="kodepin" class="form-control" placeholder="PIN dari Whatsapp">
                       </div>
                       <div class="form-group">
                         <label for="exampleInputPassword1">PIN / Username</label>
