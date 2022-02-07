@@ -781,7 +781,8 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 	  	if ($khusus == 'khusus_bni'){
-	  		$this->db->where('bank_id >', '2');
+	  		$this->db->where('bank_id >', '1');
+	  		// $this->db->where('bank_id >', '2');
 	  	}
 
 	  	if (($datemin != '') && ($status != 'antri')){
