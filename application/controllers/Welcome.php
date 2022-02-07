@@ -19,13 +19,6 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function cek_ip($value='')
-	{
-		echo "<pre>";
-		print_r ($this->mainmodel->ok()->isp);
-		echo "</pre>";
-	}
-
 	public function cek_va($value='')
 	{
 		$a = $this->paymentapi->BNI_CEK_VA('shop-487841643090201');
