@@ -73,7 +73,8 @@
             	</select>
             </div>
             <div class="col">
-          <label class="text-right">PROVIDER ANDA : <?=$this->mainmodel->ok()->isp?></label></div>
+              <h4>ISP ANDA : </h4><h3 class="text-blink"><?=$this->mainmodel->ok()->isp?></h3>
+            </div>
           <?= form_close(); ?>
           <div class="table-responsive ">
             <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/get_bonus_bni')?>">
