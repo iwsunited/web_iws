@@ -126,6 +126,53 @@ class Mainmodel extends CI_Model {
 	
 	}
 
+	public function get_client_ip() {
+    $ipaddress = '';
+    if (getenv('HTTP_CLIENT_IP'))
+        $ipaddress = getenv('HTTP_CLIENT_IP');
+    else if(getenv('HTTP_X_FORWARDED_FOR'))
+        $ipaddress = getenv('HTTP_X_FORWARDED_FOR');
+    else if(getenv('HTTP_X_FORWARDED'))
+        $ipaddress = getenv('HTTP_X_FORWARDED');
+    else if(getenv('HTTP_FORWARDED_FOR'))
+        $ipaddress = getenv('HTTP_FORWARDED_FOR');
+    else if(getenv('HTTP_FORWARDED'))
+       $ipaddress = getenv('HTTP_FORWARDED');
+    else if(getenv('REMOTE_ADDR'))
+        $ipaddress = getenv('REMOTE_ADDR');
+    else
+        $ipaddress = 'UNKNOWN';
+    return $ipaddress;
+}
+
+	public function getIP($getHostByAddr=FALSE){
+		foreach (array('HTTP_CLIENT_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_FORWARDED', 'HTTP_X_CLUSTER_CLIENT_IP', 'HTTP_FORWARDED_FOR', 'HTTP_FORWARDED', 'REMOTE_ADDR') as $key){
+			if (array_key_exists($key, $_SERVER) === true){
+				foreach (array_map('trim', explode(',', $_SERVER[$key])) as $ip){
+					if (inet_pton($ip) !== false){
+						if ($getHostByAddr === TRUE){
+							return getHostByAddr($ip);
+						}else{
+							return $ip;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	public function ok($value='')
+	{
+		$ip = $this->getIP();
+		$ch = curl_init();
+
+	  // set url
+	  curl_setopt($ch, CURLOPT_URL, "http://ads.my.id/geoip/ip.php?ip=".$this->get_client_ip());
+	  curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+	  $output = curl_exec($ch);
+	  curl_close($ch);
+		$geoip = json_decode($output);
+	}
 }
 
 /* End of file  */
