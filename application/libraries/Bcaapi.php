@@ -364,6 +364,7 @@ class Bcaapi {
 		}else{
 			$hasil['responseCode'] = '000';
 			$hasil['Output'] = 'Bank Salah';
+			$hasil['Outputs'] = json_encode($this->kode_bank($kode_banks));
 		}
 		if ($ret == 'echo'){
 			echo "<pre>";
