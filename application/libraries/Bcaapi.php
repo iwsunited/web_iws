@@ -249,15 +249,9 @@ class Bcaapi {
 			$ci->output->set_content_type('application/json');
 			echo json_encode( $hasil['message'] = 'transfer Gagal' ); 
 		}else{
-			if ($kode_bank == 'bni'){
-				$nama_bank = '- INDONESIA WIJAYA SEJAHTERA G';
-			}else if ($kode_bank == 'bri'){
-				$nama_bank = 'PT INDONESIA WIJAYA SEJAHTERA GLOBA';
-			}
+			
 			$get_info_rekening = $this->cek_rekening_beda('return', $no_rekening, $kode_bank);
-			echo "<pre>";
-			print_r ($get_info_rekening);
-			echo "</pre>";
+			
 			if ($get_info_rekening['responseCode'] == '001'){
 				$payload = [
 					"transaction_id" => $nomer_ref, 
@@ -292,7 +286,6 @@ class Bcaapi {
 				}else{
 					$hasil['Status'] = true;
 					$hasil['message'] = 'Sukses Transfer';
-					$kode_bank = $this->kode_bank($kode_banks)->bank_nama;	
 					$this->insert_trf_bisnis($amount,$nomer_ref,$no_rekening,$kode_bank);
 				}
 			}else{
@@ -334,7 +327,6 @@ class Bcaapi {
 
 	public function cek_rekening_beda($ret = 'echo', $no_rekening='', $kode_banks='') // aman
 	{
-		echo $no_rekening.' iki '.$kode_banks;
 		$ci =& get_instance();
 		// $nomer_rekening = ($rekening == '')? post('no_rekening') : $rekening;
 		$nomer_rekening = $no_rekening;
