@@ -335,7 +335,8 @@ class Bcaapi {
 		$nomer_rekening = $no_rekening;
 		$kode_bank = 0;
 		if ($this->kode_bank($kode_banks) != false){
-			$kode_bank = $this->kode_bank($kode_banks)->bank_bcacode;	
+			$kode_bank = $this->kode_bank($kode_banks)->bank_bcacode;
+			echo $kode_bank;	
 		}
 
 		$url = '/banking/corporates/transfers/v2/domestic/beneficiaries/banks/'.$kode_bank.'/accounts/'.$nomer_rekening;
