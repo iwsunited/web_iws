@@ -251,12 +251,14 @@ class Bcaapi {
 			$ci->output->set_content_type('application/json');
 			echo json_encode( $hasil['message'] = 'transfer Gagal' ); 
 		}else{
+			// 003301004228306 // BRI
+			// 8005758596 // BNI
 			$get_info_rekening = $this->cek_rekening_beda('return', $no_rekening, $kode_bank);
 			if ($get_info_rekening['responseCode'] == '001'){
 				$payload = [
 					"transaction_id" => $nomer_ref, 
 			    "transaction_date" => date('Y-m-d'),
-			    "source_account_number" => $this->nomer_rekening,
+			    "source_account_number" => '0333816706',
 			    "beneficiary_account_number" => $no_rekening, // Nomer Rekening Lain
 			    "beneficiary_bank_code" => $get_info_rekening['beneficiary_bank_code'], // Get Dari cek_nomer_lain
 			    "beneficiary_name" => $get_info_rekening['beneficiary_account_name'], // Get Dari cek_nomer_lain
@@ -349,10 +351,14 @@ class Bcaapi {
 			$hasil['responseCode'] = '000';
 			$hasil['Output'] = 'Bank Salah';
 		}else{
-			$hasil['responseCode'] = '001';
-			$hasil['beneficiary_bank_code'] = $rs->beneficiary_bank_code;
-			$hasil['beneficiary_account_number'] = $rs->beneficiary_account_number;
-			$hasil['beneficiary_account_name'] = $rs->beneficiary_account_name;
+			echo "<pre>";
+			print_r ($rs);
+			echo "</pre>";
+			// $rsp = json_decode($rs);
+			// $hasil['responseCode'] = '001';
+			// $hasil['beneficiary_bank_code'] = $rsp->beneficiary_bank_code;
+			// $hasil['beneficiary_account_number'] = $rsp->beneficiary_account_number;
+			// $hasil['beneficiary_account_name'] = $rsp->beneficiary_account_name;
 		}
 
 		return $hasil;
