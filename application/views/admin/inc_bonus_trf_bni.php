@@ -64,7 +64,8 @@
 	            		}else{
 	            			$get = $this->db->get('master_bank');
 	            			foreach ($get->result() as $data_bank) {
-	            				if (($data_bank->bank_id != 1) && ($data_bank->bank_id != 2)){
+	            				if (($data_bank->bank_id != 1)){
+                      // if (($data_bank->bank_id != 1) && ($data_bank->bank_id != 2)){
 		            				echo '<option value="'.$data_bank->bank_id.'">'.$data_bank->bank_nama.'</option>';
 		            			}
 	            			}
