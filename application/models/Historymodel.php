@@ -10,9 +10,9 @@ class Historymodel extends CI_Model {
 		
 	}
 
-	public function insert($perubahan)
+	public function insert($perubahan = '', $userid = '')
 	{
-		$history['history_userid'] = secureid();
+		$history['history_userid'] = ($userid == '')? secureid() : $userid;
 		$history['history_content'] = json_encode($perubahan);
 		$this->db->insert('master_history', $history);
 	}

@@ -696,8 +696,8 @@ class Usermodel extends CI_Model {
 				$this->db->update('master_forget', $object_data);
 
 				$perubahan['password'] = md5(post('password'));
-				$perubahan['password_old'] = md5(userdata()->secure_password);
-				$this->historymodel->insert($perubahan);
+				$perubahan['password_old'] = md5($userdata->secure_password);
+				$this->historymodel->insert($perubahan, $userdata->secure_id);
 
 				$this->db->where('secure_id', $userdata->secure_id);
 				$this->db->update('master_secure', ['secure_password' => md5(post('password')), 'secure_status' => 'aktif']);
