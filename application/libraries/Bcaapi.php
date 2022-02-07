@@ -278,8 +278,6 @@ class Bcaapi {
 				$rs = $this->bca_curl('POST',$header, $url, json_encode($payload));
 
 				$ci->output->set_content_type('application/json');
-				$payload['hasil'] = json_encode($rs);
-				$ci->historymodel->insert($payload);
 				if (isset($rs->ErrorCode)){
 					$hasil['status'] = false;
 					$hasil['message'] = $rs->ErrorMessage->Indonesian;

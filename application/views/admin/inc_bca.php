@@ -15,7 +15,7 @@
       <div class="col-sm-12 col-lg-12">
         <div class="row"> 
           <div class="col-sm-12 col-md-6">
-            <div class="info d-flex align-items-center" id="bni-reload">
+            <div class="info d-flex align-items-center bca-reload">
               <div class="mr-2">
                 <span class="text-big">BCA 444</span>
               </div>
@@ -35,7 +35,7 @@
             </div>
           </div> 
           <div class="col-sm-12 col-md-6">
-            <div class="info d-flex align-items-center" id="bca-reload">
+            <div class="info d-flex align-items-center bca-reload">
               <div class="mr-2">
                 <span class="text-big">BCA 706</span>
               </div>
@@ -186,7 +186,7 @@
       
     })
     .always(function(){
-      $('#'+theCard).load(" #"+theCard+" > *");
+      $('.'+theCard).load(" ."+theCard+" > *");
       $('body').loading('stop');
     });
   })
