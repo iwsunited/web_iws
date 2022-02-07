@@ -223,6 +223,8 @@ class Bcaapi {
 				$hasil['Status'] = false;
 				$hasil['message'] = $rs->ErrorMessage->Indonesian;
 			}else{
+				$hasil['Status'] = true;
+				$hasil['message'] = 'Sukses Transfer';
 				$this->insert_trf_bisnis($amount,$nomer_ref,$no_rekening,'BCA');
 			}
 
@@ -283,6 +285,8 @@ class Bcaapi {
 					$hasil['status'] = false;
 					$hasil['message'] = $rs->ErrorMessage->Indonesian;
 				}else{
+					$hasil['Status'] = true;
+					$hasil['message'] = 'Sukses Transfer';
 					$kode_bank = $this->kode_bank($kode_banks)->bank_nama;	
 					$this->insert_trf_bisnis($amount,$nomer_ref,$no_rekening,$kode_bank);
 				}
