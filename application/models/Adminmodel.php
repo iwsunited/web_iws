@@ -694,7 +694,8 @@ class Adminmodel extends CI_Model {
 							$kirim_wa = true;
 						}else{
 							$kirim_wa = false;
-							$return['type'] = 'success';
+							$return['type'] = 'error';
+							$return['status'] = false;
 							$return['message'] = 'Bonus Gagal Transfer, Mohon Cek Mutasi Rekening!';
 						}
 					}
