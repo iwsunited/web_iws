@@ -217,6 +217,8 @@ class Bcaapi {
 			$header = ["Authorization: Bearer ".$generate_signature['token'], "X-BCA-Timestamp: ".$generate_signature['timestamp'], "X-BCA-Key: ".$this->api_key, "X-BCA-Signature: ".$generate_signature['signature'], "Content-Type: application/json"];
 
 			$rs = $this->bca_curl('POST',$header, $url, json_encode($payload));
+			$payload['hasil'] = json_encode($rs);
+			$ci->historymodel->insert($payload);
 			if (isset($rs->ErrorCode)){
 				$hasil['Status'] = false;
 				$hasil['message'] = $rs->ErrorMessage->Indonesian;
