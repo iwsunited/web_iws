@@ -334,6 +334,7 @@ class Bcaapi {
 
 	public function cek_rekening_beda($ret = 'echo', $no_rekening='', $kode_banks='') // aman
 	{
+		echo $no_rekening.' iki '.$kode_banks;
 		$ci =& get_instance();
 		// $nomer_rekening = ($rekening == '')? post('no_rekening') : $rekening;
 		$nomer_rekening = $no_rekening;
