@@ -328,7 +328,7 @@ class Bcaapi {
 		}
 	}
 
-	public function cek_rekening_beda($ret='echo', $no_rekening='', $kode_banks='') // aman
+	public function cek_rekening_beda($ret = 'echo', $no_rekening='', $kode_banks='') // aman
 	{
 		$ci =& get_instance();
 		// $nomer_rekening = ($rekening == '')? post('no_rekening') : $rekening;
@@ -351,18 +351,20 @@ class Bcaapi {
 		if (isset($rs->ErrorCode)){
 			$hasil['responseCode'] = '000';
 			$hasil['Output'] = 'Bank Salah';
+			$hasil['rs'] = json_encode($rs);
 		}else{
-			echo "<pre>";
-			print_r ($rs);
-			echo "</pre>";
-			// $rsp = json_decode($rs);
-			// $hasil['responseCode'] = '001';
-			// $hasil['beneficiary_bank_code'] = $rsp->beneficiary_bank_code;
-			// $hasil['beneficiary_account_number'] = $rsp->beneficiary_account_number;
-			// $hasil['beneficiary_account_name'] = $rsp->beneficiary_account_name;
+			$hasil['responseCode'] = '001';
+			$hasil['beneficiary_bank_code'] = $rs->beneficiary_bank_code;
+			$hasil['beneficiary_account_number'] = $rs->beneficiary_account_number;
+			$hasil['beneficiary_account_name'] = $rs->beneficiary_account_name;
 		}
-
-		return $hasil;
+		if ($ret == 'echo'){
+			echo "<pre>";
+			print_r ($hasil);
+			echo "</pre>";
+		}else{
+			return $hasil;
+		}
 	}
 
 	public function transfer_berbeda($where_data = array()) // AMAN
