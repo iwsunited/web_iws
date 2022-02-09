@@ -23,9 +23,17 @@ class Welcome extends CI_Controller {
 	{
 		$this->db->like('member_no_rekening', '-', 'BOTH');
 		$cek = $this->db->get('master_member');
-		echo "<pre>";
-		print_r ($cek->result_array());
-		echo "</pre>";
+		foreach ($cek->result() as $data) {
+			$new_rek = '';
+			$new_rek = str_replace('-', '', $data->member_no_rekening);
+			$object['member_no_rekening'] = $new_rek;
+			// $this->db->where('member_id', $data->member_id);
+			// $this->db->update('master_member', $object);
+			echo 'Member = '.$data->member_id.' - Rek : '.$new_rek;
+		}
+		// echo "<pre>";
+		// print_r ($cek->result_array());
+		// echo "</pre>";
 	}
 
 	public function kode_bank($bank='')
