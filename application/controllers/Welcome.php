@@ -24,7 +24,7 @@ class Welcome extends CI_Controller {
 		$this->db->like('member_no_rekening', '-', 'BOTH');
 		$cek = $this->db->get('master_member');
 		echo "<pre>";
-		print_r ($cek->row_array());
+		print_r ($cek->result_array());
 		echo "</pre>";
 	}
 
