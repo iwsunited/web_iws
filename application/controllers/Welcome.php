@@ -19,6 +19,15 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function chengerek($value='')
+	{
+		$this->db->like('member_no_rekening', '-', 'BOTH');
+		$cek = $this->db->get('master_member');
+		echo "<pre>";
+		print_r ($cek->row_array());
+		echo "</pre>";
+	}
+
 	public function kode_bank($bank='')
 	{
 		$ci =& get_instance();
