@@ -85,6 +85,15 @@ class Main extends CI_Controller {
 			}
 	}
 
+	public function basic($value='')
+	{
+		if ( $this->session->userdata('login_basic') == TRUE ) {
+			$this->load->view('app_basicsuccess', '');
+		}else{
+			$this->load->view('app_basic', '');
+		}
+	}
+
 	function index( $filename = 'index', $pages = '', $userid='' )
 	{
 		
@@ -189,6 +198,13 @@ class Main extends CI_Controller {
 		}else{
 			redirect('', 301);
 		}
+	}
+
+	public function logout_basic($user=''){
+	
+		$this->session->sess_destroy();
+		redirect('basic', 301);
+		
 	}
 
 

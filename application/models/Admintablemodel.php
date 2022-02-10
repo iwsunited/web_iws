@@ -1864,6 +1864,74 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+
+	////////////////////////////////////////
+	// GET MEMBER WIDRAWL RSP
+	  function get_basic_training($pin='', $nama = '')
+	  {
+	  	if ($pin != ''){
+	  		$this->db->where('secure_username', 'IWS'.$pin);
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	$this->db->join('master_secure', 'basic_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'basic_created';
+	  			break;
+	  		default:
+	  			$ordering = 'basic_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
+	  	$this->_get_datatables_query(['office_basic', 'master_secure', 'master_member']);
+
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_basic_training($pin='', $nama = '')
+	  {	
+	  	if ($pin != ''){
+	  		$this->db->where('secure_username', 'IWS'.$pin);
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	$this->db->join('master_secure', 'basic_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'basic_created';
+	  			break;
+	  		default:
+	  			$ordering = 'basic_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->_get_datatables_query(['office_basic', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 /* End of file Admintablemodel.php */

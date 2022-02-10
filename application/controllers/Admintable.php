@@ -1489,6 +1489,43 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   }
+
+  public function basic_training()
+  {
+    $theuser = strtolower(get('filter_pin'));
+    $theusers = 0;
+    if ($theuser != ''){
+      $exp = explode('iws', $theuser);
+      if ($exp[0] == ''){
+        $theusers = $exp[1];
+      }else{
+        $theusers = $exp[0];
+      }
+    }
+    $list = $this->admintablemodel->get_basic_training($theusers, get('filter_nama'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+
+      $row[] = $no;
+      $row[] = $view->secure_username;
+      $row[] = humanize($view->member_nama);
+      $row[] = date('H:i:s', strtotime($view->basic_created));
+      
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_basic_training($theusers, get('filter_nama')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_basic_training($theusers, get('filter_nama')),
+      "data" => $data
+    );
+    echo json_encode($output);
+  }
+  
 }
 
 /* End of file  */
