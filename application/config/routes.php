@@ -2,6 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 $route['page'] 										= 'main';
+$route['basic'] 										= 'main/basic';
 $route['page/(:any)'] 							= 'main/index/$1/page';
 $route['adminpage/(:any)'] 					= 'main/index/$1/adminpage';
 $route['adminpage/(:any)/(:any)'] 					= 'main/index/$1/adminpage/$2';

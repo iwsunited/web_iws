@@ -161,6 +161,68 @@ class Usermodel extends CI_Model {
 		return $return;
 	}
 
+	public function login_basic($value='')
+	{
+		$username = post('username');
+		$password = post('password');
+
+		$return['status']		= TRUE;
+		$return['heading'] 		= 'BASIC TRAINING';
+		$return['message'] 		= 'Username dan atau password Anda salah';
+		$return['type'] 			= 'error';
+		$data['type_user']		= 'member';
+		$return['redirect'] 		= '';
+
+		$explode 	= explode('IWS', strtoupper($username)) ;
+		if (count( $explode ) == 2 ) {
+			$user_id 	= $explode['1'];
+		} else {
+			$user_id 	= null;
+		}
+
+		$encrypt_pass = md5($password);
+
+
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		$this->db->where('secure_username', $username);
+		$this->db->where('secure_password', $encrypt_pass);
+		$cek_user = $this->db->get('master_secure');
+		if ( $cek_user->num_rows() == 0 ) {
+			$return['status']			= FALSE;
+			$return['message'] 		= 'Username dan atau password Anda salah';
+		}else{
+			$data = $cek_user->row();
+			$this->db->where('basic_secureid', $data->secure_id);
+			$cekbasci = $this->db->get('office_basic');
+
+			if ($cekbasci->num_rows() == 0){
+				
+				$session = array(
+					'login_basic' 	=> TRUE,
+					'member_id'		=> $data->secure_id,
+					'secure_id'		=> $data->secure_member_id,
+					'member_pass'	=> $data->secure_password,
+					'type'				=> 'member',
+					'hak_access'	=> $data->secure_access
+				);
+				
+				$save['session'] 	= $this->session->set_userdata($session);
+
+				$return['message'] 		= 'Selamat Bergabung';
+				$return['type'] 			= 'success';
+				$return['status'] 		= true;
+
+				$object['basic_secureid'] = $data->secure_id;
+				$this->db->insert('office_basic', $object);
+			}else{
+				$return['message'] 		= 'Anda Sudah Terdaftar Di Basic Training 2022. Lotus Garden Hotel';
+				$return['type'] 			= 'success';
+				$return['status'] 		= false;
+			}
+		}
+		return $return;
+	}
+
 	public function do_login()
 	{
 		$username = post('username');
