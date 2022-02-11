@@ -188,8 +188,14 @@
       <?php 
         $userdata = userdata();
         echo "<pre>";
+        print_r ($this->session->userdata());
+        echo "</pre>";
+        
+        echo "<pre>";
         print_r ($userdata);
         echo "</pre>";
+
+        
       ?>
       <div class="login-form text-center text-white">
         <h1>Selamat Bergabung <br></h1>
