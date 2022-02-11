@@ -196,14 +196,16 @@
         <br>
         <hr style="border: .1rem solid #fff">
         <label style="font-size:10px">
-        Note : <i class="text-info">Apabila Nama Anda salah</i>, silahkan perbaiki di halaman virtual office Anda karena kami akan <i class="text-info">mencetak SERTIFIKAT </i>sesuai dengan nama yang tertera di akun virtual office Anda. Terima Kasih
+        Note : 
+        - Kami akan melakukan cross check dengan absensi manual, jadi mohon mengisi absensi Anda di meja Panitia.<br>
+        - <i class="text-info">Apabila Nama Anda salah</i>, silahkan perbaiki di halaman virtual office Anda karena kami akan <i class="text-info">mencetak SERTIFIKAT </i>sesuai dengan nama yang tertera di akun virtual office Anda. Terima Kasih
         </label>
       </div>
     </div>
     
   </div>
   <div class=" text-right text-white">
-    <i class="fa fa-power-off m-2 actLogout"></i>
+    <i class="fa fa-power-off m-2 actLogout" title="Ganti Akun Lain ?"></i>
   </div>
 </body>
 </html>
