@@ -199,8 +199,8 @@ class Usermodel extends CI_Model {
 				
 				$session = array(
 					'login_basic' 	=> TRUE,
-					'member_id'		=> $data->secure_id,
-					'secure_id'		=> $data->secure_member_id,
+					'member_id'		=> $data->secure_member_id,
+					'secure_id'		=> $data->secure_id,
 					'member_pass'	=> $data->secure_password,
 					'type'				=> 'member',
 					'hak_access'	=> $data->secure_access,
