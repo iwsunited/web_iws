@@ -141,7 +141,7 @@
             <div class="row">
               <div class="col-md-3 mb-2">
                 <a href="<?=base_url('main/panduan/iBca')?>" target="_blank"><img width="100%"  onmouseover="this.src='<?=base_url('assets/button/i-bca.png')?>';" onmouseout="this.src='<?=base_url('assets/button/i-bca.png')?>';" src="<?=base_url('assets/button/i-bca.png')?>"></a>
-              </div>  
+              </div> 
             </div>
             <div class="row mt-2">
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
@@ -167,6 +167,11 @@
         <div class="card" style="margin-bottom: 1px;">
           <div class="card-body text-center" style="border: 1px solid #ebebeb;">
             <a href="https://play.google.com/store/apps/details?id=com.iws.concept" target="_blank"><img src="<?=base_url('assets/img/gplay.png')?>" width="100%"></a>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom: 1px;">
+          <div class="card-body text-center" style="border: 1px solid #ebebeb;">
+            <a class="btn btn-success" href="<?=base_url('basic')?>" target="_blank">CHECK IN BASIC TRAINING 2022</a>
           </div>
         </div>
         <div class="card">

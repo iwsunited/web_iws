@@ -203,7 +203,8 @@ class Usermodel extends CI_Model {
 					'secure_id'		=> $data->secure_member_id,
 					'member_pass'	=> $data->secure_password,
 					'type'				=> 'member',
-					'hak_access'	=> $data->secure_access
+					'hak_access'	=> $data->secure_access,
+					'pin'	=> $data->secure_username,
 				);
 				
 				$save['session'] 	= $this->session->set_userdata($session);
@@ -256,6 +257,7 @@ class Usermodel extends CI_Model {
 				$data['secure_id']   	= $karyawan->karyawan_setmember;
 				$data['member_pass']  = $karyawan->karyawan_password;
 				$data['access_id'] 		= $karyawan->karyawan_accessid;
+				$data['pin'] 					= '';
 				
 				$this->db->where('login_userid', strtolower($username));
 				$this->db->delete('master_secure_attemp');
@@ -315,6 +317,7 @@ class Usermodel extends CI_Model {
 							$data['member_id']   	= $user->secure_member_id;
 							$data['member_pass']  = $user->secure_password;
 							$data['access_id'] 		= $user->secure_access;
+							$data['pin']					= $user->secure_username;
 							$data['allowed_bank'] = '';
 							if (get('user') == ''){
 								$return['redirect'] 		= ($user->secure_paket == 0)? 'page_shop' : '';
@@ -337,7 +340,8 @@ class Usermodel extends CI_Model {
 				'secure_id'		=> $data['secure_id'],
 				'member_pass'	=> $data['member_pass'],
 				'type'				=> $data['type_user'],
-				'hak_access'	=> $data['access_id']
+				'hak_access'	=> $data['access_id'],
+				'pin'	=> $data['pin']
 			);
 			
 			$data['session'] 	= $this->session->set_userdata($session);
