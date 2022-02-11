@@ -192,7 +192,7 @@
         <h1>Selamat Bergabung <br></h1>
         <h4><?=$userdata->secure_username?></h4>
         <br>
-        <?=$userdata->member_nama?>
+        <?=humanize($userdata->member_nama)?>
         <br>
         <hr style="border: .1rem solid #fff">
         <label style="font-size:10px">
