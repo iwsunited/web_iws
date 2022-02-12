@@ -169,11 +169,6 @@
             <a href="https://play.google.com/store/apps/details?id=com.iws.concept" target="_blank"><img src="<?=base_url('assets/img/gplay.png')?>" width="100%"></a>
           </div>
         </div>
-        <div class="card" style="margin-bottom: 1px;">
-          <div class="card-body text-center" style="border: 1px solid #ebebeb;">
-            <a class="btn btn-success" href="<?=base_url('basic')?>" target="_blank">CHECK IN BASIC TRAINING 2022</a>
-          </div>
-        </div>
         <div class="card">
           <div class="card-body">
             <h3>Bonus Hari Ini</h3>
