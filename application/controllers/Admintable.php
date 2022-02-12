@@ -1502,7 +1502,7 @@ class Admintable extends CI_Controller {
         $theusers = $exp[0];
       }
     }
-    $list = $this->admintablemodel->get_basic_training($theusers, get('filter_nama'));
+    $list = $this->admintablemodel->get_basic_training($theusers, get('filter_nama'),get('filter_status'));
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -1541,8 +1541,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_basic_training($theusers, get('filter_nama')),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_basic_training($theusers, get('filter_nama')),
+      "recordsTotal" => $this->admintablemodel->count_filtered_basic_training($theusers, get('filter_nama'),get('filter_status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_basic_training($theusers, get('filter_nama'),get('filter_status')),
       "data" => $data
     );
     echo json_encode($output);

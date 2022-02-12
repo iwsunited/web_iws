@@ -1868,11 +1868,15 @@ class Admintablemodel extends CI_Model {
 
 	////////////////////////////////////////
 	// GET MEMBER WIDRAWL RSP
-	  function get_basic_training($pin='', $nama = '')
+	  function get_basic_training($pin='', $nama = '', $status = '')
 	  {
 	  	if ($pin != ''){
 	  		$this->db->where('secure_username', 'IWS'.$pin);
 	  	}
+	  	if ($status != ''){
+	  		$this->db->where('basic_sertifikat', $status);
+	  	}
+
 	  	if ($nama != ''){
 	  		$this->db->like('member_nama', $nama, 'BOTH');
 	  	}
@@ -1902,11 +1906,15 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_basic_training($pin='', $nama = '')
+	  function count_filtered_basic_training($pin='',$nama = '', $status = '')
 	  {	
 	  	if ($pin != ''){
 	  		$this->db->where('secure_username', 'IWS'.$pin);
 	  	}
+	  	if ($status != ''){
+	  		$this->db->where('basic_sertifikat', $status);
+	  	}
+
 	  	if ($nama != ''){
 	  		$this->db->like('member_nama', $nama, 'BOTH');
 	  	}
