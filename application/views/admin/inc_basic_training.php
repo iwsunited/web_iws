@@ -25,6 +25,7 @@
                 <th width="10%">ID IWS</th>
                 <th width="10%">Nama Member</th>
                 <th width="10%">Tanggal Masuk</th>
+                <th width="5%">Opsi</th>
               </tr>
             </thead>
           </table>
