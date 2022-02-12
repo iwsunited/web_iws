@@ -13,10 +13,20 @@
     </div>
   </div>
 </div>
+
 <div class="row">
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
     <div class="card">
       <div class="card-body">
+        <label>Status</label>
+        <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
+
+        <select class="form-control" name="status" id="status">
+          <option value="">All</option>
+          <option value="T">Dapat</option>    
+          <option value="F">Tidak</option>    
+        </select>
+        <?=form_close();?>
         <div class="table-responsive ">
           <table id="data_table" class="display" style="width:100%">
             <thead>
@@ -50,6 +60,7 @@
             "data": function(data){
               data.filter_pin       = $('#pin').val();
               data.filter_nama      = $('#nama').val();
+              data.filter_status      = $('#status').val();
             }
         },
         "columnDefs": [{ 
@@ -90,7 +101,7 @@
 
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
-    $('#pin, #nama').change( function() {
+    $('#pin, #nama, #status').change( function() {
         $('#data_table').DataTable().ajax.reload();  
     } );
 
