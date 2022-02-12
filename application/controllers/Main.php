@@ -85,7 +85,7 @@ class Main extends CI_Controller {
 			}
 	}
 
-	public function basic($value='')
+	public function basicx($value='')
 	{
 		if ( $this->session->userdata('login_basic') == TRUE ) {
 			$this->load->view('app_basicsuccess', '');
