@@ -1513,6 +1513,28 @@ class Admintable extends CI_Controller {
       $row[] = $view->secure_username;
       $row[] = humanize($view->member_nama);
       $row[] = date('H:i:s', strtotime($view->basic_created));
+      $model = ($view->basic_sertifikat == 'F')? 'btn-success' : 'btn-danger';
+      $te = ($view->basic_sertifikat == 'F')? 'GET' : 'REMOVE';
+      $button = '<button type="button" class="opsi'.$no.' btn btn-sm '.$model.'" data-id="'.$view->basic_id.'">'.$te.'</button>';
+      $script = "
+        <script>
+        $('.opsi".$no."').click(function(event){
+          id = $(this).data('id');
+          status = $(this).val();
+          event.preventDefault();
+          $.ajax({
+            url: '".base_url('admindata/dapatsertifikat')."' ,
+            data: 'id=' + id,
+            type: 'get',
+            dataType: 'json',
+            success: function(data){
+              $('#data_table').DataTable().ajax.reload(null, false);
+            }
+          }); 
+        })  
+        </script>
+      ";
+      $row[] = $script.$button;
       
       $data[] = $row;
     }

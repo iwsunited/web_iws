@@ -12,6 +12,17 @@ class Adminmodel extends CI_Model {
 		// }
 	}
 
+	public function dapatsertifikat($value='')
+	{
+		$this->db->where('basic_id', get('id'));
+		$ok = $this->db->get('office_basic')->row();
+
+		$object['basic_sertifikat'] = ($ok->basic_sertifikat == 'F')? 'T' : 'F';
+		$this->db->where('basic_id', get('id'));
+		$this->db->update('office_basic', $object);
+		return true;
+	}
+
 	public function report_all_bonus($value='')
 	{
 		$pilihan = post('pilihan');
