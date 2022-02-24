@@ -183,7 +183,7 @@
       data: {ok:'ok'},
     })
     .done(function( data ) {
-      
+      $('.btn-reload').click();
     })
     .always(function(){
       $('.btn-reload').click();
