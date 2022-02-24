@@ -186,7 +186,7 @@
       
     })
     .always(function(){
-      $('.'+theCard).load(" ."+theCard+" > *");
+      $('.btn-reload').click();
       $('body').loading('stop');
     });
   })
