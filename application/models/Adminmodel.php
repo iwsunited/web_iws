@@ -1344,7 +1344,7 @@ class Adminmodel extends CI_Model {
 	
 		if ($return['status']){
 			$this->load->model('bcamodel');
-			if (post('bank') == 'bca'){
+			if (post('bank') == 'BCA'){
 				$this->bcamodel->do('transfer_bisnis', ['amount' => post('amount'), 'pesan' => 'API BISNIS','no_rekening' => $norek]);
 			}else{
 				$this->bcamodel->do('transfer_bisnis_lain', ['amount' => post('amount'), 'pesan' => 'API BISNIS','no_rekening' => $norek, 'kode_bank' => post('bank')]);
