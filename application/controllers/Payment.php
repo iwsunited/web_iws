@@ -85,6 +85,7 @@ class Payment extends CI_Controller {
 	public function send_wa($saleid='', $saleuser='')
 	{
 		$userdata = userdata(['secure_id' => $saleuser]);
+		$this->db->join('master_payment', 'payment_id = sale_payment', 'left');
 		$getShop = $this->db->get_where('master_sale', ['sale_id' => $saleid])->row();
 		$wa_mess = "*KONFIRMASI PEMBELIAN* \n". $userdata->secure_username.', ';
 		$wa_mess .= $userdata->member_nama.', ';
