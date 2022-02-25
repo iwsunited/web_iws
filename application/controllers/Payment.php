@@ -72,6 +72,7 @@ class Payment extends CI_Controller {
 
 					$this->load->model('adminmodel');
 					$this->adminmodel->konfirmasi_pembelian($sale->sale_id, 'sukses', 'callback');
+					$this->send_wa($sale->sale_id, $sale->sale_secureid);
 
 					$this->db->insert('master_callback_bni', $data_aslixx);
 					echo '{"status":"000"}';
@@ -79,6 +80,43 @@ class Payment extends CI_Controller {
 				}
 			}
 		}
+	}
+
+	public function send_wa($saleid='', $saleuser='')
+	{
+		$userdata = userdata(['secure_id' => $saleuser]);
+		$getShop = $this->db->get_where('master_sale', ['sale_id' => $saleid])->row();
+		$wa_mess = "*KONFIRMASI PEMBELIAN* \n". $userdata->secure_username.', ';
+		$wa_mess .= $userdata->member_nama.', ';
+		$nama_kota = $userdata->member_kota;
+		if ($userdata->member_kota > 0){
+			$get_ko = $this->db->get_where('master_city', ['city_id' => $userdata->member_kota]);
+			if ($get_ko->num_rows() > 0){
+				$nama_kota = $get_ko->row()->city_name;
+			}else{
+				$nama_kota = 'kosong';
+			}
+		}
+		$wa_mess .= $nama_kota.', ';
+		$wa_mess .= 'wa.me/62'.$userdata->member_wa.', ';
+		$wa_mess .= $getShop->sale_orderid.', ';
+		$wa_mess .= date('d/m/Y', strtotime($userdata->member_tanggal_join)).', ';
+		$barang_yang_dibeli = '';
+		$nomer_barang = 0;
+		foreach (json_decode($getShop->sale_datapembelian) as $barang) {
+			$barang_yang_dibeli .= ($nomer_barang > 0)? ' | ' : '';
+			$barang_yang_dibeli .= $barang->name.' Jml '.$barang->qty.' Pcs';
+			$nomer_barang++;
+		}
+		$wa_mess .= $barang_yang_dibeli.', ';
+		$wa_mess .= humanize($getShop->sale_method).' '.$getShop->payment_name.', ';
+		$wa_mess .= humanize($getShop->sale_pengiriman);
+		if ($getShop->sale_datapengiriman != ''){
+			$kurir = json_decode($getShop->sale_datapengiriman);
+    	$wa_mess .= ' '.strtoupper($kurir->kirim_kurir);
+		}
+
+		$this->smsmodel->send_wa(option('wa_server'), $wa_mess);
 	}
 	
 
