@@ -441,7 +441,7 @@ class Shopmodel extends CI_Model {
 				}
 			}
 			$wa_mess .= $nama_kota.', ';
-			$wa_mess .= 'https://wa.me/62'.$userdata->member_wa.', ';
+			$wa_mess .= 'wa.me/62'.$userdata->member_wa.', ';
 			$wa_mess .= $getShop->sale_orderid.', ';
 			$wa_mess .= date('d/m/Y', strtotime($userdata->member_tanggal_join)).', ';
 			$barang_yang_dibeli = '';
