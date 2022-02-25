@@ -412,7 +412,7 @@ class Shopmodel extends CI_Model {
 			$return['type'] = 'success';
 
 			//add_message('0', 'Konfirmasi Pembelian Produk','Member melakukan konfirmasi pembelian produk <a href="'.base_url('adminpage/sale_produk?sale_status=proses').'">disini</a>', post('sale_id'), 'notif_pembelian');
-
+			$this->db->join('master_payment', 'sale_payment = payment_id', 'left');
 			$getShop = $this->db->get_where('master_sale', ['sale_id' => post('sale_id')])->row();
 			$sale_price = $getShop->sale_price;
 	    $sale_ongkir = $getShop->sale_ongkir;
@@ -429,7 +429,37 @@ class Shopmodel extends CI_Model {
 			$data_email['additional']['confirm_total'] = $shop_total;
 			// $this->mainmodel->send_email(option('email_server'), 'KONFIRMASI PEMBAYARAN', $this->load->view('app_email', $data_email, TRUE));
 
-			$this->smsmodel->send_wa(option('wa_server'), 'User *'.$userdata->secure_username.'* Melakukan konfirmasi Pembayaran dengan sale id : *'.$getShop->sale_orderid.'*');
+			$wa_mess = "*KONFIRMASI PEMBELIAN* \n". $userdata->secure_username.', ';
+			$wa_mess .= $userdata->member_nama.', ';
+			$nama_kota = $userdata->member_kota;
+			if ($userdata->member_kota > 0){
+				$get_ko = $this->db->get_where('master_city', ['city_id' => $userdata->member_kota]);
+				if ($get_ko->num_rows() > 0){
+					$nama_kota = $get_ko->row()->city_name;
+				}else{
+					$nama_kota = 'kosong';
+				}
+			}
+			$wa_mess .= $nama_kota.', ';
+			$wa_mess .= 'https://wa.me/62'.$userdata->member_wa.', ';
+			$wa_mess .= $getShop->sale_orderid.', ';
+			$wa_mess .= date('d/m/Y', strtotime($userdata->member_tanggal_join)).', ';
+			$barang_yang_dibeli = '';
+			$nomer_barang = 0;
+			foreach (json_decode($getShop->sale_datapembelian) as $barang) {
+				$barang_yang_dibeli .= ($nomer_barang > 0)? ', ' : '';
+				$barang_yang_dibeli .= $barang->name.' Jml '.$barang->qty.' Pcs';
+				$nomer_barang++;
+			}
+			$wa_mess .= $barang_yang_dibeli.', ';
+			$wa_mess .= humanize($getShop->sale_method).' '.$getShop->payment_name.', ';
+			$wa_mess .= humanize($getShop->sale_pengiriman);
+			if ($getShop->sale_datapengiriman != ''){
+				$kurir = json_decode($getShop->sale_datapengiriman);
+      	$wa_mess .= ' '.strtoupper($kurir->kirim_kurir);
+			}
+
+			$this->smsmodel->send_wa(option('wa_server'), $wa_mess);
 
 			$text = 'User '.$userdata->secure_username.' Melakukan konfirmasi Pembayaran dengan sale id : '.$getShop->sale_orderid;
 			$this->androidmodel->sendPushNotif($text);
