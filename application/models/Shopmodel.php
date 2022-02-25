@@ -447,7 +447,7 @@ class Shopmodel extends CI_Model {
 			$barang_yang_dibeli = '';
 			$nomer_barang = 0;
 			foreach (json_decode($getShop->sale_datapembelian) as $barang) {
-				$barang_yang_dibeli .= ($nomer_barang > 0)? ', ' : '';
+				$barang_yang_dibeli .= ($nomer_barang > 0)? ' | ' : '';
 				$barang_yang_dibeli .= $barang->name.' Jml '.$barang->qty.' Pcs';
 				$nomer_barang++;
 			}
