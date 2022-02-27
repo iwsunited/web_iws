@@ -66,7 +66,8 @@ class Payment extends CI_Controller {
 					$sale = $this->db->get('master_sale')->row();
 
 					$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
-					$object_update_sale['sale_price'] = $data_asli['payment_amount'];
+					$object_update_sale['sale_totalbayar'] = $data_asli['payment_amount'];
+					$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
 					$this->db->where('sale_id', $sale->sale_id);
 					$this->db->update('master_sale', $object_update_sale);
 
