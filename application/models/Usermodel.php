@@ -692,7 +692,7 @@ class Usermodel extends CI_Model {
 					$userdata = $get_user->row();
 					$cek_email = $this->db->get_where('master_forget', ['forget_userid' => $userdata->secure_id, 'forget_status' => 'F', 'forget_date >=' => date('Y-m-d H:i:s', strtotime('-12 Hours'))]);
 					if ($cek_email->num_rows() > 0){
-						$return['status'] = false;
+						$return['status'] = false;	
 						$return['message'] = 'Mohon menunggu, kami telah mengirimkan E-Mail dan WA kepada Anda, apabila tidak menerima, Anda dapat melakukan konfirmasi ke Admin dalam 1x24 Jam';
 					}
 				}
@@ -781,7 +781,7 @@ class Usermodel extends CI_Model {
 		return $return;
 	}
 
-	public function save_image_uploads(){
+	public function save_image_upload(){
 		$return['status'] = true;
 		$return['type'] = 'error';
 		$return['message'] = '';
