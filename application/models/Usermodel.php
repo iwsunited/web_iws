@@ -24,11 +24,27 @@ class Usermodel extends CI_Model {
 			$return['status'] = false;
 			$return['message'] = validation_errors(' ',' <br>');
 		}
+
+		$userdata = userdata();
+
+		$userid = post('userid');
+		$this->db->where('secure_id', $userid);
+		$this->db->where('secure_password', md5(post('old_pass')));
+		$get = $this->db->get('master_secure');
+		if ($get->num_rows() == 0){
+			$return['status'] = false;
+			$return['message'] = 'Password Lama Salah';
+		}
 	
 		if ($return['status']){
-			$this->db->where('secure_id', post('userid'));
+			$this->db->where('secure_id', $userid);
 			$object['secure_password'] = md5(post('new_pass'));
 			$this->db->update('master_secure', $object);
+
+			$perubahan['password'] = md5(post('new_pass'));
+			$perubahan['password_old'] = md5(post('old_pass'));
+			$this->historymodel->insert($perubahan, $userid);
+
 			$return['type'] = 'success';
 			$return['message'] = 'Password Berhasil Diubah';
 		}

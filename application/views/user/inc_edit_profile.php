@@ -517,7 +517,7 @@
 								<?php echo $this->session->flashdata('password_message'); ?>
 								
 								<?php echo form_open('', ['id' => 'save_password']); ?> 
-								<input type="hidden" name="userid" value="<?=$user->member_id?>">
+								<input type="hidden" name="userid" value="<?=$user->secure_id?>">
 									<?php if ($this->accessmodel->CheckHakAccess('edit') == false){
 									 ?>
 										<div class="form-group">
