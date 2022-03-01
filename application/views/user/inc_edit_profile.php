@@ -361,27 +361,7 @@
 		<div class="col-md-4 col-lg-4">
 			<div class="card">
 	      <div class="card-body">
-					<?php 
-						
-					//if ( in_array($this->session->userdata('hak_access'), $allowd_userid) ):
-						if ( $this->input->post('update_pass') ) {
-
-							$this->form_validation->set_rules('new_pass', 'Password', 'trim|required|min_length[5]|max_length[12]');
-							if ($this->form_validation->run() == TRUE) {
-							
-								$this->db->update('master_secure', array('secure_password' => md5( $this->input->post('new_pass') )), array('secure_id' => $this->input->post('user_id')) );
-								$this->session->set_flashdata('password_message', alert('success', 'Password diperbaharui !'));
-
-							} else {
-							
-								$this->session->set_flashdata('password_message', alert('error', validation_errors() ));
-
-							}
-						
-						}
-
-					?>
-
+					
 						<div class="card"> 
 							<div class="card-block">
 								<h4 class="card-title"><i class="mdi mdi-email"></i> Ganti E-Mail</h4>
