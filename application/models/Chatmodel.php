@@ -73,9 +73,11 @@ class Chatmodel extends CI_Model {
 			$insert['tiket_userid'] = secureid();
 			$this->db->insert('master_tiket', $insert);
 			$return['type'] = 'success';
+			$nomer = $this->db->insert_id();
 			$return['id'] = $this->db->insert_id();
-
-			$text = 'User '.userdata()->secure_username.' Membuat tiket baru dengan judul : "'.post('judul').'"';
+			$username = userdata()->secure_username;
+			$text = 'User '.$username.' Membuat tiket baru dengan judul : "'.post('judul').'"';
+			$this->smsmodel->send_wa(option('wa_server'),'User *'.$username.'* Membuat tiket baru, LINK : '.base_url('adminpage/tiketadmin?todo=show_detail&detail_id='.$nomer));
 			makeNotif($text,'1','2','adminpage/tiketadmin'); // Notif Ke admin
 			$this->androidmodel->sendPushNotif($text);
 			$this->androidmodel->sendPushWeb('token_admin', $text);
