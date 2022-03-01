@@ -19,7 +19,10 @@
                 	?>
                 </h3>
                 <?php 
-                  $blink = (date('d-m-Y', strtotime('-2 days')) >= date('d', strtotime("26"))) ? 'text-blink':'';?>
+                  $tnggal_habis = $this->smsmodel->cekBalance()->expired;
+                  $kasiknotif = date('d-m-Y', strtotime($tnggal_habis.'-4 days'));
+                  $blink = (date('d-m-Y', strtotime($kasiknotif)) >= date('d', strtotime("24"))) ? 'text-blink':'';?>
+
                 <span class="text-white op-5 <?=$blink?>"><?php echo $this->smsmodel->cekBalance()->expired;?></span>
               </div>
             </div>
