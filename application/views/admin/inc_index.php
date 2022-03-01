@@ -18,7 +18,9 @@
                 		echo 'Credit : '.angka($this->smsmodel->cekBalance()->credit);
                 	?>
                 </h3>
-                <span class="text-white op-5"><?php echo $this->smsmodel->cekBalance()->expired;?></span>
+                <?php 
+                  $blink = (date('d-m-Y', strtotime('-2 days')) >= date('d', strtotime("26"))) ? 'text-blink':'';?>
+                <span class="text-white op-5 <?=$blink?>"><?php echo $this->smsmodel->cekBalance()->expired;?></span>
               </div>
             </div>
           </div> 
