@@ -31,8 +31,8 @@
                 <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
             </div>
             <div class="form-group">&nbsp;<i class="mdi mdi-minus"></i>&nbsp;
-            <button type=" button" class="change_status btn btn-info btn-sm" data-status="cetak">Cetak BASTP</button>&nbsp;
-            <button type=" button" class="change_status btn btn-success btn-sm" data-status="sukses">Sukses</button>
+            <button type="button" class="change_status btn btn-info btn-sm" data-status="cetak">Cetak BASTP</button>&nbsp;
+            <button type="button" class="change_status btn btn-success btn-sm" data-status="sukses">Sukses</button>
           </div>
           <?php echo form_close(); ?> 
           
