@@ -340,9 +340,8 @@ class Admintable extends CI_Controller {
       $pengiriman = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
       if ($pengiriman == 'Dikirim'){
         $pengiriman .= '(';
-        foreach (json_decode($view->sale_datapengiriman) as $key => $value) {
-          $pengiriman .= $value->kirim_kurir;
-        }
+        $kurir = json_decode($view->sale_datapengiriman);
+        $pengiriman .= $kurir->kirim_kurir;
         $pengiriman .= ')';
       }
       $row[] = 
