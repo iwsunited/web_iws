@@ -344,7 +344,7 @@ class Admintable extends CI_Controller {
         $pengiriman .= $kurir->kirim_kurir;
         $pengiriman .= ')';
       }
-      $row[] = 
+      $row[] = $pengiriman;
 
       $isi_produk = '';
       foreach (json_decode($view->sale_datapembelian) as $key => $value) {
