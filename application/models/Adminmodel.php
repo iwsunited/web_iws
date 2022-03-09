@@ -817,9 +817,10 @@ class Adminmodel extends CI_Model {
 				$dataID = explode('" type="hidden">', $explode1[1]);
 				$tanggal = explode('|', $dataID[0])[0];
 				$secureid = explode('|', $dataID[0])[1];
+				$nominal = explode('|', $dataID[0])[2];
 				$mode = get('mode');
 
-				$this->transfer_bonus($tanggal,$secureid,$mode);
+				$this->transfer_bonus($tanggal,$secureid,$mode,$nominal);
 			}
 			$return['type'] = 'success';
 			$return['message'] = 'Semua Bonus Telah di '.$mode;
