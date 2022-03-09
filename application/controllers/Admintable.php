@@ -500,12 +500,14 @@ class Admintable extends CI_Controller {
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-primary ml-1 transfer'.$no.'">Antrikan</button>';
-        $kirim_notif = '<button
-            type="button"  
-            data-mode="arsip"
-            class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
-            Kirim Notif
-          </button>';
+            if ( $this->session->userdata('hak_access') == '1' ){
+              $kirim_notif = '<button
+                  type="button"  
+                  data-mode="arsip"
+                  class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
+                  Kirim Notif
+                </button>';
+              }
       }
       
       
