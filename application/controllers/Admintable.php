@@ -469,7 +469,7 @@ class Admintable extends CI_Controller {
             type="button" 
             data-mode="terkirim"
             data-bank="bca"
-            data-nominal=""
+            data-nominal="'.$view->bonus_amount.'"
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-info ml-1 transfer'.$no.'">Transfer</button>';
