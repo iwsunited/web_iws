@@ -337,7 +337,16 @@ class Admintable extends CI_Controller {
       //   $pembayaran .= sprintf("%08d", $view->sale_id);
       // }
       $row[] = $pembayaran;
-      $row[] = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
+      $pengiriman = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
+      if ($pengiriman == 'Dikirim'){
+        $pengiriman .= '(';
+        foreach (json_decode($view->sale_datapengiriman) as $key => $value) {
+          $pengiriman .= $value->kirim_kurir;
+        }
+        $pengiriman .= ')';
+      }
+      $row[] = 
+
       $isi_produk = '';
       foreach (json_decode($view->sale_datapembelian) as $key => $value) {
         $isi_produk .= $value->name.' ('.$value->qty.')<br>';
