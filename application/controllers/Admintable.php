@@ -436,7 +436,7 @@ class Admintable extends CI_Controller {
     foreach ($list as $view) {
       $no++;
       $row = array();
-      $row[] = '<input value="'.date('Y-m-d', strtotime($view->bonus_date)).'|'.$view->bonus_secureid.'" type="hidden">';
+      $row[] = '<input value="'.date('Y-m-d', strtotime($view->bonus_date)).'|'.$view->bonus_secureid.'|'.$view->bonus_amount.'" type="hidden">';
       $row[] = $view->secure_username;
       $row[] = $view->member_nama;
       $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
