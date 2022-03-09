@@ -339,9 +339,9 @@ class Admintable extends CI_Controller {
       $row[] = $pembayaran;
       $pengiriman = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
       if ($pengiriman == 'Dikirim'){
-        $pengiriman .= '(';
+        $pengiriman .= ' (';
         $kurir = json_decode($view->sale_datapengiriman);
-        $pengiriman .= $kurir->kirim_kurir;
+        $pengiriman .= strtoupper($kurir->kirim_kurir);
         $pengiriman .= ')';
       }
       $row[] = $pengiriman;
