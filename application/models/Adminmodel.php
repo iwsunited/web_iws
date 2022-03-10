@@ -757,8 +757,10 @@ class Adminmodel extends CI_Model {
 					$return['message'] = 'Transfer Gagal karena nomer rekening / kode bank tidak valid';
 					$kirim_wa = false;
 				}
+			}else{
+				$nominal = 0;
 			}
-			$nominal = 0;
+			
 			foreach ($get->result() as $data_trf) {
 				if ($mode == 'terkirim'){
 					if ($data_trf->bonus_status == 'antri'){
