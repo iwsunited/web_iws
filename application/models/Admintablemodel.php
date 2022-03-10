@@ -783,6 +783,9 @@ class Admintablemodel extends CI_Model {
 	  	if ($khusus == 'khusus_bni'){
 	  		$this->db->where('bank_id >', '1');
 	  		// $this->db->where('bank_id >', '2');
+	  	}else if ($khusus == 'khusus_bri'){
+	  		$this->db->where('bank_id', '2');
+	  		// $this->db->where('bank_id >', '2');
 	  	}
 
 	  	if (($datemin != '') && ($status != 'antri')){

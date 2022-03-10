@@ -733,6 +733,52 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function get_bonus_bri(){
+
+    $list = $this->admintablemodel->get_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bri');
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = 'P';
+      $row[] = date('Y').'IWS';
+      $row[] = 'INDONESIA_WS';
+      $row[] = 'IFT_BULK';
+      $row[] = date('d/m/Y').'&nbsp;';
+      $row[] = 'IDR';
+      $row[] = $view->bonus_amount.'&nbsp;';
+      $row[] = $view->secure_username;
+      $row[] = '';
+      $row[] = 'our';
+      $row[] = '003301004228306&nbsp;';
+      $row[] = "INDONESIA WIJAYA SEJAHTERA";
+      $row[] = $view->member_no_rekening.'&nbsp;';
+      $row[] = strtoupper($view->member_nama_rekening);
+      $row[] = "MALANG";
+      $row[] = "";
+      $row[] = "ID";
+      $row[] = "0002&nbsp;";
+      $row[] = "";
+      $row[] = "";
+      $row[] = "";
+      $row[] = "";
+      $row[] = "";
+      $row[] = "";
+      $row[] = "";
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bni'),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bni'),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
   function sale_pengiriman(){
 
     $list = $this->admintablemodel->get_pengiriman(get('status_kurir'), get('pin'), get('nama'));
