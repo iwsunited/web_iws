@@ -758,7 +758,7 @@ class Adminmodel extends CI_Model {
 					$kirim_wa = false;
 				}
 			}
-			
+			$nominal = 0;
 			foreach ($get->result() as $data_trf) {
 				if ($mode == 'terkirim'){
 					if ($data_trf->bonus_status == 'antri'){
