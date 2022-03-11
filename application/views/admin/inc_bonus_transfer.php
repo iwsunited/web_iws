@@ -77,7 +77,7 @@
             <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/get_bonus')?>">
               <thead>
                 <tr> 
-                  <th width="10%">No</th>
+                  <th width="5%">No</th>
                   <th width="10%">Select</th>
                   <th width="10%">PIN</th>
                   <th width="10%">NAMA MEMBER</th>
