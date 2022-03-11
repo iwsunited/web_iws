@@ -81,6 +81,7 @@
             <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/get_bonus_bni')?>">
               <thead>
                 <tr> 
+                  <th width="10%">No</th>
                   <th width="10%">Select</th>
                   <th width="10%">PIN</th>
                   <th width="10%">NAMA MEMBER</th>
@@ -113,10 +114,10 @@
           {
             "orderable": false,
             "className": 'select-checkbox',
-            "targets":   [ 0 ]
+            "targets":   [ 1 ]
           },
           {
-            "targets": [ 5,8 ], 
+            "targets": [ 6,9 ], 
             "orderable": false, 
             "searchable": false,
           } ],
