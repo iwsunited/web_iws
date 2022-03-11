@@ -822,19 +822,19 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
 	  	switch ($_GET['order'][0]['column']) {
-	  		case '1':
+	  		case '2':
 	  			$ordering = 'secure_username';
 	  			break;
-	  		case '2':
+	  		case '3':
 	  			$ordering = 'member_nama';
 	  			break;
-	  		case '3':
+	  		case '4':
 	  			$ordering = 'bonus_date';
 	  			break;
-	  		case '5':
+	  		case '6':
 	  			$ordering = 'bonus_amount';
 	  			break;
-	  		case '7':
+	  		case '8':
 	  			$ordering = 'bonus_status';
 	  			break;
 	  		default:
@@ -858,13 +858,17 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 	  	if ($khusus == 'khusus_bni'){
-	  		$this->db->where('bank_id >', '2');
+	  		$this->db->where('bank_id >', '1');
+	  		// $this->db->where('bank_id >', '2');
+	  	}else if ($khusus == 'khusus_bri'){
+	  		$this->db->where('bank_id', '2');
+	  		// $this->db->where('bank_id >', '2');
 	  	}
 
-	  	if ($datemin != ''){
+	  	if (($datemin != '') && ($status != 'antri')){
 	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
 	  	}
-	  	if ($datemax != ''){
+	  	if (($datemax != '') && ($status != 'antri')){
 	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
 	  	}
 
@@ -895,19 +899,19 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
 	  	switch ($_GET['order'][0]['column']) {
-	  		case '1':
+	  		case '2':
 	  			$ordering = 'secure_username';
 	  			break;
-	  		case '2':
+	  		case '3':
 	  			$ordering = 'member_nama';
 	  			break;
-	  		case '3':
+	  		case '4':
 	  			$ordering = 'bonus_date';
 	  			break;
-	  		case '5':
+	  		case '6':
 	  			$ordering = 'bonus_amount';
 	  			break;
-	  		case '7':
+	  		case '8':
 	  			$ordering = 'bonus_status';
 	  			break;
 	  		default:
