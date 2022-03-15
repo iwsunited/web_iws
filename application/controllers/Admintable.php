@@ -660,6 +660,15 @@ class Admintable extends CI_Controller {
             class="btn btn-sm btn-danger ml-1 kirim_notif'.$no.'" >
             Kirim Notif
           </a>';
+      }else if ($view->bonus_status == 'arsip'){
+        $transfer = '<button 
+            type="button" 
+            data-mode="antriulang"
+            data-bank=""
+            data-nominal=""
+            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+            data-user="'.$view->bonus_secureid.'"
+            class="btn btn-sm btn-primary ml-1 transfer'.$no.'">Kembalikan ke Antri</button>';
       }
       
       

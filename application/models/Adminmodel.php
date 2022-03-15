@@ -789,6 +789,21 @@ class Adminmodel extends CI_Model {
 					$return['type'] = 'success';
 					$return['message'] = 'Bonus Di Arsipkan';
 					$this->bonusmodel->arsipkan($data_trf->bonus_id,$data_trf->bonus_secureid);
+				}else if ($mode == 'antriulang'){
+					$return['type'] = 'success';
+					$return['message'] = 'Sukses Antrikan';
+					$bonus_update['bonus_status'] = 'antri';
+					$this->db->where('bonus_status', 'terkirim');
+					$this->db->where('bonus_id', $data_trf->bonus_id);
+					$this->db->where('bonus_secureid', $data_trf->bonus_secureid);
+					$this->db->update('master_bonus', $bonus_update);
+
+					$this->db->where('saldo_secureid', $data_trf->bonus_secureid);
+					$get_saldo_last = $this->db->get('master_saldo')->row();
+
+					$this->db->where('saldo_secureid', $data_trf->bonus_secureid);
+					$this->db->update('master_saldo', ['saldo_keluar' => $get_saldo_last->saldo_keluar - $data_trf->bonus_amount]);
+
 				}
 			}
 			if ($mode == 'terkirim'){
