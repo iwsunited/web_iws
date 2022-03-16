@@ -42,6 +42,7 @@
                 <th>Bank</th>
                 <th>Nama Rekening</th>
                 <th>No Rekening</th>
+                <th>Bonus</th>
                 <th>Jumlah Transfer</th>
               </tr>
             </thead>
@@ -66,7 +67,7 @@
         "orderMulti": false,
         "order" : [[2, 'desc']],
         "ajax": {
-            "url": "<?php echo base_url('admintable/report_bonus')?>",
+            "url": "<?php echo base_url('admintable/report_bonus_terbayar')?>",
             "type": "GET",
             "data": function(data){
               data.mindate      = $('#min').val();
