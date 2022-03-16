@@ -65,7 +65,7 @@
         "processing": true, 
         "serverSide": true,  
         "orderMulti": false,
-        "order" : [[2, 'desc']],
+        "order" : [[0, 'desc']],
         "ajax": {
             "url": "<?php echo base_url('admintable/report_bonus_terbayar')?>",
             "type": "GET",
@@ -76,7 +76,7 @@
             }
         },
         "columnDefs": [{ 
-            "targets": [ 0, 7 ], 
+            "targets": [ 0,1,2,3,4,5,6,7,8,9 ], 
             "orderable": false, 
             "searchable": false,
         }],
