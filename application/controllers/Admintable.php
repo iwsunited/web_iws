@@ -1005,7 +1005,47 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
-  function report_bonus(){
+  public function report_bonus_terbayar($value='')//ubahini
+  {
+    $list = $this->admintablemodel->get_bonus(get('mindate'),get('maxdate'), 'terkirim', get('bank'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+
+      $row[] = $no;
+      $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
+      if (get('status') == 'terkirim'){
+        $row[] = date('d F Y H:i:s', strtotime($view->bonus_senddate));
+      }
+
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = $view->bank_nama;
+      $row[] = $view->member_nama_rekening;
+      $row[] = $view->member_no_rekening;
+      $explode = explode(', ', $view->bonus_name);
+      $isi = '';
+      $content = '';
+      foreach (array_count_values($explode) as $key => $value) {
+        $isi .= $key.' ('.$value.') <br>';
+      }
+      $row[] = $isi;
+      $row[] = uang($view->bonus_amount);
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), 'terkirim', get('bank')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), 'terkirim', get('bank')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }
+
+  function report_bonus(){ 
 
     $list = $this->admintablemodel->get_report_bonus(get('status'), get('mindate'), get('maxdate') );
     $data = array();
