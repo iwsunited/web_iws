@@ -47,6 +47,7 @@
                 <th>Tanggal</th>
                 <th>User</th>
                 <th>Harga Total</th>
+                <th>Produk</th>
                 <th>Kurir</th>
                 <th>Option</th>
               </tr>
@@ -126,7 +127,7 @@
             }
         },
         "columnDefs": [{ 
-            "targets": [ 0, 5, 6, 7 ], 
+            "targets": [ 0, 5, 6, 7, 8 ], 
             "orderable": false, 
             "searchable": false,
         }],
