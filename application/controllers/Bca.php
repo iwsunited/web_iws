@@ -234,6 +234,9 @@ class Bca extends CI_Controller {
 					if (date('Y-m-d', strtotime($data_sale->sale_date)) != date('Y-m-d')){
 						$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 			    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+					}else if ($data_sale->sale_price < 10){
+						$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 					}else{
 						if ($data_sale->sale_status == 'belum_bayar'){
 							$sale_price = $data_sale->sale_price;
