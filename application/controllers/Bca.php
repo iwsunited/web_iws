@@ -491,6 +491,7 @@ class Bca extends CI_Controller {
 								); 
 
 								$this->load->model('adminmodel');
+								$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
 								$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s');
 								$object_update_sale['sale_totalbayar'] = $harga_total;
 								$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
