@@ -126,7 +126,8 @@ class Ongkirmodel extends CI_Model {
 			$return['type'] = 'success';
 
 			$weight = 0;
-			$thekurir = 'jne:ide:pos';
+			// $thekurir = 'jne:ide:pos'; 
+			$thekurir = 'jne:pos'; 
 
 			foreach ($this->cart->contents() as $items){
 				$weight += $items['weight'] * $items['qty'];
@@ -137,7 +138,8 @@ class Ongkirmodel extends CI_Model {
         }
         // cek apakah beli skincare / lain
         if ($items['shipping'] == 'jne'){
-        	$thekurir = 'jne:ide';
+        	// $thekurir = 'jne:ide';
+        	$thekurir = 'jne';
         }
 			}
 			$kecamatan = (get('kecamatan'))? get('kecamatan') : userdata()->member_kecamatan;
