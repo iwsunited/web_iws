@@ -1065,31 +1065,32 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'bonus_date';
 	  			break;
 	  		case '2':
-	  			if ($status == 'terkirim'){$ordering = 'bonus_senddate';}else{ $ordering = 'secure_username'; }
+	  			$ordering = 'secure_username';
+	  			if ($status != 'terkirim'){ $ordering = 'bonus_senddate'; }
 	  			break;
 	  		case '3':
 	  			$ordering = 'secure_username';
-	  			if ($status == 'terkirim'){ $ordering = 'member_nama'; }
+	  			if ($status != 'terkirim'){ $ordering = 'member_nama'; }
 	  			break;
 	  		case '4':
 	  			$ordering = 'member_nama';
-	  			if ($status == 'terkirim'){ $ordering = 'bank_nama'; }
+	  			if ($status != 'terkirim'){ $ordering = 'bank_nama'; }
 	  			break;
 	  		case '5':
 	  			$ordering = 'bank_nama';
-	  			if ($status == 'terkirim'){ $ordering = 'member_nama_rekening'; }
+	  			if ($status != 'terkirim'){ $ordering = 'member_nama_rekening'; }
 	  			break;
 	  		case '6':
 	  			$ordering = 'member_nama_rekening';
-	  			if ($status == 'terkirim'){ $ordering = 'bonus_amount'; }
+	  			if ($status != 'terkirim'){ $ordering = 'bonus_amount'; }
 	  			break;
 	  		case '7':
 	  			$ordering = 'bonus_date';
-	  			if ($status == 'terkirim'){ $ordering = 'bonus_amount'; }
+	  			if ($status != 'terkirim'){ $ordering = 'bonus_amount'; }
 	  			break;
 	  		case '8':
 	  			$ordering = 'bonus_amount';
-	  			if ($status == 'terkirim'){ $ordering = 'bonus_date'; }
+	  			if ($status != 'terkirim'){ $ordering = 'bonus_date'; }
 	  			break;
 	  		default:
 	  			$ordering = 'bonus_date';
