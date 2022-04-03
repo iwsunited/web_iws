@@ -823,14 +823,17 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
 	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = ($status == 'terkirim')? 'bonus_date' : '';
+	  			break;
 	  		case '2':
-	  			$ordering = 'secure_username';
+	  			$ordering = ($status == 'terkirim')? 'bonus_senddate' : 'secure_username';
 	  			break;
 	  		case '3':
-	  			$ordering = 'member_nama';
+	  			$ordering = ($status == 'terkirim')? 'secure_username' : 'member_nama';
 	  			break;
 	  		case '4':
-	  			$ordering = 'bonus_date';
+	  			$ordering = ($status == 'terkirim')? 'member_nama' : 'bonus_date';
 	  			break;
 	  		case '6':
 	  			$ordering = 'bonus_amount';
@@ -901,14 +904,17 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
 	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = ($status == 'terkirim')? 'bonus_date' : '';
+	  			break;
 	  		case '2':
-	  			$ordering = 'secure_username';
+	  			$ordering = ($status == 'terkirim')? 'bonus_senddate' : 'secure_username';
 	  			break;
 	  		case '3':
-	  			$ordering = 'member_nama';
+	  			$ordering = ($status == 'terkirim')? 'secure_username' : 'member_nama';
 	  			break;
 	  		case '4':
-	  			$ordering = 'bonus_date';
+	  			$ordering = ($status == 'terkirim')? 'member_nama' : 'bonus_date';
 	  			break;
 	  		case '6':
 	  			$ordering = 'bonus_amount';
@@ -1065,31 +1071,25 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'bonus_date';
 	  			break;
 	  		case '2':
-	  			$ordering = 'bonus_senddate';
+	  			$ordering = ($status == 'terkirim')? 'bonus_senddate' : 'secure_username';
 	  			break;
 	  		case '3':
-	  			$ordering = 'secure_username';
-	  			if ($status != 'terkirim'){ $ordering = 'member_nama'; }
+	  			$ordering = ($status == 'terkirim')? 'secure_username' : 'member_nama';
 	  			break;
 	  		case '4':
-	  			$ordering = 'member_nama';
-	  			if ($status != 'terkirim'){ $ordering = 'bank_nama'; }
+	  			$ordering = ($status == 'terkirim')? 'member_nama' : 'bank_nama';
 	  			break;
 	  		case '5':
-	  			$ordering = 'bank_nama';
-	  			if ($status != 'terkirim'){ $ordering = 'member_nama_rekening'; }
+	  			$ordering = ($status == 'terkirim')? 'bank_nama' : 'member_nama_rekening';
 	  			break;
 	  		case '6':
-	  			$ordering = 'member_nama_rekening';
-	  			if ($status != 'terkirim'){ $ordering = 'bonus_amount'; }
+	  			$ordering = ($status == 'terkirim')? 'member_nama_rekening' : 'bonus_date';
 	  			break;
 	  		case '7':
-	  			$ordering = 'bonus_date';
-	  			if ($status != 'terkirim'){ $ordering = 'bonus_amount'; }
+	  			$ordering = ($status == 'terkirim')? 'bonus_date' : 'bonus_amount';
 	  			break;
 	  		case '8':
-	  			$ordering = 'bonus_amount';
-	  			if ($status != 'terkirim'){ $ordering = 'bonus_date'; }
+	  			$ordering = ($status == 'terkirim')? 'bonus_amount' : 'bonus_date';
 	  			break;
 	  		default:
 	  			$ordering = 'bonus_date';
@@ -1131,32 +1131,25 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'bonus_date';
 	  			break;
 	  		case '2':
-	  			$ordering = 'bonus_senddate';
-	  			if ($status != 'terkirim'){ $ordering = 'secure_username'; }
+	  			$ordering = ($status == 'terkirim')? 'bonus_senddate' : 'secure_username';
 	  			break;
 	  		case '3':
-	  			$ordering = 'secure_username';
-	  			if ($status != 'terkirim'){ $ordering = 'member_nama'; }
+	  			$ordering = ($status == 'terkirim')? 'secure_username' : 'member_nama';
 	  			break;
 	  		case '4':
-	  			$ordering = 'member_nama';
-	  			if ($status != 'terkirim'){ $ordering = 'bank_nama'; }
+	  			$ordering = ($status == 'terkirim')? 'member_nama' : 'bank_nama';
 	  			break;
 	  		case '5':
-	  			$ordering = 'bank_nama';
-	  			if ($status != 'terkirim'){ $ordering = 'member_nama_rekening'; }
+	  			$ordering = ($status == 'terkirim')? 'bank_nama' : 'member_nama_rekening';
 	  			break;
 	  		case '6':
-	  			$ordering = 'member_nama_rekening';
-	  			if ($status != 'terkirim'){ $ordering = 'bonus_amount'; }
+	  			$ordering = ($status == 'terkirim')? 'member_nama_rekening' : 'bonus_amount';
 	  			break;
 	  		case '7':
-	  			$ordering = 'bonus_date';
-	  			if ($status != 'terkirim'){ $ordering = 'bonus_amount'; }
+	  			$ordering = ($status == 'terkirim')? 'bonus_date' : 'bonus_amount';
 	  			break;
 	  		case '8':
-	  			$ordering = 'bonus_amount';
-	  			if ($status != 'terkirim'){ $ordering = 'bonus_date'; }
+	  			$ordering = ($status == 'terkirim')? 'bonus_amount' : 'bonus_date';
 	  			break;
 	  		default:
 	  			$ordering = 'bonus_date';
