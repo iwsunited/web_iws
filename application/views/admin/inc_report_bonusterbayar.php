@@ -76,7 +76,7 @@
             }
         },
         "columnDefs": [{ 
-            "targets": [ 0,8], 
+            "targets": [ 0,5,6,7,8,9], 
             "orderable": false, 
             "searchable": false,
         }],
