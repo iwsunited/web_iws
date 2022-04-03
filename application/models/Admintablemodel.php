@@ -1065,25 +1065,32 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'bonus_date';
 	  			break;
 	  		case '2':
-	  			$ordering = ($status == 'terkirim')? 'bonus_senddate' : 'secure_username';
+	  			$ordering = 'bonus_senddate';
+	  			if ($status != 'terkirim'){ $ordering = 'secure_username'; }
 	  			break;
 	  		case '3':
-	  			$ordering = ($status == 'terkirim')? 'secure_username' : 'member_nama';
+	  			$ordering = 'secure_username';
+	  			if ($status != 'terkirim'){ $ordering = 'member_nama'; }
 	  			break;
 	  		case '4':
-	  			$ordering = ($status == 'terkirim')? 'member_nama' : 'bank_nama';
+	  			$ordering = 'member_nama';
+	  			if ($status != 'terkirim'){ $ordering = 'bank_nama'; }
 	  			break;
 	  		case '5':
-	  			$ordering = ($status == 'terkirim')? 'bank_nama' : 'member_nama_rekening';
+	  			$ordering = 'bank_nama';
+	  			if ($status != 'terkirim'){ $ordering = 'member_nama_rekening'; }
 	  			break;
 	  		case '6':
-	  			$ordering = ($status == 'terkirim')? 'member_nama_rekening' : 'bonus_date';
+	  			$ordering = 'member_nama_rekening';
+	  			if ($status != 'terkirim'){ $ordering = 'bonus_amount'; }
 	  			break;
 	  		case '7':
-	  			$ordering = ($status == 'terkirim')? 'bonus_date' : 'bonus_amount';
+	  			$ordering = 'bonus_date';
+	  			if ($status != 'terkirim'){ $ordering = 'bonus_amount'; }
 	  			break;
 	  		case '8':
-	  			$ordering = ($status == 'terkirim')? 'bonus_amount' : 'bonus_date';
+	  			$ordering = 'bonus_amount';
+	  			if ($status != 'terkirim'){ $ordering = 'bonus_date'; }
 	  			break;
 	  		default:
 	  			$ordering = 'bonus_date';
@@ -1125,25 +1132,32 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'bonus_date';
 	  			break;
 	  		case '2':
-	  			$ordering = ($status == 'terkirim')? 'bonus_senddate' : 'secure_username';
+	  			$ordering = 'bonus_senddate';
+	  			if ($status != 'terkirim'){ $ordering = 'secure_username'; }
 	  			break;
 	  		case '3':
-	  			$ordering = ($status == 'terkirim')? 'secure_username' : 'member_nama';
+	  			$ordering = 'secure_username';
+	  			if ($status != 'terkirim'){ $ordering = 'member_nama'; }
 	  			break;
 	  		case '4':
-	  			$ordering = ($status == 'terkirim')? 'member_nama' : 'bank_nama';
+	  			$ordering = 'member_nama';
+	  			if ($status != 'terkirim'){ $ordering = 'bank_nama'; }
 	  			break;
 	  		case '5':
-	  			$ordering = ($status == 'terkirim')? 'bank_nama' : 'member_nama_rekening';
+	  			$ordering = 'bank_nama';
+	  			if ($status != 'terkirim'){ $ordering = 'member_nama_rekening'; }
 	  			break;
 	  		case '6':
-	  			$ordering = ($status == 'terkirim')? 'member_nama_rekening' : 'bonus_amount';
+	  			$ordering = 'member_nama_rekening';
+	  			if ($status != 'terkirim'){ $ordering = 'bonus_amount'; }
 	  			break;
 	  		case '7':
-	  			$ordering = ($status == 'terkirim')? 'bonus_date' : 'bonus_amount';
+	  			$ordering = 'bonus_date';
+	  			if ($status != 'terkirim'){ $ordering = 'bonus_amount'; }
 	  			break;
 	  		case '8':
-	  			$ordering = ($status == 'terkirim')? 'bonus_amount' : 'bonus_date';
+	  			$ordering = 'bonus_amount';
+	  			if ($status != 'terkirim'){ $ordering = 'bonus_date'; }
 	  			break;
 	  		default:
 	  			$ordering = 'bonus_date';
@@ -1945,6 +1959,93 @@ class Admintablemodel extends CI_Model {
 	  	}
 	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	  	$this->_get_datatables_query(['office_basic', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// GET KTP
+	  function get_ktp($pin='', $nama = '', $status = '')
+	  {
+	  	if ($pin != ''){
+	  		$this->db->like('secure_username', 'IWS'.$pin, 'BOTH');
+	  	}
+	  	if ($status != ''){
+	  		$this->db->where('ktp_status', $status);
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	$this->db->join('master_secure', 'ktp_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_city', 'city_id = member_kota', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'ktp_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'ktp_created';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '4':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '5':
+	  			$ordering = 'city_name';
+	  			break;
+	  		default:
+	  			$ordering = 'ktp_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
+	  	$this->_get_datatables_query(['master_ktp', 'master_secure', 'master_member', 'master_city']);
+
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_ktp($pin='',$nama = '', $status = '')
+	  {	
+	  	if ($pin != ''){
+	  		$this->db->like('secure_username', 'IWS'.$pin, 'BOTH');
+	  	}
+	  	if ($status != ''){
+	  		$this->db->where('ktp_status', $status);
+	  	}
+	  	if ($nama != ''){
+	  		$this->db->like('member_nama', $nama, 'BOTH');
+	  	}
+	  	$this->db->join('master_secure', 'ktp_secureid = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_city', 'city_id = member_kota', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'ktp_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'ktp_created';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '4':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '5':
+	  			$ordering = 'city_name';
+	  			break;
+	  		default:
+	  			$ordering = 'ktp_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->_get_datatables_query(['master_ktp', 'master_secure', 'master_member', 'master_city']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }
