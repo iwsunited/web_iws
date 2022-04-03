@@ -1065,8 +1065,8 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'bonus_date';
 	  			break;
 	  		case '2':
-	  			$ordering = 'secure_username';
-	  			if ($status != 'terkirim'){ $ordering = 'bonus_senddate'; }
+	  			$ordering = 'bonus_senddate';
+	  			if ($status != 'terkirim'){ $ordering = 'secure_username'; }
 	  			break;
 	  		case '3':
 	  			$ordering = 'secure_username';
