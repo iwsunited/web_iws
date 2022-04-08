@@ -225,7 +225,8 @@
 			        <div class="input-group" id="select_kurir">
 			        	<?php 
 			        		$weight = 0;
-			        		$thekurir = 'jne:pos:ide';
+			        		// $thekurir = 'jne:pos:ide';
+			        		$thekurir = 'jne:pos';
 									foreach ($this->cart->contents() as $items){
 										$weight += $items['weight'] * $items['qty'];
 										if (isset($items['promo'])){
@@ -234,7 +235,8 @@
 						          }
 						        }
 						        if ($items['shipping'] == 'jne'){
-						        	$thekurir = 'jne:ide';
+						        	// $thekurir = 'jne:ide';
+						        	$thekurir = 'jne';
 						        }
 									}
 			      			$kecamatan = (get('kecamatan'))? get('kecamatan') : userdata()->member_kecamatan;
