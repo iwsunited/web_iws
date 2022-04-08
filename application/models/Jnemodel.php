@@ -172,7 +172,7 @@ class Jnemodel extends CI_Model {
   	$out = $this->post('generatecnote', $params);
     $resi['status_resi'] = false; 
     $resi['resi_data'] = $out;
-    $resi['resi_payload'] = json_encode($params);
+    $resi['resi_payload'] = $params;
     if (isset($out->detail)){
       foreach ($out->detail as $output){
         if (isset($output->cnote_no)){
