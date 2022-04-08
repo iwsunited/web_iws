@@ -3,6 +3,7 @@
 	<?php 
 		$sale_id = get('id');
 		$cetak = true;
+		$notis = false;
 		$resi = '';
 		// update ke cetak resi
 		$this->db->where('sale_id', get('id'));
@@ -22,6 +23,7 @@
 					// BY PASSS
 	        $object['sale_statuskurir'] = 'resi';
 					$cetak = true;
+					$notis = true;
 				}
 			}else if ($sale->sale_realkurir != ''){
 				if (strtolower(json_decode($sale->sale_realkurir)->kirim_kurir) == 'jne'){
@@ -36,10 +38,12 @@
 						// BY PASSS
 	          $object['sale_statuskurir'] = 'resi';
 						$cetak = true;
+						$notis = true;
 					}
 				}
 			}else{
 				$object['sale_statuskurir'] = 'resi';
+				$notis = true;
 			}
 		}else{
 			$object['sale_statuskurir'] = 'sukses';
@@ -55,7 +59,13 @@
 				}
 			}
 		}
-		
+		if ($notis){
+			echo 'Mohon Masukkan Resi secara manual, karena Resi tidak terbentuk secara otomatis oleh SYSTEM';
+		}
+		?>
+
+		<div id="section-to-print">
+		<?php
 	if ($cetak){
 		$this->db->where('sale_id', get('id'));
 		$this->db->update('master_sale', $object);
