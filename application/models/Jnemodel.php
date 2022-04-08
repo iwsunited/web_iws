@@ -185,9 +185,6 @@ class Jnemodel extends CI_Model {
         }
       }
     }
-    echo "<pre>";
-    print_r ($out);
-    echo "</pre>";
   	return json_encode($resi);
   }
 
