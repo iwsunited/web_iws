@@ -98,8 +98,12 @@ class Jnemodel extends CI_Model {
 
   public function get_destination($kode='')
   {
-  	$exp = explode('-',$kode);
-  	$this->db->where('city_id', $exp[0]);
+    $kodekotanya = $kode;
+    $ex = explode('-', $kodekotanya);
+    if (isset($ex[1])){
+      $kodekotanya = $ex[0];
+    }
+  	$this->db->where('city_id', $kodekotanya);
   	$get = $this->db->get('master_city')->row();
   	$destination['code'] = $get->city_jnecode;
   	$destination['name'] = $get->city_name;
@@ -131,12 +135,8 @@ class Jnemodel extends CI_Model {
         $sale_datapengiriman = json_decode($sale->sale_realkurir);
       }
     }
-    $kodekotanya = $sale_datamember->member_kota;
-    $ex = explode('-', $sale_datamember->member_kota);
-    if (isset($ex[1])){
-      $kodekotanya = $ex[0];
-    }
-  	$destination = $this->get_destination($kodekotanya);
+    
+  	$destination = $this->get_destination($sale_datamember->member_kota);
 
   	$params['username'] = $this->username;
   	$params['api_key'] = $this->api_key;
