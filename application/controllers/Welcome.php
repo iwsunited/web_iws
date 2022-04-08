@@ -22,10 +22,18 @@ class Welcome extends CI_Controller {
 	
 	public function cek_va($value='')
 	{
-		$a = $this->paymentapi->BNI_CEK_VA('shop-487841643090201');
-		echo "<pre>";
-		print_r ($a);
-		echo "</pre>";
+		$kodekotanya = '247-63153';
+    $ex = explode('-', $sale_datamember->member_kota);
+    if (isset($ex[1])){
+      $kodekotanya = $ex[0];
+    }
+
+    echo $kodekotanya;
+
+		// $a = $this->paymentapi->BNI_CEK_VA('shop-487841643090201');
+		// echo "<pre>";
+		// print_r ($a);
+		// echo "</pre>";
 	}
 
 	public function bri($value='')
