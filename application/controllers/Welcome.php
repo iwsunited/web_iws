@@ -23,7 +23,7 @@ class Welcome extends CI_Controller {
 	public function cek_va($value='')
 	{
 		$kodekotanya = '247-63153';
-    $ex = explode('-', $sale_datamember->member_kota);
+    $ex = explode('-', $kodekotanya);
     if (isset($ex[1])){
       $kodekotanya = $ex[0];
     }
