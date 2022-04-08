@@ -111,7 +111,7 @@ class Jnemodel extends CI_Model {
   	return $destination;
   }
 
-  public function create_resi($sale_id = '1')
+  public function create_resi($sale_id = '15774')
   {
   	$this->db->where('sale_id', $sale_id);
   	$sale = $this->db->get('master_sale')->row();
