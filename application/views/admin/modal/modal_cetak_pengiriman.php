@@ -18,7 +18,9 @@
           $object['sale_statuskurir'] = 'on_transit';
           $resi = $JNE->sale_resi;
         }else{
-					$cetak = false;
+					// $cetak = false;
+					// BY PASSS
+					$cetak = true;
 				}
 			}else if ($sale->sale_realkurir != ''){
 				if (strtolower(json_decode($sale->sale_realkurir)->kirim_kurir) == 'jne'){
@@ -29,7 +31,9 @@
 	          $object['sale_statuskurir'] = 'on_transit';
 	          $resi = $JNE->sale_resi;
 					}else{
-						$cetak = false;
+						// $cetak = false;
+						// BY PASSS
+						$cetak = true;
 					}
 				}
 			}else{
