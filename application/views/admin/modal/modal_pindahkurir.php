@@ -13,7 +13,8 @@
         <div class="input-group" id="select_kurir">
         	<?php 
         		$weight = 0;
-        		$thekurir = 'jne:pos:ide';
+        		// $thekurir = 'jne:pos:ide';
+        		$thekurir = 'jne:pos';
 						foreach (json_decode($sale->sale_datapembelian) as $items){
 							$weight += $items->weight * $items->qty;
 							if (isset($items->promo)){
@@ -22,7 +23,7 @@
 			          }
 			        }
 			        if ($items->shipping == 'jne'){
-			        	$thekurir = 'jne:ide';
+			        	$thekurir = 'jne';
 			        }
 						} 
 						$cek_isi_dataMember = json_decode($sale->sale_datamember);
