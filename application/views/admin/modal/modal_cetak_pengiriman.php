@@ -20,6 +20,7 @@
         }else{
 					// $cetak = false;
 					// BY PASSS
+	        $object['sale_statuskurir'] = 'resi';
 					$cetak = true;
 				}
 			}else if ($sale->sale_realkurir != ''){
@@ -33,6 +34,7 @@
 					}else{
 						// $cetak = false;
 						// BY PASSS
+	          $object['sale_statuskurir'] = 'resi';
 						$cetak = true;
 					}
 				}
