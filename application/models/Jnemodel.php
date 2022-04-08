@@ -131,7 +131,12 @@ class Jnemodel extends CI_Model {
         $sale_datapengiriman = json_decode($sale->sale_realkurir);
       }
     }
-  	$destination = $this->get_destination($sale_datamember->member_kota);
+    $kodekotanya = $sale_datamember->member_kota;
+    $ex = explode('-', $sale_datamember->member_kota);
+    if (isset($ex[1])){
+      $kodekotanya = $ex[0];
+    }
+  	$destination = $this->get_destination($kodekotanya);
 
   	$params['username'] = $this->username;
   	$params['api_key'] = $this->api_key;
