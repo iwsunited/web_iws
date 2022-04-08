@@ -57,8 +57,13 @@ class Jnemodel extends CI_Model {
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
     $return = curl_exec($ch);
     curl_close($ch);
-
-    return json_decode($return);
+    echo "<pre>";
+    print_r ($query);
+    echo "</pre>";
+    echo "<pre>";
+    print_r ($return);
+    echo "</pre>";
+    // return json_decode($return);
   }
 
   public function getCode($subdis='')
