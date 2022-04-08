@@ -115,6 +115,9 @@ class Jnemodel extends CI_Model {
   {
   	$this->db->where('sale_id', $sale_id);
   	$sale = $this->db->get('master_sale')->row();
+    echo "<pre>";
+    print_r ($sale);
+    echo "</pre>";
   	$weight = 0;
   	$qty = 0;
   	foreach (json_decode($sale->sale_datapembelian) as $items => $data_item){
