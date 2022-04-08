@@ -166,7 +166,7 @@ class Jnemodel extends CI_Model {
   	$params['OLSHOP_SERVICE'] = $sale_datapengiriman->kirim_service;
   	$params['OLSHOP_COD_FLAG'] = 'N';
   	$params['OLSHOP_COD_AMOUNT'] = '0';
-  	$out = $this->post('generatecnote', $params);
+  	$out = $this->post2('generatecnote', $params);
     $resi['status_resi'] = false; 
     $resi['resi_data'] = $out;
     $resi['resi_payload'] = $params;
