@@ -6,7 +6,6 @@ class Jnemodel extends CI_Model {
 	public $api_key = '50dc73091f886a66046a9e86c7cde56e';
 	public $FROM = 'KDR10000';
 	public $BRANCH = 'KDR000';
-	public $URL = 'http://apiv2.jne.co.id:10101/tracing/api/';
 
 	public function __construct()
 	{
@@ -19,7 +18,7 @@ class Jnemodel extends CI_Model {
     $header[] = "Content-Type: application/x-www-form-urlencoded";
     $query = http_build_query($params);
     curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
-    curl_setopt($curl, CURLOPT_URL, $this->URL . "/" . $endpoint);
+    curl_setopt($curl, CURLOPT_URL, "http://apiv2.jne.co.id:10101/tracing/api/" . $endpoint);
     curl_setopt($curl, CURLOPT_POST, TRUE);
     curl_setopt($curl, CURLOPT_POSTFIELDS, $query);
     curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "POST");
@@ -37,27 +36,28 @@ class Jnemodel extends CI_Model {
 
   public function post($endpoint='', $params='')
   {
-    $ch = curl_init();
-    $header[] = "Content-Type: application/x-www-form-urlencoded";
+    $curl = curl_init();
     $query = http_build_query($params);
-    curl_setopt($ch, CURLOPT_URL, $this->URL.'/'.$endpoint);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-    curl_setopt($ch, CURLOPT_HEADER, false);
-    curl_setopt($ch, CURLOPT_VERBOSE, false);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-    curl_setopt($ch, CURLOPT_ENCODING, true);
-    curl_setopt($ch, CURLOPT_AUTOREFERER, true);
-    curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
-    curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2062.120 Safari/537.36");
-    curl_setopt($ch, CURLOPT_POST, true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, $query);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-    $return = curl_exec($ch);
-    curl_close($ch);
-    return json_decode($return);
+    curl_setopt_array($curl, array(
+      CURLOPT_URL => "http://apiv2.jne.co.id:10101/tracing/api/" . $endpoint, 
+      CURLOPT_RETURNTRANSFER => true,
+      CURLOPT_ENCODING => '',
+      CURLOPT_MAXREDIRS => 10,
+      CURLOPT_TIMEOUT => 0,
+      CURLOPT_FOLLOWLOCATION => true,
+      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+      CURLOPT_CUSTOMREQUEST => 'POST',
+      CURLOPT_POSTFIELDS => $query,
+      CURLOPT_HTTPHEADER => array(
+        'Content-Type: application/x-www-form-urlencoded',
+        'Accept: application/json'
+      ),
+    ));
+
+    $response = curl_exec($curl);
+
+    curl_close($curl);
+    return json_decode($response);
   }
 
   public function getCode($subdis='')
