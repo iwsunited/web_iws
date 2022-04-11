@@ -78,7 +78,7 @@ class Jnemodel extends CI_Model {
   	$params['thru'] = $tujuan;
   	$params['weight'] = ($berat/1000);
   	$out = $this->post('pricedev', $params);
-  	foreach ($out as $data) {
+  	foreach ($out->price as $data) {
   		if (($data->service_display == 'OKE') || ($data->service_display == 'REG')|| ($data->service_display == 'YES')){
   			$output[$data->service_display] = $data;
   		}
