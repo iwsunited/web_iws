@@ -289,6 +289,81 @@ class Main extends CI_Controller {
 
 	}
 
+
+	public function networktest( $userid = null )
+	{
+
+		//chek login sek
+		if ( $this->session->userdata('logged_in') == TRUE ) {
+			if ($this->session->userdata('type') != 'admin'){
+				if ($this->accessmodel->CheckHakAccess('view', '5') == false){
+					redirect('', 'refresh');
+				}
+			}
+			$this->load->helper('text');
+
+			if ( $userid == null ) {
+				$this->data['userid'] = $this->session->userdata('secure_id');
+			} else {
+				$this->data['userid'] = $userid;
+			}
+
+			if( $this->data['userid'] < $this->session->userdata('secure_id') ){
+				$this->session->set_flashdata('message', alert('error', "User Tidak Ditemukan "));
+				redirect('main/networktree/'.$this->session->userdata('secure_id').'','refresh');
+			}
+
+			$this->db->order_by('secure_id', 'asc');
+			$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+			$this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
+			$this->db->join('master_bv', 'bv_userid = secure_id', 'left');
+			$get_user_data = $this->db->get_where('master_secure', ['secure_id' => $this->data['userid']]);
+
+			if( $get_user_data->num_rows() > 0 )
+			{
+
+				$userdata = $get_user_data->row();
+				// $userpacket = $this->db->get_where('master_paket', array( 'paket_id' => $userdata->secure_paket ))->row();
+
+				//cecking file user avatar
+				if ( file_exists( 'assets/uploads/user/'.$userdata->member_foto ) ) {
+					$user_avatar = $userdata->member_foto;
+				} else {
+					$user_avatar = 'user_man.png';
+				}
+
+				$this->data['main_user']['userid'] = $userdata->secure_id;
+				$this->data['main_user']['pin'] 	= $userdata->secure_username;
+				$this->data['main_user']['fullname'] = $userdata->member_nama;
+				$this->data['main_user']['mybv'] = $userdata->bv_amount;
+				$this->data['main_user']['leftoffset'] = $userdata->bvjaringan_left;
+				$this->data['main_user']['rightoffset'] = $userdata->bvjaringan_right;
+				$this->data['main_user']['member_paket'] = $userdata->secure_paket;
+				// $this->data['main_user']['packet'] = $userpacket->paket_nama;
+				// $this->data['main_user']['packet_color'] = $userpacket->paket_warna;
+				$this->data['main_user']['result'] = '1';
+				$this->data['non_responsive']		= TRUE;
+				$this->data['main_user']['avatar'] = $user_avatar;
+				$this->data['footer'] = '';
+				$this->data['content'] = $this->load->view('library/lib_networktree_test', $this->data, true);
+				$this->load->view('app_index', $this->data);
+
+			} else{
+
+				redirect('', 301);
+
+			}
+
+		} else {
+
+			/*$this->data['captcha']	= $this->captcha();
+			$this->load->view('app_login', $this->data);*/
+			redirect('', 301);
+
+		}
+
+	}
+
 	
 	public function modal( $filename = 'null', $data = '' )
 	{
