@@ -242,8 +242,8 @@ class Adminmodel extends CI_Model {
 	
 		if ($return['status']){
 			
-			$updt['secure_status'] = (post('mode') == 'black') ? 'pasif' : 'aktif';
-			
+			$updt['secure_access'] = (post('mode') == 'black') ? '99' : '2';
+
 			$this->db->where('secure_id', post('id'));
 			$this->db->update('master_secure', $updt);
 
@@ -271,12 +271,13 @@ class Adminmodel extends CI_Model {
 			$this->db->select('secure_id, secure_member_id');
 			$this->db->where('secure_id', post('id'));
 			$get_member = $this->db->get('master_secure')->row();
-
-			$upd['member_nama_rekening'] = (post('mode') == 'black') ? 'Pending by admin' : '';
-			$upd['member_no_rekening'] = (post('mode') == 'black') ? 'Pending by admin' : '';
-			$upd['member_bank'] = '0';
-			$this->db->where('member_id', $get_member->secure_member_id);
-			$this->db->update('master_member', $upd);
+			if (post('mode') == 'black'){
+				$upd['member_nama_rekening'] = (post('mode') == 'black') ? 'Pending by admin' : '';
+				$upd['member_no_rekening'] = (post('mode') == 'black') ? 'Pending by admin' : '';
+				$upd['member_bank'] = '0';
+				$this->db->where('member_id', $get_member->secure_member_id);
+				$this->db->update('master_member', $upd);
+			}
 
 			$return['type'] = 'success';
 			$return['message'] = 'Sukses';
@@ -1369,6 +1370,48 @@ class Adminmodel extends CI_Model {
 			}
 			$return['type'] = 'success';
 			$return['message'] = 'Transfer Sukses';
+		}
+	
+		return $return;
+	}
+
+	public function konfirmasi_ktp($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+	
+		if ($return['status']){
+			$get_ktp = $this->db->get_where('master_ktp', ['ktp_id' => post('id')])->row();
+
+			$this->db->where('secure_id', $get_ktp->ktp_secureid);
+			$this->db->update('master_secure', ['secure_verified' => post('data')]);
+
+			$status = (post('data') == 'T')? 'success' : 'failed';
+			$this->db->where('ktp_id', $get_ktp->ktp_id);
+			$this->db->update('master_ktp', ['ktp_status' => $status]);
+
+			$return['type'] = 'success';
+			if (post('data') == 'T'){
+				$return['message'] = 'KTP Telah di verifikasi';
+			}else{
+
+				$user = userdata(['secure_id' => $get_ktp->ktp_secureid]);
+				$token = $user->secure_tokenweb;
+				$token2 = $user->secure_token;
+				$text_wa = 'Maaf KTP Anda tidak sesuai. Mohon upload ulang data KTP dan pastikan Anda memberikan data yang valid!';
+				$this->load->model('androidmodel');
+				if ($token != ''){
+					$this->androidmodel->sendPushWeb($token, $text_wa);	
+				}
+				if ($token2 != ''){
+					$this->androidmodel->sendPushNotification($token2, $text_wa, 'false', 'VA');	
+				}
+				if ($user->member_wa != ''){
+					$this->smsmodel->send_wa($user->member_wa, $text_wa);
+				}
+				$return['message'] = 'KTP Gagal di verifikasi.';
+			}
 		}
 	
 		return $return;

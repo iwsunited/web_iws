@@ -63,7 +63,9 @@ class Bonusmodel extends CI_Model {
 
 	public function add_bonus($user='', $nominal='')
 	{
-		if ($user->secure_status == 'aktif'){
+		if ($user->secure_access == '99'){
+			// cek user ini gak dapat bonus
+		}else if ($user->secure_status == 'aktif'){
 			$this->bonus_sponsor($user->secure_sponsor, $nominal);
 
 			makeNotif('Selamat '.$user->secure_username.', Anda mendapatkan Bonus Sponsor sebesar '.uang($nominal).' dari pendaftaran member '.$user->secure_username, $user->secure_sponsor);

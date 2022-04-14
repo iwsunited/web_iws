@@ -945,4 +945,55 @@ class Usermodel extends CI_Model {
 		return $return;
 	}
 
+	public function save_ktp($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = 'Gagal Simpan';
+		$userdata = userdata();
+		
+		$config['upload_path'] = './assets/uploads/ktp/';
+		$config['allowed_types'] = 'gif|jpg|png|jpeg';
+		$config['max_size']  = '5000';
+		$config['max_width']  = '5000';
+		$config['max_height']  = '5000';
+		$config['image_library']    =   'gd2';
+		$config['create_thumb']     =   false;
+		$config['maintain_ratio']   =   TRUE;
+		$config['quality']          =   '80%';
+		$config['width']            =   500;
+		$config['file_name']        =   'KTP-'.$userdata->secure_username.'-'.time();
+    $this->load->library('upload', $config);
+		
+		if ( ! $this->upload->do_upload('ktp') ){
+			$return['status'] = false;
+			$return['message'] = $this->upload->display_errors();
+		}else{
+			$upload_data = $this->upload->data();
+			$insert['ktp_foto'] = $upload_data['file_name'];
+		}
+
+		$config['file_name']        =   'SWA-'.$userdata->secure_username.'-'.time();
+		$this->load->library('upload', $config);
+		if ( ! $this->upload->do_upload('swafoto') ){
+			$return['status'] = false;
+			$return['message'] = $this->upload->display_errors();
+		}else{
+			$upload_data = $this->upload->data();
+			$insert['ktp_swafoto'] = $upload_data['file_name'];
+		}
+	
+		if ($return['status']){
+      $insert['ktp_secureid'] = secureid();
+      $insert['ktp_status'] = 'pending';
+      $this->db->insert('master_ktp', $insert);
+			
+			$return['type'] = 'success';
+			$return['message'] = 'KTP Tersimpan, tunggu 1x24 Jam untuk kami melakukan check data Anda. Terima Kasih';
+		}
+		
+		return $return;
+		
+	}
+
 }

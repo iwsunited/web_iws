@@ -1661,6 +1661,54 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   }
+
+  public function user_ktp()
+  {
+    $theuser = strtolower(get('filter_pin'));
+    $theusers = 0;
+    if ($theuser != ''){
+      $exp = explode('iws', $theuser);
+      if ($exp[0] == ''){
+        $theusers = $exp[1];
+      }else{
+        $theusers = $exp[0];
+      }
+    }
+    $list = $this->admintablemodel->get_ktp($theusers, get('filter_nama'),get('filter_status'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+
+      $row[] = $no;
+      $row[] = humanize($view->ktp_status);
+      $row[] = date('d F Y H:i:s', strtotime($view->ktp_created));
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = $view->city_name;
+      $row[] = '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-modalsize="modal-sm" 
+          data-title="Cek KTP" 
+          data-href="'.base_url('adminmodal/ktp?id='.$view->ktp_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>';
+      
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_ktp($theusers, get('filter_nama'),get('filter_status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_ktp($theusers, get('filter_nama'),get('filter_status')),
+      "data" => $data
+    );
+    echo json_encode($output);
+  }
   
 }
 
