@@ -77,6 +77,7 @@ class Jaringanmodel extends CI_Model {
 				`secure_jmlkiri`,
 				`secure_jmlkanan`,
 				`secure_paket`,
+				`secure_access`,
 				`secure_status`,
 				`secure_tokenweb`,
 				`secure_token`,
