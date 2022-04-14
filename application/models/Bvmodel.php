@@ -118,21 +118,23 @@ class Bvmodel extends CI_Model {
 						$flashout 					= $this->bonusmodel->cek_flashout($data->secure_id, $get_paket->paket_flashout);
 						if ( $flashout == TRUE ) {
 							if ($data->secure_status == 'aktif'){
-								$this->bonusmodel->insert_pasangan( $data->secure_id, $presentase_bonus);
-								if ($presentase_bonus > 0){
-									$nomer_acak = random_int(1, 100);
-									$pasangan[$data->secure_id.'-'.$nomer_acak]['username'] = $data->secure_username;
-									$pasangan[$data->secure_id.'-'.$nomer_acak]['nominal'] = $presentase_bonus;
-								}
-								$text = 'Selamat '.$data->secure_username.' Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru;
-								makeNotif($text,$data->secure_id);
-								if ($data->secure_tokenweb != ''){
-									$this->androidmodel->sendPushWeb($data->secure_tokenweb, $text);
-								}
-								$this->db->where('member_id', $data->secure_member_id);
-								$data_phone = $this->db->get('master_member')->row();
-								if ($data_phone->member_wa != ''){
-									$this->smsmodel->send_wa($data_phone->member_wa, $text);
+								if ($data->secure_access != 99){
+									$this->bonusmodel->insert_pasangan( $data->secure_id, $presentase_bonus);
+									if ($presentase_bonus > 0){
+										$nomer_acak = random_int(1, 100);
+										$pasangan[$data->secure_id.'-'.$nomer_acak]['username'] = $data->secure_username;
+										$pasangan[$data->secure_id.'-'.$nomer_acak]['nominal'] = $presentase_bonus;
+									}
+									$text = 'Selamat '.$data->secure_username.' Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru;
+									makeNotif($text,$data->secure_id);
+									if ($data->secure_tokenweb != ''){
+										$this->androidmodel->sendPushWeb($data->secure_tokenweb, $text);
+									}
+									$this->db->where('member_id', $data->secure_member_id);
+									$data_phone = $this->db->get('master_member')->row();
+									if ($data_phone->member_wa != ''){
+										$this->smsmodel->send_wa($data_phone->member_wa, $text);
+									}
 								}
 							}
 						}else{

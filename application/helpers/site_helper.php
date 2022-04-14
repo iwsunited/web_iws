@@ -298,3 +298,35 @@
 			$CI->db->insert('master_message', $object);
 		}
 	}
+
+	if ( ! function_exists( 'is_verified' ) ) {
+		function is_verified($id='')
+		{
+			$CI 	=& get_instance();
+			$user = ($id == '')? secureid() : $id;
+			$ret = false;
+			$get = $CI->db->get_where('master_secure', ['secure_id' => $user])->row();
+			if ($get->secure_verified == 'T'){
+				$ret = true;
+			}
+			return $ret;
+		}
+	}
+
+	if ( ! function_exists( 'verified_status' ) ) {
+		function verified_status($id='')
+		{
+			$CI 	=& get_instance();
+			$user = ($id == '')? secureid() : $id;
+			$ret = false;
+			$get = $CI->db->get_where('master_ktp', ['ktp_secureid' => $user]);
+
+			if ($get->num_rows() == 0){
+				$ret = '-';
+			}else{
+				$gets = $get->row();
+				$ret = $gets->ktp_status;
+			}
+			return $ret;
+		}
+	}
