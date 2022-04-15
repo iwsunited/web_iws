@@ -165,7 +165,7 @@ class Admintable extends CI_Controller {
 
       $coba_notif = "<button title='Check Bonus' type='button' data-toggle='modal' data-title='Lihat Bonus' data-href='".base_url('adminmodal/lihat_bonus?id=').$view->secure_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-briefcase-check'></i></button>";
 
-      if (($view->member_nama_rekening == 'Pending by admin') || ($view->secure_access == '20')){
+      if ($view->secure_status == 'aktif'){
         $blokir = '<a href="javascript:void(0);" onclick="blokir_sementara('.$view->secure_id.', \''.$view->secure_username.'\',\'unblack\')" title="Hilangkan Blokir Sementara" class="btn btn-warning btn-sm " data-id="'.$view->secure_id.'"><i class="fa fa-user-circle"></i></a>';
       }else{
         $blokir = '<a href="javascript:void(0);" onclick="blokir_sementara('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blokir Sementara" class="btn btn-default btn-sm " data-id="'.$view->secure_id.'"><i class="fa fa-window-close"></i></a>';
