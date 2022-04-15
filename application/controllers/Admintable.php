@@ -171,10 +171,10 @@ class Admintable extends CI_Controller {
         $blokir = '<a href="javascript:void(0);" onclick="blokir_sementara('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blokir Sementara" class="btn btn-default btn-sm " data-id="'.$view->secure_id.'"><i class="fa fa-window-close"></i></a>';
       }
 
-      if ($view->secure_status == 'aktif'){
-        $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blacklist" class="btn btn-danger btn-sm " data-id="'.$view->secure_id.'"><i class="mdi mdi-account-remove"></i></a>';
-      }else{
+      if ($view->secure_access == '99'){
         $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\',\'unblack\')" title="Hilangkan Blacklist" class="btn btn-success btn-sm " data-id="'.$view->secure_id.'"><i class="mdi mdi-account-check"></i></a>';
+      }else{
+        $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blacklist" class="btn btn-danger btn-sm " data-id="'.$view->secure_id.'"><i class="mdi mdi-account-remove"></i></a>';
       }
 
       $row[] = $edit.' '.$jaringan.' '.$coba_notif.' '.$blokir.' '.$hapus;
