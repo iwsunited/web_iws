@@ -263,7 +263,7 @@ class Adminmodel extends CI_Model {
 	
 		if ($return['status']){
 			
-			$updt['secure_status'] = (post('mode') == 'black') ? 'pasif' : 'active';
+			$updt['secure_status'] = (post('mode') == 'black') ? 'pasif' : 'aktif';
 			$this->db->where('secure_id', post('id'));
 			$this->db->update('master_secure', $updt);
 
