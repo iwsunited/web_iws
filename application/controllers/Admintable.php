@@ -604,7 +604,16 @@ class Admintable extends CI_Controller {
       $row[] = $no;
       $row[] = '<input value="'.date('Y-m-d', strtotime($view->bonus_date)).'|'.$view->bonus_secureid.'" type="hidden">';
       $row[] = $view->secure_username;
-      $row[] = $view->member_nama;
+      $keterangan_tambahan = '';
+      $cek_saldo = $this->db->get_where('master_saldo', ['saldo_secureid' => $view->bonus_secureid]);
+      if ($cek_saldo->num_rows() > 0){
+        $saldo_member = $cek_saldo->row();
+        if ($saldo_member->saldo_keluar > $saldo_member->saldo_masuk){
+          $hutang = ($saldo_member->saldo_keluar - $saldo_member->saldo_masuk);
+          $keterangan_tambahan = "\n <span class='text-danger'>(Member Ini Punya Hutang = ".uang($hutang).", mohon konfirmasi dahulu ke Pak Menejer)</span>";
+        }
+      }
+      $row[] = $view->member_nama.$keterangan_tambahan;
       $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
       $explode = explode(', ', $view->bonus_name);
       $isi = '';
@@ -760,7 +769,16 @@ class Admintable extends CI_Controller {
       $row[] = date('d/m/Y').'&nbsp;';
       $row[] = 'IDR';
       $row[] = $view->bonus_amount.'&nbsp;';
-      $row[] = $view->secure_username;
+      $keterangan_tambahan = '';
+      $cek_saldo = $this->db->get_where('master_saldo', ['saldo_secureid' => $view->bonus_secureid]);
+      if ($cek_saldo->num_rows() > 0){
+        $saldo_member = $cek_saldo->row();
+        if ($saldo_member->saldo_keluar > $saldo_member->saldo_masuk){
+          $hutang = ($saldo_member->saldo_keluar - $saldo_member->saldo_masuk);
+          $keterangan_tambahan = "\n <span class='text-danger'>(Member Ini Punya Hutang = ".uang($hutang).", mohon konfirmasi dahulu ke Pak Menejer)</span>";
+        }
+      }
+      $row[] = $view->secure_username.$keterangan_tambahan;
       $row[] = '';
       $row[] = 'our';
       $row[] = '003301004228306&nbsp;';
