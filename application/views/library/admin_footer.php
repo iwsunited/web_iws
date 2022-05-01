@@ -9,7 +9,6 @@
 
 <script type="text/javascript">
 	function hapus_data(id, from){
-    csrf_data = "<?=$this->security->get_csrf_hash()?>";
     Swal.fire({
       title: 'Hapus Data ?',
       text: "",
@@ -26,10 +25,9 @@
           url: '<?=base_url('admindata/hapus_data')?>',
           type: 'post',
           dataType: 'json',
-          data: {id,from,csrf_data},
+          data: {id,from},
         })
-        .done(function(data) {
-          $('input[name=csrf_data]').val( data.csrf_data ); 
+        .done(function(data) { 
           Swal.fire({
             title: data.heading,
             html: data.message,
@@ -46,7 +44,7 @@
           $('body').loading('stop');
         });  
       }
-    })
+    });
   }
 
   function blacklist(id='', user='', mode='black'){
