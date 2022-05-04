@@ -1,0 +1,66 @@
+<?php 
+	$get = $this->db->get('master_ktp', ['ktp_id' => get('id')])->row();
+?>
+
+<style type="text/css">
+	.zoom {
+	  transition: transform .2s; /* Animation */
+	  margin: 0 auto;
+	}
+
+	.zoom:hover {
+		margin: 0 auto;
+		display: table;
+	  transform: scale(2); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
+	  z-index: 9999;
+	  position: relative;
+	}
+</style>
+
+<div class="row">
+	<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-center">
+		<label>KTP</label> <br>
+		<img id="blah" src="<?=base_url('assets/uploads/ktp/'.$get->ktp_foto)?>" alt="Upload Here" style="padding: 3px; border: 1px solid #ebebeb; cursor: pointer;" width="200" accept="image/*" height="136" class="zoom"><br>
+		<label>SwaFoto</label><br>
+		<img id="blah" src="<?=base_url('assets/uploads/ktp/'.$get->ktp_swafoto)?>" alt="Upload Here" style="padding: 3px; border: 1px solid #ebebeb; cursor: pointer;" width="200" accept="image/*" height="136" class="zoom">
+	</div>
+</div>
+<br>
+<hr>
+<?php if ($get->ktp_status == 'pending'){ ?>
+<div class="row">
+	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+		<button type="button" class="btn btn-danger konfirmasi" data-status="F">KTP SALAH</button>		
+	</div>
+	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-right">
+		<button type="button" class="btn btn-success konfirmasi" data-status="T">KTP BENAR</button>	
+	</div>
+</div>
+<?php } ?>
+
+
+<script type="text/javascript">
+	$('.konfirmasi').click(function(event) {
+		data = $(this).data('status');
+		event.preventDefault();
+		$('body').loading();
+		$.ajax({
+		  url: '<?=base_url('admindata/konfirmasi_ktp') ?>',
+		  type: 'post',
+		  dataType: 'json',
+		  data: {id:'<?=get('id')?>', data},
+		})
+		.done(function( data ) {
+		  Swal.fire({
+		    title: data.heading,
+		    html: data.message,
+		    icon: data.type
+		  }).then(function(){
+		    if (data.status) {location.reload();}
+		  })
+		})
+		.always(function(){
+		  $('body').loading('stop');
+		});
+	});
+</script>
