@@ -108,8 +108,8 @@ class Usermodel extends CI_Model {
 			$return['message'] = validation_errors(' ',' <br>');
 		}
 		
-		$this->db->where('secure_username', post('pin') );
-		$this->db->where('secure_serial', post('serial') );
+		$this->db->where('secure_username', strtoupper(post('pin')) );
+		$this->db->where('UPPER(secure_serial)', strtoupper(post('serial')) );
 		$this->db->where('member_tanggallahir', date('Y-m-d', strtotime(post('tanggal'))) );
 		$this->db->where('UPPER(member_nama_ibu)', strtoupper(post('ibu_kandung')) );
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
@@ -126,7 +126,7 @@ class Usermodel extends CI_Model {
 			$this->db->where('secure_id', $userid->secure_id);
 			$this->db->update('master_secure', ['secure_last_login' => date('Y-m-d H:i:s'), 'secure_status' => 'aktif']);
 
-			$this->db->where('login_userid', post('pin'));
+			$this->db->where('login_userid', strtoupper(post('pin')));
 			$this->db->delete('master_secure_attemp');
 			$return['message'] = 'Data member sudah active kembali, silahkan login ke virtual office Anda';
 		}
@@ -700,7 +700,7 @@ class Usermodel extends CI_Model {
 				$return['message'] = 'Maaf PIN salah';
 			}else{
 				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-				$get_user = $this->db->get_where('master_secure', ['secure_username' => post('username')]);
+				$get_user = $this->db->get_where('master_secure', ['secure_username' => strtoupper(post('username'))]);
 				if ($get_user->num_rows() == 0){
 					$return['status'] = false;
 					$return['message'] = 'Maaf PIN tidak ditemukan';
@@ -746,13 +746,13 @@ class Usermodel extends CI_Model {
 		$return['csrf_data'] 	=	$this->security->get_csrf_hash();
 
 		$user_id = '';
-		$explode 	= explode('IWS', post('username')) ;
+		$explode 	= explode('IWS', strtoupper(post('username'))) ;
 		if (count( $explode ) < 2 ) {
 			$return['status'] = false;
 			$return['message'] = 'Maaf PIN salah';
 		}
 
-		$get_user = $this->db->get_where('master_secure', ['secure_username' => post('username')]);
+		$get_user = $this->db->get_where('master_secure', ['secure_username' => strtoupper(post('username'))]);
 		if ($get_user->num_rows() == 0){
 			$return['status'] = false;
 			$return['message'] = 'Maaf PIN tidak ditemukan';

@@ -60,6 +60,10 @@
   animation: blinker 1s step-start infinite !important;
   color:  red !important;
 }
+.tx-blink{
+  animation: blinker2 1s cubic-bezier(.5, 0, 1, 1) infinite alternate;  
+}
+@keyframes blinker2 { to { opacity: 0; } }
 @keyframes blinker {
   50% {
     opacity: 0;
