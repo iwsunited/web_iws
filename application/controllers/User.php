@@ -8,10 +8,10 @@ class User extends CI_Controller
 		parent::__construct();
 	}
 
-	public function getmodel($model='',$function='')
+	public function getmodel($model='',$function='',$datas='')
 	{
 		$this->load->model($model);
-		$data 	= $this->$model->$function();
+		$data 	= $this->$model->$function($datas);
 		$this->output->set_content_type('application/json');
 		echo json_encode( $data );
 	}
