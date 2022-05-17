@@ -20,21 +20,10 @@ class Bvmodel extends CI_Model {
 	}
 
 
-	public function insertBv($jumlah_bv, $user, $cek_pangkat='yes',$nominal_bonus_sponsor='')
+	public function insertBv($jumlah_bv, $user, $cek_pangkat='yes')
 	{
 		$this->load->model('officemodel');
 		$member_baru = $user->secure_id;
-		$this->bonusmodel->add_bonus($user, $nominal_bonus_sponsor);
-
-		$sponsor['username'] = userdata(['secure_id' => $user->secure_sponsor])->secure_username;
-		$sponsor['nominal'] = $nominal_bonus_sponsor;
-		$pasangan = array();
-		
-		$pin_member_baru = $user->secure_username;
-
-		$jaringan = $this->jaringanmodel->get_upline_keatas($member_baru);
-		$nomer = 0;
-		$bv_history = [];
 
 		// insert BV Pribadi
 		$this->db->where('bv_userid', $member_baru);
@@ -47,10 +36,24 @@ class Bvmodel extends CI_Model {
 		}else{
 			$get_bv = $cek_probadi->row();
 			$update['bv_amount'] = $jumlah_bv+$get_bv->bv_amount;
+
 			$this->db->where('bv_userid', $member_baru);
 			$this->db->update('master_bv', $update);
 			$bvvvvv = $update['bv_amount'];
+			$cek_pangkat = 'yes';
 		}
+
+		$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv >=' => $bvvvvv])->row()->paket_sponsor;
+
+		$this->bonusmodel->add_bonus($user, $nominal_bonus_sponsor);
+		
+		$pin_member_baru = $user->secure_username;
+
+		$jaringan = $this->jaringanmodel->get_upline_keatas($member_baru);
+		$nomer = 0;
+		$bv_history = [];
+
+		
 		// Cek Naik Pangkat paket atau tidak
 		if ($cek_pangkat == 'yes'){
 			$this->cek_kenaikan_pangkat($member_baru, $bvvvvv);
@@ -63,7 +66,7 @@ class Bvmodel extends CI_Model {
 			$cek = $this->db->get('master_bvjaringan');
 			$claim_posisi[$no]['id'] = $data->secure_id;
 			$claim_posisi[$no]['posisi'] = $data->secure_posisi;
-			
+			$urutan_grade = 1;
 			if ($data->secure_id != $member_baru){
 				$posisi_sebelumnya = $claim_posisi[$no-1]['posisi'];
 				
@@ -115,16 +118,18 @@ class Bvmodel extends CI_Model {
 						$this->db->update('master_kaki', $kaki);
 
 						$presentase_bonus 	= $get_paket->paket_pasangan;
-						$flashout 					= $this->bonusmodel->cek_flashout($data->secure_id, $get_paket->paket_flashout);
-						if ( $flashout == TRUE ) {
+						// $flashout 					= $this->bonusmodel->cek_flashout($data->secure_id, $get_paket->paket_flashout);
+						// if ( $flashout == TRUE ) {
 							if ($data->secure_status == 'aktif'){
 								if ($data->secure_access != 99){
-									$this->bonusmodel->insert_pasangan( $data->secure_id, $presentase_bonus);
 									if ($presentase_bonus > 0){
-										$nomer_acak = random_int(1, 100);
-										$pasangan[$data->secure_id.'-'.$nomer_acak]['username'] = $data->secure_username;
-										$pasangan[$data->secure_id.'-'.$nomer_acak]['nominal'] = $presentase_bonus;
+										// $this->bonusmodel->insert_pasangan( $data->secure_id, $presentase_bonus); // MODEL LAMA
+										$this->bonusmodel->create_bonustemp('P', $data->secure_id, $presentase_bonus, $urutan_grade);
+										
 									}
+									/*
+									Notif Dapat bonus di nonaktifkan dulu;
+
 									$text = 'Selamat '.$data->secure_username.' Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru;
 									makeNotif($text,$data->secure_id);
 									if ($data->secure_tokenweb != ''){
@@ -134,10 +139,11 @@ class Bvmodel extends CI_Model {
 									$data_phone = $this->db->get('master_member')->row();
 									if ($data_phone->member_wa != ''){
 										$this->smsmodel->send_wa($data_phone->member_wa, $text);
-									}
+									}*/
 								}
 							}
-						}else{
+						// Flashout tidak digunakan lagi
+						/*}else{
 							if ($get_paket->paket_reward != ''){
 								if ($data->secure_status == 'aktif'){
 									$this->bonusmodel->insert_reward($data->secure_id, $get_paket->paket_reward);
@@ -149,7 +155,7 @@ class Bvmodel extends CI_Model {
 							$flash['flashout_nominal'] = $presentase_bonus;
 							$this->db->insert('master_flashout', $flash);
 							// insert ke table flashout
-						}
+						}*/
 					}
 				}
 
@@ -159,6 +165,7 @@ class Bvmodel extends CI_Model {
 				$bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s');
 				$bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member '.$pin_member_baru;
 				$nomer++;
+				$urutan_grade++;
 			}
 			
 			$no++;
@@ -167,28 +174,28 @@ class Bvmodel extends CI_Model {
 		// insert Jurnal Bonus
 
 
-		$this->officemodel->jurnalBKK(json_encode($sponsor),json_encode($pasangan));
+		// $this->officemodel->jurnalBKK(json_encode($sponsor),json_encode($pasangan));
 	}
 
 
 	public function cek_kenaikan_pangkat($memberid='', $nilai_bv='')
 	{
-		$this->db->order_by('paket_id', 'asc');
-		// $this->db->where('paket_id !=', '4');
+		$this->db->order_by('CAST(paket_bv AS int)', 'asc');
 		$this->db->where('paket_active', 'T');
 		$paket = $this->db->get('master_paket');
 		foreach ($paket->result() as $data) {
 			if ($nilai_bv >= $data->paket_bv){
 				$paket = $data->paket_id;
-				$nama = $data->paket_nama; 
 			}
 		}
 		$this->db->where('secure_id', $memberid);
 		$update_member['secure_paket'] = $paket;
 		// $update_member['secure_paket_old'] = $paket;
 		$this->db->update('master_secure', $update_member);
-		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-		$member_naik = $this->db->get_where('master_secure', ['secure_id' => $memberid])->row();
+
+
+		// $this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		// $member_naik = $this->db->get_where('master_secure', ['secure_id' => $memberid])->row();
 		
 		// $text = "Selamat status Anda Naik menjadi Member ".$nama;
 		// if ($member_naik->secure_tokenweb != ''){
@@ -198,6 +205,14 @@ class Bvmodel extends CI_Model {
 		// 	$this->smsmodel->send_wa($member_naik->member_wa, $text);
 		// }
 		// makeNotif($text, $memberid);
+	}
+
+	public function bonusRO($userid='', $amount='')
+	{
+		// Bonus upline 10%
+		// cashback ke member itu sendiri 40%
+		$this->bonusmodel->add_bonus_ro($userid, (0.4 * $amount));
+		$this->bonusmodel->add_bonus_ro_upline(userdata(['secure_id' => $userid])->secure_upline, (0.1 * $amount));
 	}
 }
 

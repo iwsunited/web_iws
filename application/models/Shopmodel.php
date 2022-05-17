@@ -17,6 +17,15 @@ class Shopmodel extends CI_Model {
 		$return['message'] = '';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 		$produk = '';
+
+		// Verifikasi KTP ditunda dulu
+		/*if (!is_verified()){
+			if ((verified_status() == '-') || (verified_status() == 'failed')){
+				$return['status'] = false;
+				$return['message'] = 'Silahkan mengkonfimasi data KTP Anda di halaman Beranda. Setelah upload Anda dapat langsung melakukan pembelian kembali. Terima Kasih';
+			}
+		}*/
+
 		$this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
 		$getProduk = $this->db->get_where('master_produk', ['produk_id' => get('produkId')]);
 		if ($getProduk->num_rows() == 0){
@@ -54,6 +63,7 @@ class Shopmodel extends CI_Model {
         'qty'     			=> 1,
         'price'   			=> $produk->produk_price,
         'name'    			=> $produk->produk_name,
+        'type'      		=> $produk->produk_type,
         'options'				=> ['image' => $produk->produk_image],
         'maxbuy' 				=> $produk->produk_maxbuy,
         'promo' 				=> $promo,
@@ -157,7 +167,8 @@ class Shopmodel extends CI_Model {
 				$return['status'] = false;
 				$return['message'] = 'Anda sudah melakukan pembelian untuk aktivasi akun, silahkan menunggu konfirmasi Admin apabila Anda sudah melakukan pembayaran, namun apabila Anda ingin mengubah data pembelian, silahkan untuk melakukan pembatalan pembelian sebelumnya dan lakukan pembelian ulang. Terima Kasih';
 			}
-		}else{
+		}
+		/*else{
 			$this->db->where('sale_secureid', $secureid);
 			$this->db->where('sale_status', 'sukses');
 			$cek_sale = $this->db->get('master_sale');
@@ -166,11 +177,11 @@ class Shopmodel extends CI_Model {
 					if ($cart['bv'] >= 1000){
 						$return['status'] = false;
 						$return['message'] = 'Akun Anda telah aktif. Anda tidak dapat melakukan pembelian ulang produk Aktivasi';
-						$this->cart->destroy();
+						// $this->cart->destroy();
 					}
 				}
 			}
-		}
+		}*/
 
 
 

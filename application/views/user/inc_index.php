@@ -63,6 +63,15 @@
         <div class="card-body">
   
     <div class="row">
+      <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+        <?php /* if (!is_verified(secureid())){ 
+            if ((verified_status() == '-') || (verified_status() == 'failed')){
+          ?>
+          <div class="text-center p-3 text-danger mb-1" style="background-color: #ebebeb;"><h4 class="">VERIFIKASI DATA KTP ANDA</h4> <a data-toggle="modal" data-modalsize="modal-md" data-title="Verifikasi KTP" data-href="<?=base_url('user/modal/verifikasi_ktp')?>" class="" data-target="#ajax-modal" href="javascript:void(0)">Disini</a></div>
+        <?php }else if(verified_status() == 'pending'){
+          echo '<div class="text-center p-3 text-danger mb-1" style="background-color: #ebebeb;"><h4 class="">KTP ANDA DALAM TAHAP VERIFIKASI</h4></div>';
+        }} */?>
+      </div>
       <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8" style="margin-bottom: 1rem; border-right: 1px solid #ebebeb; ">
         <div class="row">
           <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">

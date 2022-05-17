@@ -519,8 +519,6 @@ class Adminmodel extends CI_Model {
 				$tgl_trf = (post('tgl_trf') == '')? $user->sale_datetrf : post('tgl_trf');
 
 				if ($status == 'sukses'){
-
-
 					$object['sale_datesuccess'] = date('Y-m-d H:i:s');
 					$object['sale_faktur'] = option('no_faktur');
 					$object['sale_totalbayar'] = $total_bayar;
@@ -543,9 +541,13 @@ class Adminmodel extends CI_Model {
 
 					$get_bv = 0;
 					$get_rsp = 0;
+					$is_upgrade = false;
+					$total_amount = 0;
 					foreach (json_decode($user->sale_datapembelian) as $item) {
 						$get_bv += $item->bv * $item->qty;
 						$get_rsp += $item->rsp * $item->qty;
+						$total_amount += $item->price;
+						$is_upgrade = ($item->type == 'upgrade')? true : false; 
 						// kurangi stok produk
 						$produk = $this->db->get_where('master_produk', ['produk_id' => $item->id])->row();
 						$stok['produk_stock'] = $produk->produk_stock - $item->qty;
@@ -573,14 +575,20 @@ class Adminmodel extends CI_Model {
 						$insert_kaki['kaki_userid'] = $user->secure_id;
 						$this->db->insert('master_kaki', $insert_kaki);
 						// Insert BV sekaligus Bonus Pasangan, dan Sponsor
-						$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv' => $get_bv])->row()->paket_sponsor;
-						$this->bvmodel->insertBv($get_bv, $user,'no',$nominal_bonus_sponsor);
+						$this->bvmodel->insertBv($get_bv, $user,'no');
 						$object['sale_type'] = 'Aktivasi';
 					}else{
-						// Kirim RSP
-						$this->bvmodel->insertRsp($get_rsp, $user->secure_id);
-						$object['sale_type'] = 'Repeat Order';
-						// ubah master_sale kalau ini adalah Repeat Order
+						// cek apakah upgrade ke level gold
+						if ($is_upgrade){
+							$object['sale_type'] = 'Upgrade';
+							$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv' => $get_bv])->row()->paket_sponsor;
+							$this->bvmodel->insertBv($get_bv, $user,'no');
+						}else{
+							// Kirim RSP
+							$this->bvmodel->bonusRO($user->secure_id, $total_amount);
+							$object['sale_type'] = 'Repeat Order';
+							// ubah master_sale kalau ini adalah Repeat Order
+						}
 					}
 
 					// Create Jurnal Penjualan berdasarkan sale ID

@@ -123,6 +123,7 @@
             <hr>
           <h3>Kategori</h3>
             <?php 
+              $userdata = userdata();
               $get_cat = $this->db->get('master_produkcategory');
               foreach ($get_cat->result() as $category) {
                 $url = '?cat=';
@@ -130,10 +131,14 @@
                   $url .= $category->produkcategory_id.'';
                 }
                 if ($this->session->userdata('type') == 'member'){
-                  if (userdata()->secure_serial == 'no_serial'){
+                  if ($userdata->secure_serial == 'no_serial'){
                     $this->db->where('produk_type', 'join');
                   }else{
-                    $this->db->where('produk_type', 'ro');
+                    if ($userdata->bv_amount < 2000){
+                      $this->db->where('produk_type !=', 'join');
+                    }else{
+                      $this->db->where('produk_type', 'ro');
+                    }
                   }
                 }
                 $this->db->like('produk_cat', $category->produkcategory_id, 'right');
@@ -171,10 +176,14 @@
  
         <?php 
           if ($this->session->userdata('type') == 'member'){
-            if (userdata()->secure_serial == 'no_serial'){
+            if ($userdata->secure_serial == 'no_serial'){
               $this->db->where('produk_type', 'join');
             }else{
-              $this->db->where('produk_type', 'ro');
+              if ($userdata->bv_amount < 2000){
+                $this->db->where('produk_type !=', 'join');
+              }else{
+                $this->db->where('produk_type', 'ro');
+              }
             }
           } 
           $this->db->where('produk_stock >', '0');
@@ -184,10 +193,14 @@
 
           
           if ($this->session->userdata('type') == 'member'){
-            if (userdata()->secure_serial == 'no_serial'){
+            if ($userdata->secure_serial == 'no_serial'){
               $this->db->where('produk_type', 'join');
             }else{
-              $this->db->where('produk_type', 'ro');
+              if ($userdata->bv_amount < 2000){
+                $this->db->where('produk_type !=', 'join');  
+              }else{
+                $this->db->where('produk_type', 'ro');
+              }
             }
           }
           $this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
@@ -252,7 +265,7 @@
                 <span class="discount"><?=uang($produk->produk_price + ($produk->produk_price *$produk->produk_discount /100))?></span>
                 <?php } ?>
                 <span class="price"><?=uang($produk->produk_price)?></span> <br>
-                <span class="sub-title"><?='BV '.bv_number($produk->produk_bv)?> | <?='RSP '.bv_number($produk->produk_rsp)?></span>
+                <span class="sub-title"><?='BV '.bv_number($produk->produk_bv)?></span>
               </div>
             </div>
           </div>
@@ -279,7 +292,7 @@
         icon: data.type,
         title: data.message,
         showConfirmButton: false,
-        timer: 1500
+        timer: 5000
       }).then(function(){
         $('#isine_shop').load(" #isine_shop > *");
         $(".shopping_cart").load(" .shopping_cart > *");

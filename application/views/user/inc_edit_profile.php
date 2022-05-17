@@ -64,7 +64,32 @@
 
 						<div class="row">
 							<div class="col-md-12 col-lg-12">
-								<h4 class="card-title">Keanggotaan</h4><hr>
+								<div class="row">
+									<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+										<h4 class="card-title">Keanggotaan</h4>
+									</div>
+									<div class="text-right col-xs-6 col-sm-6 col-md-6 col-lg-6">
+										<?php 
+										/*
+											if (is_verified()){
+										?>
+											<h5>
+											<i class="mdi mdi-head-check fa-2x text-success" title="User Terverifikasi"></i></h5>
+										<?php }else{ ?>
+											<h6>
+											<?php if ((verified_status() == '-') || (verified_status() == 'failed')){
+								          ?>
+								          Silahkan Verifikasi KTP Anda! <br>
+								          <div class="text-center p-3 text-danger mb-1" style="background-color: #ebebeb;"><h4 class="">VERIFIKASI DATA KTP ANDA</h4> <a data-toggle="modal" data-modalsize="modal-md" data-title="Verifikasi KTP" data-href="<?=base_url('user/modal/verifikasi_ktp')?>" class="" data-target="#ajax-modal" href="javascript:void(0)">Disini</a></div>
+								        <?php }else if(verified_status() == 'pending'){
+								          echo 'KTP ANDA DALAM TAHAP VERIFIKASI';
+								        } ?>
+											</h6>
+										<?php } */?>
+									</div>
+								</div>
+								
+								<hr>
 								<div class="row">
 									<div class="col-md-6 col-lg-6">
 										<div class="form-group">
