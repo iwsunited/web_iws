@@ -159,6 +159,7 @@
                   <div class="card-header bg-transparent text-center font-weight-bold"><h5>Bilik Informasi</h5></div>
                   <center><hr style="width: 20%;margin-top: -10px;" class="text-blink"></center>
                   <div class="card-body">
+                    <?php echo 'Index Payout Hari Ini : '.option('index_bonus'); ?>
                     <?php 
                       $pop = $this->db->get('master_popup')->row();
                     ?>
