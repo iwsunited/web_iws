@@ -65,92 +65,94 @@ class Perhitunganmodel extends CI_Model {
 
 		// Get omset Hari Ini
 		$omset = $this->omset();
-		// Get index maksimum bonus pasangan;
-		$indexxxxxxx = option('index_bonus');
-		$indexnya = 51.25;
-		if ($indexxxxxxx != ''){
-			$indexnya = $indexxxxxxx;	
-		}
-		$indexbonus = ($indexnya/100 * $omset);
-		echo 'Omset '.$omset; echo "\n";
-		echo 'Index '.$indexbonus; echo "\n";
-		$total_bonus = 0;
-		foreach ($data_bonus as $bonustemp) {
-			if ($bonustemp->bonustemp_type == 'P'){
-				$total_bonus += $bonustemp->bonustemp_amount;
+		if ($omset > 0){
+			// Get index maksimum bonus pasangan;
+			$indexxxxxxx = option('index_bonus');
+			$indexnya = 51.25;
+			if ($indexxxxxxx != ''){
+				$indexnya = $indexxxxxxx;	
 			}
-		}
-
-		// Cek apakah bonus lebih dari perkiraan index bonus
-		if ($total_bonus < $indexbonus){
-			// Semua member mendapatkan bonus pasangan sesuai dengan amount awal
-			foreach ($data_bonus as $bonus) {
-				$this->bonusmodel->insert_pasangan( $bonus->bonustemp_secureid, $bonus->bonustemp_amount);
-			}
-			echo 'Kurang dari index'; echo "\n";
-		}else{
-			echo 'Lebih dari index'; echo "\n";
-			$bonus200=0;
-			$bonus400=0;
-			$totalbonus200400 = 0;
-			foreach ($data_bonus as $bonus) {
-				if ($bonus->bonustemp_amount == '200000'){
-					$bonus200++;
-				}else{
-					$bonus200=$bonus200+2;
+			$indexbonus = ($indexnya/100 * $omset);
+			echo 'Omset '.$omset; echo "\n";
+			echo 'Index '.$indexbonus; echo "\n";
+			$total_bonus = 0;
+			foreach ($data_bonus as $bonustemp) {
+				if ($bonustemp->bonustemp_type == 'P'){
+					$total_bonus += $bonustemp->bonustemp_amount;
 				}
 			}
 
-			echo 'Nominal Bonus = '. $nominal_bonus = floor($indexbonus/$bonus200); echo "\n";
-
-			$totalharga = ceil($nominal_bonus);
-      $minus_amiunt = substr($totalharga,-3);
-			$amountbonus_200 = $nominal_bonus - $minus_amiunt;
-			$sisa_bonus = 0;
-			foreach ($data_bonus as $bonus) {
-				$sisa_bonus += $minus_amiunt;
-				if ($bonus->bonustemp_amount == '200000'){
-					// cek flashout member
-					$sisa_flashout = $this->bonusmodel->sisa_flashout($bonus->bonustemp_secureid, '2000000');
-
-					if ($sisa_flashout >= $amountbonus_200){
-						$this->bonusmodel->insert_pasangan( $bonus->bonustemp_secureid, $amountbonus_200);
+			// Cek apakah bonus lebih dari perkiraan index bonus
+			if ($total_bonus < $indexbonus){
+				// Semua member mendapatkan bonus pasangan sesuai dengan amount awal
+				foreach ($data_bonus as $bonus) {
+					$this->bonusmodel->insert_pasangan( $bonus->bonustemp_secureid, $bonus->bonustemp_amount);
+				}
+				echo 'Kurang dari index'; echo "\n";
+			}else{
+				echo 'Lebih dari index'; echo "\n";
+				$bonus200=0;
+				$bonus400=0;
+				$totalbonus200400 = 0;
+				foreach ($data_bonus as $bonus) {
+					if ($bonus->bonustemp_amount == '200000'){
+						$bonus200++;
 					}else{
-						if ($sisa_flashout > 0){
-							$this->bonusmodel->insert_pasangan( $bonus->bonustemp_secureid, $sisa_flashout);
-						}
+						$bonus200=$bonus200+2;
 					}
-				}else{
-					$sisa_flashout = $this->bonusmodel->sisa_flashout($bonus->bonustemp_secureid, '4500000');
+				}
 
-					if ($sisa_flashout >= ($amountbonus_200*2)){
-						$this->bonusmodel->insert_pasangan( $bonus->bonustemp_secureid, ($amountbonus_200*2));
+				echo 'Nominal Bonus = '. $nominal_bonus = floor($indexbonus/$bonus200); echo "\n";
+
+				$totalharga = ceil($nominal_bonus);
+	      $minus_amiunt = substr($totalharga,-3);
+				$amountbonus_200 = $nominal_bonus - $minus_amiunt;
+				$sisa_bonus = 0;
+				foreach ($data_bonus as $bonus) {
+					$sisa_bonus += $minus_amiunt;
+					if ($bonus->bonustemp_amount == '200000'){
+						// cek flashout member
+						$sisa_flashout = $this->bonusmodel->sisa_flashout($bonus->bonustemp_secureid, '2000000');
+
+						if ($sisa_flashout >= $amountbonus_200){
+							$this->bonusmodel->insert_pasangan( $bonus->bonustemp_secureid, $amountbonus_200);
+						}else{
+							if ($sisa_flashout > 0){
+								$this->bonusmodel->insert_pasangan( $bonus->bonustemp_secureid, $sisa_flashout);
+							}
+						}
 					}else{
-						if ($sisa_flashout > 0){
-							$this->bonusmodel->insert_pasangan( $bonus->bonustemp_secureid, $sisa_flashout);
+						$sisa_flashout = $this->bonusmodel->sisa_flashout($bonus->bonustemp_secureid, '4500000');
+
+						if ($sisa_flashout >= ($amountbonus_200*2)){
+							$this->bonusmodel->insert_pasangan( $bonus->bonustemp_secureid, ($amountbonus_200*2));
+						}else{
+							if ($sisa_flashout > 0){
+								$this->bonusmodel->insert_pasangan( $bonus->bonustemp_secureid, $sisa_flashout);
+							}
 						}
 					}
 				}
 			}
-		}
 
-		/*$this->db->select_sum('bonus_amount');
-		$this->db->select('bonus_secureid');
-		$this->db->group_by('bonus_secureid');
-		$re = $this->db->get('master_bonus');
-		foreach ($re->result() as $bonusnya) {
-			echo "bonus_secureid : ".$bonusnya->bonus_secureid;echo "\n";
-			echo "bonus_asli : ".$bonusnya->bonus_amount;echo "\n";
-			echo "\n";            
-			echo "\n";            
-		}
-		echo "sisa_bonus : ".$sisa_bonus;*/
+			/*$this->db->select_sum('bonus_amount');
+			$this->db->select('bonus_secureid');
+			$this->db->group_by('bonus_secureid');
+			$re = $this->db->get('master_bonus');
+			foreach ($re->result() as $bonusnya) {
+				echo "bonus_secureid : ".$bonusnya->bonus_secureid;echo "\n";
+				echo "bonus_asli : ".$bonusnya->bonus_amount;echo "\n";
+				echo "\n";            
+				echo "\n";            
+			}
+			echo "sisa_bonus : ".$sisa_bonus;*/
 
-		$objjj['sisaomset_amount'] = $sisa_bonus;
-		$this->db->insert('master_sisaomset', $objjj);
-		option_update('index_bonus', '51.25');
-		$this->db->insert_batch('master_bonustemp_histori', $histori);
-		$this->db->truncate('master_bonustemp');
+			$objjj['sisaomset_amount'] = $sisa_bonus;
+			$this->db->insert('master_sisaomset', $objjj);
+			option_update('index_bonus', '51.25');
+			$this->db->insert_batch('master_bonustemp_histori', $histori);
+			$this->db->truncate('master_bonustemp');
+		}
 		$this->load->model('smsmodel');
 		$this->smsmodel->send_wa('085157511818', 'cron job running');
 	}
