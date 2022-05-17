@@ -76,6 +76,7 @@ class Perhitunganmodel extends CI_Model {
 			echo 'Omset '.$omset; echo "\n";
 			echo 'Index '.$indexbonus; echo "\n";
 			$total_bonus = 0;
+			$sisa_bonus = 0;
 			foreach ($data_bonus as $bonustemp) {
 				if ($bonustemp->bonustemp_type == 'P'){
 					$total_bonus += $bonustemp->bonustemp_amount;
@@ -107,7 +108,6 @@ class Perhitunganmodel extends CI_Model {
 				$totalharga = ceil($nominal_bonus);
 	      $minus_amiunt = substr($totalharga,-3);
 				$amountbonus_200 = $nominal_bonus - $minus_amiunt;
-				$sisa_bonus = 0;
 				foreach ($data_bonus as $bonus) {
 					$sisa_bonus += $minus_amiunt;
 					if ($bonus->bonustemp_amount == '200000'){
