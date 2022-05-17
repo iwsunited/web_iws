@@ -38,9 +38,10 @@ class Perhitunganmodel extends CI_Model {
 		}
 	}*/
 
-	public function omset($value='')
+	public function omset($tanggal='')
 	{
 		$this->db->where('sale_status', 'sukses');
+		$this->db->where('DATE(sale_date)', date('Y-m-d', strtotime($tanggal)));
 		$this->db->where('sale_type !=', 'Repeat Order');
 		$this->db->where('date(sale_date)', date('Y-m-d'));
 		$data = $this->db->get('master_sale');
@@ -56,15 +57,33 @@ class Perhitunganmodel extends CI_Model {
 		return $omset;
 	}
 
+	public function ubah_hak_akses_member($model='default')
+	{
+		if ($model != 'default'){
+			$update_sale['sale_status'] = 'batal';
+			$this->db->where('sale_status', 'belum_bayar');
+			$this->db->update('master_sale', $update_sale);
+
+			$update['secure_access'] = '100';
+			$this->db->where('secure_access', '2');
+		}else{
+			$update['secure_access'] = '2';
+			$this->db->where('secure_access', '100');
+		}
+		$this->db->update('master_secure', $update);	
+	}
+
 	public function running($value='')
 	{
+		$this->db->order_by('bonustemp_id', 'desc');
 		$get = $this->db->get('master_bonustemp');
 		$histori = $get->result_array();
 		$data_bonus = $get->result();
 
 
 		// Get omset Hari Ini
-		$omset = $this->omset();
+		$tanggal_omset = $get->row()->bonustemp_created;
+		$omset = $this->omset($tanggal_omset);
 		if ($omset > 0){
 			// Get index maksimum bonus pasangan;
 			$indexxxxxxx = option('index_bonus');
@@ -149,9 +168,13 @@ class Perhitunganmodel extends CI_Model {
 
 			$objjj['sisaomset_amount'] = $sisa_bonus;
 			$this->db->insert('master_sisaomset', $objjj);
+			$payouthis['payouthistory_amount'] = $indexnya; 
+			$payouthis['payouthistory_date'] = date('Y-m-d', strtotime($tanggal_omset)); 
+			$this->db->insert('master_payouthistory', $payouthis);
 			option_update('index_bonus', '51.25');
 			$this->db->insert_batch('master_bonustemp_histori', $histori);
 			$this->db->truncate('master_bonustemp');
+			$this->ubah_hak_akses_member('default');
 		}
 		$this->load->model('smsmodel');
 		$this->smsmodel->send_wa('085157511818', 'cron job running');
