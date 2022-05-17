@@ -87,13 +87,14 @@ class Officemodel extends CI_Model {
       $data_i[$no]['kredit'] = $sale->sale_ongkir;
     }
     $dataPost['theTables'] = json_encode($data_i);
-
-    $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
+    if ($_SERVER['HTTP_HOST'] != 'localhost'){
+      $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
+    }
 
     return true;
   }
 
-  public function jurnalBKK($bonus_sponsor='', $bonus_pasangan="")
+  public function jurnalBKK($bonus_sponsor='', $bonus_pasangan="", $bonus_ro='')
   {
 
     $id = '3';
@@ -102,34 +103,35 @@ class Officemodel extends CI_Model {
   
     $listuser = array();
     $total = 0;
-    
-    $sponsor = json_decode($bonus_sponsor);
-    $listuser[] = $sponsor->username;
-    $total += $sponsor->nominal;
-    
-    foreach (json_decode($bonus_pasangan) as $data_user) {
-      $listuser[] = $data_user->username;
-      $total += $data_user->nominal;
-    }
-
-    $dataPost['adminID']      = userid();
-    $dataPost['cost_center']  = 'H1';
-    $dataPost['type']         = 'BKK';
-    $dataPost['tgl_trx']      = date('Y-m-d');;
-    $dataPost['ket']          = 'Potongan Penjualan ';
-    $dataPost['diberikan_ke'] = implode(',', $listuser); // diterima dari nama member;
-    $dataPost['kodeatas']     = $id.'|'.$nama; // cek dulu member bayarnya lewat mana
-    $dataPost['nominal']      = $total; //total Sale
-    
     $no = 0;
-    $data_i[$no]['id'] = '24';
-    $data_i[$no]['kode'] = '106.2';
-    $data_i[$no]['name'] = 'POTONGAN PENJUALAN';
-    $data_i[$no]['ket'] = 'SPONSOR '.$sponsor->username;
-    $data_i[$no]['debit'] = $sponsor->nominal;
-    $data_i[$no]['kredit'] = 0;
-    $no++;
+    if ($bonus_sponsor != ''){
+      $sponsor = json_decode($bonus_sponsor);
+      $listuser[] = $sponsor->username;
+      $total += $sponsor->nominal;
 
+      $dataPost['adminID']      = userid();
+      $dataPost['cost_center']  = 'H1';
+      $dataPost['type']         = 'BKK';
+      $dataPost['tgl_trx']      = date('Y-m-d');;
+      $dataPost['ket']          = 'Potongan Penjualan ';
+      $dataPost['diberikan_ke'] = implode(',', $listuser); // diterima dari nama member;
+      $dataPost['kodeatas']     = $id.'|'.$nama; // cek dulu member bayarnya lewat mana
+      $dataPost['nominal']      = $total; //total Sale
+      
+      $data_i[$no]['id'] = '24';
+      $data_i[$no]['kode'] = '106.2';
+      $data_i[$no]['name'] = 'POTONGAN PENJUALAN';
+      $data_i[$no]['ket'] = 'SPONSOR '.$sponsor->username;
+      $data_i[$no]['debit'] = $sponsor->nominal;
+      $data_i[$no]['kredit'] = 0;
+      $no++;
+    }
+    if ($bonus_pasangan != ''){
+      foreach (json_decode($bonus_pasangan) as $data_user) {
+        $listuser[] = $data_user->username;
+        $total += $data_user->nominal;
+      }
+    }
     if ($bonus_pasangan != ''){
       foreach(json_decode($bonus_pasangan) as $pasangan){
         $data_i[$no]['id'] = '24';
@@ -137,6 +139,17 @@ class Officemodel extends CI_Model {
         $data_i[$no]['name'] = 'POTONGAN PENJUALAN';
         $data_i[$no]['ket'] = 'PASANGAN '.$pasangan->username;
         $data_i[$no]['debit'] = $pasangan->nominal; // Nominal bonus pasangan
+        $data_i[$no]['kredit'] = 0;
+        $no++;
+      }
+    }
+    if ($bonus_ro != ''){
+      foreach(json_decode($bonus_ro) as $ro){
+        $data_i[$no]['id'] = '24';
+        $data_i[$no]['kode'] = '106.2';
+        $data_i[$no]['name'] = 'POTONGAN PENJUALAN';
+        $data_i[$no]['ket'] = 'REPEAT ORDER '.$ro->username;
+        $data_i[$no]['debit'] = $ro->nominal; // Nominal bonus pasangan
         $data_i[$no]['kredit'] = 0;
         $no++;
       }
@@ -150,8 +163,9 @@ class Officemodel extends CI_Model {
     $data_i[$no]['kredit'] = $total; // ini ada isinya
 
     $dataPost['theTables'] = json_encode($data_i);
-    
-    $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
+    if ($_SERVER['HTTP_HOST'] != 'localhost'){
+      $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
+    }
     return true;
   }
 
@@ -198,8 +212,9 @@ class Officemodel extends CI_Model {
     $dataPost['theTables'] = json_encode($data_i);
 
     $dataPost['into_table']      = 'office_only';
-    
-    $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
+    if ($_SERVER['HTTP_HOST'] != 'localhost'){
+      $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
+    }
     return true;
   }
 

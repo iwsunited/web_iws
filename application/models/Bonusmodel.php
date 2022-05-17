@@ -7,7 +7,40 @@ class Bonusmodel extends CI_Model {
 	public function __construct()
 	{
 		parent::__construct();
+		$this->load->model('officemodel');
 	
+	}
+
+	public function create_bonustemp($type='', $user='', $nominal='', $grade='1')
+	{
+		$object['bonustemp_secureid'] = $user;
+		$object['bonustemp_type'] = $type;
+		$object['bonustemp_grade'] = $grade;
+		$object['bonustemp_amount'] = $nominal;
+		$this->db->insert('master_bonustemp', $object);
+		// Digunakan untuk perhitungan bonus setiap malam;
+	}
+
+	public function add_bonus_ro($userid='', $amount='0')
+	{
+		$bns['bonus_secureid'] = $userid;
+		$bns['bonus_amount'] = $amount;
+		$bns['bonus_name'] = 'CASHBACK';
+		$this->db->insert('master_bonus', $bns);
+		$bonus_ro['username']	= userdata(['secure_id' => $userid])->secure_username;
+		$bonus_ro['nominal'] = $amount;
+		$this->officemodel->jurnalBKK('','',json_encode($bonus_ro));
+	}
+
+	public function add_bonus_ro_upline($userid='', $amount='0')
+	{
+		$bns['bonus_secureid'] = $userid;
+		$bns['bonus_amount'] = $amount;
+		$bns['bonus_name'] = 'REPEAT ORDER';
+		$this->db->insert('master_bonus', $bns);
+		$bonus_ro['username']	= userdata(['secure_id' => $userid])->secure_username;
+		$bonus_ro['nominal'] = $amount;
+		$this->officemodel->jurnalBKK('','',json_encode($bonus_ro));
 	}
 
 	public function antrikan_bonus_kemarin($value='')
@@ -67,6 +100,9 @@ class Bonusmodel extends CI_Model {
 			// cek user ini gak dapat bonus
 		}else if ($user->secure_status == 'aktif'){
 			$this->bonus_sponsor($user->secure_sponsor, $nominal);
+			$sponsor['username'] = $user->secure_username;
+			$sponsor['nominal'] = $nominal;
+			$this->officemodel->jurnalBKK(json_encode($sponsor),'','');
 
 			makeNotif('Selamat '.$user->secure_username.', Anda mendapatkan Bonus Sponsor sebesar '.uang($nominal).' dari pendaftaran member '.$user->secure_username, $user->secure_sponsor);
 
@@ -128,6 +164,20 @@ class Bonusmodel extends CI_Model {
 		return $status_flashout;
 	}
 
+	public function sisa_flashout($secure_id='', $limit='')
+	{	
+		$this->db->where('DATE(bonus_date)', date('Y-m-d'));
+		
+		$this->db->where('bonus_secureid', $secure_id);
+		$this->db->where('bonus_name', 'PASANGAN');
+		$this->db->select_sum('bonus_amount');
+		$query 	= $this->db->get('master_bonus')->row();
+
+		$sisa_flashout 	= $limit - $query->bonus_amount;
+
+		return $sisa_flashout;
+	}
+
 	public function insert_pasangan($secure_id='', $nominal='')
 	{
 		
@@ -156,6 +206,10 @@ class Bonusmodel extends CI_Model {
 		$data_bonus['bonus_secureid'] = $secure_id;
 		$data_bonus['bonus_amount'] = $nominal;
 		$this->db->insert('master_bonus', $data_bonus);
+		$nomer_acak = random_int(1, 100);
+		$pasangan[$secure_id.'-'.$nomer_acak]['username'] = userdata(['secure_id' => $secure_id])->secure_username;
+		$pasangan[$secure_id.'-'.$nomer_acak]['nominal'] = $nominal;
+		$this->officemodel->jurnalBKK('',json_encode($pasangan),'');
 	}
 
 	public function get_bonus($type='',$secureid='')

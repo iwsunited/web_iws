@@ -10,7 +10,7 @@ class Perhitunganmodel extends CI_Model {
 		
 	}
 
-	public function withdraw_rsp($value='')
+	/*public function withdraw_rsp($value='')
 	{
 		$this->db->where('bv_rsp > ', '0');
 		$this->db->join('master_secure', 'secure_id = bv_userid', 'left');
@@ -36,7 +36,7 @@ class Perhitunganmodel extends CI_Model {
 				$this->db->insert('master_saldo', $insert);
 			}
 		}
-	}
+	}*/
 
 	public function omset($value='')
 	{
