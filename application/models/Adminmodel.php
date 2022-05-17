@@ -90,6 +90,10 @@ class Adminmodel extends CI_Model {
 					$produk_ep1 += $produk->qty; 
 				}else if ($produk->name == 'Combo EP1 + EP2'){ 
 				 $produk_combo += $produk->qty; 
+				}else if ($produk->name == 'Set Energy Pendant'){ 
+				 $produk_combo += $produk->qty; 
+				}else if ($produk->name == 'Set Energy Pendant + Upgrade Membership'){ 
+				 $produk_combo += $produk->qty; 
 				}else if ($produk->name == 'Serum Gold'){ 
 				 $produk_serum += $produk->qty; 
 				}else if ($produk->name == 'Skincare Premium Series'){ 
