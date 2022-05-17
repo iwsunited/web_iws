@@ -67,7 +67,10 @@ class Perhitunganmodel extends CI_Model {
 		$omset = $this->omset();
 		// Get index maksimum bonus pasangan;
 		$indexxxxxxx = option('index_bonus');
-		$indexnya = ($indexxxxxxx != '')? $indexxxxxxx : 51.25;
+		$indexnya = 51.25
+		if ($indexxxxxxx != ''){
+			$indexnya = $indexxxxxxx;	
+		}
 		$indexbonus = ($indexnya/100 * $omset);
 		echo 'Omset '.$omset; echo "\n";
 		echo 'Index '.$indexbonus; echo "\n";
