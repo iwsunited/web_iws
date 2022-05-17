@@ -41,13 +41,14 @@
                     <select name="bulan" class="form-control">
                       <?php 
                       for ($i=1; $i <= 12; $i++) { 
-                        echo '<option selected>'.$i.'</option>'; 
+                        $selectedM = (date('m') == $i)? 'selected' : '';
+                        echo '<option '.$selectedM.'>'.$i.'</option>'; 
                       }
                       ?>
                     </select>
                     <select name="tahun1" class="form-control">
                       <option value="2021">2021</option>
-                      <option value="2022">2022</option>
+                      <option selected value="2022">2022</option>
                     </select>
                   </td>
                 </tr>
