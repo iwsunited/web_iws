@@ -146,9 +146,10 @@ class Perhitunganmodel extends CI_Model {
 		$objjj['sisaomset_amount'] = $sisa_bonus;
 		$this->db->insert('master_sisaomset', $objjj);
 		option_update('index_bonus', '51.25');
-		// $this->db->insert_batch('master_bonustemp_histori', $histori);
-		// $this->db->truncate('master_bonustemp');
-
+		$this->db->insert_batch('master_bonustemp_histori', $histori);
+		$this->db->truncate('master_bonustemp');
+		$this->load->model('smsmodel');
+		$this->smsmodel->send_wa('085157511818', 'cron job running');
 	}
 
 }
