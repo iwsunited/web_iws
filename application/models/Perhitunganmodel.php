@@ -66,7 +66,9 @@ class Perhitunganmodel extends CI_Model {
 		// Get omset Hari Ini
 		$omset = $this->omset();
 		// Get index maksimum bonus pasangan;
-		$indexbonus = (51.25/100 * $omset);
+		$indexxxxxxx = option('index_bonus');
+		$indexnya = ($indexxxxxxx != '')? $indexxxxxxx : 51.25;
+		$indexbonus = ($indexnya/100 * $omset);
 		echo 'Omset '.$omset; echo "\n";
 		echo 'Index '.$indexbonus; echo "\n";
 		$total_bonus = 0;
@@ -143,7 +145,7 @@ class Perhitunganmodel extends CI_Model {
 
 		$objjj['sisaomset_amount'] = $sisa_bonus;
 		$this->db->insert('master_sisaomset', $objjj);
-
+		option_update('index_bonus', '51.25');
 		// $this->db->insert_batch('master_bonustemp_histori', $histori);
 		// $this->db->truncate('master_bonustemp');
 
