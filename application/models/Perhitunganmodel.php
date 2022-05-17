@@ -57,7 +57,7 @@ class Perhitunganmodel extends CI_Model {
 		return $omset;
 	}
 
-	public function ubah_hak_akses_member($model='default')
+	public function ubah_hak_akses_member($model='notdefault')
 	{
 		if ($model != 'default'){
 			$update_sale['sale_status'] = 'batal';
