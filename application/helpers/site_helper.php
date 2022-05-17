@@ -100,6 +100,7 @@
 
 		endif;
 		$CI->db->join('master_secure', 'secure_member_id = member_id', 'left');
+		$CI->db->join('master_bv', 'bv_userid = secure_id', 'left');
 		$get 	= $CI->db->get('master_member');
 		if ( $get->num_rows() == 1 ) {
 			
