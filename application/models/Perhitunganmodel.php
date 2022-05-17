@@ -176,8 +176,6 @@ class Perhitunganmodel extends CI_Model {
 			$this->db->truncate('master_bonustemp');
 			$this->ubah_hak_akses_member('default');
 		}
-		$this->load->model('smsmodel');
-		$this->smsmodel->send_wa('085157511818', 'cron job running');
 	}
 
 }
