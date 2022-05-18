@@ -124,11 +124,11 @@
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12"><hr></div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                Bonus Sponsor 12.5%<br>
+                Bonus Sponsor 8%<br>
                 Rp. <span id="bonus_sponsor_real"></span>
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                Bonus Pasangan 26.25%<br>
+                Bonus Pasangan <?=option('index_bonus')?>%<br>
                 Rp. <span id="bonus_pasangan_real"></span>
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12"><hr></div>
