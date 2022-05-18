@@ -10,6 +10,22 @@ class Mainmodel extends CI_Model {
 		
 	}
 
+	public function ubah_hak_akses_member($model='notdefault')
+	{
+		if ($model != 'default'){
+			$update_sale['sale_status'] = 'batal';
+			$this->db->where('sale_status', 'belum_bayar');
+			$this->db->update('master_sale', $update_sale);
+
+			$update['secure_access'] = '100';
+			$this->db->where('secure_access', '2');
+		}else{
+			$update['secure_access'] = '2';
+			$this->db->where('secure_access', '100');
+		}
+		$this->db->update('master_secure', $update);	
+	}
+
 	public function checkPengirimanProduk()
 	{
 		$this->db->where('sale_pengiriman', 'kirim');

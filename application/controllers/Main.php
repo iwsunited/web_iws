@@ -12,6 +12,7 @@ class Main extends CI_Controller {
 			// Proses arsip bonus kemarin
 			$this->bonusmodel->antrikan_bonus_kemarin();
 			$this->mainmodel->checkPengirimanProduk();
+			$this->mainmodel->ubah_hak_akses_member('default');
 			option_update('running_modul', $date);
 			if ($_SERVER['HTTP_HOST'] != 'localhost'){
 				$this->cek_mutasi();
