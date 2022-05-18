@@ -159,8 +159,7 @@ class Adminmodel extends CI_Model {
 	{
 		// select bonustemp_secureid,count(bonustemp_secureid) as jumlah from master_bonustemp GROUP BY bonustemp_secureid order by jumlah desc
 
-		$this->db->select('bonus_secureid');
-		$this->db->select_sum('bonus_secureid as jumlah');
+		$this->db->select('bonus_secureid, sum(bonus_secureid) as jumlah');
 		$this->db->group_by('bonus_secureid');
 		$data = $this->db->get('master_bonustemp');
 		echo "<pre>";
