@@ -43,7 +43,7 @@ class Bvmodel extends CI_Model {
 			$cek_pangkat = 'yes';
 		}
 
-		$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv >=' => $bvvvvv])->row()->paket_sponsor;
+		$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv >=' => $bvvvvv, 'paket_active' => 'T'])->row()->paket_sponsor;
 
 		$this->bonusmodel->add_bonus($user, $nominal_bonus_sponsor);
 		
