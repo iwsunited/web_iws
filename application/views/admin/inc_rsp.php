@@ -71,6 +71,7 @@
               $bonus200=0;
               $bonus400=0;
               $totalbonus200400 = 0;
+
               foreach ($data_bonus as $bonus) {
                 if ($bonus->bonustemp_amount == '200000'){
                   $bonus200++;
@@ -79,10 +80,30 @@
                 }
               }
 
+              $nominal_bonus = floor($indexbonus/$bonus200);
+
+              $totalharga = ceil($nominal_bonus);
+              $minus_amiunt = substr($totalharga,-3);
+              $amountbonus_200 = $nominal_bonus - $minus_amiunt;
+
+              function sisa_flashout($secure_id='',$limit='');
+              {
+                $this->db->where('DATE(bonus_date)', date('Y-m-d'));
+    
+                $this->db->where('bonus_secureid', $secure_id);
+                $this->db->where('bonus_name', 'PASANGAN');
+                $this->db->select_sum('bonus_amount');
+                $query  = $this->db->get('master_bonus')->row();
+
+                $sisa_flashout  = $limit - $query->bonus_amount;
+
+                return $sisa_flashout;
+              }
+
               foreach ($data_bonus as $bonus) {
                 if ($bonus->bonustemp_amount == '200000'){
                   // cek flashout member
-                  $sisa_flashout = $this->bonusmodel->sisa_flashout($bonus->bonustemp_secureid, '2000000');
+                  $sisa_flashout = $this->sisa_flashout($bonus->bonustemp_secureid, '2000000');
 
                   if ($sisa_flashout >= $amountbonus_200){
                     $totalbonus200400 += $amountbonus_200;
@@ -92,7 +113,7 @@
                     }
                   }
                 }else{
-                  $sisa_flashout = $this->bonusmodel->sisa_flashout($bonus->bonustemp_secureid, '4500000');
+                  $sisa_flashout = $this->sisa_flashout($bonus->bonustemp_secureid, '4500000');
 
                   if ($sisa_flashout >= ($amountbonus_200*2)){
                     $totalbonus200400 += ($amountbonus_200*2);
@@ -104,11 +125,7 @@
                 }
               }
 
-              $nominal_bonus = floor($indexbonus/$bonus200);
-
-              $totalharga = ceil($nominal_bonus);
-              $minus_amiunt = substr($totalharga,-3);
-              $amountbonus_200 = $nominal_bonus - $minus_amiunt;
+              
               echo 'Nominal Bonus Payout 200.000= '. $amountbonus_200; echo "\n";
               echo 'Nominal Bonus Payout 400.000= '. $amountbonus_200*2; echo "\n";
               echo "Total Bonus = ".$totalbonus200400; echo "\n";
