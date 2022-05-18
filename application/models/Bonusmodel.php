@@ -30,6 +30,7 @@ class Bonusmodel extends CI_Model {
 		$bonus_ro['username']	= userdata(['secure_id' => $userid])->secure_username;
 		$bonus_ro['nominal'] = $amount;
 		$this->officemodel->jurnalBKK('','',json_encode($bonus_ro));
+		$this->upgrade_saldo($userid, $amount);
 	}
 
 	public function add_bonus_ro_upline($userid='', $amount='0')
@@ -41,6 +42,23 @@ class Bonusmodel extends CI_Model {
 		$bonus_ro['username']	= userdata(['secure_id' => $userid])->secure_username;
 		$bonus_ro['nominal'] = $amount;
 		$this->officemodel->jurnalBKK('','',json_encode($bonus_ro));
+		$this->upgrade_saldo($userid, $amount);
+	}
+
+	public function upgrade_saldo($userid='', $amount='')
+	{
+		$this->db->where('saldo_secureid', $userid);
+		$saldo = $this->db->get('master_saldo');
+		if ($saldo->num_rows() != 0){
+			$data_saldo = $saldo->row();
+			$update['saldo_masuk'] = $amount+$data_saldo->saldo_masuk;
+			$this->db->where('saldo_secureid', $userid);
+			$this->db->update('master_saldo', $update);
+		}else{
+			$insert['saldo_secureid'] = $userid;
+			$insert['saldo_masuk'] = $amount;
+			$this->db->insert('master_saldo', $insert);
+		}
 	}
 
 	public function antrikan_bonus_kemarin($value='')
@@ -132,18 +150,7 @@ class Bonusmodel extends CI_Model {
 		$data_bonus['bonus_amount'] = $nominal;
 		$this->db->insert('master_bonus', $data_bonus);
 
-		$this->db->where('saldo_secureid', $sponsor_id);
-		$saldo = $this->db->get('master_saldo');
-		if ($saldo->num_rows() != 0){
-			$data_saldo = $saldo->row();
-			$update['saldo_masuk'] = $nominal+$data_saldo->saldo_masuk;
-			$this->db->where('saldo_secureid', $sponsor_id);
-			$this->db->update('master_saldo', $update);
-		}else{
-			$insert['saldo_secureid'] = $sponsor_id;
-			$insert['saldo_masuk'] = $nominal;
-			$this->db->insert('master_saldo', $insert);
-		}
+		$this->upgrade_saldo($sponsor_id, $nominal);
 	}
 
 	public function cek_flashout($secure_id='', $limit='')
@@ -186,16 +193,8 @@ class Bonusmodel extends CI_Model {
 		$this->db->where('saldo_secureid', $secure_id);
 		$saldo = $this->db->get('master_saldo');
 
-		if ($saldo->num_rows() != 0){
-			$data_saldo = $saldo->row();
-			$update['saldo_masuk'] = $nominal + $data_saldo->saldo_masuk;
-			$this->db->where('saldo_secureid', $secure_id);
-			$this->db->update('master_saldo', $update);
-		}else{
-			$insert['saldo_secureid'] = $secure_id;
-			$insert['saldo_masuk'] = $nominal;
-			$this->db->insert('master_saldo', $insert);
-		}
+		$this->saldo_update($secure_id, $nominal);
+		
 		if ($saldo->num_rows() != 0){
 			if ($saldo->row()->member_bank == 0){
 				$data_bonus['bonus_status'] = 'arsip';
