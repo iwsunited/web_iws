@@ -124,12 +124,7 @@ class Bvmodel extends CI_Model {
 								if ($data->secure_access != 99){
 									if ($presentase_bonus > 0){
 										// $this->bonusmodel->insert_pasangan( $data->secure_id, $presentase_bonus); // MODEL LAMA
-
-										//cek sudah flashout belum, kalau sudah flashout gak usah insert
-										// $sisa_flashout = $this->bonusmodel->sisa_flashout($data->secure_id, $get_paket->paket_flashout);
-										// if ($sisa_flashout > 0){
-											$this->bonusmodel->create_bonustemp('P', $data->secure_id, $presentase_bonus, $urutan_grade);
-										// }
+										$this->bonusmodel->create_bonustemp('P', $data->secure_id, $presentase_bonus, $urutan_grade);
 										$urutan_grade++;
 										
 									}
