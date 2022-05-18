@@ -100,7 +100,7 @@
                   $omset = $CI->adminmodel->cek_omzet(date('Y-m-d'));
                 ?>
                 <?='<h5 class="card-title">Omset Hari Ini : '.uang($omset).'</h5>'; ?>
-                <?='<h5 class="card-title">Index Payout Hari Ini : '.uang($CI->adminmodel->persen_index_bonus()/$omset).'%</h5>'; ?>
+                <?='<h5 class="card-title">Index Payout Hari Ini : '.uang($CI->adminmodel->persen_index_bonus()/$omset*100).'%</h5>'; ?>
                 <?php 
                   $pop = $this->db->get('master_popup')->row();
                 ?>
