@@ -29,10 +29,10 @@
                 <tr>
                   <td><div class="form-group"><input id="tanggal" type="radio" value="tanggal" name="pilihan" checked> <label for="tanggal" class="ml-2">Tanggal</label></div></td>
                   <td>
-                    <input type="date" name="date_start" value="<?php echo date('Y-m-d', strtotime('-1 day')) ?>" class="form-control" placeholder="Dari tanggal" >
+                    <input type="date" name="date_start" value="<?php echo date('Y-m-d') ?>" class="form-control" placeholder="Dari tanggal" >
                   </td>
                   <td>
-                    <input type="date" name="date_end" value="<?php echo date('Y-m-d', strtotime('-1 day')) ?>" class="form-control" placeholder="Sampai tanggal" >
+                    <input type="date" name="date_end" value="<?php echo date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
                   </td>
                 </tr>
                 <tr>
