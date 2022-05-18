@@ -23,17 +23,10 @@ class Adminmodel extends CI_Model {
 		return true;
 	}
 
-	public function perhitunganpayout($value='')
+	public function cek_omzet($tanggal_omsets='')
 	{
-		$this->db->order_by('bonustemp_id', 'desc');
-    $get = $this->db->get('master_bonustemp');
-    $histori = $get->result_array();
-    $data_bonus = $get->result();
-
-    // Get omset Hari Ini
-    $tanggal_omset = $get->row()->bonustemp_created;
-
-    $this->db->where('sale_status', 'sukses');
+		$tanggal_omset = ($tanggal_omsets == '')? date('Y-m-d') : $tanggal_omsets;
+		$this->db->where('sale_status', 'sukses');
     $this->db->where('DATE(sale_date)', date('Y-m-d', strtotime($tanggal_omset)));
     $this->db->where('sale_type !=', 'Repeat Order');
     $this->db->where('date(sale_date)', date('Y-m-d'));
@@ -47,6 +40,19 @@ class Adminmodel extends CI_Model {
       }
     }
 
+    return $omset;
+	}
+
+	public function perhitunganpayout($value='')
+	{
+		$this->db->order_by('bonustemp_id', 'desc');
+    $get = $this->db->get('master_bonustemp');
+    $histori = $get->result_array();
+    $data_bonus = $get->result();
+
+    // Get omset Hari Ini
+    $tanggal_omset = $get->row()->bonustemp_created;
+    $omset = $this->cek_omzet($tanggal_omset);
 
     if ($omset > 0){
       // Get index maksimum bonus pasangan;
