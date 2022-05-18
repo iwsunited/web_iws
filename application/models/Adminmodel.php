@@ -60,11 +60,21 @@ class Adminmodel extends CI_Model {
 			$return .= 'Index '.uang($indexbonus)."<br>";
       $total_bonus = 0;
       $sisa_bonus = 0;
+      $penerima_bonus_200 = 0;
+			$penerima_bonus_400 = 0;
       foreach ($data_bonus as $bonustemp) {
         if ($bonustemp->bonustemp_type == 'P'){
           $total_bonus += $bonustemp->bonustemp_amount;
         }
+        if ($bonustemp->bonustemp_amount == '200000'){
+        	$penerima_bonus_200++;
+        }else{
+        	$penerima_bonus_400++;
+        }
       }
+
+      $return .= 'Jumlah Penerima 200.000 = '.$penerima_bonus_200."<br>";
+      $return .= 'Jumlah Penerima 400.000 = '.$penerima_bonus_400."<br>";
 
       // Cek apakah bonus lebih dari perkiraan index bonus
       if ($total_bonus < $indexbonus){
@@ -90,7 +100,7 @@ class Adminmodel extends CI_Model {
         $totalharga = ceil($nominal_bonus);
         $minus_amiunt = substr($totalharga,-3);
         $amountbonus_200 = $nominal_bonus - $minus_amiunt;
-
+        
         foreach ($data_bonus as $bonus) {
         	$sisa_bonus += $minus_amiunt;
           if ($bonus->bonustemp_amount == '200000'){
@@ -110,6 +120,8 @@ class Adminmodel extends CI_Model {
                 $totalbonus200400 += $sisa_flashout;
               }
             }
+            // $penerima_bonus_200++;
+
           }else{
             $this->db->where('DATE(bonus_date)', date('Y-m-d'));
             $this->db->where('bonus_secureid', $bonus->bonustemp_secureid);
@@ -126,6 +138,7 @@ class Adminmodel extends CI_Model {
                 $totalbonus200400 += $sisa_flashout;
               }
             }
+            // $penerima_bonus_400++;
           }
         }
 
@@ -135,6 +148,7 @@ class Adminmodel extends CI_Model {
         $return .= "Total Bonus = ".uang($totalbonus200400)."<br>";
         
       }
+
       $return .= 'Sisa Hasil Pembulatan : '.$sisa_bonus."<br>";
     }
 
