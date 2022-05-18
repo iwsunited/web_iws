@@ -23,6 +23,123 @@ class Adminmodel extends CI_Model {
 		return true;
 	}
 
+	public function perhitunganpayout($value='')
+	{
+		$this->db->order_by('bonustemp_id', 'desc');
+    $get = $this->db->get('master_bonustemp');
+    $histori = $get->result_array();
+    $data_bonus = $get->result();
+
+    // Get omset Hari Ini
+    $tanggal_omset = $get->row()->bonustemp_created;
+
+    $this->db->where('sale_status', 'sukses');
+    $this->db->where('DATE(sale_date)', date('Y-m-d', strtotime($tanggal_omset)));
+    $this->db->where('sale_type !=', 'Repeat Order');
+    $this->db->where('date(sale_date)', date('Y-m-d'));
+    $data = $this->db->get('master_sale');
+    $omset = 0;
+    foreach ($data->result() as $oms) {
+      if ($oms->sale_type == 'Upgrade'){
+        $omset += $oms->sale_price/2;  
+      }else{
+        $omset += $oms->sale_price;
+      }
+    }
+
+
+    if ($omset > 0){
+      // Get index maksimum bonus pasangan;
+      $indexxxxxxx = option('index_bonus');
+      $indexnya = 51.25;
+      if ($indexxxxxxx != ''){
+        $indexnya = $indexxxxxxx; 
+      }
+      $indexbonus = ($indexnya/100 * $omset);
+			$return = 'Omset '.uang($omset)."<br>";
+			$return .= 'Index '.uang($indexbonus)."<br>";
+      $total_bonus = 0;
+      $sisa_bonus = 0;
+      foreach ($data_bonus as $bonustemp) {
+        if ($bonustemp->bonustemp_type == 'P'){
+          $total_bonus += $bonustemp->bonustemp_amount;
+        }
+      }
+
+      // Cek apakah bonus lebih dari perkiraan index bonus
+      if ($total_bonus < $indexbonus){
+        // Semua member mendapatkan bonus pasangan sesuai dengan amount awal
+        $return .= 'Bonus Tetap sesuai 200.000 dan 400.000'."<br>";
+        $return .= "Total Bonus = ".$total_bonus."<br>";
+        $return .= "Total Payout = ".($total_bonus/100)."<br>";
+      }else{
+        $bonus200=0;
+        $bonus400=0;
+        $totalbonus200400 = 0;
+
+        foreach ($data_bonus as $bonus) {
+          if ($bonus->bonustemp_amount == '200000'){
+            $bonus200++;
+          }else{
+            $bonus200=$bonus200+2;
+          }
+        }
+
+        $nominal_bonus = floor($indexbonus/$bonus200);
+
+        $totalharga = ceil($nominal_bonus);
+        $minus_amiunt = substr($totalharga,-3);
+        $amountbonus_200 = $nominal_bonus - $minus_amiunt;
+
+        foreach ($data_bonus as $bonus) {
+          if ($bonus->bonustemp_amount == '200000'){
+            // cek flashout member
+            $this->db->where('DATE(bonus_date)', date('Y-m-d'));
+            $this->db->where('bonus_secureid', $bonus->bonustemp_secureid);
+            $this->db->where('bonus_name', 'PASANGAN');
+            $this->db->select_sum('bonus_amount');
+            $query  = $this->db->get('master_bonus')->row();
+
+            $sisa_flashout  = 2000000 - $query->bonus_amount;
+
+            if ($sisa_flashout >= $amountbonus_200){
+              $totalbonus200400 += $amountbonus_200;
+            }else{
+              if ($sisa_flashout > 0){
+                $totalbonus200400 += $sisa_flashout;
+              }
+            }
+          }else{
+            $this->db->where('DATE(bonus_date)', date('Y-m-d'));
+            $this->db->where('bonus_secureid', $bonus->bonustemp_secureid);
+            $this->db->where('bonus_name', 'PASANGAN');
+            $this->db->select_sum('bonus_amount');
+            $query  = $this->db->get('master_bonus')->row();
+
+            $sisa_flashout  = 4000000 - $query->bonus_amount;
+
+            if ($sisa_flashout >= ($amountbonus_200*2)){
+              $totalbonus200400 += ($amountbonus_200*2);
+            }else{
+              if ($sisa_flashout > 0){
+                $totalbonus200400 += $sisa_flashout;
+              }
+            }
+          }
+        }
+
+        
+        $return .= 'Nominal Bonus Payout 200.000 = '. uang($amountbonus_200)."<br>"; 
+        $return .= 'Nominal Bonus Payout 400.000 = '. uang($amountbonus_200*2)."<br>";
+        $return .= "Total Bonus = ".uang($totalbonus200400)."<br>";
+        
+      }
+      $return .= 'Sisa Hasil Pembulatan : '.$sisa_bonus."<br>";
+    }
+
+    return $return;
+	}
+
 	public function report_all_bonus($value='')
 	{
 		$pilihan = post('pilihan');
@@ -126,6 +243,7 @@ class Adminmodel extends CI_Model {
 		$return['bonus_sponsor_real'] = angka($omset * 8/100);
 		$return['bonus_pasangan_real'] = angka($omset * option('index_bonus')/100);
 		$return['bonus_over'] = angka((($omset * 8/100)+($omset * option('index_bonus')/100))-($bonus_sponsor+$bonus_pasangan));
+		$return['payout'] = $this->perhitunganpayout();
 		return $return;
 	}
 

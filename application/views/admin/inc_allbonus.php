@@ -70,10 +70,7 @@
         <hr>
         <div class="row" >
           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-            Total Omset : Rp.<span id="total_omset"></span><br><br>
-            Total Bonus : Rp.<span id="total_bonus"></span><br>
-            <hr>
-            Total Sisa : Rp.<span id="total_sisa"></span><br><br>
+            <span id="payout_data"></span>
           </div>
           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
             <div class="row">
@@ -156,9 +153,7 @@
     })
     .done(function( data ) {
       console.log(data);
-      $('#total_omset').html(data.total_omset);
-      $('#total_bonus').html(data.total_bonus);
-      $('#total_sisa').html(data.total_sisa);
+      $('#payout_data').html(data.payout);
       $('#produk_ep1').html(data.produk_ep1);
       $('#produk_ep2').html(data.produk_ep2);
       $('#produk_combo').html(data.produk_combo);
