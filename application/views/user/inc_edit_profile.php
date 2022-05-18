@@ -309,6 +309,7 @@
 											<select name="<?=($disabled == false)? 'namabank' : 'bank'?>" class="form-control" required="required" <?=$disabled?>>
 												<option value="0">Tidak Punya Rekening</option>
 												<?php 
+													$this->db->where('bank_active', 'T');
 													$get_bank  = $this->db->get('master_bank');
 													foreach ($get_bank->result() as $bank) {
 														$selected = ($user->member_bank == $bank->bank_id)? 'selected' : '';
