@@ -161,7 +161,7 @@ class Adminmodel extends CI_Model {
 
 		$this->db->select('bonustemp_secureid, count(bonustemp_secureid) as jumlah, bonustemp_amount, sum(bonustemp_amount) as amount');
 		$this->db->group_by('bonustemp_secureid');
-		$data = $this->db->get('master_bonustemp_histori');
+		$data = $this->db->get('master_bonustemp');
 
 		$total_payout = 0;
 		foreach ($data->result() as $bonus) {
@@ -270,6 +270,7 @@ class Adminmodel extends CI_Model {
 		$return['ongkir'] = angka($ongkir);
 		$return['bonus_sponsor'] = angka($bonus_sponsor);
 		$return['bonus_pasangan'] = angka($bonus_pasangan);
+		$return['payout_pasangan'] = angka($this->persen_index_bonus());
 		$return['produk_ep1'] = $produk_ep1;
 		$return['produk_ep2'] = $produk_ep2;
 		$return['produk_combo'] = $produk_combo;

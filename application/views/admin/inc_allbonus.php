@@ -174,7 +174,7 @@
       $('#bonus_pasangan').html(data.bonus_pasangan);
       $('#ongkir').html(data.ongkir);
       $('#bonus_sponsor_real').html(data.bonus_sponsor_real);
-      $('#bonus_pasangan_real').html(data.bonus_pasangan_real);
+      $('#bonus_pasangan_real').html(data.payout_pasangan);
       $('#bonus_over').html(data.bonus_over);
       $('#diambil').html(data.diambil);
       $('#dikirim').html(data.dikirim);
