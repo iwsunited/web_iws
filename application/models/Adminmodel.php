@@ -92,6 +92,7 @@ class Adminmodel extends CI_Model {
         $amountbonus_200 = $nominal_bonus - $minus_amiunt;
 
         foreach ($data_bonus as $bonus) {
+        	$sisa_bonus += $minus_amiunt;
           if ($bonus->bonustemp_amount == '200000'){
             // cek flashout member
             $this->db->where('DATE(bonus_date)', date('Y-m-d'));
