@@ -97,9 +97,10 @@
                 <?php 
                   $CI =& get_instance();
                   $CI->load->model('adminmodel');
+                  $omset = $CI->adminmodel->cek_omzet(date('Y-m-d'));
                 ?>
-                <?='<h5 class="card-title">Omset Hari Ini : '.$CI->adminmodel->cek_omzet(date('Y-m-d')).'%</h5>'; ?>
-                <?='<h5 class="card-title">Index Payout Hari Ini : '.$CI->adminmodel->persen_index_bonus().'%</h5>'; ?>
+                <?='<h5 class="card-title">Omset Hari Ini : '.uang($omset).'</h5>'; ?>
+                <?='<h5 class="card-title">Index Payout Hari Ini : '.uang($omset/$CI->adminmodel->persen_index_bonus()).'%</h5>'; ?>
                 <?php 
                   $pop = $this->db->get('master_popup')->row();
                 ?>
