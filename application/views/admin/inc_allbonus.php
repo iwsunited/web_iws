@@ -70,7 +70,7 @@
         <hr>
         <div class="row" >
           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-            <?php if ($this->session->userdata('karyawan_id') > 2){ ?>
+            <?php if ($this->session->userdata('member_id') > 2){ ?>
             Total Omset : Rp.<span id="total_omset"></span><br><br>
             Total Bonus : Rp.<span id="total_bonus"></span><br>
             <hr>
