@@ -123,9 +123,9 @@ class Adminmodel extends CI_Model {
 		$return['diambil'] = $diambil;
 		$return['dikirim'] = $dikirim;
 		$return['the_prod_is'] = $the_prod_is;
-		$return['bonus_sponsor_real'] = angka($omset * 12.5/100);
-		$return['bonus_pasangan_real'] = angka($omset * 26.25/100);
-		$return['bonus_over'] = angka((($omset * 12.5/100)+($omset * 26.25/100))-($bonus_sponsor+$bonus_pasangan));
+		$return['bonus_sponsor_real'] = angka($omset * 8/100);
+		$return['bonus_pasangan_real'] = angka($omset * option('index_bonus')/100);
+		$return['bonus_over'] = angka((($omset * 8/100)+($omset * option('index_bonus')/100))-($bonus_sponsor+$bonus_pasangan));
 		return $return;
 	}
 
