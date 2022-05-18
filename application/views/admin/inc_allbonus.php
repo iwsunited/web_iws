@@ -160,6 +160,9 @@
     })
     .done(function( data ) {
       console.log(data);
+      $('#total_omset').html(data.total_omset);
+      $('#total_bonus').html(data.total_bonus);
+      $('#total_sisa').html(data.total_sisa);
       $('#payout_data').html(data.payout);
       $('#produk_ep1').html(data.produk_ep1);
       $('#produk_ep2').html(data.produk_ep2);
