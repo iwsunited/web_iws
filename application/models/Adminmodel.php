@@ -175,11 +175,8 @@ class Adminmodel extends CI_Model {
 				$total_payout += $bonus->amount;
 			}
 		}
-		echo "<pre>";
-		print_r ($data->result());
-		echo "</pre>";
 
-		echo 'total_payout :'. $total_payout;
+		return $total_payout;
 	}
 
 	public function report_all_bonus($value='')

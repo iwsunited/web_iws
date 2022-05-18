@@ -57,22 +57,6 @@ class Perhitunganmodel extends CI_Model {
 		return $omset;
 	}
 
-	public function ubah_hak_akses_member($model='notdefault')
-	{
-		if ($model != 'default'){
-			$update_sale['sale_status'] = 'batal';
-			$this->db->where('sale_status', 'belum_bayar');
-			$this->db->update('master_sale', $update_sale);
-
-			$update['secure_access'] = '100';
-			$this->db->where('secure_access', '2');
-		}else{
-			$update['secure_access'] = '2';
-			$this->db->where('secure_access', '100');
-		}
-		$this->db->update('master_secure', $update);	
-	}
-
 	public function running($value='')
 	{
 		$this->db->order_by('bonustemp_id', 'desc');
@@ -174,7 +158,7 @@ class Perhitunganmodel extends CI_Model {
 			option_update('index_bonus', '51.25');
 			$this->db->insert_batch('master_bonustemp_histori', $histori);
 			$this->db->truncate('master_bonustemp');
-			$this->ubah_hak_akses_member('default');
+			$this->mainmodel->ubah_hak_akses_member('default');
 		}
 	}
 
