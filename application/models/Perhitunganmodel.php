@@ -158,7 +158,6 @@ class Perhitunganmodel extends CI_Model {
 			option_update('index_bonus', '51.25');
 			$this->db->insert_batch('master_bonustemp_histori', $histori);
 			$this->db->truncate('master_bonustemp');
-			$this->mainmodel->ubah_hak_akses_member('default');
 		}
 	}
 
