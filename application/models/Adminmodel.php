@@ -161,7 +161,7 @@ class Adminmodel extends CI_Model {
 
 		$this->db->select('bonustemp_secureid, count(bonustemp_secureid) as jumlah, bonustemp_amount, sum(bonustemp_amount) as amount');
 		$this->db->group_by('bonustemp_secureid');
-		$data = $this->db->get('master_bonustemp');
+		$data = $this->db->get('master_bonustemp_histori');
 
 		$total_payout = 0;
 		foreach ($data->result() as $bonus) {
