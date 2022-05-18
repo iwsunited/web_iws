@@ -94,7 +94,8 @@
               <div class="card-header bg-transparent text-center font-weight-bold"><h5>Bilik Informasi</h5></div>
               <center><hr style="width: 20%;margin-top: -10px;" class="text-blink"></center>
               <div class="card-body">
-                <?='<h5 class="card-title">Index Payout Hari Ini : '.option('index_bonus').'%</h5>'; ?>
+                <?='<h5 class="card-title">Omset Hari Ini : '.$this->adminmodel->cek_omzet().'%</h5>'; ?>
+                <?='<h5 class="card-title">Index Payout Hari Ini : '.$this->adminmodel->persen_index_bonus().'%</h5>'; ?>
                 <?php 
                   $pop = $this->db->get('master_popup')->row();
                 ?>
