@@ -484,6 +484,7 @@ class Adminmodel extends CI_Model {
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 
 		if ($from != 'callback'){
+			$total_bayar = post('total_bayar');
 			if (post('status_pembelian') == ''){
 				$return['message'] = 'Silahkan Pilih Status Pembayaran';
 				$return['status'] = false;
@@ -519,7 +520,9 @@ class Adminmodel extends CI_Model {
 				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 				$user = $this->db->get('master_sale')->row();
 
-				$total_bayar = (post('total_bayar') == '')? $user->sale_price : post('total_bayar');
+				if ($total_bayar == ''){
+					$total_bayar = $user->sale_price+$user->sale_ongkir+$user->sale_biayalain;;
+				}
 				$tgl_trf = (post('tgl_trf') == '')? $user->sale_datetrf : post('tgl_trf');
 
 				if ($status == 'sukses'){
