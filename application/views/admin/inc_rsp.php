@@ -66,7 +66,7 @@
               // Semua member mendapatkan bonus pasangan sesuai dengan amount awal
               echo 'Bonus Tetap sesuai 200.000 dan 400.000'; echo "\n";
               echo "Total Bonus = ".$total_bonus; echo "\n";
-              echo "Total Payout = ".$total_bonus/100.'%'; echo "\n";
+              echo "Total Payout = ".$total_bonus/100."%"; echo "\n";
             }else{
               $bonus200=0;
               $bonus400=0;
@@ -112,7 +112,7 @@
               echo 'Nominal Bonus Payout 200.000= '. $amountbonus_200; echo "\n";
               echo 'Nominal Bonus Payout 400.000= '. $amountbonus_200*2; echo "\n";
               echo "Total Bonus = ".$totalbonus200400; echo "\n";
-              echo "Total Payout = ".$totalbonus200400/100.'%'; echo "\n";
+              echo "Total Payout = ".$totalbonus200400/100."%"; echo "\n";
             }
             echo 'Sisa Hasil Pembulatan : '.$sisa_bonus;
           }
