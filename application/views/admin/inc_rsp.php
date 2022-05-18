@@ -86,7 +86,7 @@
               $minus_amiunt = substr($totalharga,-3);
               $amountbonus_200 = $nominal_bonus - $minus_amiunt;
 
-              function sisa_flashout($secure_id='',$limit='');
+              function sisa_flashout($secure_id='',$limit='')
               {
                 $this->db->where('DATE(bonus_date)', date('Y-m-d'));
     
