@@ -57,16 +57,6 @@ class Perhitunganmodel extends CI_Model {
 		return $omset;
 	}
 
-	public function pindahan($value='')
-	{
-		$this->db->order_by('bonustemp_id', 'desc');
-		$get = $this->db->get('master_bonustemp');
-		$histori = $get->result_array();
-
-		$this->db->insert_batch('master_bonustemp_histori', $histori);
-		$this->db->truncate('master_bonustemp');		
-	}
-
 	public function running($value='')
 	{
 		$this->db->order_by('bonustemp_id', 'desc');

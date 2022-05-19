@@ -98,8 +98,13 @@
                   $CI =& get_instance();
                   $CI->load->model('adminmodel');
                   $omset = $CI->adminmodel->cek_omzet(date('Y-m-d'));
+                  if ($omset == 0){
+                    $persen = '100';
+                  }else{
+                    $persen = $CI->adminmodel->persen_index_bonus()/$omset*100);  
+                  }
                 ?>
-                <?='<h5 class="card-title">Index Payout Hari Ini : '.uang($CI->adminmodel->persen_index_bonus()/$omset*100).'%</h5>'; ?>
+                <?='<h5 class="card-title">Index Payout Hari Ini : '.$persen.'%</h5>'; ?>
                 <?php 
                   $pop = $this->db->get('master_popup')->row();
                 ?>
