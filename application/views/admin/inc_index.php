@@ -101,7 +101,7 @@
                   if ($omset == 0){
                     $persen = '100';
                   }else{
-                    $persen = $CI->adminmodel->persen_index_bonus()/$omset*100);  
+                    $persen = $CI->adminmodel->persen_index_bonus()/$omset*100;  
                   }
                 ?>
                 <?='<h5 class="card-title">Index Payout Hari Ini : '.$persen.'%</h5>'; ?>
