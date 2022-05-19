@@ -193,7 +193,7 @@ class Bonusmodel extends CI_Model {
 		$this->db->where('saldo_secureid', $secure_id);
 		$saldo = $this->db->get('master_saldo');
 
-		$this->saldo_update($secure_id, $nominal);
+		$this->upgrade_saldo($secure_id, $nominal);
 		
 		if ($saldo->num_rows() != 0){
 			if ($saldo->row()->member_bank == 0){
