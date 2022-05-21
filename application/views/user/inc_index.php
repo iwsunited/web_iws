@@ -158,7 +158,7 @@
                 <div class="card">
                   <div class="card-header bg-transparent text-center font-weight-bold"><h5>Bilik Informasi</h5></div>
                   <center><hr style="width: 20%;margin-top: -10px;" class="text-blink"></center>
-                  <div class="card-body">
+                  <div class="card-body"> 
                     <?php 
                       $CI =& get_instance();
                       $CI->load->model('adminmodel');
@@ -169,7 +169,7 @@
                         $persen = $CI->adminmodel->persen_index_bonus()/$omset*100;  
                       }
                     ?>
-                    <?='<h5 class="card-title">Index Payout Hari Ini : '.$persen.'%</h5>'; ?>
+                    <?/* ='<h5 class="card-title"> Index Payout Hari Ini : '.$persen.'%</h5>'; */ ?>
                     <?php 
                       $pop = $this->db->get('master_popup')->row();
                     ?>
