@@ -104,7 +104,7 @@
                     $persen = $CI->adminmodel->persen_index_bonus()/$omset*100;  
                   }
                 ?>
-                <?='<h5 class="card-title">Index Payout Hari Ini : '.$persen.'%</h5>'; ?>
+                <?php // echo '<h5 class="card-title">Index Payout Hari Ini : '.$persen.'%</h5>'; ?>
                 <?php 
                   $pop = $this->db->get('master_popup')->row();
                 ?>
