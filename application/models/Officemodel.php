@@ -144,15 +144,14 @@ class Officemodel extends CI_Model {
       }
     }
     if ($bonus_ro != ''){
-      foreach(json_decode($bonus_ro) as $ro){
-        $data_i[$no]['id'] = '24';
-        $data_i[$no]['kode'] = '106.2';
-        $data_i[$no]['name'] = 'POTONGAN PENJUALAN';
-        $data_i[$no]['ket'] = 'REPEAT ORDER '.$ro->username;
-        $data_i[$no]['debit'] = $ro->nominal; // Nominal bonus pasangan
-        $data_i[$no]['kredit'] = 0;
-        $no++;
-      }
+      $ro = json_decode($bonus_ro);
+      $data_i[$no]['id'] = '24';
+      $data_i[$no]['kode'] = '106.2';
+      $data_i[$no]['name'] = 'POTONGAN PENJUALAN';
+      $data_i[$no]['ket'] = 'REPEAT ORDER '.$ro->username;
+      $data_i[$no]['debit'] = $ro->nominal; // Nominal bonus pasangan
+      $data_i[$no]['kredit'] = 0;
+      $no++; 
     }
     // Untuk BKK
     $data_i[$no]['id'] = $id;

@@ -51,7 +51,7 @@ class Bonusmodel extends CI_Model {
 		$saldo = $this->db->get('master_saldo');
 		if ($saldo->num_rows() != 0){
 			$data_saldo = $saldo->row();
-			$update['saldo_masuk'] = $amount+$data_saldo->saldo_masuk;
+			$update['saldo_masuk'] = $amount + $data_saldo->saldo_masuk;
 			$this->db->where('saldo_secureid', $userid);
 			$this->db->update('master_saldo', $update);
 		}else{
@@ -118,9 +118,9 @@ class Bonusmodel extends CI_Model {
 			// cek user ini gak dapat bonus
 		}else if ($user->secure_status == 'aktif'){
 			$this->bonus_sponsor($user->secure_sponsor, $nominal);
-			$sponsor['username'] = $user->secure_username;
-			$sponsor['nominal'] = $nominal;
-			$this->officemodel->jurnalBKK(json_encode($sponsor),'','');
+			// $sponsor['username'] = $user->secure_username;
+			// $sponsor['nominal'] = $nominal;
+			// $this->officemodel->jurnalBKK(json_encode($sponsor),'','');
 
 			makeNotif('Selamat '.$user->secure_username.', Anda mendapatkan Bonus Sponsor sebesar '.uang($nominal).' dari pendaftaran member '.$user->secure_username, $user->secure_sponsor);
 
@@ -188,15 +188,14 @@ class Bonusmodel extends CI_Model {
 	public function insert_pasangan($secure_id='', $nominal='')
 	{
 		
-		$this->db->join('master_secure', 'secure_id = saldo_secureid', 'left');
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-		$this->db->where('saldo_secureid', $secure_id);
-		$saldo = $this->db->get('master_saldo');
+		$this->db->where('secure_id', $secure_id);
+		$secure = $this->db->get('master_secure');
 
 		$this->upgrade_saldo($secure_id, $nominal);
 		
-		if ($saldo->num_rows() != 0){
-			if ($saldo->row()->member_bank == 0){
+		if ($secure->num_rows() != 0){
+			if ($secure->row()->member_bank == 0){
 				$data_bonus['bonus_status'] = 'arsip';
 				$data_bonus['bonus_notes'] = 'REKENING KOSONG';
 			}
@@ -205,10 +204,10 @@ class Bonusmodel extends CI_Model {
 		$data_bonus['bonus_secureid'] = $secure_id;
 		$data_bonus['bonus_amount'] = $nominal;
 		$this->db->insert('master_bonus', $data_bonus);
-		$nomer_acak = random_int(1, 100);
-		$pasangan[$secure_id.'-'.$nomer_acak]['username'] = userdata(['secure_id' => $secure_id])->secure_username;
-		$pasangan[$secure_id.'-'.$nomer_acak]['nominal'] = $nominal;
-		$this->officemodel->jurnalBKK('',json_encode($pasangan),'');
+		// $nomer_acak = random_int(1, 100);
+		// $pasangan[$secure_id.'-'.$nomer_acak]['username'] = userdata(['secure_id' => $secure_id])->secure_username;
+		// $pasangan[$secure_id.'-'.$nomer_acak]['nominal'] = $nominal;
+		// $this->officemodel->jurnalBKK('',json_encode($pasangan),'');
 	}
 
 	public function get_bonus($type='',$secureid='')

@@ -59,7 +59,9 @@ class Perhitunganmodel extends CI_Model {
 
 	public function running($value='')
 	{
-		$this->db->order_by('bonustemp_id', 'desc');
+		return true;
+		
+		/*$this->db->order_by('bonustemp_id', 'desc');
 		$get = $this->db->get('master_bonustemp');
 		$histori = $get->result_array();
 		$data_bonus = $get->result();
@@ -138,17 +140,17 @@ class Perhitunganmodel extends CI_Model {
 				}
 			}
 
-			/*$this->db->select_sum('bonus_amount');
-			$this->db->select('bonus_secureid');
-			$this->db->group_by('bonus_secureid');
-			$re = $this->db->get('master_bonus');
-			foreach ($re->result() as $bonusnya) {
-				echo "bonus_secureid : ".$bonusnya->bonus_secureid;echo "\n";
-				echo "bonus_asli : ".$bonusnya->bonus_amount;echo "\n";
-				echo "\n";            
-				echo "\n";            
-			}
-			echo "sisa_bonus : ".$sisa_bonus;*/
+			// $this->db->select_sum('bonus_amount');
+			// $this->db->select('bonus_secureid');
+			// $this->db->group_by('bonus_secureid');
+			// $re = $this->db->get('master_bonus');
+			// foreach ($re->result() as $bonusnya) {
+			// 	echo "bonus_secureid : ".$bonusnya->bonus_secureid;echo "\n";
+			// 	echo "bonus_asli : ".$bonusnya->bonus_amount;echo "\n";
+			// 	echo "\n";            
+			// 	echo "\n";            
+			// }
+			// echo "sisa_bonus : ".$sisa_bonus;
 
 			$objjj['sisaomset_amount'] = $sisa_bonus;
 			$this->db->insert('master_sisaomset', $objjj);
@@ -158,7 +160,7 @@ class Perhitunganmodel extends CI_Model {
 			option_update('index_bonus', '51.25');
 			$this->db->insert_batch('master_bonustemp_histori', $histori);
 			$this->db->truncate('master_bonustemp');
-		}
+		}*/
 	}
 
 }

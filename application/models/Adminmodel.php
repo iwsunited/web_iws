@@ -718,7 +718,9 @@ class Adminmodel extends CI_Model {
 						$get_bv += $item->bv * $item->qty;
 						$get_rsp += $item->rsp * $item->qty;
 						$total_amount += $item->price;
-						$is_upgrade = ($item->type == 'upgrade')? true : false; 
+						if (isset($item->type)){
+							$is_upgrade = ($item->type == 'upgrade')? true : false; 
+						}
 						// kurangi stok produk
 						$produk = $this->db->get_where('master_produk', ['produk_id' => $item->id])->row();
 						$stok['produk_stock'] = $produk->produk_stock - $item->qty;
@@ -752,7 +754,6 @@ class Adminmodel extends CI_Model {
 						// cek apakah upgrade ke level gold
 						if ($is_upgrade){
 							$object['sale_type'] = 'Upgrade';
-							$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv' => $get_bv])->row()->paket_sponsor;
 							$this->bvmodel->insertBv($get_bv, $user,'no');
 						}else{
 							// Kirim RSP
