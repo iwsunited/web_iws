@@ -185,7 +185,7 @@ class Adminmodel extends CI_Model {
 		return $total_payout;
 	}
 
-	public function report_all_bonus($value='')
+	public function report_all_bonus_old($value='')
 	{
 		$pilihan = post('pilihan');
 
@@ -290,6 +290,113 @@ class Adminmodel extends CI_Model {
 		$return['bonus_pasangan_real'] = angka($omset * option('index_bonus')/100);
 		$return['bonus_over'] = angka((($omset * 8/100)+($omset * option('index_bonus')/100))-($bonus_sponsor+$bonus_pasangan));
 		$return['payout'] = $this->perhitunganpayout();
+		return $return;
+	}
+
+	public function report_all_bonus($value='')
+	{
+		$pilihan = post('pilihan');
+
+		$tanggal1 = post('date_start');
+		$tanggal2 = post('date_end');
+		$bulan = post('bulan');
+		$tahun1 = post('tahun1');
+		$tahun2 = post('tahun2');
+		$omset = 0;
+		$all_bonus = 0;
+		$bonus_pasangan = 0;
+		$bonus_sponsor = 0;
+		$ongkir = 0;
+		$diambil = 0;
+		$dikirim = 0;
+		$produk_ep1 = 0;
+		$produk_ep2 = 0;
+		$produk_combo = 0;
+		$produk_skincare = 0;
+		$produk_serum = 0;
+		$produk_lain = 0;
+		$the_prod_is = [];
+		if ($pilihan == 'tanggal'){
+			$this->db->where('date(bonus_date) >=', date('Y-m-d', strtotime($tanggal1)));
+			$this->db->where('date(bonus_date) <=', date('Y-m-d', strtotime($tanggal2)));
+		}else if ($pilihan == 'bulan'){
+			$this->db->where('month(bonus_date)', $bulan);
+			$this->db->where('year(bonus_date)', $tahun1);
+		}else{
+			$this->db->where('year(bonus_date)', date('Y', strtotime($tahun2)));
+		}
+		foreach($this->db->get('master_bonus')->result() as $data){
+			if ($data->bonus_name == 'PASANGAN'){
+				$bonus_pasangan += $data->bonus_amount;
+			}else if ($data->bonus_name == 'SPONSOR'){
+				$bonus_sponsor += $data->bonus_amount;
+			}
+		}
+		$all_bonus = $bonus_sponsor + $bonus_pasangan;
+
+		if ($pilihan == 'tanggal'){
+			$this->db->where('date(sale_date) >=', date('Y-m-d', strtotime($tanggal1)));
+			$this->db->where('date(sale_date) <=', date('Y-m-d', strtotime($tanggal2)));
+		}else if ($pilihan == 'bulan'){
+			$this->db->where('YEAR(sale_date)', $tahun1);
+			$this->db->where('MONTH(sale_date)', $bulan);
+		}else{
+			$this->db->where('year(sale_date)', date('Y', strtotime($tahun2)));
+		}
+		$this->db->where('sale_status', 'sukses');
+		
+		foreach($this->db->get('master_sale')->result() as $data){
+			$omset += $data->sale_price;
+			$ongkir += $data->sale_ongkir;
+			if ($data->sale_pengiriman == 'ambil'){
+				$diambil += 1; 
+			}else{
+				$dikirim += 1;
+			}
+			foreach(json_decode($data->sale_datapembelian) as $produk){
+				if ($produk->name == 'Energy Pendant 2'){
+					$produk_ep2 += $produk->qty; 
+				}else if ($produk->name == 'Energy Pendant 1'){
+					$produk_ep1 += $produk->qty; 
+				}else if ($produk->name == 'Combo EP1 + EP2'){ 
+				 $produk_combo += $produk->qty; 
+				}else if ($produk->name == 'Set Energy Pendant'){ 
+				 $produk_combo += $produk->qty; 
+				}else if ($produk->name == 'Set Energy Pendant + Upgrade Membership'){ 
+				 $produk_combo += $produk->qty; 
+				}else if ($produk->name == 'Serum Gold'){ 
+				 $produk_serum += $produk->qty; 
+				}else if ($produk->name == 'Skincare Premium Series'){ 
+				 $produk_skincare += $produk->qty; 
+				}else if ($produk->name == '[PROMO] Energy Pendant 1 + Energy Pendant 2'){ 
+				 // tidak dihitung
+				}else{
+					$produk_lain += $produk->qty; 
+					$the_prod_is[] = $produk->name; 
+				}
+				
+			}	
+
+		}
+		$return['total_omset'] = angka($omset);
+		$return['total_bonus'] = angka($all_bonus);
+		$return['total_sisa'] = angka($omset - $all_bonus);
+		$return['ongkir'] = angka($ongkir);
+		$return['bonus_sponsor'] = angka($bonus_sponsor);
+		$return['bonus_pasangan'] = angka($bonus_pasangan);
+		$return['produk_ep1'] = $produk_ep1;
+		$return['produk_ep2'] = $produk_ep2;
+		$return['produk_combo'] = $produk_combo;
+		$return['produk_skincare'] = $produk_skincare;
+		$return['produk_serum'] = $produk_serum;
+		$return['produk_lain'] = $produk_lain;
+		$return['diambil'] = $diambil;
+		$return['dikirim'] = $dikirim;
+		$return['the_prod_is'] = $the_prod_is;
+		$return['bonus_sponsor_real'] = angka($omset * 8/100);
+		$return['bonus_pasangan_real'] = angka($omset * 51.25/100);
+
+		$return['bonus_over'] = angka((($omset * 12.5/100)+($omset * 26.25/100))-($bonus_sponsor+$bonus_pasangan));
 		return $return;
 	}
 
