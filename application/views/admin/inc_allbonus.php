@@ -70,14 +70,14 @@
         <hr>
         <div class="row" >
           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-            <?php if ($this->session->userdata('member_id') > 2){ ?>
+            <?php //if ($this->session->userdata('member_id') > 2){ ?>
             Total Omset : Rp.<span id="total_omset"></span><br><br>
             Total Bonus : Rp.<span id="total_bonus"></span><br>
             <hr>
             Total Sisa : Rp.<span id="total_sisa"></span><br><br>
-            <?php }else{ ?>
-              <span id="payout_data"></span>
-            <?php } ?>
+            <?php //}else{ ?>
+              <!-- <span id="payout_data"></span> -->
+            <?php //} ?>
           </div>
           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
             <div class="row">
@@ -174,7 +174,8 @@
       $('#bonus_pasangan').html(data.bonus_pasangan);
       $('#ongkir').html(data.ongkir);
       $('#bonus_sponsor_real').html(data.bonus_sponsor_real);
-      $('#bonus_pasangan_real').html(data.payout_pasangan);
+      // $('#bonus_pasangan_real').html(data.payout_pasangan);
+      $('#bonus_pasangan_real').html(data.bonus_pasangan_real);
       $('#bonus_over').html(data.bonus_over);
       $('#diambil').html(data.diambil);
       $('#dikirim').html(data.dikirim);
