@@ -87,7 +87,7 @@
                 <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
                   <a data-id="2" class="nav-item nav-link type <?=((get('type') == '2') || (get('type') == '') )? 'active' : ''?>" id="nav-unpaid-tab" data-toggle="tab" href="#nav-unpaid" role="tab" aria-controls="nav-unpaid" aria-selected="false">Belum Bayar <span class="text-danger"><?=(count($unpaid) != 0)? '('.count($unpaid).')' : '' ?></span></a>
                   <a data-id="3" class="nav-item nav-link type <?=(get('type') == '3')? 'active' : ''?>" id="nav-proses-tab" data-toggle="tab" href="#nav-proses" role="tab" aria-controls="nav-proses" aria-selected="false">Diproses <span class="text-danger"><?=(count($proses) != 0)? '('.count($proses).')' : '' ?></span></a>
-                  <a data-id="4" class="nav-item nav-link type <?=(get('type') == '4')? 'active' : ''?>" id="nav-kirim-tab" data-toggle="tab" href="#nav-kirim" role="tab" aria-controls="nav-kirim" aria-selected="false">kirim <span class="text-danger"><?=(count($kirim) != 0)? '('.count($kirim).')' : '' ?></span></a>
+                  <a data-id="4" class="nav-item nav-link type <?=(get('type') == '4')? 'active' : ''?>" id="nav-kirim-tab" data-toggle="tab" href="#nav-kirim" role="tab" aria-controls="nav-kirim" aria-selected="false">Kirim <span class="text-danger"><?=(count($kirim) != 0)? '('.count($kirim).')' : '' ?></span></a>
                   <a data-id="5" class="nav-item nav-link type <?=(get('type') == '5')? 'active' : ''?>" id="nav-sukses-tab" data-toggle="tab" href="#nav-sukses" role="tab" aria-controls="nav-sukses" aria-selected="false">Selesai</a>
                   <a data-id="6" class="nav-item nav-link type <?=(get('type') == '6')? 'active' : ''?>" id="nav-batal-tab" data-toggle="tab" href="#nav-batal" role="tab" aria-controls="nav-batal" aria-selected="false">Dibatalkan</a>
                 </div>
@@ -367,7 +367,7 @@
                         </div>
                         <div class="row m-2">
                           <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-right">
-                            <!-- <button type="button" class="btn btn-primary beli" data-id="<?=$data_sukses->sale_id?>">Beli Lagi</button> -->
+                            <button type="button" class="btn btn-primary " data-toggle="modal" data-title="Lacak Pengiriman" data-href="<?=base_url('user/modal/modal_lacak?id='.$data_sukses->sale_id)?>" class="btn btn-sm btn-info ml-1" data-target="#ajax-modal" data-id="<?=$data_sukses->sale_id?>">Lacak Kiriman</button>
                             <button type="button" class="btn btn-dark detail" data-id="<?=$data_sukses->sale_id?>">Lihat Rincian</button>
                           </div>
                         </div>
