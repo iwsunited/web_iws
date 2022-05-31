@@ -857,7 +857,7 @@ class Admintable extends CI_Controller {
       $row[] = $isi_produk;
       $row[] = $out_kurir.'</center>';
       if ($view->sale_statuskurir == 'cetak'){
-        $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-map-marker'>Detail </i></button>";
+        $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i> Detail</button>";
         if (strtolower(json_decode($view->sale_datapengiriman)->kirim_kurir) == 'iws'){
           if ($view->sale_realkurir == ''){
             $button .= "<button title='PINDAH KURIR' type='button' data-toggle='modal' data-modalsize='modal-sm' data-title='Pindah Kurir'  data-href='".base_url('adminmodal/pindahkurir?&id=').$view->sale_id."' class='btn btn-sm btn-dark' data-target='#ajax-modal'><i class='mdi mdi-bus'></i></button>";
@@ -872,10 +872,10 @@ class Admintable extends CI_Controller {
         $button = "<center><button title='CETAK ULANG' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/cetak_pengiriman?create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-info' data-target='#ajax-modal'> <i class='mdi mdi-printer'></i></button><button type='button' onclick=input_resi('".$view->sale_id."','".$view->sale_orderid."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button></center>";
       }else if ($view->sale_statuskurir == 'on_transit'){
         $button = "<center><button title='CETAK ULANG' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman?create_resi=no&create_pengambilan=true&id=').$view->sale_id."' class='btn btn-sm btn-info' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button>";
-        $button .= "<button type='button' onclick=input_resi(".$view->sale_id.",'".$view->sale_orderid."','".$view->sale_resi."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button><button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'> Lacak</i></button></center>";
+        $button .= "<button type='button' onclick=input_resi(".$view->sale_id.",'".$view->sale_orderid."','".$view->sale_resi."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button><button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-map-marker'> Lacak</i></button></center>";
 
       }else if ($view->sale_statuskurir == 'sukses'){
-        $button = "<center><button type='button' data-toggle='modal' data-title='Shop Detail' data-href='".base_url('adminmodal/detailpembelian?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-map-marker'>Detail</i></button><button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'> Lacak</i></button></center>";
+        $button = "<center><button type='button' data-toggle='modal' data-title='Shop Detail' data-href='".base_url('adminmodal/detailpembelian?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i> Detail</button><button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-map-marker'> Lacak</i></button></center>";
       }
       $row[] = $button;
 
