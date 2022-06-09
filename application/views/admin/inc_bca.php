@@ -55,9 +55,9 @@
             </div>
             <div class="row">
               <div class="col-12 text-right">
-                <button class="btn get_saldo bg-white ml-1" data-reload="bca-reload" style="float: right;">Get Saldo</button>
+               <!-- <button class="btn get_saldo bg-white ml-1" data-reload="bca-reload" style="float: right;">Get Saldo</button>
                 <button class="btn btn-reload bg-white" id="relll" data-reload="bca-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
-              </div>
+             --> </div>
             </div>
           </div> 
         </div>
