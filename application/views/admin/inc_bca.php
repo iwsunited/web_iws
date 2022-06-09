@@ -78,9 +78,11 @@
               <div class="form-group">
                 <label for="input" class="col-sm-2 control-label">Tujuan</label>
                 <select name="bank" class="form-control">
-                  <option value="BCA">BCA 444</option>
+                  <option value="BCA1">BCA 444</option>
                   <option value="BNI">BNI 8005758596</option>
                   <option value="BRI">BRI 003301004228306</option>
+                  <option value="BCA2">M. NASIR - 0331960160</option>
+                  <option value="BCA3">F. Sany - 2980604830</option>
                 </select>
               </div>
             </td>
