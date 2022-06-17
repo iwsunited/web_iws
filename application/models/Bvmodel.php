@@ -365,8 +365,11 @@ class Bvmodel extends CI_Model {
 		// cashback ke member itu sendiri 40%
 		$persen_cashback = option('persen_cashback');
 		$persen_cashback_upline = option('persen_cashback_upline');
-		$this->bonusmodel->add_bonus_ro($userid, ($persen_cashback * $amount));
-		$this->bonusmodel->add_bonus_ro_upline(userdata(['secure_id' => $userid])->secure_upline, ($persen_cashback_upline * $amount));
+		$object['bonusro_secureid'] = $userid;
+		$object['bonusro_amount'] = $persen_cashback * $amount;
+		$this->db->insert('master_bonusro', $object);
+		// $this->bonusmodel->add_bonus_ro($userid, ($persen_cashback * $amount));
+		// $this->bonusmodel->add_bonus_ro_upline(userdata(['secure_id' => $userid])->secure_upline, ($persen_cashback_upline * $amount));
 	}
 }
 
