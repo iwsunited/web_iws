@@ -826,7 +826,7 @@ class Adminmodel extends CI_Model {
 						$get_rsp += $item->rsp * $item->qty;
 						$total_amount += $item->price;
 						if (isset($item->type)){
-							$is_upgrade = ($item->type == 'upgrade')? true : false; 
+							// $is_upgrade = ($item->type == 'upgrade')? true : false; 
 						}
 						// kurangi stok produk
 						$produk = $this->db->get_where('master_produk', ['produk_id' => $item->id])->row();
@@ -864,8 +864,8 @@ class Adminmodel extends CI_Model {
 							$this->bvmodel->insertBv($get_bv, $user,'no');
 						}else{
 							// Kirim RSP
-							$this->bvmodel->bonusRO($user->secure_id, $total_amount);
-							$object['sale_type'] = 'Repeat Order';
+							// $this->bvmodel->bonusRO($user->secure_id, $total_amount);
+							// $object['sale_type'] = 'Repeat Order';
 							// ubah master_sale kalau ini adalah Repeat Order
 						}
 					}
