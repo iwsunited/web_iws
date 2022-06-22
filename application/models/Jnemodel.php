@@ -62,10 +62,10 @@ class Jnemodel extends CI_Model {
 
   public function getCode($subdis='')
   {
-    $this->db->join('master_city', 'subdistrict_cityid = city_id', 'left');
+    // $this->db->join('master_city', 'subdistrict_cityid = city_id', 'left');
     $this->db->where('subdistrict_id', $subdis);
     $get = $this->db->get('master_subdistrict')->row();
-    return $get->city_jnecode;
+    return $get->subdistrict_jne;
   }
 
 
