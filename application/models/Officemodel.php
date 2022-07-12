@@ -87,11 +87,10 @@ class Officemodel extends CI_Model {
       $data_i[$no]['kredit'] = $sale->sale_ongkir;
     }
     $dataPost['theTables'] = json_encode($data_i);
-    if ($_SERVER['HTTP_HOST'] != 'localhost'){
+    // if ($_SERVER['HTTP_HOST'] != 'localhost'){
       $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
-    }
-
-    return true;
+    // }
+    return $the;
   }
 
   public function jurnalBKK($bonus_sponsor='', $bonus_pasangan="", $bonus_ro='')
@@ -162,9 +161,9 @@ class Officemodel extends CI_Model {
     $data_i[$no]['kredit'] = $total; // ini ada isinya
 
     $dataPost['theTables'] = json_encode($data_i);
-    if ($_SERVER['HTTP_HOST'] != 'localhost'){
+    // if ($_SERVER['HTTP_HOST'] != 'localhost'){
       $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
-    }
+    // }
     return true;
   }
 
@@ -211,9 +210,9 @@ class Officemodel extends CI_Model {
     $dataPost['theTables'] = json_encode($data_i);
 
     $dataPost['into_table']      = 'office_only';
-    if ($_SERVER['HTTP_HOST'] != 'localhost'){
+    // if ($_SERVER['HTTP_HOST'] != 'localhost'){
       $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
-    }
+    // }
     return true;
   }
 
