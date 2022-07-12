@@ -103,12 +103,13 @@ class Officemodel extends CI_Model {
     $listuser = array();
     $total = 0;
     $no = 0;
+    $admin_id = (userid() != '')? userid() : '1';
     if ($bonus_sponsor != ''){
       $sponsor = json_decode($bonus_sponsor);
       $listuser[] = $sponsor->username;
       $total += $sponsor->nominal;
 
-      $dataPost['adminID']      = userid();
+      $dataPost['adminID']      = $admin_id;
       $dataPost['cost_center']  = 'H1';
       $dataPost['type']         = 'BKK';
       $dataPost['tgl_trx']      = date('Y-m-d');;
@@ -176,11 +177,12 @@ class Officemodel extends CI_Model {
     $listuser = array();
     $total = 0;
 
+    $admin_id = (userid() != '')? userid() : '1';
     $bonus = json_decode($total_bonus);
     $listuser[] = $bonus->username;
     $total += $bonus->nominal;
 
-    $dataPost['adminID']      = userid();
+    $dataPost['adminID']      = $admin_id;
     $dataPost['cost_center']  = 'H1';
     $dataPost['type']         = 'BKK';
     $dataPost['tgl_trx']      = date('Y-m-d');;
