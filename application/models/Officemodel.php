@@ -36,7 +36,7 @@ class Officemodel extends CI_Model {
     return json_decode($return);
   }
 
-	public function jurnalBKM($idPembelian='',$mode='BKM', $admin_id = '1')
+	public function jurnalBKM($idPembelian='', $admin_id = '1')
   {
 
     $this->db->join('master_payment', 'payment_id = sale_payment', 'left');
@@ -51,7 +51,7 @@ class Officemodel extends CI_Model {
 
     $dataPost['adminID']      = $admin_id;
     $dataPost['cost_center']  = 'H1';
-    $dataPost['type']         = $mode; // BKM / BKK
+    $dataPost['type']         = 'BKM'; // BKM / BKK
     $dataPost['tgl_trx']      = date('Y-m-d'); // tanggal di setujui admin;
     $dataPost['ket']          = 'Penjualan ID '.$sale->secure_username; //IWS member;
     $dataPost['diberikan_ke'] = $sale->member_nama; // diterima dari nama member;
@@ -59,15 +59,13 @@ class Officemodel extends CI_Model {
     $dataPost['nominal']      = $sale->sale_totalbayar; //total Sale
     
     $no = 0;
-    if ($mode == 'BKM'){
-      $data_i[$no]['id'] = $id;
-      $data_i[$no]['kode'] = $kode;
-      $data_i[$no]['name'] = $nama;
-      $data_i[$no]['ket'] = 'Kas';
-      $data_i[$no]['debit'] = $sale->sale_totalbayar; // total sale;
-      $data_i[$no]['kredit'] = 0;
-      $no++;
-    }
+    $data_i[$no]['id'] = $id;
+    $data_i[$no]['kode'] = $kode;
+    $data_i[$no]['name'] = $nama;
+    $data_i[$no]['ket'] = 'Kas';
+    $data_i[$no]['debit'] = $sale->sale_totalbayar; // total sale;
+    $data_i[$no]['kredit'] = 0;
+    $no++;
     foreach(json_decode($sale->sale_datapembelian) as $cart){
       $data_i[$no]['id'] = '90';
       $data_i[$no]['kode'] = '601';
@@ -87,9 +85,9 @@ class Officemodel extends CI_Model {
       $data_i[$no]['kredit'] = $sale->sale_ongkir;
     }
     $dataPost['theTables'] = json_encode($data_i);
-    // if ($_SERVER['HTTP_HOST'] != 'localhost'){
+    if ($_SERVER['HTTP_HOST'] != 'localhost'){
       $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
-    // }
+    }
     return $the;
   }
 
@@ -162,9 +160,9 @@ class Officemodel extends CI_Model {
     $data_i[$no]['kredit'] = $total; // ini ada isinya
 
     $dataPost['theTables'] = json_encode($data_i);
-    // if ($_SERVER['HTTP_HOST'] != 'localhost'){
+    if ($_SERVER['HTTP_HOST'] != 'localhost'){
       $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
-    // }
+    }
     return true;
   }
 
@@ -212,9 +210,9 @@ class Officemodel extends CI_Model {
     $dataPost['theTables'] = json_encode($data_i);
 
     $dataPost['into_table']      = 'office_only';
-    // if ($_SERVER['HTTP_HOST'] != 'localhost'){
+    if ($_SERVER['HTTP_HOST'] != 'localhost'){
       $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
-    // }
+    }
     return true;
   }
 

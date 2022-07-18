@@ -782,9 +782,9 @@ class Adminmodel extends CI_Model {
 			$cek_statusnya = $this->db->get('master_sale');
 
 			if ($cek_statusnya->row()->sale_status != 'sukses'){
-				$objectz['sale_status'] = $status;
-				$this->db->where('sale_id', $sale_id);
-				$this->db->update('master_sale', $objectz);
+				// $objectz['sale_status'] = $status;
+				// $this->db->where('sale_id', $sale_id);
+				// $this->db->update('master_sale', $objectz);
 
 				$object['sale_status'] = $status;
 				$object['sale_adminid'] = $admin_id;
@@ -874,7 +874,7 @@ class Adminmodel extends CI_Model {
 					}
 
 					// Create Jurnal Penjualan berdasarkan sale ID
-					$this->officemodel->jurnalBKM($sale_id, 'BKM', $admin_id);
+					$this->officemodel->jurnalBKM($sale_id, $admin_id);
 					if ($user->secure_token != ''){
 						$this->androidmodel->sendPushNotification($token, 'Pembayaran Anda Berhasil', 'false', 'VA');	
 					}
