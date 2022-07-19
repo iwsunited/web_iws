@@ -63,13 +63,14 @@ class Mainmodel extends CI_Model {
 
 	public function checkRegisterJaringan($value='')
 	{
-		$this->db->where('DATE(register_end) >=', date('Y-m-d'), strtotime('-1 day'));
+		// $this->db->where('DATE(register_end) >=', date('Y-m-d'), strtotime('-1 day'));
 		$this->db->where('DATE(register_end) <', date('Y-m-d'));
 		$cek = $this->db->get('master_register');
 
 		echo "<pre>";
 		print_r ($cek->result());
 		echo "</pre>";
+		return;
 		if ($cek->num_rows() > 0){
 			foreach ($cek->result() as $data) {
 				// cek pin apakah sudah aktif
