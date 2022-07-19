@@ -31,10 +31,6 @@ class Mainmodel extends CI_Model {
 		$this->db->where('sale_pengiriman', 'kirim');
 		$this->db->where('sale_statuskurir', 'on_transit');
 		$cek = $this->db->get('master_sale');
-
-		echo "<pre>";
-		print_r ($cek->result());
-		echo "</pre>";
 		foreach ($cek->result() as $data) {
 			if ($data->sale_datekirim != ''){
 				$tgl = date('Y-m-d', strtotime('+7 Day', strtotime($data->sale_datekirim)));
@@ -63,7 +59,7 @@ class Mainmodel extends CI_Model {
 			}
 		}
 
-		return 'ok';
+		$this->ubah_hak_akses_member('default');
 		
 	}
 
