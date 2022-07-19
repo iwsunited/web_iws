@@ -63,8 +63,8 @@ class Mainmodel extends CI_Model {
 
 	public function checkRegisterJaringan($value='')
 	{
-		$this->db->where('date(register_end) >=', date('Y-m-d'), strtotime('-1 day'));
-		$this->db->where('register_end <', date('Y-m-d H:i:s'));
+		$this->db->where('DATE(register_end) >=', date('Y-m-d'), strtotime('-1 day'));
+		$this->db->where('DATE(register_end) <', date('Y-m-d'));
 		$cek = $this->db->get('master_register');
 
 		echo "<pre>";
