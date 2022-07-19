@@ -15,7 +15,7 @@ class Main extends CI_Controller {
 			$this->mainmodel->ubah_hak_akses_member('default');
 			option_update('running_modul', $date);
 			if ($_SERVER['HTTP_HOST'] != 'localhost'){
-				// $this->cek_mutasi();
+				$this->cek_mutasi();
 			}
 		}
 	}
