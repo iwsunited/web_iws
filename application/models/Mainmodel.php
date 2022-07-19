@@ -58,8 +58,6 @@ class Mainmodel extends CI_Model {
 		$update_sale['sale_status'] = 'batal';
 		$this->db->where('sale_status', 'belum_bayar');
 		$this->db->update('master_sale', $update_sale);
-
-		$this->ubah_hak_akses_member('default');
 		
 	}
 
