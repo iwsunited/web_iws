@@ -58,6 +58,8 @@ class Mainmodel extends CI_Model {
 				}
 			}
 		}
+
+		return 'ok';
 		
 	}
 
