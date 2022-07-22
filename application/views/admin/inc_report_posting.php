@@ -69,7 +69,7 @@
               <?php 
                 $tahun = (get('tahun') != '')? get('tahun') : date('Y');
                 $this->db->where('year(sale_date)', $tahun);
-                if (get('sale') != ''){
+                if ((get('sale') != '') || (get('sale') == 'all')){
                   $sale = (get('sale') == 'new')? 'Aktivasi' : 'Repeat Order';
                   $this->db->where('sale_type', $sale);
                 }
