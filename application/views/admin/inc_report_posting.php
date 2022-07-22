@@ -26,7 +26,7 @@
             <label for="bv" class="form-control">Bv</label>
             <select name="bv" id="bv" class="form-control">
               <?=(get('bv') != '')? 'selected' : ''; ?>
-              <option value="all" selected>Semua</option>
+              <option value="" selected>Semua</option>
               <option value="2000" <?=(get('bv') == '2000')? 'selected' : ''; ?>>2000</option>
               <option value="1000" <?=(get('bv') == '1000')? 'selected' : ''; ?>>1000</option>
             </select>
@@ -34,7 +34,7 @@
           <div class="form-group">
             <label for="sale" class="form-control">Sale</label>
             <select name="sale" id="sale" class="form-control">
-              <option value="all" selected>Semua</option>
+              <option value="" selected>Semua</option>
               <option value="new"<?=(get('sale') == 'new')? 'selected' : ''; ?>>Posting</option>
               <option value="ro"<?=(get('sale') == 'ro')? 'selected' : ''; ?>>Repeat Order</option>
             </select>
@@ -69,7 +69,7 @@
               <?php 
                 $tahun = (get('tahun') != '')? get('tahun') : date('Y');
                 $this->db->where('year(sale_date)', $tahun);
-                if ((get('sale') != '') || (get('sale') != 'all')){
+                if (get('sale') != ''){
                   $sale = (get('sale') == 'new')? 'Aktivasi' : 'Repeat Order';
                   $this->db->where('sale_type', $sale);
                 }
