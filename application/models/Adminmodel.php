@@ -1657,9 +1657,9 @@ class Adminmodel extends CI_Model {
 		if ($return['status']){
 			$this->load->model('bcamodel');
 			if ((post('bank') == 'BCA1') || (post('bank') == 'BCA2') || (post('bank') == 'BCA3')){
-				$this->bcamodel->do('transfer_bisnis', ['amount' => post('amount'), 'pesan' => 'API BISNIS','no_rekening' => $norek]);
+				$this->bcamodel->do('transfer_bisnis', ['amount' => post('amount'), 'pesan' => post('remark'),'no_rekening' => $norek]);
 			}else{
-				$this->bcamodel->do('transfer_bisnis_lain', ['amount' => post('amount'), 'pesan' => 'API BISNIS','no_rekening' => $norek, 'kode_bank' => post('bank')]);
+				$this->bcamodel->do('transfer_bisnis_lain', ['amount' => post('amount'), 'pesan' => post('remark'),'no_rekening' => $norek, 'kode_bank' => post('bank')]);
 			}
 			$return['type'] = 'success';
 			$return['message'] = 'Transfer Sukses';

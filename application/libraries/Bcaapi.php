@@ -210,7 +210,7 @@ class Bcaapi {
 			$payload["Amount"] = $amount;
 			$payload["BeneficiaryAccountNumber"] = $no_rekening;
 			$payload["Remark1"] = $pesan;
-			$payload["Remark2"] = 'Bonus '.date('Y-m-d');
+			$payload["Remark2"] = 'Transfer API Bisnis'; //'Bonus '.date('Y-m-d');
 
 			$generate_signature = $this->signature('POST', $url, json_encode($payload));
 			
@@ -266,7 +266,7 @@ class Bcaapi {
 			    "beneficiary_cust_residence" => '1',
 			    "currency_code" => 'IDR',
 			    "remark1" => $pesan,
-			    "remark2" => 'Transfer Bisnis',
+			    "remark2" => 'Transfer API Bisnis',
 			    "beneficiary_email" => "indo.wijaya.adm@gmail.com"
 				];
 

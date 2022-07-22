@@ -74,10 +74,10 @@
         <?=form_open('', ['id' => 'kirimuang']);?>
         <table class="table table-sm" >
           <tr>
-            <td width="40%">
+            <td width="30%">
               <div class="form-group">
-                <label for="input" class="col-sm-2 control-label">Tujuan</label>
-                <select name="bank" class="form-control">
+                <label for="bank" class="col-sm-2 control-label">Tujuan</label>
+                <select name="bank" class="form-control" id="bank">
                   <option value="BCA1">BCA 444</option>
                   <option value="BNI">BNI 8005758596</option>
                   <option value="BRI">BRI 003301004228306</option>
@@ -86,18 +86,26 @@
                 </select>
               </div>
             </td>
-            <td width="55%">
+            <td width="45%">
               <div class="form-group">
-                <label for="input" class="col-sm-2 control-label">Amount </label>
+                <label for="amount" class="col-sm-2 control-label">Amount </label>
                 <div class="col-sm-12">
-                  <input type="text" name="amount" id="input" class="form-control" value="" required="required">
+                  <input type="text" name="amount" id="amount" class="form-control" value="" required="required">
+                </div>
+              </div>
+            </td>
+            <td width="20%">
+              <div class="form-group">
+                <label for="remark" class="col-sm-2 control-label">Remark </label>
+                <div class="col-sm-12">
+                  <input type="text" name="remark" id="remark" class="form-control" value="" required="required">
                 </div>
               </div>
             </td>
             <td width="5%">
               <div class="form-group">
-                <label for="input" class="col-sm-2 control-label">&nbsp;</label>
-                <button type="submit" class="btn btn-success">KIRIM</button>
+                <label for="btnkirim" class="col-sm-2 control-label">&nbsp;</label>
+                <button type="submit" id="btnkirim" class="btn btn-success">KIRIM</button>
               </div>
             </td>
           </tr>
