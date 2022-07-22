@@ -86,7 +86,7 @@
                 </select>
               </div>
             </td>
-            <td width="45%">
+            <td width="30%">
               <div class="form-group">
                 <label for="amount" class="col-sm-2 control-label">Amount </label>
                 <div class="col-sm-12">
@@ -94,7 +94,7 @@
                 </div>
               </div>
             </td>
-            <td width="20%">
+            <td width="30%">
               <div class="form-group">
                 <label for="remark" class="col-sm-2 control-label">Remark </label>
                 <div class="col-sm-12">
@@ -102,7 +102,7 @@
                 </div>
               </div>
             </td>
-            <td width="5%">
+            <td width="10%">
               <div class="form-group">
                 <label for="btnkirim" class="col-sm-2 control-label">&nbsp;</label>
                 <button type="submit" id="btnkirim" class="btn btn-success">KIRIM</button>
