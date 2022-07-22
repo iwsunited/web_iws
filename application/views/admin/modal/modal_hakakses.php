@@ -64,25 +64,25 @@
 								<td>
 									<?php if ($menu->menu_link != '-'){?>
 										<input type="checkbox" class="theCheckbox" id="view-<?=$id_button?>" name="<?=$id_button?>|view" <?=$canView?> >
-										<label for="view-<?=$id_button?>">view</label>
+										<label for="view-<?=$id_button?>">View</label>
 									<?php }?>
 								</td>
 								<td>
 									<?php if ($menu->menu_link != '-'){?>
 										<input type="checkbox" class="theCheckbox" id="insert-<?=$id_button?>" name="<?=$id_button?>|insert" <?=$canInsert?> >
-										<label for="insert-<?=$id_button?>">insert</label>
+										<label for="insert-<?=$id_button?>">Insert</label>
 									<?php }?>
 								</td>
 								<td>
 									<?php if ($menu->menu_link != '-'){?>
 										<input type="checkbox" class="theCheckbox" id="edit-<?=$id_button?>" name="<?=$id_button?>|edit" <?=$canEdit?> >
-										<label for="edit-<?=$id_button?>">edit</label>
+										<label for="edit-<?=$id_button?>">Edit</label>
 									<?php }?>
 								</td>
 								<td>
 									<?php if ($menu->menu_link != '-'){?>
 									<input type="checkbox" class="theCheckbox" id="delete-<?=$id_button?>" name="<?=$id_button?>|delete" <?=$canDelete?> >
-									<label for="delete-<?=$id_button?>">delete</label>
+									<label for="delete-<?=$id_button?>">Delete</label>
 									<?php }?>
 								</td>
 							</tr>
@@ -121,25 +121,25 @@
 											<td>
 												<?php if ($submenu->menu_link != '-'){?>
 													<input type="checkbox" class="theCheckbox" id="view-<?=$id_button?>" name="<?=$id_button?>|view" <?=$canView?> >
-													<label for="view-<?=$id_button?>">view</label>
+													<label for="view-<?=$id_button?>">View</label>
 												<?php } ?>
 											</td>
 											<td>
 												<?php if ($submenu->menu_link != '-'){?>
 													<input type="checkbox" class="theCheckbox" id="insert-<?=$id_button?>" name="<?=$id_button?>|insert" <?=$canInsert?> >
-													<label for="insert-<?=$id_button?>">insert</label>
+													<label for="insert-<?=$id_button?>">Insert</label>
 												<?php } ?>
 											</td>
 											<td>
 												<?php if ($submenu->menu_link != '-'){?>
 													<input type="checkbox" class="theCheckbox" id="edit-<?=$id_button?>" name="<?=$id_button?>|edit" <?=$canEdit?> >
-													<label for="edit-<?=$id_button?>">edit</label>
+													<label for="edit-<?=$id_button?>">Edit</label>
 												<?php } ?>
 											</td>
 											<td>
 												<?php if ($submenu->menu_link != '-'){?>
 													<input type="checkbox" class="theCheckbox" id="delete-<?=$id_button?>" name="<?=$id_button?>|delete" <?=$canDelete?> >
-													<label for="delete-<?=$id_button?>">delete</label>
+													<label for="delete-<?=$id_button?>">Delete</label>
 												<?php } ?>
 											</td>
 										</tr>
