@@ -51,10 +51,12 @@
             <select name="produk" id="produk" class="form-control">
               <option value="" selected>Semua</option>
               <?php 
+                $this->db->order_by('produk_status', 'asc');
                 $get = $this->db->get('master_produk');
                 foreach ($get->result() as $pro) {
                   $acv = (get('produk') == $pro->produk_id)? 'selected' : '';
-                  echo '<option value="'.$pro->produk_id.'" '.$acv.'>'.$pro->produk_name.'</option>';
+                  $status = ($pro->produk_status == 'T')? ' - Aktif' : '';
+                  echo '<option value="'.$pro->produk_id.'" '.$acv.'>'.$pro->produk_name.' '.$status.'</option>';
                 }
               ?>
             </select>
