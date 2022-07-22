@@ -74,7 +74,8 @@
                   $this->db->where('sale_type', $sale);
                 }
                 if (get('bv') != ''){
-
+                  $price = (get('bv') == '2000')? '2500000' : '1300000';
+                  $this->db->where('sale_price', $price); 
                 }
                 $this->db->where('sale_status', 'sukses');
                 $this->db->order_by('date(sale_date)', 'asc');
