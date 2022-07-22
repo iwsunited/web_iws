@@ -438,7 +438,7 @@
                       $tg1130 += (date('d', strtotime($sale->sale_date)) == '30')? 1 : 0;
                       $tg1131 += (date('d', strtotime($sale->sale_date)) == '31')? 1 : 0;
                     }else if ((date('m', strtotime($sale->sale_date)) == '12') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
-                      $tg121 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
+                      $tg121 += ((date('d', strtotime($sale->sale_date)) == '1') && (date('m', strtotime($sale->sale_date)) == '12') && (date('Y', strtotime($sale->sale_date))? 1 : 0;
                       $tg122 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg123 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
                       $tg124 += (date('d', strtotime($sale->sale_date)) == '4')? 1 : 0;
