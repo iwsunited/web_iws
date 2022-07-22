@@ -85,7 +85,7 @@
 
                 foreach ($sales->result() as $sale) {
                   if (date('Y', strtotime($sale->sale_date)) == $tahun){
-                    if (date('m', strtotime($sale->sale_date)) == '01'){
+                    if ((date('m', strtotime($sale->sale_date)) == '01') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
                       $tg11 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
                       $tg12 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg13 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
@@ -117,7 +117,7 @@
                       $tg129 += (date('d', strtotime($sale->sale_date)) == '29')? 1 : 0;
                       $tg130 += (date('d', strtotime($sale->sale_date)) == '30')? 1 : 0;
                       $tg131 += (date('d', strtotime($sale->sale_date)) == '31')? 1 : 0;
-                    }else if (date('m', strtotime($sale->sale_date)) == '02'){
+                    }else if ((date('m', strtotime($sale->sale_date)) == '02') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
                       $tg21 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
                       $tg22 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg23 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
@@ -149,7 +149,7 @@
                       $tg229 += (date('d', strtotime($sale->sale_date)) == '29')? 1 : 0;
                       $tg230 += (date('d', strtotime($sale->sale_date)) == '30')? 1 : 0;
                       $tg231 += (date('d', strtotime($sale->sale_date)) == '31')? 1 : 0;
-                    }else if (date('m', strtotime($sale->sale_date)) == '03'){
+                    }else if ((date('m', strtotime($sale->sale_date)) == '03') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
                       $tg31 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
                       $tg32 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg33 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
@@ -181,7 +181,7 @@
                       $tg329 += (date('d', strtotime($sale->sale_date)) == '29')? 1 : 0;
                       $tg330 += (date('d', strtotime($sale->sale_date)) == '30')? 1 : 0;
                       $tg331 += (date('d', strtotime($sale->sale_date)) == '31')? 1 : 0;
-                    }else if (date('m', strtotime($sale->sale_date)) == '04'){
+                    }else if ((date('m', strtotime($sale->sale_date)) == '04') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
                       $tg41 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
                       $tg42 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg43 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
@@ -213,7 +213,7 @@
                       $tg429 += (date('d', strtotime($sale->sale_date)) == '29')? 1 : 0;
                       $tg430 += (date('d', strtotime($sale->sale_date)) == '30')? 1 : 0;
                       $tg431 += (date('d', strtotime($sale->sale_date)) == '31')? 1 : 0;
-                    }else if (date('m', strtotime($sale->sale_date)) == '05'){
+                    }else if ((date('m', strtotime($sale->sale_date)) == '05') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
                       $tg51 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
                       $tg52 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg53 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
@@ -245,7 +245,7 @@
                       $tg529 += (date('d', strtotime($sale->sale_date)) == '29')? 1 : 0;
                       $tg530 += (date('d', strtotime($sale->sale_date)) == '30')? 1 : 0;
                       $tg531 += (date('d', strtotime($sale->sale_date)) == '31')? 1 : 0;
-                    }else if (date('m', strtotime($sale->sale_date)) == '06'){
+                    }else if ((date('m', strtotime($sale->sale_date)) == '06') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
                       $tg61 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
                       $tg62 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg63 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
@@ -277,7 +277,7 @@
                       $tg629 += (date('d', strtotime($sale->sale_date)) == '29')? 1 : 0;
                       $tg630 += (date('d', strtotime($sale->sale_date)) == '30')? 1 : 0;
                       $tg631 += (date('d', strtotime($sale->sale_date)) == '31')? 1 : 0;
-                    }else if (date('m', strtotime($sale->sale_date)) == '07'){
+                    }else if ((date('m', strtotime($sale->sale_date)) == '07') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
                       $tg71 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
                       $tg72 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg73 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
@@ -309,7 +309,7 @@
                       $tg729 += (date('d', strtotime($sale->sale_date)) == '29')? 1 : 0;
                       $tg730 += (date('d', strtotime($sale->sale_date)) == '30')? 1 : 0;
                       $tg731 += (date('d', strtotime($sale->sale_date)) == '31')? 1 : 0;
-                    }else if (date('m', strtotime($sale->sale_date)) == '08'){
+                    }else if ((date('m', strtotime($sale->sale_date)) == '08') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
                       $tg81 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
                       $tg82 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg83 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
@@ -341,7 +341,7 @@
                       $tg829 += (date('d', strtotime($sale->sale_date)) == '29')? 1 : 0;
                       $tg830 += (date('d', strtotime($sale->sale_date)) == '30')? 1 : 0;
                       $tg831 += (date('d', strtotime($sale->sale_date)) == '31')? 1 : 0;
-                    }else if (date('m', strtotime($sale->sale_date)) == '09'){
+                    }else if ((date('m', strtotime($sale->sale_date)) == '09') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
                       $tg91 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
                       $tg92 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg93 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
@@ -373,7 +373,7 @@
                       $tg929 += (date('d', strtotime($sale->sale_date)) == '29')? 1 : 0;
                       $tg930 += (date('d', strtotime($sale->sale_date)) == '30')? 1 : 0;
                       $tg931 += (date('d', strtotime($sale->sale_date)) == '31')? 1 : 0;
-                    }else if (date('m', strtotime($sale->sale_date)) == '10'){
+                    }else if ((date('m', strtotime($sale->sale_date)) == '10') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
                       $tg101 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
                       $tg102 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg103 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
@@ -405,7 +405,7 @@
                       $tg1029 += (date('d', strtotime($sale->sale_date)) == '29')? 1 : 0;
                       $tg1030 += (date('d', strtotime($sale->sale_date)) == '30')? 1 : 0;
                       $tg1031 += (date('d', strtotime($sale->sale_date)) == '31')? 1 : 0;
-                    }else if (date('m', strtotime($sale->sale_date)) == '11'){
+                    }else if ((date('m', strtotime($sale->sale_date)) == '11') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
                       $tg101 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
                       $tg102 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg103 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
@@ -437,7 +437,7 @@
                       $tg1029 += (date('d', strtotime($sale->sale_date)) == '29')? 1 : 0;
                       $tg1030 += (date('d', strtotime($sale->sale_date)) == '30')? 1 : 0;
                       $tg1031 += (date('d', strtotime($sale->sale_date)) == '31')? 1 : 0;
-                    }else if (date('m', strtotime($sale->sale_date)) == '12'){
+                    }else if ((date('m', strtotime($sale->sale_date)) == '12') && (date('Y', strtotime($sale->sale_date)) == $tahun)){
                       $tg121 += (date('d', strtotime($sale->sale_date)) == '1')? 1 : 0;
                       $tg122 += (date('d', strtotime($sale->sale_date)) == '2')? 1 : 0;
                       $tg123 += (date('d', strtotime($sale->sale_date)) == '3')? 1 : 0;
