@@ -104,7 +104,7 @@
             </td>
             <td width="10%">
               <div class="form-group">
-                <label for="btnkirim" class="col-sm-2 control-label">&nbsp;</label>
+                <label for="btnkirim" class="col-sm-12 control-label">&nbsp;</label>
                 <button type="submit" id="btnkirim" class="btn btn-success">KIRIM</button>
               </div>
             </td>
