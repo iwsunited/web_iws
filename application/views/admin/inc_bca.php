@@ -76,7 +76,7 @@
           <tr>
             <td width="30%">
               <div class="form-group">
-                <label for="bank" class="col-sm-2 control-label">Tujuan</label>
+                <label for="bank" class="control-label">Tujuan</label>
                 <select name="bank" class="form-control" id="bank">
                   <option value="BCA1">BCA 444</option>
                   <option value="BNI">BNI 8005758596</option>
@@ -88,7 +88,7 @@
             </td>
             <td width="30%">
               <div class="form-group">
-                <label for="amount" class="col-sm-2 control-label">Amount </label>
+                <label for="amount" class="control-label">Amount </label>
                 <div class="col-sm-12">
                   <input type="text" name="amount" id="amount" class="form-control" value="" required="required">
                 </div>
@@ -96,7 +96,7 @@
             </td>
             <td width="30%">
               <div class="form-group">
-                <label for="remark" class="col-sm-2 control-label">Remark </label>
+                <label for="remark" class="control-label">Remark </label>
                 <div class="col-sm-12">
                   <input type="text" name="remark" id="remark" class="form-control" value="" required="required">
                 </div>
