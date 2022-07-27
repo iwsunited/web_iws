@@ -83,6 +83,7 @@
                   <option value="BRI">BRI 003301004228306</option>
                   <option value="BCA2">M. NASIR - 0331960160</option>
                   <option value="BCA3">F. Sany - 2980604830</option>
+                  <option value="BCA4">Andreas - 0190546306</option>
                 </select>
               </div>
             </td>
@@ -150,7 +151,7 @@
               <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
           </div>
           <div class="form-group">
-            <select class="form-control" name="bank" id="bank">
+            <select class="form-control" name="bank" id="bankfilter">
               <option value="">Semua</option>
               <option value="bca444">BCA 444</option>
               <option value="bca706">BCA 706</option>
@@ -216,7 +217,7 @@
             "data": function(data){
               data.date_start      = $('#min').val();
               data.date_end      = $('#max').val();
-              data.bank         = $('#bank').val();
+              data.bank         = $('#bankfilter').val();
             }
         },
 

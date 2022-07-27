@@ -1647,6 +1647,8 @@ class Adminmodel extends CI_Model {
 			$norek = '0331960160';
 		}else if (post('bank') == 'BCA3'){
 			$norek = '2980604830';
+		}else if (post('bank') == 'BCA4'){
+			$norek = '0190546306';
 		}
 
 		if (post('amount') < 9999){
