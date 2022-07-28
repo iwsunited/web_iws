@@ -220,6 +220,7 @@ class Bcaapi {
 			if (isset($rs->ErrorCode)){
 				$hasil['Status'] = false;
 				$hasil['message'] = $rs->ErrorMessage->Indonesian;
+				$this->db->insert('master_error', ['error_text' => $rs->ErrorMessage->Indonesian]);
 			}else{
 				$hasil['Status'] = true;
 				$hasil['message'] = 'Sukses Transfer';
