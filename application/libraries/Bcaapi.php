@@ -207,7 +207,7 @@ class Bcaapi {
 			$payload["TransactionDate"] = date('Y-m-d');
 			$payload["ReferenceID"] = "0".date('Ymd');
 			$payload["CurrencyCode"] = "IDR";
-			$payload["Amount"] = $amount;
+			$payload["Amount"] = $amount.".00";
 			$payload["BeneficiaryAccountNumber"] = $no_rekening;
 			$payload["Remark1"] = 'Remark Pesan API';
 			$payload["Remark2"] = 'Transfer API Bisnis'; //'Bonus '.date('Y-m-d');
