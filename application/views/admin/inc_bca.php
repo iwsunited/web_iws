@@ -99,7 +99,7 @@
               <div class="form-group">
                 <label for="remark" class="control-label">Remark </label>
                 <div class="col-sm-12">
-                  <input type="text" name="remark" id="remark" class="form-control" value="" required="required">
+                  <input type="text" name="remark" id="remark" maxlength="18" class="form-control" value="" required="required">
                 </div>
               </div>
             </td>
