@@ -210,7 +210,7 @@ class Bcaapi {
 			$payload["Amount"] = $amount.".00";
 			$payload["BeneficiaryAccountNumber"] = $no_rekening;
 			$payload["Remark1"] = 'RemarkPesan';
-			$payload["Remark2"] = 'Transfer API Bisnis'; //'Bonus '.date('Y-m-d');
+			$payload["Remark2"] = 'Transfer Bisnis'; //'Bonus '.date('Y-m-d');
 
 			$generate_signature = $this->signature('POST', $url, json_encode($payload));
 			
