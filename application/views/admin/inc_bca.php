@@ -262,7 +262,7 @@
 
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
-    $('#bank, #min, #max').change( function() {
+    $('#bankfilter , #min, #max').change( function() {
         $('#data_table').DataTable().ajax.reload();   
     } );
   });
