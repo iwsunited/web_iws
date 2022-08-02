@@ -1640,7 +1640,7 @@ class Adminmodel extends CI_Model {
 		if (post('bank') == 'BRI'){
 			$norek = '003301004228306';
 		}else if (post('bank') == 'BNI'){
-			$norek = '8005758596';
+			$norek = '1281460481'; //8005758596
 		}else if (post('bank') == 'BCA1'){
 			$norek = '0333044444';
 		}else if (post('bank') == 'BCA2'){
