@@ -267,7 +267,7 @@ class Bcaapi {
 			    "beneficiary_cust_residence" => '1',
 			    "currency_code" => 'IDR',
 			    "remark1" => $pesan,
-			    "remark2" => 'Transfer API Bisnis',
+			    "remark2" => 'API Bisnis',
 			    "beneficiary_email" => "indo.wijaya.adm@gmail.com"
 				];
 
