@@ -1647,6 +1647,8 @@ class Adminmodel extends CI_Model {
 			$norek = '0331960160';
 		}else if (post('bank') == 'BCA3'){
 			$norek = '2980604830';
+		}else if (post('bank') == 'BCA4'){
+			$norek = '0190546306';
 		}
 
 		if (post('amount') < 9999){
@@ -1656,7 +1658,7 @@ class Adminmodel extends CI_Model {
 	
 		if ($return['status']){
 			$this->load->model('bcamodel');
-			if ((post('bank') == 'BCA1') || (post('bank') == 'BCA2') || (post('bank') == 'BCA3')){
+			if ((post('bank') == 'BCA1') || (post('bank') == 'BCA2') || (post('bank') == 'BCA3') || (post('bank') == 'BCA4')){
 				$this->bcamodel->do('transfer_bisnis', ['amount' => post('amount'), 'pesan' => post('remark'),'no_rekening' => $norek]);
 			}else{
 				$this->bcamodel->do('transfer_bisnis_lain', ['amount' => post('amount'), 'pesan' => post('remark'),'no_rekening' => $norek, 'kode_bank' => post('bank')]);
