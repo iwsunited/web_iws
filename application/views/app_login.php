@@ -215,7 +215,7 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
                   <img height="40px" src="<?=base_url('assets/img/ap2li-logo.png')?>">
                 </div>
                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-center">
-                  <img height="40px" src="<?=base_url('assets/img/ojk-logos-tok.png')?>">
+                  <!-- <img height="40px" src="<?php //echo base_url('assets/img/ojk-logos-tok.png')?>"> -->
                 </div>
               </div>  
             </div>
