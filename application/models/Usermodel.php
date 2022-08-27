@@ -10,6 +10,114 @@ class Usermodel extends CI_Model {
 		
 	}
 
+	public function upload_galery($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		
+		$this->form_validation->set_rules('nama', 'Nama Foto', 'trim|required');
+		if ($this->form_validation->run() == false) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}	
+
+		if ($_FILES['userfile']['name'] == ''){
+			$return['status'] = false;
+			$return['message'] = 'Silahkan upload gambar terlebih dahulu';
+		}
+
+		$config['upload_path'] = './assets/uploads/galery/';
+		$config['allowed_types'] = 'gif|jpg|png|jpeg';
+		$config['max_size']  = '10000';
+		$config['max_width']  = '10000';
+		$config['max_height']  = '10000';
+		
+		$this->load->library('upload', $config);
+		
+		if ( ! $this->upload->do_upload() ){
+			$return['status'] = false;
+			$return['message'] = $this->upload->display_errors();
+		}
+	
+		if ($return['status']){
+			$upload_data 	=  $this->upload->data();
+			$config['image_library']    = 'gd2';
+			$config['source_image']     = $_SERVER['DOCUMENT_ROOT'].'/assets/uploads/galery/'. $upload_data['file_name'];
+			$config['create_thumb']     = false;
+			$config['maintain_ratio']   = TRUE;
+			$config['quality']          = '80%';
+			$config['width']            = 600;
+			$config['new_image']        = $_SERVER['DOCUMENT_ROOT'].'/assets/uploads/galery/'. $upload_data['file_name'];
+			$this->load->library('image_lib', $config);
+			$this->image_lib->resize();
+
+			$userdata = userdata();
+			$insert['galery_desc'] = post('desc');
+			$insert['galery_image'] 	= $upload_data['file_name'];
+			$insert['galery_name'] 	= post('nama');
+			$insert['galery_by'] 	= $userdata->secure_id;
+
+			$this->db->insert('master_galery', $insert);
+			
+			$return['type'] = 'success';
+			$return['message'] = 'Gambar Dalam Tahap Validasi, mohon menunggu';
+			
+			$text = 'User '.$userdata->member_nama.' Menambahkan foto galery baru';
+			makeNotif($text,'1','2','adminpage/datagalery');
+			$this->androidmodel->sendPushNotif($text);
+			$this->androidmodel->sendPushWeb('token_admin', $text,'admin');
+			$this->androidmodel->sendPushAdmin('token_admin', $text, 'admin');
+
+		}
+	
+		return $return;
+	}
+
+	public function hapus_galery($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'success';
+		$return['message'] = 'Foto Terhapus';
+		$up['galery_status'] = 'delete';
+		$this->db->where('galery_id', post('id'));
+		$this->db->update('master_galery', $up);
+
+		return $return;
+	}
+
+	public function load_galery($value='')
+	{
+		$row = post('row');
+		$rowperpage = 12;
+
+		$this->db->order_by('galery_id', 'desc');
+		$this->db->join('master_secure', 'secure_id = galery_by', 'left');
+		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+		$this->db->where('galery_status', 'publish');
+		$this->db->limit($rowperpage, $row);
+		$ga = $this->db->get('master_galery')->result();
+		$echo = '';
+		foreach ($ga as $gambar) {
+			$nama = ($gambar->secure_id == '1')? 'TIM IWS' : $gambar->member_nama;
+			$echo .= '<div class="col-lg-3 col-md-6 post">
+					    <div class="card">
+				        <div class="el-card-item">
+			            <div class="el-card-avatar el-overlay-1">
+		                <a class="image-popup-vertical-fit" href="'.base_url('assets/uploads/galery/').$gambar->galery_image.'"> <img class="img-responsive rounded img-galery" src="'.base_url('assets/uploads/galery/').$gambar->galery_image.'" alt=""/></a>
+			            </div>
+			            <div class="el-card-content">
+		                <h4 class="m-b-0">'.$nama.'</h4> <span class="text-muted">'.$gambar->galery_name.'</span>
+			            </div>
+				        </div>
+					    </div>
+					  </div>';
+		}
+
+		return $echo;
+
+	}
+
 	public function save_password($value='')
 	{
 		$return['status'] = true;

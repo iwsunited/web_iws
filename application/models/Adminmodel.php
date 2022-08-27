@@ -12,6 +12,27 @@ class Adminmodel extends CI_Model {
 		// }
 	}
 
+	public function save_galery($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		
+		$up['galery_status'] = post('status');
+		$up['galery_name'] = post('nama');
+		$up['galery_desc'] = post('desc');
+		$this->db->where('galery_id', post('id'));
+		$this->db->update('master_galery', $up);
+
+		if ($return['status']){
+			$get = $this->db->get_where('master_galery', ['galery_id' => post('id')])->row();
+			makeNotif('Admin mengubah status menjadi '.humanize(post('status')).' pada foto Anda.', $get->galery_by, 'admin', 'page/galery');
+			$return['type'] = 'success';
+			$return['message'] = 'Tersimpan';
+		}
+	
+		return $return;
+	}
+
 	public function dapatsertifikat($value='')
 	{
 		$this->db->where('basic_id', get('id'));

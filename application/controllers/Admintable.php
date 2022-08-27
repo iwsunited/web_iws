@@ -1727,6 +1727,44 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   }
+
+  public function get_galery()
+  {
+    $list = $this->admintablemodel->get_galery(get('status'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+
+      $row[] = $no;
+      $row[] = humanize($view->galery_status);
+      $row[] = $view->secure_username.' - '.$view->member_nama;
+      $row[] = '<img style="width:100px; height:80px" src="'.base_url('assets/uploads/galery/'.$view->galery_image).'" class="img-thumbnail">';
+      $row[] = $view->galery_name;
+      $row[] = date('d F Y H:i:s', strtotime($view->galery_date));
+      $row[] = '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-modalsize="modal-md" 
+          data-title="Cek Gambar" 
+          data-href="'.base_url('adminmodal/cek_galery?id='.$view->galery_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>';
+      
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_galery(get('status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_galery(get('status')),
+      "data" => $data
+    );
+    echo json_encode($output);
+  }
   
 }
 

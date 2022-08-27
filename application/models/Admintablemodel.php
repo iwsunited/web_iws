@@ -2040,6 +2040,85 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// GET GALERY
+	  function get_galery($status = '')
+	  {
+	  	if ($status != ''){
+	  		$this->db->where('galery_status', $status);
+	  	}else{
+	  		$this->db->where('galery_status !=', 'delete');
+	  	}
+	  	$this->db->join('master_secure', 'galery_by = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'galery_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '3':
+	  			$ordering = 'galery_image';
+	  			break;
+	  		case '4':
+	  			$ordering = 'galery_name';
+	  			break;
+	  		case '5':
+	  			$ordering = 'galery_date';
+	  			break;
+	  		default:
+	  			$ordering = 'galery_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
+	  	$this->_get_datatables_query(['master_galery', 'master_secure', 'master_member']);
+
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_galery($status = '')
+	  {	
+	  	if ($status != ''){
+	  		$this->db->where('galery_status', $status);
+	  	}else{
+	  		$this->db->where('galery_status !=', 'delete');
+	  	}
+	  	$this->db->join('master_secure', 'galery_by = secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'galery_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '3':
+	  			$ordering = 'galery_image';
+	  			break;
+	  		case '4':
+	  			$ordering = 'galery_name';
+	  			break;
+	  		case '5':
+	  			$ordering = 'galery_date';
+	  			break;
+	  		default:
+	  			$ordering = 'galery_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	$this->_get_datatables_query(['master_galery', 'master_secure', 'master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 /* End of file Admintablemodel.php */

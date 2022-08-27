@@ -22,6 +22,7 @@ $route['cek_upline/(:any)']					= 'user/getmodel/jaringanmodel/get_upline_keatas
 
 $route['paymentdata/(:any)'] 				= 'payment/apis/paymentsmodel/$1';
 $route['adminmodal/(:any)'] 					= 'admin/modal/$1';
+$route['usermodal/(:any)'] 					= 'user/modal/$1';
 
 $route['default_controller'] = 'main';
 $route['404_override'] = 'main/empatkosongempat';
