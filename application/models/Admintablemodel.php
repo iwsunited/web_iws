@@ -2119,6 +2119,93 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// ALL MEMBER BARU
+	  function get_newmember($datemin= '', $datemax='')
+	  {
+	  	
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_city', 'city_id = member_kota', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	if ($datemin != ''){
+	  		$this->db->where('date(secure_created) >=', date('Y-m-d', strtotime($datemin)));
+	  	}
+	  	if ($datemax != ''){
+	  		$this->db->where('date(secure_created) <=', date('Y-m-d', strtotime($datemax)));
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'secure_created';
+	  			break;
+	  		case '2':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '5':
+	  			$ordering = 'city_name';
+	  			break;
+	  		case '6':
+	  			$ordering = 'bank_nama';
+	  			break;
+	  		default:
+	  			$ordering = 'secure_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_secure', 'master_member','master_city', 'master_bank']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_newmember($datemin= '', $datemax='')
+	  {	
+	  	
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_city', 'city_id = member_kota', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	if ($datemin != ''){
+	  		$this->db->where('date(secure_created) >=', date('Y-m-d', strtotime($datemin)));
+	  	}
+	  	if ($datemax != ''){
+	  		$this->db->where('date(secure_created) <=', date('Y-m-d', strtotime($datemax)));
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'secure_created';
+	  			break;
+	  		case '2':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '5':
+	  			$ordering = 'city_name';
+	  			break;
+	  		case '6':
+	  			$ordering = 'bank_nama';
+	  			break;
+	  		default:
+	  			$ordering = 'secure_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_secure', 'master_member','master_city', 'master_bank']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 /* End of file Admintablemodel.php */

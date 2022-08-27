@@ -1765,6 +1765,35 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   }
+
+  function member_baru(){
+
+    $list = $this->admintablemodel->get_newmember(get('mindate'), get('maxdate') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('d F Y H:i:s', strtotime($view->secure_created));
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = $view->city_name;
+      $row[] = $view->bank_nama.'<br>'.$view->member_nama_rekening.'<br>'.$view->member_no_rekening;
+      
+      $row[] = '';
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_newmember(get('mindate'), get('maxdate') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_newmember(get('mindate'), get('maxdate') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
   
 }
 
