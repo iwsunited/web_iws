@@ -52,7 +52,7 @@ class Admin extends CI_Controller {
 				$ret = $this->bni->cek_nomer_lain('return',$norek,$user->bank_kode);
 			}
 			if ($ret->responseCode == '0001'){
-				$nama = ($user->member_bank == '3')? $ret->customerName : $ret->destinationAccountNum; 
+				$nama = ($user->member_bank == '3')? $ret->customerName : $ret->destinationAccountName; 
 				$data['status'] = true;
 				$data['type'] = 'success';
 				$data['message'] = 'Nomer Rekening : '.$norek.' Atas Nama :'.$nama.' Benar';
