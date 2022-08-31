@@ -24,7 +24,7 @@ class Bcaapi {
 		public $authen = 'Basic M2VkM2E3NDItYjNiYy00MmYyLTk2OWMtZmExYjhlYjFiYTYyOmM1YjkzYWQ2LWRkNWEtNDUzZC04YjRlLWEwN2MwMjk5ZGJkYg==';
 
 
-	public function bca_curl($method ='', $header=[], $url='', $post='', $get='')
+	public function bca_curl($method ='', $header=[], $url='', $post='', $get='', $hit = 'true')
 	{
 		$ch = curl_init();
 		$complete_url = $this->url . '' . $url;
@@ -50,7 +50,9 @@ class Bcaapi {
 		$return = curl_exec($ch);
 
 		curl_close($ch);
-		the_counter('BCA');
+		if ($hit == 'true'){
+			the_counter('BCA');
+		}
 
 		return json_decode($return);
 	}
@@ -67,7 +69,7 @@ class Bcaapi {
 		$header = ["Content-Type: application/x-www-form-urlencoded", "Authorization: ".$this->authen." "];
 		$url = '/api/oauth/token';
 		$post = "grant_type=client_credentials";
-		$rs = $this->bca_curl('POST',$header,$url,$post);
+		$rs = $this->bca_curl('POST',$header,$url,$post,'nohit');
 		return $rs->access_token;
 		
 	}

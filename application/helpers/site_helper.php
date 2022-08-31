@@ -44,7 +44,7 @@
 		$cek = $ci->db->get('master_counter');
 		
 		if ($cek->num_rows() > 0){
-			$counter = $cek->row()->counter_count + 1;
+			$counter = $cek->row()->counter_count+1;
 			$ci->db->where('counter_api', $api);
 			$ci->db->where('YEAR(counter_month)', date('Y'));
 			$ci->db->where('MONTH(counter_month)', date('m'));

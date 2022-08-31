@@ -1782,7 +1782,12 @@ class Admintable extends CI_Controller {
       $norek = preg_replace('/(\s|-)+/', '', $view->member_no_rekening);
       $warna = ($view->secure_bank_check == 'ok')? 'btn-success' : 'btn-default';
       $row[] = $view->bank_nama.'<br>'.$view->member_nama_rekening.'<br>'.$norek;
-      $button = '<button type="button" id="button'.$view->secure_id.'" onclick="check_rekening('.$view->secure_id.')" class="btn btn-xs '.$warna.'">Check Rekening</button>';
+      $button = '';
+      $this->allow_update = $this->accessmodel->CheckHakAccess('update');
+      if ($this->allow_update){
+        $button .= '<button type="button" id="button'.$view->secure_id.'" onclick="check_rekening('.$view->secure_id.')" class="btn btn-xs '.$warna.'">Check Rekening</button>';
+      }
+      $button .= '<button type="button" id="button'.$view->secure_id.'" onclick="kirim_notif('.$view->secure_id.')" class="btn btn-xs btn-danger">Kirim Notif</button>';
       $row[] = ($view->secure_bank_check == 'failed')? $button : 'Sukses';
 
       $data[] = $row;
