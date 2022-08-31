@@ -55,7 +55,7 @@ class Admin extends CI_Controller {
 				$nama = ($user->member_bank == '3')? $ret->customerName : $ret->destinationAccountName; 
 				$data['status'] = true;
 				$data['type'] = 'success';
-				$data['message'] = 'Nomer Rekening : '.$norek."\n".'<br> Atas Nama :'.$nama;
+				$data['message'] = 'Nomer Rekening : '.$norek."\n".'<br> Atas Nama : '.$nama;
 				$se['secure_bank_check'] = 'ok';
 			}else{
 				$data['message'] = 'Nomer Rekening Salah';
