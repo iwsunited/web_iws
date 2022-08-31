@@ -22,7 +22,7 @@
       Pencarian 
         <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
         <div class="form-group">
-          <input type="date" name="dari_tanggal" id="min" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Dari tanggal" >
+          <input type="date" name="dari_tanggal" id="min" value="<?= date('Y-m-d', strtotime('-1 day')) ?>" class="form-control" placeholder="Dari tanggal" >
         </div>
         <i class="mdi mdi-minus"></i>
         <div class="form-group">
@@ -51,6 +51,29 @@
 </div>
 
 <script type="text/javascript">
+  function check_rekening(id) {
+    event.preventDefault();
+    $('body').loading();
+    $.ajax({
+      url: '<?=base_url('admin/check_rekening') ?>',
+      type: 'post',
+      dataType: 'json',
+      data: {"id" : id},
+    })
+    .done(function( data ) {
+      Swal.fire({
+        title: data.heading,
+        html: data.message,
+        icon: data.type
+      }).then(function(){
+        $('#data_table').DataTable().ajax.reload(null, false);
+      })
+    })
+    .always(function(){
+      $('body').loading('stop');
+    });
+  }
+
   var table;
 
   $(document).ready(function() {
@@ -70,8 +93,8 @@
             "url": '<?php echo base_url('admintable/member_baru')?>',
             "type": "GET",
             "data": function(data){
-              data.mindate       = $('#min').val();
-              data.maxdate      = $('#max').val();
+              data.mindate        = $('#min').val();
+              data.maxdate        = $('#max').val();
             }
         },
         "bFilter": true,
@@ -108,7 +131,7 @@
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
     $('#min, #max').change( function() {
-        $('#data_table').DataTable().ajax.reload();  
+        $('#data_table').DataTable().ajax.reload(null, false);  
     } );
 
   });

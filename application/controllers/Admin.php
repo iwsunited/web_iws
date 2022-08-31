@@ -33,6 +33,46 @@ class Admin extends CI_Controller {
 
 	}
 
+	public function check_rekening($value='')
+	{
+		$data['status'] = false;
+		$data['type'] = 'error';
+
+		$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+		$user = userdata(['secure_id' => post('id')]);
+
+		$norek = preg_replace('/(\s|-)+/', '', $user->member_no_rekening);
+		if ($user->member_bank == ''){
+			$data['status'] = false;
+			$data['message'] = 'Bank Kosong';
+		}else{
+			if ($user->member_bank == '3'){ // BNI
+				$ret = $this->bni->cek_nomer_sama('return',$norek);
+			}else{
+				$ret = $this->bni->cek_nomer_lain('return',$norek,$user->bank_kode);
+			}
+			if ($ret->responseCode == '0001'){
+				$nama = ($user->member_bank == '3')? $ret->customerName : $ret->destinationAccountNum; 
+				$data['status'] = true;
+				$data['type'] = 'success';
+				$data['message'] = 'Nomer Rekening : '.$norek.' Atas Nama :'.$nama.' Benar';
+				$se['secure_bank_check'] = 'ok';
+			}else{
+				$data['message'] = 'Nomer Rekening Salah';
+				// $up['member_bank'] = '';
+				// $up['member_no_rekening'] = '';
+				// $up['member_nama_rekening'] = '';
+				// $this->db->where('member_id', $user->member_id);
+				// $this->db->update('master_member', $up);
+				$se['secure_bank_check'] = 'failed';
+			}
+			$this->db->where('secure_id', $user->secure_id);
+			$this->db->update('master_secure', $se);
+		}
+		$this->output->set_content_type('application/json');
+		echo json_encode( $data );
+	}
+
 }
 
 /* End of file  */
