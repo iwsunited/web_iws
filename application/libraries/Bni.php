@@ -25,7 +25,7 @@ class Bni {
 		return $return;
 	}
 
-	public function bni_curl($header='', $url='', $post='', $get='')
+	public function bni_curl($header='', $url='', $post='', $get='', $hit='true')
 	{
 		$ch = curl_init();
 		curl_setopt($ch, CURLOPT_URL, $this->url.''.$url);
@@ -45,7 +45,9 @@ class Bni {
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$return = curl_exec($ch);
 		curl_close($ch);
-		the_counter('BNI');
+		if ($hit == 'true'){
+			the_counter('BNI');
+		}
 
 		return json_decode($return);
 	}
@@ -86,7 +88,7 @@ class Bni {
 		$header = ["Content-Type: application/x-www-form-urlencoded", "Authorization: Basic NGRiNzFkNTktNTI2Yi00YmEwLWE1YWItOGU0ZjRiNjdlM2Q2OjZhNmI2MGYwLWM2YjEtNGY5Zi1hMTc0LTcyNjc4YWE3YjdlMw=="];
 		$url = 'api/oauth/token';
 		$post = "grant_type=client_credentials";
-		$rs = $this->bni_curl($header,$url,$post);
+		$rs = $this->bni_curl($header,$url,$post,'nohit');
 		return $rs->access_token;
 	}
 

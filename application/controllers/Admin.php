@@ -59,11 +59,8 @@ class Admin extends CI_Controller {
 				$se['secure_bank_check'] = 'ok';
 			}else{
 				$data['message'] = 'Nomer Rekening Salah';
-				// $up['member_bank'] = '';
-				// $up['member_no_rekening'] = '';
-				// $up['member_nama_rekening'] = '';
-				// $this->db->where('member_id', $user->member_id);
-				// $this->db->update('master_member', $up);
+				$this->load->model('adminmodel');
+				$this->adminmodel->kirim_notif($user->secure_id);
 				$se['secure_bank_check'] = 'failed';
 			}
 			$this->db->where('secure_id', $user->secure_id);

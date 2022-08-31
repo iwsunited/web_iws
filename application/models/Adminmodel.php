@@ -1178,13 +1178,13 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
-	public function kirim_notif()
+	public function kirim_notif($id='')
 	{
 		$return['status'] = true;
 		$return['type'] = 'error';
 		$return['message'] = 'Gagal Kirim Notif';
 
-		$secure_id = get('secure_id');
+		$secure_id = ($id == '')? get('secure_id') : $id;
 		if ($secure_id != ''){
 			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 			$this->db->join('master_bank', 'bank_id = member_bank', 'left');

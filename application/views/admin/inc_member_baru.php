@@ -51,6 +51,29 @@
 </div>
 
 <script type="text/javascript">
+  function kirim_notif(id) {
+    $('body').loading();
+    event.preventDefault();
+    $.ajax({
+      url: '<?=base_url('admindata/kirim_notif')?>' ,
+      data: {"secure_id":id},
+      type: 'get',
+      dataType: 'json',
+      success: function(data){
+        Swal.fire({
+          position: 'top-end',
+          type: data.type,
+          icon: data.type,
+          title: data.message,
+          showConfirmButton: false,
+          timer: 1500
+        }).then(function(){
+          $('#data_table').DataTable().ajax.reload(null, false);
+        })
+        $('body').loading('stop');
+      }
+    }); 
+  }
   function check_rekening(id) {
     event.preventDefault();
     $('body').loading();
