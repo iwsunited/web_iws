@@ -1779,9 +1779,11 @@ class Admintable extends CI_Controller {
       $row[] = $view->secure_username;
       $row[] = $view->member_nama;
       $row[] = $view->city_name;
-      $row[] = $view->bank_nama.'<br>'.$view->member_nama_rekening.'<br>'.$view->member_no_rekening;
-      
-      $row[] = '';
+      $norek = preg_replace('/(\s|-)+/', '', $view->member_no_rekening);
+      $warna = ($view->secure_bank_check == 'ok')? 'btn-success' : 'btn-default';
+      $row[] = $view->bank_nama.'<br>'.$view->member_nama_rekening.'<br>'.$norek;
+      $button = '<button type="button" id="button'.$view->secure_id.'" onclick="check_rekening('.$view->secure_id.')" class="btn btn-xs '.$warna.'">Check Rekening</button>';
+      $row[] = ($view->secure_bank_check == 'failed')? $button : 'Sukses';
 
       $data[] = $row;
     }
