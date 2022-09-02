@@ -1784,17 +1784,21 @@ class Admintable extends CI_Controller {
         $norek2 = (substr($norek, 0, 1) == '0')? "'".$norek : $norek;
         $warna = ($view->secure_bank_check == 'ok')? 'btn-success' : 'btn-default';
         $bank = $view->bank_nama.', <br>'."\n".$view->member_nama_rekening.', <br>'.$norek2;
+        $is_button = true;
       }else{
         $bank = 'Tidak Punya Rekening';
+        $is_button = false;
       }
       
       $row[] = $bank;
       $button = '';
       $this->allow_update = $this->accessmodel->CheckHakAccess('update');
-      if ($this->allow_update){
-        $button .= '<button type="button" id="button'.$view->secure_id.'" onclick="check_rekening('.$view->secure_id.')" class="btn btn-xs '.$warna.'">Check Rekening</button>';
+      if ($is_button){
+        if ($this->allow_update){
+          $button .= '<button type="button" id="button'.$view->secure_id.'" onclick="check_rekening('.$view->secure_id.')" class="btn btn-xs '.$warna.'">Check Rekening</button>';
+        }
+        $button .= '<button type="button" id="button2'.$view->secure_id.'" onclick="rek_benar('.$view->secure_id.')" class="btn btn-xs btn-success">Rekening Benar</button>';
       }
-      $button .= '<button type="button" id="button2'.$view->secure_id.'" onclick="rek_benar('.$view->secure_id.')" class="btn btn-xs btn-success">Rekening Benar</button>';
       $button .= '<button type="button" id="button3'.$view->secure_id.'" onclick="kirim_notif('.$view->secure_id.')" class="btn btn-xs btn-danger">Kirim Notif</button>';
       $row[] = ($view->secure_bank_check == 'failed')? $button : 'Sukses';
 
