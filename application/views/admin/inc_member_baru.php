@@ -97,6 +97,35 @@
     });
   }
 
+  function rek_benar(id) {
+    event.preventDefault();
+    Swal.fire({
+      title: 'Check Rekening ',
+      text: "Yakin rekening benar?",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya, Rekening Benar!'
+    }).then((result) => {
+      if (result.value) {
+        $('body').loading();
+        $.ajax({
+          url: '<?=base_url('admindata/success_rekening') ?>',
+          type: 'post',
+          dataType: 'json',
+          data: {"id" : id},
+        })
+        .done(function( data ) {
+          $('#data_table').DataTable().ajax.reload(null, false);
+        })
+        .always(function(){
+          $('body').loading('stop');
+        });
+      }
+    }) 
+  }
+
   var table;
 
   $(document).ready(function() {

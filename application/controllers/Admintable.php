@@ -1787,7 +1787,8 @@ class Admintable extends CI_Controller {
       if ($this->allow_update){
         $button .= '<button type="button" id="button'.$view->secure_id.'" onclick="check_rekening('.$view->secure_id.')" class="btn btn-xs '.$warna.'">Check Rekening</button>';
       }
-      $button .= '<button type="button" id="button'.$view->secure_id.'" onclick="kirim_notif('.$view->secure_id.')" class="btn btn-xs btn-danger">Kirim Notif</button>';
+      $button .= '<button type="button" id="button2'.$view->secure_id.'" onclick="rek_benar('.$view->secure_id.')" class="btn btn-xs btn-success">Rekening Benar</button>';
+      $button .= '<button type="button" id="button3'.$view->secure_id.'" onclick="kirim_notif('.$view->secure_id.')" class="btn btn-xs btn-danger">Kirim Notif</button>';
       $row[] = ($view->secure_bank_check == 'failed')? $button : 'Sukses';
 
       $data[] = $row;

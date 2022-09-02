@@ -1178,6 +1178,23 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function success_rekening($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+	
+		if ($return['status']){
+			$return['message'] = 'Sukses';
+			$se['secure_bank_check'] = 'ok';
+			$this->db->where('secure_id', post('id'));
+			$this->db->update('master_secure', $se);
+			$return['type'] = 'success';
+		}
+	
+		return $return;
+	}
+
 	public function kirim_notif($id='')
 	{
 		$return['status'] = true;
