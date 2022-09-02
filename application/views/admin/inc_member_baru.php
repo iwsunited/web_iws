@@ -54,13 +54,13 @@
   function kirim_notif(id) {
     event.preventDefault();
     Swal.fire({
-      title: 'Check Rekening ',
-      text: "Yakin rekening benar?",
+      title: 'Kirim Notif ',
+      text: "Yakin rekening Salah?",
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: 'Ya, Rekening Benar!'
+      confirmButtonText: 'Ya, Kirim Notif!'
     }).then((result) => {
       if (result.value) {
         $('body').loading();
