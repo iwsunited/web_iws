@@ -1785,7 +1785,7 @@ class Admintable extends CI_Controller {
         $warna = ($view->secure_bank_check == 'ok')? 'btn-success' : 'btn-default';
         $bank = $view->bank_nama.', <br>'."\n".$view->member_nama_rekening.', <br>'.$norek2;
       }else{
-        $bank = '';
+        $bank = 'Tidak Punya Rekening';
       }
       
       $row[] = $bank;
