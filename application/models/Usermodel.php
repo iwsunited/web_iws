@@ -566,7 +566,7 @@ class Usermodel extends CI_Model {
 			$member_data['member_tanggallahir'] = date('Y-m-d', strtotime(post('tahun_lahir').'-'.post('bulan_lahir').'-'.post('tgl_lahir')));
 			$member_data['member_nama_rekening'] = post('name');
 			if (post('namabank') != '0'){
-				$member_data['member_no_rekening'] = post('norekening');
+				$member_data['member_no_rekening'] = preg_replace('/(\s|-)+/', '', post('norekening'));
 				$member_data['member_bank'] = post('namabank');
 			}else{
 				$member_data['member_no_rekening'] = '-';
@@ -762,7 +762,7 @@ class Usermodel extends CI_Model {
 			$this->image_lib->resize();
 
 			$insert['rekening_image'] = $upload_data['file_name'];
-			$insert['rekening_nomer'] = post('nomer_rekening');
+			$insert['rekening_nomer'] = preg_replace('/(\s|-)+/', '', post('nomer_rekening'));
 			$insert['rekening_name'] 	= post('nama_rekening');
 			$insert['rekening_bank'] 	= post('bank_id');
 			$insert['rekening_nomer_old'] = $cek->member_no_rekening;
