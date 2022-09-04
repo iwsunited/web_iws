@@ -659,7 +659,7 @@ class Usermodel extends CI_Model {
 			if ($this->accessmodel->CheckHakAccess('edit') == true){
 				$member_data['member_nama'] = post('nama');
 				$member_data['member_ktp'] = post('ktp');
-				$member_data['member_no_rekening'] = post('norekening');
+				$member_data['member_no_rekening'] = preg_replace('/(\s|-)+/', '', post('norekening')); 
 				$member_data['member_bank'] = post('namabank');
 			}
 			$member_data['member_kelamin'] = post('sex');
