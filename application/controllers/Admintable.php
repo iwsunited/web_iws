@@ -1780,7 +1780,8 @@ class Admintable extends CI_Controller {
       $row[] = $view->member_nama;
       $row[] = $view->city_name;
       if (($view->member_bank != '0') && ($view->member_bank != '') && ($view->member_no_rekening != '')){
-        $norek = preg_replace('/(\s|-)+/', '', $view->member_no_rekening);
+        // $norek = preg_replace('/(\s|-)+/', '', $view->member_no_rekening);
+        $norek = $view->member_no_rekening;
         $norek2 = (substr($norek, 0, 1) == '0')? "'".$norek : $norek;
         $warna = ($view->secure_bank_check == 'ok')? 'btn-success' : 'btn-default';
         $bank = $view->bank_nama.', <br>'."\n".$view->member_nama_rekening.', <br>'.$norek2;
