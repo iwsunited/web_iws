@@ -474,12 +474,11 @@ class Bcaapi {
 		$ci =& get_instance();
 		if ( $where_data != null ):
 			foreach ($where_data as $key => $value) :
-				if ($key == 'company'){$no_company = $value;}
 				if ($key == 'nomer'){$no_va = $value;}
 			endforeach;
 		endif;
 
-		$url = 'va/payments?CompanyCode='.$no_company.'&CustomerNumber='.$no_va;
+		$url = '/va/transfer/customer-number/'.$no_va;
 		$payload[] = null;
 		
 		$generate_signature = $this->signature('GET', $url);

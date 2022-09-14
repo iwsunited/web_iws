@@ -1722,10 +1722,8 @@ class Adminmodel extends CI_Model {
 		}
 
 		$this->load->model('bcamodel');
-		$company = substr(post('va'),0,5);
-		$va = substr(post('va'),5,23);
-		// $ret = $this->bcamodel->do('check_va', ['company' => $,'nomer' => $]);
-		$ret = $this->bcamodel->do('check_va', [ 'company' => $company,'nomer' => $va ]);
+		$va = post('va');
+		$ret = $this->bcamodel->do('check_va', [ 'nomer' => $va ]);
 	
 		if ($return['status']){
 			$return['type'] = 'success';
