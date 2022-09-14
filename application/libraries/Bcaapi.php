@@ -469,6 +469,79 @@ class Bcaapi {
 		return $rs;
 	}
 
+	public function check_va($where_data = array()) // AMAN
+	{
+		$ci =& get_instance();
+		if ( $where_data != null ):
+			foreach ($where_data as $key => $value) :
+				if ($key == 'nomer'){$no_va = $value;}
+			endforeach;
+		endif;
+
+		$url = '/va/transfer/customer-number/'.$no_va;
+		$payload[] = null;
+		
+		$generate_signature = $this->signature('GET', $url);
+
+		$header = ["Authorization: Bearer ".$generate_signature['token'], "X-BCA-Timestamp: ".$generate_signature['timestamp'], "X-BCA-Key: ".$this->api_key, "X-BCA-Signature: ".$generate_signature['signature'], "Content-Type: application/json", "channel-id: 95051", "credential-id: ". $this->corp];
+
+		$rs = $this->bca_curl('GET',$header, $url, json_encode($payload) );
+
+		$ci->output->set_content_type('application/json');
+		return $rs;
+		
+	}
+
+	public function transfer_va($where_data = array()) // AMAN
+	{
+		$ci =& get_instance();
+		$nomer_ref = date('dHis');
+		if ( $where_data != null ):
+			foreach ($where_data as $key => $value) :
+				if ($key == 'no_rekening'){$no_rekening = $value;}
+				if ($key == 'amount'){$amount = $value;}
+				if ($key == 'pesan'){$pesan = $value;}
+			endforeach;
+		endif;
+
+		if (($no_rekening == '') && ($amount == '')){
+			$ci->output->set_content_type('application/json');
+			$hasil['status'] = false;
+			$hasil['message'] = 'Gagal Transfer';
+			return json_encode( $hasil ); 
+		}else{
+			$url = '/banking/corporates/transfers';
+			$payload["CorporateID"] = $this->corp;
+			$payload["SourceAccountNumber"] = '0333816706';
+			$payload["TransactionID"] =  $nomer_ref;
+			$payload["TransactionDate"] = date('Y-m-d');
+			$payload["ReferenceID"] = "0".date('Ymd');
+			$payload["CurrencyCode"] = "IDR";
+			$payload["Amount"] = $amount.".00";
+			$payload["BeneficiaryAccountNumber"] = $no_rekening;
+			$payload["Remark1"] = $pesan;
+			$payload["Remark2"] = 'Transfer Bisnis'; //'Bonus '.date('Y-m-d');
+
+			$generate_signature = $this->signature('POST', $url, json_encode($payload));
+			
+			$header = ["Authorization: Bearer ".$generate_signature['token'], "X-BCA-Timestamp: ".$generate_signature['timestamp'], "X-BCA-Key: ".$this->api_key, "X-BCA-Signature: ".$generate_signature['signature'], "Content-Type: application/json"];
+
+			$rs = $this->bca_curl('POST',$header, $url, json_encode($payload));
+			if (isset($rs->ErrorCode)){
+				$hasil['Status'] = false;
+				$hasil['message'] = $rs->ErrorMessage->Indonesian;
+				$ci->db->insert('master_error', ['error_text' => $rs->ErrorMessage->Indonesian]);
+			}else{
+				$hasil['Status'] = true;
+				$hasil['message'] = 'Sukses Transfer';
+				$this->insert_trf_bisnis($amount,$nomer_ref,$no_rekening,'BCA');
+			}
+
+			$ci->output->set_content_type('application/json');
+			return $hasil;
+		}
+	}
+
 }
 
 /* End of file Bcaapi.php */

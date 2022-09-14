@@ -1708,6 +1708,52 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function cek_va_dulu($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+
+		$this->form_validation->set_rules('va', 'Nomer VA', 'trim|required|min_length[8]');
+		
+		if ($this->form_validation->run() == false) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}
+
+		$this->load->model('bcamodel');
+		$va = post('va');
+		$ret = $this->bcamodel->do('check_va', [ 'nomer' => $va ]);
+	
+		if ($return['status']){
+			$return['type'] = 'success';
+			$return['message'] = '';
+		}
+	
+		return $ret;
+	}
+
+	public function send_va($value='')
+	{
+		$return['type'] = 'error';
+		$return['status'] = true;
+		$return['message'] = '';
+
+		if (post('amount') < 9999){
+			$return['status'] = false;
+			$return['message'] = 'Amount harus lebih dari 10.000';
+		}
+	
+		if ($return['status']){
+			$this->load->model('bcamodel');
+			$this->bcamodel->do('transfer_va', ['amount' => post('amount'),'no_va' => post('va')]);
+			$return['type'] = 'success';
+			$return['message'] = 'Transfer Sukses';
+		}
+	
+		return $return;
+	}
+
 	public function konfirmasi_ktp($value='')
 	{
 		$return['status'] = true;
