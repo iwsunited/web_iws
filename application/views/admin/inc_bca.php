@@ -136,82 +136,84 @@
             });
           });
         </script>
-      
-        Transfer Ke Virtual Acoount <br>
-        <?=form_open('', ['id' => 'kirimva']);?>
-        <table class="table table-sm" >
-          <tr>
-            <td width="50%">
-              <div class="form-group">
-                <label for="va" class="control-label">Nomer VA</label>
-                <div class="col-sm-12">
-                  <input type="text" name="va" id="va" class="form-control" value="" required="required">
+        
+        <div style="display:none">
+          Transfer Ke Virtual Acoount <br>
+          <?=form_open('', ['id' => 'kirimva']);?>
+          <table class="table table-sm" >
+            <tr>
+              <td width="50%">
+                <div class="form-group">
+                  <label for="va" class="control-label">Nomer VA</label>
+                  <div class="col-sm-12">
+                    <input type="text" name="va" id="va" class="form-control" value="" required="required">
+                  </div>
                 </div>
-              </div>
-            </td>
-            <td width="10%">
-              <div class="form-group">
-                <label for="btnkirim" class="col-sm-12 control-label">&nbsp;</label>
-                <button type="submit" id="btncekva" class="btn btn-success">CEK VA</button>
-              </div>
-            </td>
-            <td width="20%">
-              <div class="form-group">
-                <label for="amount" class="control-label">Amount </label>
-                <div class="col-sm-12">
-                  <input type="text" name="amount" disabled id="amount" class="form-control" value="">
+              </td>
+              <td width="10%">
+                <div class="form-group">
+                  <label for="btnkirim" class="col-sm-12 control-label">&nbsp;</label>
+                  <button type="submit" id="btncekva" class="btn btn-success">CEK VA</button>
                 </div>
-              </div>
-            </td>
-            <td width="10%">
-              <div class="form-group">
-                <label for="btnkirim" class="col-sm-12 control-label">&nbsp;</label>
-                <button type="submit" id="btnva" disabled class="btn btn-success">KIRIM</button>
-              </div>
-            </td>
-          </tr>
-        </table>
-        <?=form_close();?>
-        <script type="text/javascript">
-          $('#btncekva').click(function(event) {
-            event.preventDefault();
-            $('body').loading();
-            $.ajax({
-              url: '<?=base_url('admindata/cek_va_dulu') ?>',
-              type: 'post',
-              dataType: 'json',
-              data: $('#kirimva').serialize(),
-            })
-            .done(function( data ) {
-              if (data.status) {$('#amount').val(data.val); $('#va').prop('disabled' , true);$('#btnva').prop('disabled' , false);$('#amount').prop('disabled' , false);}
-            })
-            .always(function(){
-              $('body').loading('stop');
-            });
-          });
-          $('#btnva').click(function(event) {
-            event.preventDefault();
-            $('body').loading();
-            $.ajax({
-              url: '<?=base_url('admindata/send_va') ?>',
-              type: 'post',
-              dataType: 'json',
-              data: $('#kirimva').serialize(),
-            })
-            .done(function( data ) {
-              Swal.fire({
-                title: data.heading,
-                html: data.message,
-                icon: data.type
-              }).then(function(){
-                if (data.status) {location.reload();}
+              </td>
+              <td width="20%">
+                <div class="form-group">
+                  <label for="amount" class="control-label">Amount </label>
+                  <div class="col-sm-12">
+                    <input type="text" name="amount" disabled id="amount" class="form-control" value="">
+                  </div>
+                </div>
+              </td>
+              <td width="10%">
+                <div class="form-group">
+                  <label for="btnkirim" class="col-sm-12 control-label">&nbsp;</label>
+                  <button type="submit" id="btnva" disabled class="btn btn-success">KIRIM</button>
+                </div>
+              </td>
+            </tr>
+          </table>
+          <?=form_close();?>
+          <script type="text/javascript">
+            $('#btncekva').click(function(event) {
+              event.preventDefault();
+              $('body').loading();
+              $.ajax({
+                url: '<?=base_url('admindata/cek_va_dulu') ?>',
+                type: 'post',
+                dataType: 'json',
+                data: $('#kirimva').serialize(),
               })
-            })
-            .always(function(){
-              $('body').loading('stop');
+              .done(function( data ) {
+                if (data.status) {$('#amount').val(data.val); $('#va').prop('disabled' , true);$('#btnva').prop('disabled' , false);$('#amount').prop('disabled' , false);}
+              })
+              .always(function(){
+                $('body').loading('stop');
+              });
             });
-          });
-        </script>
+            $('#btnva').click(function(event) {
+              event.preventDefault();
+              $('body').loading();
+              $.ajax({
+                url: '<?=base_url('admindata/send_va') ?>',
+                type: 'post',
+                dataType: 'json',
+                data: $('#kirimva').serialize(),
+              })
+              .done(function( data ) {
+                Swal.fire({
+                  title: data.heading,
+                  html: data.message,
+                  icon: data.type
+                }).then(function(){
+                  if (data.status) {location.reload();}
+                })
+              })
+              .always(function(){
+                $('body').loading('stop');
+              });
+            });
+          </script>
+        </div>
       </div>
     </div>
     <div class="card">
