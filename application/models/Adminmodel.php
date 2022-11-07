@@ -829,7 +829,7 @@ class Adminmodel extends CI_Model {
 
 					$token = $user->secure_tokenweb;
 					$token2 = $user->secure_token;
-					$text_wa = 'Selamat '.$user->secure_username.' Pembelian Anda telah dikonfirmasi Oleh Admin';
+					$text_wa = 'Selamat '.$user->member_nama.' dengan ID '.$user->secure_username.' Pembelian Anda telah dikonfirmasi Oleh Admin';
 					$this->load->model('androidmodel');
 					if ($token != ''){
 						$this->androidmodel->sendPushWeb($token, $text_wa);	
