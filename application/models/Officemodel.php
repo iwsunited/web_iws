@@ -87,8 +87,9 @@ class Officemodel extends CI_Model {
     $dataPost['theTables'] = json_encode($data_i);
     if ($_SERVER['HTTP_HOST'] != 'localhost'){
       $the = $this->_curl('admindata/keuangan/insertjurnalkasbank/', $dataPost);
+      return $the;
     }
-    return $the;
+    
   }
 
   public function jurnalBKK($bonus_sponsor='', $bonus_pasangan="", $bonus_ro='')

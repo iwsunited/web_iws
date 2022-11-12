@@ -326,14 +326,14 @@ class Paymentsmodel extends CI_Model {
 		// nothing to return, just set database is success or not
 	}
 
-	public function createPinOnly($secure_id,$upline,$posisi,$creator)
+	public function createPinOnly($secure_id='',$upline='',$posisi='',$creator='',$statuse='no_serial')
 	{
 		// cron job hapus PIN yang di posisi itu 
 		$serial = strtoupper('IWS'.random_string('alnum', 10));
 		$create_pin = [
 			'pin_serial' => $serial,
 			'pin_memberid'	=> $secure_id,
-			'pin_status'	=> 'no_serial',
+			'pin_status'	=> $statuse,
 			'pin_upline'	=> $upline,
 			'pin_posisi'	=> $posisi,
 			'pin_paket'		=> 0,
@@ -342,6 +342,10 @@ class Paymentsmodel extends CI_Model {
 			'pin_buildby' => $creator
 		];
 		$this->db->insert('master_pin', $create_pin);
+		if ($statuse == 'no_serial_active'){
+			$pin = $this->db->get_where('master_pin', ['pin_serial' => $serial])->row()->pin_id;
+			return $pin;
+		}
 	}
 
 	public function createPinSerial($id='', $jumlah = '1', $mode = 'Perusahaan', $sendNotif = 'false', $order = '0', $paket = '2', $leader = 'no',$produkid = '', $nomer_pembelian = '', $kode_promo = '', $buildBy = 'manual_payment')

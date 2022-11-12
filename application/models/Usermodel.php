@@ -610,8 +610,7 @@ class Usermodel extends CI_Model {
 			$this->db->where('pin_id', post('pin'));
 			$update['pin_status'] = 'no_serial_active';
 			$this->db->update('master_pin', $update);
-			
-			
+
 		}
 	
 		return $return;
