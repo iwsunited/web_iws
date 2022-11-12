@@ -73,6 +73,7 @@ class Shopmodel extends CI_Model {
         'bv'						=> $produk->produk_bv,
         'rsp'						=> $produk->produk_rsp,
         'shipping'      => $produk->produk_shipping,
+        'join_amount' 	=> $produk->produk_join_amount,
 			);
 
 			$this->cart->insert($data);

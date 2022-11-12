@@ -10,6 +10,7 @@ class Adminmodel extends CI_Model {
 		// if ($this->session->userdata('type') != 'admin') {
 		// 	redirect('main/empatkosongempat','refresh');
 		// }
+		$this->load->model('paymentsmodel');
 	}
 
 	public function save_galery($value='')
@@ -842,6 +843,7 @@ class Adminmodel extends CI_Model {
 					}
 
 					$get_bv = 0;
+					$get_jml_join = 1;
 					$get_rsp = 0;
 					$is_upgrade = false;
 					$total_amount = 0;
@@ -852,6 +854,7 @@ class Adminmodel extends CI_Model {
 						if (isset($item->type)){
 							$is_upgrade = ($item->type == 'upgrade')? true : false; 
 						}
+						$get_jml_join = $item->join_amount;
 						// kurangi stok produk
 						$produk = $this->db->get_where('master_produk', ['produk_id' => $item->id])->row();
 						$stok['produk_stock'] = $produk->produk_stock - $item->qty;
@@ -874,13 +877,44 @@ class Adminmodel extends CI_Model {
 						$bv_insert['bvjaringan_userid'] = $user->secure_id;
 						$this->db->insert('master_bvjaringan', $bv_insert);
 
-						$insert_kaki['kaki_kiri'] = '0';
-						$insert_kaki['kaki_kanan'] = '0';
-						$insert_kaki['kaki_userid'] = $user->secure_id;
-						$this->db->insert('master_kaki', $insert_kaki);
-						// Insert BV sekaligus Bonus Pasangan, dan Sponsor
-						$this->bvmodel->insertBv($get_bv, $user,'no');
+						if ($get_jml_join > 1){
+
+							// buat member sebanyak join member
+							// create PIN asdasd
+							$secure_data['secure_sponsor'] = $user->secure_id;
+							$secure_data['secure_password'] 	= $user->secure_password;
+							$secure_data['secure_member_id'] 	= $user->secure_member_id;
+							$secure_data['secure_status'] = 'aktif';
+							$secure_data['secure_serial'] = 'no_serial';
+							$secure_data['secure_paket'] = '0';
+							$secure_data['secure_paket_old'] = '0';
+							$secure_data['secure_last_login'] = date('Y-m-d H:i:s');
+							if ($get_jml_join == 3){
+								$insert_kaki['kaki_kiri'] = '2000';
+								$insert_kaki['kaki_kanan'] = '2000';
+								$insert_kaki['kaki_userid'] = $user->secure_id;
+								$this->db->insert('master_kaki', $insert_kaki);
+								$this->bvmodel->insertBv($get_bv, $user,'no');
+								$this->register_2($user->secure_id, $secure_data, $get_bv);
+							}else if ($get_jml_join == 7){
+								$insert_kaki['kaki_kiri'] = '6000';
+								$insert_kaki['kaki_kanan'] = '6000';
+								$insert_kaki['kaki_userid'] = $user->secure_id;
+								$this->db->insert('master_kaki', $insert_kaki);
+								$this->bvmodel->insertBv($get_bv, $user,'no');
+								$this->register_6($user->secure_id, $secure_data, $get_bv);
+							}
+						}else{
+							// khusus daftar 1 PIN
+							$insert_kaki['kaki_kiri'] = '0';
+							$insert_kaki['kaki_kanan'] = '0';
+							$insert_kaki['kaki_userid'] = $user->secure_id;
+							$this->db->insert('master_kaki', $insert_kaki);
+							// Insert BV sekaligus Bonus Pasangan, dan Sponsor
+							$this->bvmodel->insertBv($get_bv, $user,'no');
+						}
 						$object['sale_type'] = 'Aktivasi';
+
 					}else{
 						// cek apakah upgrade ke level gold
 						if ($is_upgrade){
@@ -1530,7 +1564,6 @@ class Adminmodel extends CI_Model {
 			$this->db->where('member_id', post('user_id'));
 			$this->db->update('master_member', $member_data);
 
-
 			if ($userdata->secure_nickname != post('nickname')){
 				$secure_data['secure_nickname'] = post('nickname');
 				$perubahan2['nickname_old'] = $userdata->secure_nickname;
@@ -1541,7 +1574,6 @@ class Adminmodel extends CI_Model {
 				$this->db->update('master_secure', $secure_data);
 			}
 			
-
 			$return['type'] = 'success';
 			$return['message'] = 'Update Sukses';
 		}
@@ -1794,6 +1826,98 @@ class Adminmodel extends CI_Model {
 		}
 	
 		return $return;
+	}
+
+
+	// Untuk register model baru
+	public function register_2($secureid='', $secure_data='', $get_bv='')
+	{
+		// create 2 pin dan serial dulu
+		$pin_1 = $this->paymentsmodel->createPinOnly($secureid,$secureid,'1','system','no_serial_active');
+		$pin_2 = $this->paymentsmodel->createPinOnly($secureid,$secureid,'2','system','no_serial_active');
+		$secure_data['secure_upline'] = $secureid;
+		$secure_data['secure_posisi'] = 1;
+		$secure_data['secure_jmlkiri'] = '0';
+		$secure_data['secure_jmlkanan'] = '0';
+		$secure_data['secure_username'] = 'IWS'.$pin_1;
+		$this->db->insert('master_secure', $secure_data);
+		$lastId1 = $this->db->insert_id();
+
+		$insert_kaki['kaki_kiri'] = '0';
+		$insert_kaki['kaki_kanan'] = '0';
+		$insert_kaki['kaki_userid'] = $lastId1;
+		$this->db->insert('master_kaki', $insert_kaki);
+
+		$last_user1 = $this->db->get_where('master_secure', ['secure_id' => $lastId1])->row();
+		$this->aktifkan_member($last_user1, $get_bv);
+		
+
+		$secure_data['secure_upline'] = $secureid;
+		$secure_data['secure_posisi'] = 2;
+		$secure_data['secure_jmlkiri'] = '0';
+		$secure_data['secure_jmlkanan'] = '0';
+		$secure_data['secure_username'] = 'IWS'.$pin_2;
+		$this->db->insert('master_secure', $secure_data);
+		$lastId2 = $this->db->insert_id();
+		$insert_kaki['kaki_kiri'] = '0';
+		$insert_kaki['kaki_kanan'] = '0';
+		$insert_kaki['kaki_userid'] = $lastId2;
+		$this->db->insert('master_kaki', $insert_kaki);
+		$last_user2 = $this->db->get_where('master_secure', ['secure_id' => $lastId2])->row();
+		$this->aktifkan_member($last_user2, $get_bv);
+
+		$this->bvmodel->insertBv($get_bv, $last_user1,'no');
+		$this->bvmodel->insertBv($get_bv, $last_user2,'no');
+	
+		return true;
+	}
+
+	public function register_6($secureid='', $secure_data='', $get_bv='')
+	{
+
+		$pin_1 = $this->paymentsmodel->createPinOnly($secureid,$secureid,'1','system','no_serial_active'); // anak kiri
+		$secure_data['secure_upline'] = $secureid;
+		$secure_data['secure_posisi'] = 1;
+		$secure_data['secure_jmlkiri'] = '1';
+		$secure_data['secure_jmlkanan'] = '1';
+		$secure_data['secure_username'] = 'IWS'.$pin_1;
+		$this->db->insert('master_secure', $secure_data);
+		$id_upline1 = $this->db->insert_id();
+
+		$insert_kaki['kaki_kiri'] = '0';
+		$insert_kaki['kaki_kanan'] = '0';
+		$insert_kaki['kaki_userid'] = $id_upline1;
+		$this->db->insert('master_kaki', $insert_kaki);
+
+		$last_user1 = $this->db->get_where('master_secure', ['secure_id' => $id_upline1])->row();
+		$this->aktifkan_member($last_user1, $get_bv);
+		$this->bvmodel->insertBv($get_bv, $last_user1,'no');
+
+		$this->register_2($id_upline1, $secure_data, $get_bv);
+		// 
+
+		$pin_2 = $this->paymentsmodel->createPinOnly($secureid,$secureid,'2','system','no_serial_active'); // anak kanan
+		$secure_data['secure_upline'] = $secureid;
+		$secure_data['secure_posisi'] = 2;
+		$secure_data['secure_jmlkiri'] = '1';
+		$secure_data['secure_jmlkanan'] = '1';
+		$secure_data['secure_username'] = 'IWS'.$pin_2;
+		$this->db->insert('master_secure', $secure_data);
+		$id_upline2 = $this->db->insert_id();
+
+		$insert_kaki['kaki_kiri'] = '0';
+		$insert_kaki['kaki_kanan'] = '0';
+		$insert_kaki['kaki_userid'] = $id_upline2;
+		$this->db->insert('master_kaki', $insert_kaki);
+
+
+		$last_user2 = $this->db->get_where('master_secure', ['secure_id' => $id_upline2])->row();
+		$this->aktifkan_member($last_user2, $get_bv);
+		$this->bvmodel->insertBv($get_bv, $last_user2,'no');
+
+		$this->register_2($id_upline2,$secure_data, $get_bv);
+	
+		return true;
 	}
 
 }
