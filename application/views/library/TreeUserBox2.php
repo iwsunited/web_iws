@@ -3,7 +3,7 @@
     border-radius: 50% !important;
   }
   .text-responsive{
-    font-size: 0.3vw ;
+    font-size: 0.5vw ;
     margin-top:0px;
     text-align: left;
     font-family: arial; 
@@ -20,8 +20,8 @@
     
     ?>
 
-    <a href="<?php echo base_url('networktest/'.$userid.'') ?>" style="border: 1px solid #ebebeb;" class="treebox treebox-member">
-      <p title="<?=$fullname?>" style="margin-bottom: 1px;><span class="label" style="background-color: #0099ff"><?=character_limiter($fullname, 10); ?></span></p>
+    <a href="<?php echo base_url('networktest/'.$userid.'') ?>" title="<?=$pin.' - '.$fullname?>" style="border: 1px solid #ebebeb;" class="treebox treebox-member">
+      <p style="margin-bottom: 1px;"><span class="label" style="background-color: #0099ff"><?=character_limiter($fullname, 10); ?></span></p>
       <p style="margin-bottom: 5px">
       <?php 
         if (($userid == secureid()) || ($this->session->userdata('type') == 'admin')){
@@ -42,9 +42,13 @@
         ?></p>
       <?php echo $pin; ?>
       <hr style="margin : 2px">
-      <div class="text-responsive" style="width: 88px">
-        <span><i class="fa fa-arrow-left"></i> : <?php echo bv_number($leftoffset). ' BV'; ?></span> <br>
-        <span><i class="fa fa-arrow-right"></i> : <?php echo bv_number($rightoffset). ' BV'; ?></span>
+      <div class="text-responsive row" style="width: 88px">
+        <div class="col-6">
+          <span><i class="fa fa-arrow-left" title="<?=bv_number($leftoffset)?>"></i></span> <br>
+        </div>
+        <div class="col-6">
+          <span><i class="fa fa-arrow-right" title="<?=bv_number($rightoffset)?>"></i></span>
+        </div>
       </div>
     </a>
 
