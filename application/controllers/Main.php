@@ -17,6 +17,7 @@ class Main extends CI_Controller {
 			if ($_SERVER['HTTP_HOST'] != 'localhost'){
 				$this->cek_mutasi();
 			}
+			$this->mainmodel->hapus_notif_serial();
 		}
 	}
 

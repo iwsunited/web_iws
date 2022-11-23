@@ -10,6 +10,20 @@ class Mainmodel extends CI_Model {
 		
 	}
 
+	public function hapus_notif_serial($value='')
+	{
+		$this->db->like('notif_text', 'INFO : Selamat User Anda Telah Aktif, berikut data nomer serial Anda', 'BOTH');
+		$this->db->select('notif_created, notif_text, notif_id');
+		$cek = $this->db->get('master_notif');
+		foreach($cek->result() as $data){
+			echo $tgl = date('Y-m-d', strtotime('-1 Day'));
+			if (date('Y-m-d', strtotime($data->notif_created)) <= $tgl ){
+				$this->db->where('notif_id', $data->notif_id);
+				$this->db->delete('master_notif');
+			}
+		}
+	}
+
 	public function ubah_hak_akses_member($model='notdefault')
 	{
 		if ($model != 'default'){
