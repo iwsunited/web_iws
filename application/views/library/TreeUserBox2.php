@@ -46,7 +46,7 @@
         <div class="col-6">
           <span><i class="fa fa-arrow-left" title="<?=bv_number($leftoffset)?>"></i></span> <br>
         </div>
-        <div class="col-6">
+        <div class="col-6 text-right">
           <span><i class="fa fa-arrow-right" title="<?=bv_number($rightoffset)?>"></i></span>
         </div>
       </div>
