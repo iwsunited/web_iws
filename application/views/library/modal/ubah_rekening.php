@@ -78,7 +78,7 @@
 				?>
 			</select>
 		</div>
-	
+	<?=form_hidden('userid', get('userid'));?>
 	</div>
 	<input type="file" name="userfile" id="upload_files" class="" onchange="readURL(this);" style="display: none"><br>
 	<button type="submit" class="btn btn-success">SIMPAN</button>

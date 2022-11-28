@@ -334,7 +334,7 @@
                                             <?php 
                                               $baris_6_kolom_1 = $this->jaringanmodel->userPosition(''.$baris_5_kolom_1['userid'].'', '1');
                                               echo $this->load->view('library/TreeUserBox2', $baris_6_kolom_1, true); 
-                                              ?> 
+                                              ?>
                                           </li>
                                           <li>
                                             <?php 

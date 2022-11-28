@@ -717,7 +717,7 @@ class Usermodel extends CI_Model {
 			$return['message'] = validation_errors(' ',' <br>');
 		}	
 
-		$userid = secureid();
+		$userid = post('userid');
 
 		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
 		$this->db->where('secure_id', $userid);

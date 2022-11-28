@@ -768,6 +768,60 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function konfirmasi_pembelian_skincare($get_orderid='', $get_status = '', $from = '')
+	{
+		$this->load->model('officemodel');
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+
+		if ($from != 'callback'){
+			$total_bayar = post('total_bayar');
+			if (post('status_pembelian') == ''){
+				$return['message'] = 'Silahkan Pilih Status Pembayaran';
+				$return['status'] = false;
+			}
+
+			if ((post('status_pembelian') == 'paid') && (post('total_bayar') == '')){
+				$return['message'] = 'Masukkan Jumlah Total Pembayaran Member, Sesuai Bukti Transfer';
+				$return['status'] = false;
+			}
+			if ((post('status_pembelian') == 'paid') && (post('tgl_trf') == '')){
+				$return['message'] = 'Masukkan Tanggal Pembayaran Member, Sesuai Bukti Transfer';
+				$return['status'] = false;
+			}
+		}
+
+		$admin_id = ($from == 'callback')? '1' : $this->session->userdata('member_id');
+		$status = ($get_status != '')? $get_status : post('status_pembelian');
+	
+		if ($return['status']){
+			$order_id = ($get_orderid != '')? $get_orderid : post('order_id');
+
+			$this->db->where('order_id', $order_id);
+			$cek_statusnya = $this->db->get('sc_order');
+
+			if ($cek_statusnya->row()->order_status == 'paid'){
+				$object['order_status'] = $status;
+				$object['order_totalbayar'] = post('total_bayar');
+				$object['order_tglbayar'] = post('tgl_trf');
+				$object['order_admin'] = $admin_id;
+
+				$this->db->where('order_id', $order_id);
+				$this->db->update('sc_order', $object);
+
+				$return['type'] = 'success';
+				$return['message'] = 'Pembelian Skincare Sukses, segera lakukan pengiriman';
+			}else{
+				$return['type'] = 'success';
+				$return['message'] = 'Pembelian telah di konfirmasi sukses sebelumnya';
+			}
+		}
+
+		return $return;
+	}
+
 	public function konfirmasi_pembelian($get_saleid='', $get_status = '', $from = '')
 	{
 		$this->load->model('officemodel');
@@ -1399,11 +1453,19 @@ class Adminmodel extends CI_Model {
 		
 		if ($return['status']){
 			$return['type'] = 'success';
-			$this->db->where('sale_id', $data['shopID']);
-			$object['sale_resi'] = $data['resi'];
-			$object['sale_statuskurir'] = 'on_transit';
-			$object['sale_datekirim'] = date('Y-m-d H:i:s');
-			$this->db->update('master_sale', $object);
+
+			if ($data['sc'] == 'yes'){
+				$this->db->where('order_id', $data['shopID']);
+				$object['order_resi'] = $data['resi'];
+				$object['order_status'] = 'proses';
+				$this->db->update('sc_order', $object);
+			}else{
+				$this->db->where('sale_id', $data['shopID']);
+				$object['sale_resi'] = $data['resi'];
+				$object['sale_statuskurir'] = 'on_transit';
+				$object['sale_datekirim'] = date('Y-m-d H:i:s');
+				$this->db->update('master_sale', $object);
+			}
 			$return['message'] = 'Resi Ditambahkan';
 			//$data_sale = $this->db->get_where('master_sale', ['sale_id' => $sale_id])->row();
 			//add_message($data_sale->sale_userid, 'Pengiriman Barang', 'Barang Anda sudah dalam perjalanan, silahkan melakukan tracking <a href="'.base_url('sale_history').'">Cek Disini</a>', $sale_id, 'notif');

@@ -328,14 +328,6 @@ class Admintable extends CI_Controller {
         $bank = $view->payment_name;
       }
       $pembayaran = humanize($view->sale_method)." (".$bank.')';
-      // if ($view->sale_method == 'otomatis'){
-      //   if ($bank == 'BCA'){
-      //     $pembayaran .= '<br>13769';
-      //   }else if ($bank == 'BNI'){
-      //     $pembayaran .= '<br>988160030';
-      //   }
-      //   $pembayaran .= sprintf("%08d", $view->sale_id);
-      // }
       $row[] = $pembayaran;
       $pengiriman = ($view->sale_pengiriman == 'ambil')? 'Diambil' : 'Dikirim';
       if ($pengiriman == 'Dikirim'){
@@ -875,7 +867,7 @@ class Admintable extends CI_Controller {
         $button .= "<button type='button' onclick=input_resi(".$view->sale_id.",'".$view->sale_orderid."','".$view->sale_resi."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button><button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-map-marker'> Lacak</i></button></center>";
 
       }else if ($view->sale_statuskurir == 'sukses'){
-        $button = "<center><button type='button' data-toggle='modal' data-title='Shop Detail' data-href='".base_url('adminmodal/detailpembelian?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i> Detail</button><button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-map-marker'> Lacak</i></button></center>";
+        $button = "<center><button type='button' data-toggle='modal' data-title='Shop Detail' data-href='".base_url('adminmodal/detailpembelian?view=bastp&id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i> Detail</button><button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak?id=').$view->sale_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-map-marker'> Lacak</i></button></center>";
       }
       $row[] = $button;
 
@@ -1814,6 +1806,120 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   }  
+
+  function data_order(){
+
+    $list = $this->admintablemodel->get_order(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->order_code;
+      $row[] = date('d F Y H:i:s', strtotime($view->order_date));
+      $row[] = $view->user_username.' ('.$view->user_email.')';
+
+      $row[] = uang($view->order_total);
+      $row[] = strtoupper(humanize($view->order_status));
+      if ($view->order_payment == ''){
+        $bank = 'BCA';
+      }else{
+        $bank = $view->payment_name;
+      }
+      $pembayaran = humanize($view->order_paymentmode)." (".$bank.')';
+      $row[] = $pembayaran;
+
+      $isi_produk = '';
+      foreach (json_decode($view->order_cart) as $key => $value) {
+        $isi_produk .= $value->name.' ('.$value->qty.')<br>';
+      }
+      $row[] = $isi_produk;
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Lihat Detail Pembelian" 
+          data-href="'.base_url('adminmodal/detailpembelian_skincare?id='.$view->order_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-info"></i>
+        </button>' : '';
+      $row[] = $edit;
+      
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_order(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_order(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function order_pengiriman(){
+
+    $list = $this->admintablemodel->get_pengiriman_sc(get('status_kurir'), get('nama'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = humanize($view->order_status);
+      $row[] = $view->order_code;
+      $row[] = date('d F Y H:i:s', strtotime($view->order_date));
+      $row[] = $view->user_username.' ('.$view->user_email.')';
+      
+      $row[] = uang($view->order_total);
+      $kurir = json_decode($view->order_kurir);
+      $out_kurir = '<center>'.strtoupper($kurir->kirim_kurir).' - '.$kurir->kirim_service.' ';
+      if ($view->order_realkurir != ''){
+        $realkurir = json_decode($view->order_realkurir);
+        $out_kurir .= '<br>'.strtoupper($realkurir->kirim_kurir).' - '.$realkurir->kirim_service.' ';
+      }
+      $out_kurir .= '<br>'.$view->order_resi;
+      $isi_produk = '';
+      foreach (json_decode($view->order_cart) as $key => $value) {
+        $isi_produk .= $value->name.' ('.$value->qty.')<br>';
+      }
+      $row[] = $isi_produk;
+      $row[] = $out_kurir.'</center>';
+      if ($view->order_status == 'cetak'){
+        $button = "<center><button title='LIHAT' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/detailpembelian_skincare?view=bastp&id=').$view->order_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i> Detail</button>";
+        if (strtolower(json_decode($view->order_kurir)->kirim_kurir) == 'iws'){
+          if ($view->order_realkurir == ''){
+            $button .= "<button title='PINDAH KURIR' type='button' data-toggle='modal' data-modalsize='modal-sm' data-title='Pindah Kurir'  data-href='".base_url('adminmodal/pindahkurir?sc=true&id=').$view->order_id."' class='btn btn-sm btn-dark' data-target='#ajax-modal'><i class='mdi mdi-bus'></i></button>";
+          }else{
+            $button .= "<button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman_skincare?create_pengambilan=true&id=').$view->order_id."' class='btn btn-sm btn-info' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button>";
+          }
+        }else{
+          $button .= "<button title='CETAK' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman_skincare?create_pengambilan=true&id=').$view->order_id."' class='btn btn-sm btn-info' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button>";
+        }
+        $button .= '</center>';
+      }else if ($view->order_status == 'resi'){
+        $button = "<center><button title='CETAK ULANG' type='button' data-toggle='modal' data-title='Cetak BASTP' data-href='".base_url('adminmodal/cetak_pengiriman_skincare?create_pengambilan=true&id=').$view->order_id."' class='btn btn-sm btn-info' data-target='#ajax-modal'> <i class='mdi mdi-printer'></i></button><button type='button' onclick=input_resi('".$view->order_id."','".$view->order_code."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button></center>";
+      }else if ($view->order_status == 'proses'){
+        $button = "<center><button title='CETAK ULANG' type='button' data-toggle='modal' data-title='Cetak BASTP'  data-href='".base_url('adminmodal/cetak_pengiriman_skincare?create_resi=no&create_pengambilan=true&id=').$view->order_id."' class='btn btn-sm btn-info' data-target='#ajax-modal'><i class='mdi mdi-printer'></i></button>";
+        $button .= "<button type='button' onclick=input_resi(".$view->order_id.",'".$view->order_code."','".$view->order_resi."') class='btn btn-sm btn-warning'><i class='mdi mdi-pencil'></i></button><button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak_skincare?id=').$view->order_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-map-marker'> Lacak</i></button></center>";
+
+      }else if (($view->order_status == 'done') || ($view->order_status == 'rating')){
+        $button = "<center><button type='button' data-toggle='modal' data-title='Shop Detail' data-href='".base_url('adminmodal/detailpembelian_skincare?view=bastp&id=').$view->order_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-eye'></i> Detail</button><button type='button' data-toggle='modal' data-title='Lacak Pengiriman' data-href='".base_url('user/modal/modal_lacak_skincare?id=').$view->order_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'><i class='mdi mdi-map-marker'> Lacak</i></button></center>";
+      }
+      $row[] = $button;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_pengiriman_sc(get('status_kurir'), get('nama')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_pengiriman_sc(get('status_kurir'), get('nama')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
   
 }
 

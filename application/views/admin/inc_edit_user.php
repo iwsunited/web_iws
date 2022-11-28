@@ -58,7 +58,7 @@
 									<div class="col-md-6 col-lg-6">
 		              	<div class="form-group">
 											<label>Nama Sesuai KTP :</label>
-											<input type="text" name="<?=($disabled == false)? 'nama' : 'name'?>" id="nama-lengkap" class="form-control" value="<?=$user->member_nama?>" <?=$disabled?> >
+											<input type="text" name="nama_member" id="nama-lengkap" class="form-control" value="<?=$user->member_nama?>" disabled >
 										</div>
 									</div>
 									<div class="col-md-6 col-lg-6">
@@ -72,7 +72,7 @@
 									<div class="col-md-6 col-lg-6">
 		              	<div class="form-group">
 											<label>Nomor KTP :</label>
-											<input type="text" name="<?=($disabled == false)? 'ktp' : 'noktp'?>"  class="form-control text-uppercase" <?=$disabled?> value="<?=$user->member_ktp?>">
+											<input type="text" name="noktp" class="form-control text-uppercase" disabled value="<?=$user->member_ktp?>">
 										</div>
 									</div>
 									<div class="col-md-6 col-lg-6">
@@ -256,7 +256,7 @@
 									<div class="col-md-4 col-lg-4">
 		              	<div class="form-group">
 											<label>Nama Bank :</label>
-											<select name="<?=($disabled == false)? 'namabank' : 'bank'?>" class="form-control" <?=$disabled?>>
+											<select name="<?=($disabled == false)? 'namabank' : 'bank'?>" class="form-control" disabled>
 												<option value="0">Tidak Punya Rekening</option>
 												<?php 
 													$this->db->where('bank_active', 'T');
@@ -272,16 +272,16 @@
 									<div class="col-md-4 col-lg-4">
 										<div class="form-group">
 											<label>Nama Rekening :</label>
-											<input type="text" name="<?=($disabled == false)? 'namarekening' : 'namarek'?>"  class="form-control text-uppercase"  value="<?=$user->member_nama_rekening?>" <?=$disabled?> >
+											<input type="text" name="<?=($disabled == false)? 'namarekening' : 'namarek'?>"  class="form-control text-uppercase"  value="<?=$user->member_nama_rekening?>" disabled >
 										</div>
 
 									</div>
 									<div class="col-md-4 col-lg-4">
 										<div class="form-group">
 											<label>Nomor Rekening :</label>
-											<input type="text" name="<?=($disabled == false)? 'norekening' : 'rek'?>"  class="form-control text-uppercase"  value="<?=$user->member_no_rekening?>" <?=$disabled?> >
-											<?php if ($this->accessmodel->CheckHakAccess('edit', '28') == false){ ?>
-												<div class="text-right"><label><a data-toggle="modal" data-modalsize="modal-md" data-title="Edit Data Rekening" data-href="<?=base_url('user/modal/ubah_rekening')?>" class="" data-target="#ajax-modal" href="javascript:void(0)">History Perubahan Rekening</a></label></div>
+											<input type="text" name="<?=($disabled == false)? 'norekening' : 'rek'?>"  class="form-control text-uppercase"  value="<?=$user->member_no_rekening?>" disabled >
+											<?php if ($this->accessmodel->CheckHakAccess('edit') == false){ ?>
+												<div class="text-right"><label><a data-toggle="modal" data-modalsize="modal-md" data-title="Edit Data Rekening" data-href="<?=base_url('user/modal/ubah_rekening?userid='.$user->secure_id)?>" class="" data-target="#ajax-modal" href="javascript:void(0)">Ubah Data Rekening ?</a></label></div>
 											<?php } ?>
 										</div>
 

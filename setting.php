@@ -8,7 +8,7 @@ define('CNF_FRONT','true');
 define('CNF_THEME','Xtreme Admin');
 define('CNF_THEMELINK','https://demos.wrappixel.com/premium-admin-templates/bootstrap/xtreme-bootstrap/package/html/ltr/pages-profile.html');
 define('CNF_MULTILANG','1');
-define('CNF_PT_NAME', 'PT. Indonesia Wijaya Sejahtera Global Asia');
+define('CNF_PT_NAME', 'PT. INDONESIA WIJAYA SEJAHTERA GLOBAL ASIA');
 define('CNF_ADDRESS', 'Nambangan, Ngadiluwih, Kediri');
 define('CNF_PHONE', '(+62) 81-334096660');
 define('CNF_PHONE2', '(+62) 354-4740699');
