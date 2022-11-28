@@ -2386,7 +2386,79 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// ALL LIST RESELLER
+	  function get_list_reseller($filter_nama='')
+	  {
+	  	$this->db->join('sc_user', 'user_id = reseller_user', 'left');
+	  	$this->db->join('master_city', 'city_id = reseller_kota', 'left');
+	  	if ($filter_nama != ''){
+	  		$this->db->where('user_username', $filter_nama);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'reseller_date';
+	  			break;
+	  		case '2':
+	  			$ordering = 'reseller_status';
+	  			break;
+	  		case '3':
+	  			$ordering = 'reseller_type';
+	  			break;
+	  		case '4':
+	  			$ordering = 'user_username';
+	  			break;
+	  		case '5':
+	  			$ordering = 'city_name';
+	  			break;
+	  		default:
+	  			$ordering = 'reseller_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['sc_reseller', 'sc_user', 'master_city']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_list_reseller($filter_nama='')
+	  {	
+	  	$this->db->join('sc_user', 'user_id = reseller_user', 'left');
+	  	$this->db->join('master_city', 'city_id = reseller_kota', 'left');
+	  	if ($filter_nama != ''){
+	  		$this->db->where('user_username', $filter_nama);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'reseller_date';
+	  			break;
+	  		case '2':
+	  			$ordering = 'reseller_status';
+	  			break;
+	  		case '3':
+	  			$ordering = 'reseller_type';
+	  			break;
+	  		case '4':
+	  			$ordering = 'user_username';
+	  			break;
+	  		case '5':
+	  			$ordering = 'city_name';
+	  			break;
+	  		default:
+	  			$ordering = 'reseller_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['sc_reseller', 'sc_user', 'master_city']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
+
 
 
 /* End of file Admintablemodel.php */

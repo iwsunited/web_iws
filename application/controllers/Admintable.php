@@ -1921,6 +1921,47 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
   
+
+
+  function list_reseller(){
+
+    $list = $this->admintablemodel->get_list_reseller(get('nama') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('d F Y H:i:s', strtotime($view->reseller_date));
+      $row[] = humanize($view->reseller_status);
+      $row[] = reseller_type($view->reseller_type);
+      $row[] = $view->user_name;
+      $row[] = getAddress($view->reseller_provinsi, 'provinsi').' - '.getAddress($view->reseller_kota, 'city');
+
+      $this->allow_update = $this->accessmodel->CheckHakAccess('update');
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Reseller Info" 
+          data-href="'.base_url('adminmodal/cek_reseller?id='.$view->reseller_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>' : '';
+      $row[] = $edit;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_list_reseller(get('nama') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_list_reseller(get('nama') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
+
 }
 
 /* End of file  */

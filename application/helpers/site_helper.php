@@ -29,6 +29,11 @@
 		$ret .= ' '. $name;
 		return $ret;
 	}
+	
+	function reseller_type($typs = '1'){
+		if ($typs == '1'){$model='Gold';}else if($typs == '2'){$model='Silver';}else{$model='Stockis';}
+		return $model;
+	}
 
 	function get_before() {
 	    $ci =& get_instance();
