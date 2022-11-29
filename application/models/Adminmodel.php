@@ -944,19 +944,23 @@ class Adminmodel extends CI_Model {
 							$secure_data['secure_paket_old'] = '0';
 							$secure_data['secure_last_login'] = date('Y-m-d H:i:s');
 							if ($get_jml_join == 3){
-								$insert_kaki['kaki_kiri'] = '2000';
-								$insert_kaki['kaki_kanan'] = '2000';
+								$insert_kaki['kaki_kiri'] = '0';
+								$insert_kaki['kaki_kanan'] = '0';
 								$insert_kaki['kaki_userid'] = $user->secure_id;
 								$this->db->insert('master_kaki', $insert_kaki);
 								$this->bvmodel->insertBv($get_bv, $user,'no');
 								$this->register_2($user->secure_id, $secure_data, $get_bv);
+								// add bonus cashback 
+								$this->bonusmodel->add_bonus_ro($user->secure_id, '300000'); //Pakek model ini saja karena intinya sama
 							}else if ($get_jml_join == 7){
-								$insert_kaki['kaki_kiri'] = '6000';
-								$insert_kaki['kaki_kanan'] = '6000';
+								$insert_kaki['kaki_kiri'] = '0';
+								$insert_kaki['kaki_kanan'] = '0';
 								$insert_kaki['kaki_userid'] = $user->secure_id;
 								$this->db->insert('master_kaki', $insert_kaki);
 								$this->bvmodel->insertBv($get_bv, $user,'no');
 								$this->register_6($user->secure_id, $secure_data, $get_bv);
+								// add bonus cashback 
+								$this->bonusmodel->add_bonus_ro($user->secure_id, '1500000'); //Pakek model ini saja karena intinya sama
 							}
 						}else{
 							// khusus daftar 1 PIN
@@ -1023,19 +1027,25 @@ class Adminmodel extends CI_Model {
 		$this->db->where('pin_id', $pin_tanpa_iws);
 		$this->db->update('master_pin', $update_pin);
 		
+		// if ($bv < 1000){
+		// 	$paket = 0;
+		// }else if ($bv < 2000){
+		// 	$paket = 5;
+		// }else{
+		// 	$paket = 6;
+		// }
 		if ($bv < 1000){
 			$paket = 0;
-		}else if ($bv < 2000){
-			$paket = 5;
 		}else{
-			$paket = 6;
-		}
+			$paket = 4;
+		} // sementara diubah menjadi yg paket 4 semua
+
 		$update_secure['secure_serial'] = $get_serial;
 		$update_secure['secure_access'] = '2';
 		$update_secure['secure_paket'] = $paket;
 		$this->db->where('secure_id', $user->secure_id);
 		$this->db->update('master_secure', $update_secure);
-		makeNotif('INFO : Selamat User Anda Telah Aktif, berikut data nomer serial Anda<br> No Serial Anda : <b>'.$get_serial.'</b><br>Harap simpan nomer serial ini dengan baik. Karena notifikasi ini akan hilang dalam 24 Jam', $user->secure_id);
+		makeNotif('INFO : Selamat User Anda Telah Aktif, berikut data nomer serial Anda<br> No Serial Anda : <b>'.$get_serial.'</b><br>Harap simpan nomer serial ini dengan baik.', $user->secure_id);
 	}
 
 	public function transfer_bonus($tanggal = '', $secureid= '', $mode ='', $nominal= '')
@@ -1912,7 +1922,11 @@ class Adminmodel extends CI_Model {
 
 		$last_user1 = $this->db->get_where('master_secure', ['secure_id' => $lastId1])->row();
 		$this->aktifkan_member($last_user1, $get_bv);
-		
+		$bv_insert['bvjaringan_left'] = 0;
+		$bv_insert['bvjaringan_right'] = 0;
+		$bv_insert['bvjaringan_userid'] = $lastId1;
+		$this->db->insert('master_bvjaringan', $bv_insert);
+		$this->bvmodel->insertBv($get_bv, $last_user1,'no');
 
 		$secure_data['secure_upline'] = $secureid;
 		$secure_data['secure_posisi'] = 2;
@@ -1927,8 +1941,10 @@ class Adminmodel extends CI_Model {
 		$this->db->insert('master_kaki', $insert_kaki);
 		$last_user2 = $this->db->get_where('master_secure', ['secure_id' => $lastId2])->row();
 		$this->aktifkan_member($last_user2, $get_bv);
-
-		$this->bvmodel->insertBv($get_bv, $last_user1,'no');
+		$bv_insert['bvjaringan_left'] = 0;
+		$bv_insert['bvjaringan_right'] = 0;
+		$bv_insert['bvjaringan_userid'] = $lastId2;
+		$this->db->insert('master_bvjaringan', $bv_insert);
 		$this->bvmodel->insertBv($get_bv, $last_user2,'no');
 	
 		return true;
@@ -1953,6 +1969,10 @@ class Adminmodel extends CI_Model {
 
 		$last_user1 = $this->db->get_where('master_secure', ['secure_id' => $id_upline1])->row();
 		$this->aktifkan_member($last_user1, $get_bv);
+		$bv_insert['bvjaringan_left'] = 0;
+		$bv_insert['bvjaringan_right'] = 0;
+		$bv_insert['bvjaringan_userid'] = $id_upline1;
+		$this->db->insert('master_bvjaringan', $bv_insert);
 		$this->bvmodel->insertBv($get_bv, $last_user1,'no');
 
 		$this->register_2($id_upline1, $secure_data, $get_bv);
@@ -1975,11 +1995,33 @@ class Adminmodel extends CI_Model {
 
 		$last_user2 = $this->db->get_where('master_secure', ['secure_id' => $id_upline2])->row();
 		$this->aktifkan_member($last_user2, $get_bv);
+		$bv_insert['bvjaringan_left'] = 0;
+		$bv_insert['bvjaringan_right'] = 0;
+		$bv_insert['bvjaringan_userid'] = $id_upline2;
+		$this->db->insert('master_bvjaringan', $bv_insert);
 		$this->bvmodel->insertBv($get_bv, $last_user2,'no');
 
 		$this->register_2($id_upline2,$secure_data, $get_bv);
 	
 		return true;
+	}
+
+	public function save_reseller($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = 'Reseller Berhasil di '.humanize(post('status'));
+		
+	
+		if ($return['status']){
+			$this->db->where('reseller_id', post('id'));
+			$object['reseller_status'] = post('status');
+			$this->db->update('sc_reseller', $object);
+			$return['type'] = 'success';
+			
+		}
+	
+		return $return;
 	}
 
 }
