@@ -677,6 +677,7 @@ class Admintable extends CI_Controller {
       $script = "
           <script>
           $('.transfer".$no."').click(function(event){
+            $(this).prop('disabled' , true);
             user = $(this).data('user');
             tgl = $(this).data('tgl');
             mode = $(this).data('mode');
@@ -700,6 +701,7 @@ class Admintable extends CI_Controller {
                   timer: 1500
                 }).then(function(){
                   $('#data_table').DataTable().ajax.reload(null, false);
+                  $(this).prop('disabled' , false);
                 })
                 $('body').loading('stop');
               }
