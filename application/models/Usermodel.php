@@ -630,9 +630,11 @@ class Usermodel extends CI_Model {
 			if (post('namabank') != '0'){
 				$this->form_validation->set_rules('norekening', 'No Rekening', 'trim|required');
 			}
+			if (post('namabank') > '3'){
+				$this->form_validation->set_rules('setuju', 'Biaya Admin', 'trim|required');
+			}
 		}
 
-		$this->form_validation->set_rules('nickname', 'Nama Panggilan', 'trim|required');
 		$this->form_validation->set_rules('kota_lahir', 'Kota Tempat Lahir', 'trim|required');
 		$this->form_validation->set_rules('tgllahir', 'Tanggal Lahir', 'trim|required');
 		$this->form_validation->set_rules('sex', 'Jenis Kelamin', 'trim|required');
@@ -712,6 +714,9 @@ class Usermodel extends CI_Model {
 		$this->form_validation->set_rules('nama_rekening', 'Nama Rekening', 'trim|required');
 		$this->form_validation->set_rules('nomer_rekening', 'Nomer Rekening', 'trim|required');
 		$this->form_validation->set_rules('bank_id', 'Nama Bank', 'trim|required');
+		if (post('bank_id') > 3){
+			$this->form_validation->set_rules('setuju', 'Biaya Admin', 'trim|required');
+		}
 		if ($this->form_validation->run() == false) {
 			$return['status'] = false;
 			$return['message'] = validation_errors(' ',' <br>');

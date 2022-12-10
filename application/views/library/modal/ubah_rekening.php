@@ -39,6 +39,7 @@
 <?php echo form_open('userdata/ubah_rekening', array('enctype' => 'multipart/form-data', 'id' => 'ubah_rekening'), null); 
 	$ava = 'white.png';
 ?>
+<?=form_hidden('userid', get('userid'));?>
 <div class="row">
 	<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 ">
 		<center class="m-t-30"> 
@@ -68,7 +69,7 @@
 
 		<div class="form-group">
 			<label>Jenis Bank :</label>
-			<select name="bank_id" class="form-control" required="">
+			<select name="bank_id" class="form-control" id="bank_id" required="">
 				<option value="-"> - </option>
 				<?php 
 					$get_bank = $this->db->get('master_bank');
@@ -78,7 +79,24 @@
 				?>
 			</select>
 		</div>
-	<?=form_hidden('userid', get('userid'));?>
+		<div class="form-group notis" style="display:none">
+			<label id="notif"></label>
+			<div id="contexs" class="input-group"></div>
+		</div>
+		<script type="text/javascript">
+			$('#bank_id').change(function(event) {
+				if ($(this).val() > 3){
+				  title = "Anda akan dikenakan biaya 6.500 setiap transaksi bonus apabila menggunakan Bank ini";
+				  $('.notis').show();
+				  $('#notif').html('Biaya Admin');
+				  $('#contexs').html('<span class="input-group-text" id="basic-addon1"><input type="checkbox" required name="setuju"></span><textarea disabled class="form-control">'+title+'</textarea>');
+				}else{
+					$('.notis').hide();
+				  $('#notif').html('');
+				  $('#contexs').html('');
+				}
+			});
+		</script>
 	</div>
 	<input type="file" name="userfile" id="upload_files" class="" onchange="readURL(this);" style="display: none"><br>
 	<button type="submit" class="btn btn-success">SIMPAN</button>
