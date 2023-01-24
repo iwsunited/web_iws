@@ -437,6 +437,7 @@ class Usermodel extends CI_Model {
 								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 1th';
 								$return['status']		= FALSE;
 								$return['button']		= 'AKTIVASI';
+							}
 						}else{
 							$this->db->where('login_userid', $username);
 							$this->db->delete('master_secure_attemp');
