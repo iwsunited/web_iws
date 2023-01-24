@@ -1992,12 +1992,13 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => '1',//$this->admintablemodel->count_filtered_list_jaringan(get('pin') ),
-      "recordsFiltered" => '1',//$this->admintablemodel->count_filtered_list_jaringan(get('pin') ),
+      "recordsTotal" => $this->admintablemodel->count_filtered_list_jaringan(get('pin') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_list_jaringan(get('pin') ),
       "data" => $data,
     );
     echo json_encode($output);
-  }   
+  }  
+
 }
 
 /* End of file  */
