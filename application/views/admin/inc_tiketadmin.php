@@ -18,16 +18,30 @@
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
     <div class="card" style="display: <?=(get('todo') == 'show_detail')? 'none' : ''?>">
       <div class="card-body">
-        Filter Status
-        <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
-            <div class="form-group">
-              <select class="form-control" name="filter_status" id="filter_status">
-                <option value="">Semua</option>
-                <option value="open" selected="">Open</option>
-                <option value="close">Close</option>
-              </select>
+        <div class="row">
+          <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
+            Filter Status
+            <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
+                <div class="form-group">
+                  <select class="form-control" name="filter_status" id="filter_status">
+                    <option value="">Semua</option>
+                    <option value="open" selected="">Open</option>
+                    <option value="close">Close</option>
+                  </select>
+                </div>
+              <?= form_close(); ?>
             </div>
-          <?= form_close(); ?>
+            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
+              <button 
+                type="button" 
+                data-toggle="modal" 
+                data-title="Buat Tiket Baru" 
+                data-modalsize="modal-md"
+                data-href="<?=base_url('admin/modal/create_tiket')?>" 
+                class="btn btn-info ml-1" 
+                data-target="#ajax-modal"><i class="fa fa-plus"></i> BUAT TIKET BARU</button>
+            </div>
+          </div>
         <div class="table-responsive ">
           <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('usertable/get_tiket')?>">
             <thead>

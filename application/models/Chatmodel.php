@@ -87,6 +87,68 @@ class Chatmodel extends CI_Model {
 		return $return;
 	}
 
+	public function cek_member($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = 'Member tidak ditemukan';
+	
+		$this->db->where('secure_username', 'IWS'.post('member'));
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		$cek = $this->db->get('master_secure');
+
+		if ($cek->num_rows() == 0){
+			$return['status'] = false;
+		}
+
+		if ($return['status']){
+			$member = $cek->row();
+
+			$return['nama'] = $member->member_nama;
+			$return['id'] = $member->secure_id;
+			$return['type'] = 'success';
+			$return['message'] = '';
+		}
+	
+		return $return;
+	}
+
+	public function makeTiket($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = 'Tiket Terbentuk';
+	
+		$this->form_validation->set_rules('topik', 'Topik', 'trim|required');
+
+		if ($this->form_validation->run() == false) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}
+
+		if ($return['status']){
+			$no_tiket = option('tiket_no');
+			option_update('tiket_no', $no_tiket+1);
+
+			$insert['tiket_topik'] = post('topik');
+			$insert['tiket_judul'] = post('judul');
+			$insert['tiket_no'] = 'GA-'.$no_tiket;
+			$insert['tiket_status'] = 'open';
+			$insert['tiket_userid'] = post('id');
+			$insert['tiket_creator'] = userid(); // ID admin
+			$this->db->insert('master_tiket', $insert);
+			$return['type'] = 'success';
+			$nomer = $this->db->insert_id();
+			$return['id'] = $this->db->insert_id();
+			$theMember = userdata(['secure_id' => post('id')]);
+			$text = 'Hallo, '.$theMember->member_nama.' - '.$theMember->secure_username.' Admin Membuat tiket baru dengan judul : "'.post('judul').'", LINK : '.base_url('page/tiket?todo=show_detail&detail_id='.$nomer);
+			$this->smsmodel->send_wa($theMember->member_wa, $text);
+			$return['message'] = 'Tiket Terbentuk : ';
+		}
+	
+		return $return;
+	}
+
 	public function send_message($value='')
 	{
 		$return['status'] = true;

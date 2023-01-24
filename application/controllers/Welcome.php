@@ -18,7 +18,58 @@ class Welcome extends CI_Controller {
 	 * map to /index.php/welcome/<method_name>
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
+public function cekBonus($value='')
+	{
+		$this->db->select('bonus_secureid, bonus_notes, bonus_amount');
+		$this->db->where('bonus_notes', 'EXPIRED');
+		$bonus = $this->db->get('master_bonus');
+		$i = 0;
+		foreach($bonus->result() as $data){
+			$this->db->where('saldo_secureid', $data->bonus_secureid);
+			$gets = $this->db->get('master_saldo');
+			if ($gets->num_rows() == 0){
+				echo $data->bonus_secureid.' kosong';
+			}else{
+				$get = $gets->row();
+				$saldo_awal = $get->saldo_keluar;
+				$saldo_akhir = $saldo_awal + $data->bonus_amount;
 
+				$upd['saldo_keluar'] = $saldo_akhir;
+				$this->db->where('saldo_id', $get->saldo_id);
+				$this->db->update('master_saldo', $upd);
+			}
+		}
+
+		echo "<pre>";
+		print_r ($upd);
+		echo "</pre>";
+	}
+
+public function cek_jaringan($secureid='68')
+	{
+		$this->load->model('jaringanmodel');
+		$ok = $this->jaringanmodel->get_upline_keatas_mode_baru($secureid);
+		echo "<pre>";
+		print_r ($ok);
+		echo "</pre>";	
+}
+
+public function pindah_th()
+	{
+$this->db->where('bvhistori_id >=', '1058820' );
+		$this->db->where('bvhistori_id <=', '1072830' );
+$get = $this->db->get('master_bvhistori_backupJanganDihapus');
+		$no = 0;
+		foreach ($get->result() as $data) {
+			$insertt[$no]['bvhistori_userid'] = $data->bvhistori_userid;
+			$insertt[$no]['bvhistori_left'] = $data->bvhistori_left;
+			$insertt[$no]['bvhistori_right'] = $data->bvhistori_right;
+			$insertt[$no]['bvhistori_date'] = $data->bvhistori_date;
+			$insertt[$no]['bvhistori_detail'] = $data->bvhistori_detail;
+			$no++;
+		}
+		//$this->db->insert_batch('master_bvhistori', $insertt);
+	}
 	
 	public function cek_va($value='')
 	{

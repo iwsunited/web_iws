@@ -2206,6 +2206,107 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+////////////////////////////////////////
+	// ALL LIST JARINGAN
+	  function get_list_jaringan($filter_pin='')
+	  {
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
+	  	$this->db->join('master_city', 'city_id = member_kota', 'left');
+	  	if ($filter_pin != ''){
+	  		$this->db->where('secure_username', $filter_pin);
+	  	}else{
+	  		$this->db->where('secure_username', 'IWS0000001');
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '1':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '2':
+	  			$ordering = 'city_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_telf';
+	  			break;
+	  		case '4':
+	  			$ordering = 'bvjaringan_left';
+	  			break;
+	  		case '5':
+	  			$ordering = 'bvjaringan_right';
+	  			break;
+	  		case '6':
+	  			$ordering = 'secure_upline';
+	  			break;
+	  		case '7':
+	  			$ordering = 'secure_posisi';
+	  			break;
+	  		case '8':
+	  			$ordering = 'secure_created';
+	  			break;
+	  		default:
+	  			$ordering = 'secure_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_secure', 'master_member', 'master_bvjaringan', 'master_city']);
+	    if($_GET['length'] != -1)
+	    // $this->db->limit($_GET['length'], $_GET['start']);
+	    	$this->db->limit(10);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_list_jaringan($filter_pin='')
+	  {	
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
+	  	$this->db->join('master_city', 'city_id = member_kota', 'left');
+	  	if ($filter_pin != ''){
+	  		$this->db->where('secure_username', $filter_pin);
+	  	}else{
+	  		$this->db->where('secure_username', 'IWS0000001');
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '1':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '2':
+	  			$ordering = 'city_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_telf';
+	  			break;
+	  		case '4':
+	  			$ordering = 'bvjaringan_left';
+	  			break;
+	  		case '5':
+	  			$ordering = 'bvjaringan_right';
+	  			break;
+	  		case '6':
+	  			$ordering = 'secure_upline';
+	  			break;
+	  		case '7':
+	  			$ordering = 'secure_posisi';
+	  			break;
+	  		case '8':
+	  			$ordering = 'secure_created';
+	  			break;
+	  		default:
+	  			$ordering = 'secure_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_secure', 'master_member', 'master_bvjaringan', 'master_city']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 /* End of file Admintablemodel.php */

@@ -102,9 +102,9 @@
 		      	</div>
 					<?=form_close(); }?>
           <div class="float-left mt-2">
-          	<?php if ($tiket->tiket_status == 'open'){ ?>
+          	<?php if ($tiket->tiket_status == 'open'){ if ($this->session->userdata('type') != 'member'){ ?>
 	            <button type="button" class="btn btn-default close_tiket"><i class="fa fa-lock"></i> Close Tiket</button>
-	          <?php }else{ ?>
+	          <?php }}else{ ?>
 	          	<?='Tiket Close : '.date('d F Y H:i:s A', strtotime($tiket->tiket_close_date))?>
 	          <?php } ?>
           </div>
@@ -119,34 +119,71 @@
 		$("#isi_chat").animate({ scrollTop: $(document).height() }, 200);
 	}
 	
-	window.onload=function () {
-		scrollToBottom();
-		setInterval(check_new_message, 2000);
-	}
+	<?php if (get('detail_id') != ''){ ?>
+		window.onload=function () {
+			scrollToBottom();
+			setInterval(check_new_message, 2000);
+		}
+		function check_new_message() {
+			$.ajax({
+			  url: '<?=base_url('chatdata/check_new_message') ?>',
+			  type: 'post',
+			  dataType: 'json',
+			  data: {detail_id:<?=get('detail_id')?>}
+			})
+			.done(function( data ) {
+				var numItems = $('.chat').length;
+				if (data.count > numItems){
+			  	reload_message();
+			  }
+			})
+		}
+		$('.close_tiket').click(function(event) {
+			event.preventDefault();
+			Swal.fire({
+	      title: 'Close Tiket ?',
+	      text: "",
+	      icon: 'warning',
+	      showCancelButton: true,
+	      confirmButtonColor: '#3085d6',
+	      cancelButtonColor: '#d33',
+	      confirmButtonText: 'Ya',
+	      cancelButtonText: 'Tidak'
+	    }).then((result) => {
+	      if (result.value) {
+	      	$('body').loading();
+	        $.ajax({
+					  url: '<?=base_url('chatdata/close') ?>',
+					  type: 'post',
+					  dataType: 'json',
+					  data: {tiket_id:<?=get('detail_id')?>},
+					})
+					.done(function( data ) {
+					  Swal.fire({
+					    title: data.heading,
+					    html: data.message,
+					    icon: data.type
+					  }).then(function(){
+					    if (data.status) {location.reload();}
+					  })
+					})
+					.always(function(){
+					  $('body').loading('stop');
+					}); 
+	      }
+	    })
+		});
+		const ele = document.getElementById('message');
+		ele.addEventListener('keydown', function(e) {
+	    const keyCode = e.which || e.keyCode;
+	    if (keyCode === 13 && !e.shiftKey) {
+	      e.preventDefault();
+	      $('#submit').click();
+	    }
+		});
+	<?php } ?>
 
-	function check_new_message() {
-		$.ajax({
-		  url: '<?=base_url('chatdata/check_new_message') ?>',
-		  type: 'post',
-		  dataType: 'json',
-		  data: {detail_id:<?=get('detail_id')?>}
-		})
-		.done(function( data ) {
-			var numItems = $('.chat').length;
-			if (data.count > numItems){
-		  	reload_message();
-		  }
-		})
-	}
-
-	const ele = document.getElementById('message');
-	ele.addEventListener('keydown', function(e) {
-    const keyCode = e.which || e.keyCode;
-    if (keyCode === 13 && !e.shiftKey) {
-      e.preventDefault();
-      $('#submit').click();
-    }
-	});
+	
 
 	function reload_message() {
 		$('#isi_chat').loading();
@@ -171,42 +208,6 @@
 	    	$('#isi_chat').loading('stop');
 	    }
 		})
-	});
-
-	$('.close_tiket').click(function(event) {
-		event.preventDefault();
-		Swal.fire({
-      title: 'Close Tiket ?',
-      text: "",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Ya',
-      cancelButtonText: 'Tidak'
-    }).then((result) => {
-      if (result.value) {
-      	$('body').loading();
-        $.ajax({
-				  url: '<?=base_url('chatdata/close') ?>',
-				  type: 'post',
-				  dataType: 'json',
-				  data: {tiket_id:<?=get('detail_id')?>},
-				})
-				.done(function( data ) {
-				  Swal.fire({
-				    title: data.heading,
-				    html: data.message,
-				    icon: data.type
-				  }).then(function(){
-				    if (data.status) {location.reload();}
-				  })
-				})
-				.always(function(){
-				  $('body').loading('stop');
-				}); 
-      }
-    })
 	});
 
 

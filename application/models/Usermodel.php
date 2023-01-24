@@ -404,7 +404,7 @@ class Usermodel extends CI_Model {
 					$message = 'User Terblokir, silahkan aktivasi ulang';
 					$return['button']		= 'AKTIVASI';
 					$this->db->where('secure_username', $username);					
-					$this->db->update('master_secure', ['secure_status' => 'N']);
+					$this->db->update('master_secure', ['secure_status' => 'pasif']);
 					makeNotif('Member '.$username.' terblokir <a href="'.base_url('administrator/adminpage/member_all?pin='.$username.'').'">cek disini</a>','1', '2', 'notif');
 				}else{
 					$message = 'Username atau password salah!';
@@ -430,10 +430,14 @@ class Usermodel extends CI_Model {
 						$return['status']		= FALSE;
 					}else{
 						if (($user->secure_last_login != '0000-00-00 00:00:00') && ( date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-1 year')) )){
-							$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 1th';
-							$return['status']		= FALSE;
-							$return['button']		= 'AKTIVASI';
-						}else{
+							if (date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-2 year'))){
+								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 2th, Mohon hubungi Kantor IWS United untuk proses selanjutnya';
+								$return['status']		= FALSE;
+							}else{
+								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 1th';
+								$return['status']		= FALSE;
+								$return['button']		= 'AKTIVASI';
+							}						}else{
 							$this->db->where('login_userid', $username);
 							$this->db->delete('master_secure_attemp');
 
