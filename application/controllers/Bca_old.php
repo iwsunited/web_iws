@@ -604,10 +604,7 @@ class Bca extends CI_Controller {
 									$this->db->where('sale_id', $data_sale->sale_id);
 									$this->db->update('master_sale', $object_update_sale);
 									$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
-<<<<<<< HEAD
 									// $this->adminmodel->konfirmasi_pembelian_skincare($data_sale->sale_id, 'sukses', 'callback');
-=======
->>>>>>> c75f1bda745b61a94a195255580080797bb64f37
 									$this->db->insert('master_callback_bca', $data_aslixx);
 
 									$this->send_wa($data_sale->sale_id, $data_sale->sale_secureid);

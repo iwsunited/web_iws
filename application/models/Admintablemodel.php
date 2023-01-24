@@ -2458,7 +2458,6 @@ class Admintablemodel extends CI_Model {
   ////////////////////////////////////////
 
 	////////////////////////////////////////
->>>>>>> c75f1bda745b61a94a195255580080797bb64f37
 	// ALL LIST JARINGAN
 	  function get_list_jaringan($filter_pin='')
 	  {
