@@ -1,10 +1,10 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-$route['page'] 										= 'main';
+$route['page'] 											= 'main';
 $route['page/(:any)'] 							= 'main/index/$1/page';
 $route['adminpage/(:any)'] 					= 'main/index/$1/adminpage';
-$route['adminpage/(:any)/(:any)'] 					= 'main/index/$1/adminpage/$2';
+$route['adminpage/(:any)/(:any)'] 	= 'main/index/$1/adminpage/$2';
 $route['networktree'] 							= 'main/networktree';
 $route['networktest'] 							= 'main/networktest';
 $route['networktest/(:any)'] 				= 'main/networktest/$1';
@@ -16,13 +16,15 @@ $route['ongkirmodel/(:any)']				= 'user/getmodel/ongkirmodel/$1';
 $route['chatdata/(:any)']				 		= 'user/getmodel/chatmodel/$1';
 $route['admindata/(:any)']				 	= 'admin/postdata/adminmodel/$1';
 $route['kode_etik']									= 'main/index/kode_etik/page';
-$route['perhitungan_kok']								= 'admin/postdata/perhitunganmodel/running';
+$route['perhitungan_kok']						= 'admin/postdata/perhitunganmodel/running';
 $route['persentase']								= 'admin/postdata/adminmodel/persen_index_bonus';
 $route['cek_upline/(:any)']					= 'user/getmodel/jaringanmodel/get_upline_keatas/$1';
 
 $route['paymentdata/(:any)'] 				= 'payment/apis/paymentsmodel/$1';
-$route['adminmodal/(:any)'] 					= 'admin/modal/$1';
+$route['adminmodal/(:any)'] 				= 'admin/modal/$1';
 $route['usermodal/(:any)'] 					= 'user/modal/$1';
+
+$route['undangan/(:any)'] 					= 'main/index/undangan/$1';
 
 $route['default_controller'] = 'main';
 $route['404_override'] = 'main/empatkosongempat';

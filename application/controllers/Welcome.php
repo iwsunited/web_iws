@@ -18,6 +18,12 @@ class Welcome extends CI_Controller {
 	 * map to /index.php/welcome/<method_name>
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
+
+public function FunctionName($value='')
+{
+	echo strtoupper('HYPNO'.(random_string('alnum', 6)));
+}
+
 public function cekBonus($value='')
 	{
 		$this->db->select('bonus_secureid, bonus_notes, bonus_amount');
@@ -34,6 +40,9 @@ public function cekBonus($value='')
 				$saldo_awal = $get->saldo_keluar;
 				$saldo_akhir = $saldo_awal + $data->bonus_amount;
 
+		}
+	}
+}
 	public function cek_jaringan($secureid='68')
 	{
 		$this->load->model('jaringanmodel');
@@ -42,13 +51,6 @@ public function cekBonus($value='')
 		print_r ($ok);
 }
 
-public function pindah_th()
-	{
-$this->db->where('bvhistori_id >=', '1058820' );
-		$this->db->where('bvhistori_id <=', '1072830' );
-$get = $this->db->get('master_bvhistori_backupJanganDihapus');
-		echo "</pre>";
-	}
 
 	public function pindah_th($sampai='01')
 	{
