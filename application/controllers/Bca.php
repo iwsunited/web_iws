@@ -142,7 +142,7 @@ class Bca extends CI_Controller {
 			// Converts it into a PHP object
 			$post = json_decode($json);
 			// Validasi Input Post
-			$status = true; //1376990000003
+			$status = true;
 			$ret["CompanyCode"] = '';
 			if (isset($post->CompanyCode)){
 				if ($post->CompanyCode == ''){
@@ -213,101 +213,59 @@ class Bca extends CI_Controller {
 			if ($status){
 
 				// 8 digit + nomer secure_id $num_padded = sprintf("%08s", $num);
-				if (substr($post->CustomerNumber, 0,1) == '9'){ //khusus skincare
-					$nomerID = substr($post->CustomerNumber, 1,7);
-					$this->db->join('sc_user', 'user_id = order_user', 'left');
-					$this->db->where('order_id', $nomerID);
-					$get = $this->db->get('sc_order');
+				$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+				$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+				$this->db->where('sale_id', $post->CustomerNumber);
+				$get = $this->db->get('master_sale');
 
-					$ret["CompanyCode"] = $this->CompanyCode;
-			    $ret["CustomerNumber"] = $post->CustomerNumber;
-			    $ret["RequestID"] = $post->RequestID;
-			    $ret["InquiryStatus"] = "01";
-			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-			    $ret["CustomerName"] = "";
-			    $ret["CurrencyCode"] = "IDR";
-			    $ret["TotalAmount"] = "";
+				$ret["CompanyCode"] = $this->CompanyCode;
+		    $ret["CustomerNumber"] = $post->CustomerNumber;
+		    $ret["RequestID"] = $post->RequestID;
+		    $ret["InquiryStatus"] = "01";
+		    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+		    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+		    $ret["CustomerName"] = "";
+		    $ret["CurrencyCode"] = "IDR";
+		    $ret["TotalAmount"] = "";
 
-					if ($get->num_rows() == 1){
-						// Return True
-						$data_sale = $get->row();
-						if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
-							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-						}else if ($data_sale->order_total < 10){
-							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-						}else{
-							if ($data_sale->order_status == 'unpaid'){
-								$harga_total = $data_sale->order_total;
-						    $ret["InquiryStatus"] = "00";
-						    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
-						    $ret["InquiryReason"]["English"] = 'Success';
-						    $ret["CustomerName"] = substr($data_sale->user_name, 0, 30);
-						    $ret["CurrencyCode"] = "IDR";
-						    $ret["TotalAmount"] = $harga_total.".00";
-					    }else{
-					    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
-				    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
-					    }
-					  }
+				if ($get->num_rows() == 1){
+					// Return True
+					$data_sale = $get->row();
+					if (date('Y-m-d', strtotime($data_sale->sale_date)) != date('Y-m-d')){
+						$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+					}else if ($data_sale->sale_price < 10){
+						$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+					}else{
+						if ($data_sale->sale_status == 'belum_bayar'){
+							$sale_price = $data_sale->sale_price;
+				    	$sale_ongkir = $data_sale->sale_ongkir;
+
+							if ($data_sale->sale_discount != 0){
+				        $this->db->where('voucher_code', $data_sale->sale_voucher);
+				        $this->db->where('voucher_status', 'T');
+				        $voucher = $this->db->get('master_voucher')->row();
+				        if ($voucher->voucher_type == 'free_ongkir'){
+				          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
+				          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+				        }else if ($voucher->voucher_type == 'minus_sale'){
+				          $sale_price = $sale_price - $data_sale->sale_discount;
+				        }
+				      }
+							$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
+					    $ret["InquiryStatus"] = "00";
+					    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
+					    $ret["InquiryReason"]["English"] = 'Success';
+					    $ret["CustomerName"] = substr($data_sale->member_nama, 0, 30);
+					    $ret["CurrencyCode"] = "IDR";
+					    $ret["TotalAmount"] = $harga_total.".00";
+				    }else{
+				    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
+			    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
+				    }
 				  }
-				}else{
-					$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
-					$this->db->join('master_member', 'secure_member_id = member_id', 'left');
-					$this->db->where('sale_id', $post->CustomerNumber);
-					$get = $this->db->get('master_sale');
-
-					$ret["CompanyCode"] = $this->CompanyCode;
-			    $ret["CustomerNumber"] = $post->CustomerNumber;
-			    $ret["RequestID"] = $post->RequestID;
-			    $ret["InquiryStatus"] = "01";
-			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-			    $ret["CustomerName"] = "";
-			    $ret["CurrencyCode"] = "IDR";
-			    $ret["TotalAmount"] = "";
-
-					if ($get->num_rows() == 1){
-						// Return True
-						$data_sale = $get->row();
-						if (date('Y-m-d', strtotime($data_sale->sale_date)) != date('Y-m-d')){
-							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-						}else if ($data_sale->sale_price < 10){
-							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-						}else{
-							if ($data_sale->sale_status == 'belum_bayar'){
-								$sale_price = $data_sale->sale_price;
-					    	$sale_ongkir = $data_sale->sale_ongkir;
-
-								if ($data_sale->sale_discount != 0){
-					        $this->db->where('voucher_code', $data_sale->sale_voucher);
-					        $this->db->where('voucher_status', 'T');
-					        $voucher = $this->db->get('master_voucher')->row();
-					        if ($voucher->voucher_type == 'free_ongkir'){
-					          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
-					          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
-					        }else if ($voucher->voucher_type == 'minus_sale'){
-					          $sale_price = $sale_price - $data_sale->sale_discount;
-					        }
-					      }
-								$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
-						    $ret["InquiryStatus"] = "00";
-						    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
-						    $ret["InquiryReason"]["English"] = 'Success';
-						    $ret["CustomerName"] = substr($data_sale->member_nama, 0, 30);
-						    $ret["CurrencyCode"] = "IDR";
-						    $ret["TotalAmount"] = $harga_total.".00";
-					    }else{
-					    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
-				    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
-					    }
-					  }
-				  }
-				}
+			  }
 			  // default output
 			  $ret["SubCompany"] = "00000";
 			  $ret["DetailBills"] = [];
@@ -380,6 +338,7 @@ class Bca extends CI_Controller {
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Flag Advice Not Found';
 				}
 			}
+
 			if (isset($post->ChannelType)){
 				if ($post->ChannelType == ''){
 					$status = false;
@@ -388,6 +347,7 @@ class Bca extends CI_Controller {
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
 				}
 			}
+
 			if (isset($post->CustomerName)){
 				if ($post->CustomerName == ''){
 					$status = false; 
@@ -396,6 +356,7 @@ class Bca extends CI_Controller {
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
 				}
 			}
+
 			if (isset($post->CurrencyCode)){
 				if ($post->CurrencyCode == ''){
 					$status = false;
@@ -404,6 +365,7 @@ class Bca extends CI_Controller {
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
 				}
 			}
+
 			if (isset($post->SubCompany)){
 				if ($post->SubCompany == ''){
 					$status = false;
@@ -412,6 +374,7 @@ class Bca extends CI_Controller {
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
 				}
 			}
+
 			if (isset($post->Reference)){
 				if ($post->Reference == ''){
 					$status = false; 
@@ -420,6 +383,7 @@ class Bca extends CI_Controller {
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
 				}
 			}
+
 			if (isset($post->TransactionDate)){
 				if ($post->TransactionDate == ''){
 					$status = false; 
@@ -433,6 +397,7 @@ class Bca extends CI_Controller {
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Date Format is not Match';
 				}
 			}
+
 			if ((isset($post->PaidAmount)) && (isset($post->TotalAmount))){
 				if ($post->PaidAmount != $post->TotalAmount){
 					$status = false;
@@ -456,169 +421,93 @@ class Bca extends CI_Controller {
 
 			if ($status){
 
-				if (substr($post->CustomerNumber, 0,1) == '9'){ //khusus skincare
-					$nomerID = substr($post->CustomerNumber, 1,7);
-					$this->db->join('sc_user', 'user_id = order_user', 'left');
-					$this->db->where('order_id', $nomerID);
-					$get = $this->db->get('sc_order');
+				// 8 digit + nomer secure_id $num_padded = sprintf("%08s", $num);
+				$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+				$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+				$this->db->where('sale_id', $post->CustomerNumber);
+				$get = $this->db->get('master_sale');
 
-					$ret["CompanyCode"] = $post->CompanyCode;
-			    $ret["CustomerNumber"] = $post->CustomerNumber;
-			    $ret["RequestID"] = $post->RequestID;
-			    $ret["PaymentFlagStatus"] = "01";
-			    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-			    $ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
-			    $ret["CustomerName"] = "";
-			    $ret["CurrencyCode"] = "IDR";
-			    $ret["PaidAmount"] = "0";
-			    $ret["TotalAmount"] = "0";
+				$ret["CompanyCode"] = $post->CompanyCode;
+		    $ret["CustomerNumber"] = $post->CustomerNumber;
+		    $ret["RequestID"] = $post->RequestID;
+		    $ret["PaymentFlagStatus"] = "01";
+		    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+		    $ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
+		    $ret["CustomerName"] = "";
+		    $ret["CurrencyCode"] = "IDR";
+		    $ret["PaidAmount"] = "0";
+		    $ret["TotalAmount"] = "0";
 
-					if ($get->num_rows() == 1){
-						// Return True
-						$data_sale = $get->row();
-						if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
-							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-						}else{
-							if ($data_sale->sale_status == 'unpaid'){
-								$harga_total = $data_sale->order_total;
-								$ret["CustomerName"] = substr($data_sale->user_name, 0, 30);
-						    $ret["CurrencyCode"] = "IDR";
-								if ($post->PaidAmount != $harga_total){
-									$ret["PaymentFlagStatus"] = "01";
-							    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembayaran Tidak Sesuai';
-							    $ret["PaymentFlagReason"]["English"] = 'Failed, Payment not match';
-							    $ret["PaidAmount"] = "";
-							    $ret["TotalAmount"] = "";
-								}else{
-									$ret["CompanyCode"] = $this->CompanyCode;
-							    $ret["PaymentFlagStatus"] = "00";
-							    $ret["PaymentFlagReason"]["Indonesian"] = 'Sukses';
-							    $ret["PaymentFlagReason"]["English"] = 'Success';
-							    $ret["PaidAmount"] = $harga_total.".00";
-							    $ret["TotalAmount"] = $harga_total.".00";
-							    // ADMIN MODEL PEMBAYARAN SUKSES
+				if ($get->num_rows() == 1){
+					// Return True
+					$data_sale = $get->row();
+					if (date('Y-m-d', strtotime($data_sale->sale_date)) != date('Y-m-d')){
+						$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+					}else{
+						if ($data_sale->sale_status == 'belum_bayar'){
+							$sale_price = $data_sale->sale_price;
+				    	$sale_ongkir = $data_sale->sale_ongkir;
 
-							    // insert data asli ke db
-									$data_aslixx = array(
-										'bca_trx_id' => $post->CustomerNumber,
-										'bca_virtual_account' => $this->CompanyCode.''.$post->CustomerNumber,
-										'bca_customer_name' => $post->CustomerName,
-										'bca_trx_amount' => $harga_total,
-										'bca_payment_amount' => $harga_total,
-										'bca_cumulative_payment_amount' => '',
-										'bca_payment_ntb' => $post->FlagAdvice,
-										'bca_datetime_payment' => $post->TransactionDate
-									); 
+							if ($data_sale->sale_discount != 0){
+				        $this->db->where('voucher_code', $data_sale->sale_voucher);
+				        $this->db->where('voucher_status', 'T');
+				        $voucher = $this->db->get('master_voucher')->row();
+				        if ($voucher->voucher_type == 'free_ongkir'){
+				          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
+				          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+				        }else if ($voucher->voucher_type == 'minus_sale'){
+				          $sale_price = $sale_price - $data_sale->sale_discount;
+				        }
+				      }
+							$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
+							$ret["CustomerName"] = substr($data_sale->member_nama, 0, 30);
+					    $ret["CurrencyCode"] = "IDR";
+							if ($post->PaidAmount != $harga_total){
+								$ret["PaymentFlagStatus"] = "01";
+						    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembayaran Tidak Sesuai';
+						    $ret["PaymentFlagReason"]["English"] = 'Failed, Payment not match';
+						    $ret["PaidAmount"] = "";
+						    $ret["TotalAmount"] = "";
+							}else{
+								$ret["CompanyCode"] = $this->CompanyCode;
+						    $ret["PaymentFlagStatus"] = "00";
+						    $ret["PaymentFlagReason"]["Indonesian"] = 'Sukses';
+						    $ret["PaymentFlagReason"]["English"] = 'Success';
+						    $ret["PaidAmount"] = $harga_total.".00";
+						    $ret["TotalAmount"] = $harga_total.".00";
+						    // ADMIN MODEL PEMBAYARAN SUKSES
 
-									$this->load->model('adminmodel');
-									$object_updatesale['order_pamentdate'] = date('Y-m-d H:i:s');
-									$object_updatesale['order_tglbayar'] = date('Y-m-d H:i:s');
-									$object_updatesale['order_totalbayar'] = $harga_total;
-									$this->db->where('order_id', $data_sale->order_id);
-									$this->db->update('sc_order', $object_updatesale);
-									$this->adminmodel->konfirmasi_pembelian_skincare($data_sale->order_id, 'paid', 'callback');
-									$this->db->insert('master_callback_bca', $data_aslixx);
-							  }
-					    }else{
-					    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
-				    		$ret["PaymentFlagReason"]["English"] = 'Failed, Already Paid';
-					    }
-					  }
-				  }
-				}else{
-					// 8 digit + nomer secure_id $num_padded = sprintf("%08s", $num);
-					$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
-					$this->db->join('master_member', 'secure_member_id = member_id', 'left');
-					$this->db->where('sale_id', $post->CustomerNumber);
-					$get = $this->db->get('master_sale');
+						    // insert data asli ke db
+								$data_aslixx = array(
+									'bca_trx_id' => $post->CustomerNumber,
+									'bca_virtual_account' => $this->CompanyCode.''.$post->CustomerNumber,
+									'bca_customer_name' => $post->CustomerName,
+									'bca_trx_amount' => $harga_total,
+									'bca_payment_amount' => $harga_total,
+									'bca_cumulative_payment_amount' => '',
+									'bca_payment_ntb' => $post->FlagAdvice,
+									'bca_datetime_payment' => $post->TransactionDate
+								); 
 
-					$ret["CompanyCode"] = $post->CompanyCode;
-			    $ret["CustomerNumber"] = $post->CustomerNumber;
-			    $ret["RequestID"] = $post->RequestID;
-			    $ret["PaymentFlagStatus"] = "01";
-			    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-			    $ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
-			    $ret["CustomerName"] = "";
-			    $ret["CurrencyCode"] = "IDR";
-			    $ret["PaidAmount"] = "0";
-			    $ret["TotalAmount"] = "0";
-
-					if ($get->num_rows() == 1){
-						// Return True
-						$data_sale = $get->row();
-						if (date('Y-m-d', strtotime($data_sale->sale_date)) != date('Y-m-d')){
-							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-						}else{
-							if ($data_sale->sale_status == 'belum_bayar'){
-								$sale_price = $data_sale->sale_price;
-					    	$sale_ongkir = $data_sale->sale_ongkir;
-
-								if ($data_sale->sale_discount != 0){
-					        $this->db->where('voucher_code', $data_sale->sale_voucher);
-					        $this->db->where('voucher_status', 'T');
-					        $voucher = $this->db->get('master_voucher')->row();
-					        if ($voucher->voucher_type == 'free_ongkir'){
-					          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
-					          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
-					        }else if ($voucher->voucher_type == 'minus_sale'){
-					          $sale_price = $sale_price - $data_sale->sale_discount;
-					        }
-					      }
+								$this->load->model('adminmodel');
 								$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
-								$ret["CustomerName"] = substr($data_sale->member_nama, 0, 30);
-						    $ret["CurrencyCode"] = "IDR";
-								if ($post->PaidAmount != $harga_total){
-									$ret["PaymentFlagStatus"] = "01";
-							    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembayaran Tidak Sesuai';
-							    $ret["PaymentFlagReason"]["English"] = 'Failed, Payment not match';
-							    $ret["PaidAmount"] = "";
-							    $ret["TotalAmount"] = "";
-								}else{
-									$ret["CompanyCode"] = $this->CompanyCode;
-							    $ret["PaymentFlagStatus"] = "00";
-							    $ret["PaymentFlagReason"]["Indonesian"] = 'Sukses';
-							    $ret["PaymentFlagReason"]["English"] = 'Success';
-							    $ret["PaidAmount"] = $harga_total.".00";
-							    $ret["TotalAmount"] = $harga_total.".00";
-							    // ADMIN MODEL PEMBAYARAN SUKSES
+								$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s');
+								$object_update_sale['sale_totalbayar'] = $harga_total;
+								$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
+								$this->db->where('sale_id', $data_sale->sale_id);
+								$this->db->update('master_sale', $object_update_sale);
+								$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
+								$this->db->insert('master_callback_bca', $data_aslixx);
 
-							    // insert data asli ke db
-									$data_aslixx = array(
-										'bca_trx_id' => $post->CustomerNumber,
-										'bca_virtual_account' => $this->CompanyCode.''.$post->CustomerNumber,
-										'bca_customer_name' => $post->CustomerName,
-										'bca_trx_amount' => $harga_total,
-										'bca_payment_amount' => $harga_total,
-										'bca_cumulative_payment_amount' => '',
-										'bca_payment_ntb' => $post->FlagAdvice,
-										'bca_datetime_payment' => $post->TransactionDate
-									); 
-
-									$this->load->model('adminmodel');
-									$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
-									$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s');
-									$object_update_sale['sale_totalbayar'] = $harga_total;
-									$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
-									$this->db->where('sale_id', $data_sale->sale_id);
-									$this->db->update('master_sale', $object_update_sale);
-									$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
-<<<<<<< HEAD
-									// $this->adminmodel->konfirmasi_pembelian_skincare($data_sale->sale_id, 'sukses', 'callback');
-=======
->>>>>>> c75f1bda745b61a94a195255580080797bb64f37
-									$this->db->insert('master_callback_bca', $data_aslixx);
-
-									$this->send_wa($data_sale->sale_id, $data_sale->sale_secureid);
-							  }
-					    }else{
-					    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
-				    		$ret["PaymentFlagReason"]["English"] = 'Failed, Already Paid';
-					    }
-					  }
+								$this->send_wa($data_sale->sale_id, $data_sale->sale_secureid);
+						  }
+				    }else{
+				    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
+			    		$ret["PaymentFlagReason"]["English"] = 'Failed, Already Paid';
+				    }
 				  }
-				}
+			  }
 			  // default output
 			  $ret["TransactionDate"] = $post->TransactionDate;
 			  $ret["DetailBills"] = [];
