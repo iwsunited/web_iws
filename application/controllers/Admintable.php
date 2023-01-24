@@ -1811,9 +1811,6 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   }  
 
-<<<<<<< HEAD
-function get_jaringan(){
-=======
   function data_order(){
 
     $list = $this->admintablemodel->get_order(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') );
@@ -1970,7 +1967,6 @@ function get_jaringan(){
   } 
 
   function get_jaringan(){
->>>>>>> c75f1bda745b61a94a195255580080797bb64f37
 
     $list = $this->admintablemodel->get_list_jaringan(get('pin') );
     $data = array();
@@ -1996,22 +1992,12 @@ function get_jaringan(){
 
     $output = array(
       "draw" => get('draw'),
-<<<<<<< HEAD
       "recordsTotal" => '1',//$this->admintablemodel->count_filtered_list_jaringan(get('pin') ),
       "recordsFiltered" => '1',//$this->admintablemodel->count_filtered_list_jaringan(get('pin') ),
       "data" => $data,
     );
     echo json_encode($output);
   }   
-=======
-      "recordsTotal" => $this->admintablemodel->count_filtered_list_jaringan(get('pin') ),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_list_jaringan(get('pin') ),
-      "data" => $data,
-    );
-    echo json_encode($output);
-  }  
-
->>>>>>> c75f1bda745b61a94a195255580080797bb64f37
 }
 
 /* End of file  */
