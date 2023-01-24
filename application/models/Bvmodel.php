@@ -278,7 +278,7 @@ class Bvmodel extends CI_Model {
 						$presentase_bonus 	= $get_paket->paket_pasangan;
 						$flashout 					= $this->bonusmodel->cek_flashout($data->secure_id, $get_paket->paket_flashout);
 						if ( $flashout == TRUE ) {
-							if ($data->secure_status == 'aktif'){
+							if ($data->secure_status != ''){
 								if ($data->secure_access != 99){
 									$this->bonusmodel->insert_pasangan( $data->secure_id, $presentase_bonus);
 									if ($presentase_bonus > 0){
@@ -300,7 +300,7 @@ class Bvmodel extends CI_Model {
 							}
 						}else{
 							if ($get_paket->paket_reward != ''){
-								if ($data->secure_status == 'aktif'){
+								if ($data->secure_status != ''){
 									$this->bonusmodel->insert_reward($data->secure_id, $get_paket->paket_reward);
 								}
 							}

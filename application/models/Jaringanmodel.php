@@ -63,6 +63,39 @@ class Jaringanmodel extends CI_Model {
 
 	}
 
+	public function get_upline_keatas_mode_tabel( $pin = 'IWS0000001')
+	{
+		$this->db->where('secure_username', $pin);
+		$pin = $this->db->get('master_secure');
+
+		if ($pin->num_rows() > 0){
+			$userid = $pin->row()->secure_id;
+			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+      $this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
+      $this->db->join('master_city', 'city_id = member_kota', 'left');
+			$this->db->select('secure_id, secure_username, secure_upline, member_telf, secure_posisi, secure_created, member_nama, city_name, bvjaringan_left, bvjaringan_right');
+			$this->db->where('secure_id', $userid);
+			$get_member = $this->db->get('master_secure')->row();
+			$data_jaringan[] = $get_member;
+			$upline = $get_member->secure_upline;
+			for ($i=$get_member->secure_id; $i > 0; $i--) { 
+				if ($upline != 0){
+					$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+					$this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
+      		$this->db->join('master_city', 'city_id = member_kota', 'left');
+					$this->db->select('secure_id, secure_username, secure_upline, member_telf, secure_posisi, secure_created, member_nama, city_name, bvjaringan_left, bvjaringan_right');
+					$this->db->where('secure_id', $upline);
+					$get_upline = $this->db->get('master_secure')->row();
+					$data_jaringan[] = $get_upline;
+					$upline = $get_upline->secure_upline;
+				}
+			}
+			return $data_jaringan;
+		}else{
+			return false;
+		}
+	}
+
 	public function get_upline_keatas( $user_id = '60469', $where = '')
 	{
 
@@ -155,6 +188,63 @@ class Jaringanmodel extends CI_Model {
 			$data['jenis_paket'] = '0';
 		}
 		return $data;
+	}
+
+
+	public function get_downline($userid='')
+	{
+		$coba_query = $this->db->query('
+			WITH RECURSIVE descendant AS (
+		    SELECT  secure_id,
+								secure_member_id,
+		            secure_username,
+								member_nama,
+								bvjaringan_userid as satu,
+								bvjaringan_left,
+								bvjaringan_right,
+								secure_upline,
+								secure_posisi,
+								secure_created,
+		            0 AS level
+		    FROM master_secure
+		    JOIN master_bvjaringan ON bvjaringan_userid = secure_id
+		    JOIN master_member ON member_id = secure_member_id
+		    WHERE secure_id = '.$userid.'
+		    UNION ALL
+		 
+		    SELECT  ft.secure_id,
+								ft.secure_member_id,
+		            ft.secure_username,
+		            mm.member_nama,
+		            mb.bvjaringan_userid as dua,
+		            mb.bvjaringan_left,
+		            mb.bvjaringan_right,
+								ft.secure_upline,
+								ft.secure_posisi,
+								ft.secure_created,
+		            level + 1
+		    FROM master_secure ft
+				JOIN descendant d ON ft.secure_upline = d.secure_id
+				JOIN master_member mm ON member_id = ft.secure_member_id
+				JOIN master_bvjaringan mb ON bvjaringan_userid = ft.secure_id
+			)
+
+			SELECT  d.secure_id AS secure_id,
+			        d.secure_username AS pin_member,
+			        d.secure_member_id AS secure_member_id,
+			        d.member_nama AS nama_member,
+			        d.satu AS bv_userid,
+			        d.bvjaringan_left AS bv_left,
+			        d.bvjaringan_right AS bv_right,
+			        a.secure_username AS PIN_upline,
+			        d.secure_posisi AS posisi,
+			        d.secure_created AS tanggal_join,
+			        d.level
+			FROM descendant d
+			JOIN master_secure a ON d.secure_upline = a.secure_id
+			ORDER BY tanggal_join,level ;'
+		);	
+		return $coba_query->result_array();
 	}
 
 }

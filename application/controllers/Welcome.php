@@ -19,7 +19,32 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	
+	public function cek_jaringan($secureid='68')
+	{
+		$this->load->model('jaringanmodel');
+		$ok = $this->jaringanmodel->get_upline_keatas_mode_baru($secureid);
+		echo "<pre>";
+		print_r ($ok);
+		echo "</pre>";
+	}
+
+	public function pindah_th($sampai='01')
+	{
+		$this->db->where('YEAR(bvhistori_date)', date('Y', strtotime('2022')) );
+		$this->db->where('MONTH(bvhistori_date)', date('m', strtotime($sampai)) );
+		$get = $this->db->get('master_bvhistori_backupJanganDihapus');
+		$no = 0;
+		foreach ($get->result() as $data) {
+			$insertt[$no]['bvhistori_userid'] = $data->bvhistori_userid;
+			$insertt[$no]['bvhistori_left'] = $data->bvhistori_left;
+			$insertt[$no]['bvhistori_right'] = $data->bvhistori_right;
+			$insertt[$no]['bvhistori_date'] = $data->bvhistori_date;
+			$insertt[$no]['bvhistori_detail'] = $data->bvhistori_detail;
+			$no++;
+		}
+		$this->db->insert_batch('master_bvhistori2', $insertt);
+	}
+
 	public function cek_va($value='')
 	{
 

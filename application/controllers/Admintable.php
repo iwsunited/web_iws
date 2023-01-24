@@ -177,7 +177,9 @@ class Admintable extends CI_Controller {
         $hapus = '<a href="javascript:void(0);" onclick="blacklist('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blacklist" class="btn btn-danger btn-sm " data-id="'.$view->secure_id.'"><i class="mdi mdi-account-remove"></i></a>';
       }
 
-      $row[] = $edit.' '.$jaringan.' '.$coba_notif.' '.$blokir.' '.$hapus;
+      $rjaringan = "<button title='Report Jaringan' type='button' data-toggle='modal' data-title='Report Jaringan' data-href='".base_url('adminmodal/report_jaringan?pin=').$view->secure_id."' class='btn btn-sm btn-dark' data-target='#ajax-modal'> <i class='mdi mdi-network'></i></button>";
+
+      $row[] = $edit.' '.$jaringan.' '.$rjaringan.' '.$coba_notif.' '.$blokir.' '.$hapus;
 
       $data[] = $row;
     }
@@ -1959,6 +1961,39 @@ class Admintable extends CI_Controller {
       "draw" => get('draw'),
       "recordsTotal" => $this->admintablemodel->count_filtered_list_reseller(get('nama') ),
       "recordsFiltered" => $this->admintablemodel->count_filtered_list_reseller(get('nama') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function get_jaringan(){
+
+    $list = $this->admintablemodel->get_list_jaringan(get('pin') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $view->secure_username;
+      $row[] = humanize($view->member_nama);
+      $row[] = $view->city_name;
+      $row[] = '+62'.$view->member_telf;
+      $row[] = angka($view->bvjaringan_left).' BV';
+      $row[] = angka($view->bvjaringan_right).' BV';
+      if ($view->secure_upline != 0){
+        $row[] = userdata(['secure_id' => $view->secure_upline])->secure_username;
+      }else{
+        $row[] = 'PERUSAHAAN';
+      }
+      $row[] = ($view->secure_posisi == '1')? 'L' : 'R';
+      $row[] = date('d F Y H:i:s', strtotime($view->secure_created));
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_list_jaringan(get('pin') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_list_jaringan(get('pin') ),
       "data" => $data,
     );
     echo json_encode($output);

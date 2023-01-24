@@ -48,7 +48,8 @@
                     </select>
                     <select name="tahun1" class="form-control">
                       <option value="2021">2021</option>
-                      <option selected value="2022">2022</option>
+                      <option value="2022">2022</option>
+                      <option selected value="2023">2023</option>
                     </select>
                   </td>
                 </tr>
@@ -57,7 +58,8 @@
                   <td colspan="2">
                     <select name="tahun2" class="form-control">
                       <option value="2021">2021</option>
-                      <option selected value="2022">2022</option>
+                      <option value="2022">2022</option>
+                      <option selected value="2023">2023</option>
                     </select>
                   </td>
                 </tr>

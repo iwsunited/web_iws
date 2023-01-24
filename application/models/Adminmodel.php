@@ -1027,18 +1027,19 @@ class Adminmodel extends CI_Model {
 		$this->db->where('pin_id', $pin_tanpa_iws);
 		$this->db->update('master_pin', $update_pin);
 		
-		// if ($bv < 1000){
-		// 	$paket = 0;
-		// }else if ($bv < 2000){
-		// 	$paket = 5;
-		// }else{
-		// 	$paket = 6;
-		// }
 		if ($bv < 1000){
 			$paket = 0;
+		}else if ($bv < 2000){ //ok
+			$paket = 5;
 		}else{
-			$paket = 4;
-		} // sementara diubah menjadi yg paket 4 semua
+			$paket = 6;
+		}
+		
+		// if ($bv < 1000){
+		// 	$paket = 0;
+		// }else{
+		// 	$paket = 4;
+		// } // sementara diubah menjadi yg paket 4 semua
 
 		$update_secure['secure_serial'] = $get_serial;
 		$update_secure['secure_access'] = '2';
