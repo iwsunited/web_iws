@@ -32,6 +32,8 @@
 			$view_profile 	= FALSE;
 		}
 	}
+	$labelBiaya = '';
+	$labelSetuju = '';
 	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 	$user = userdata();
 	if ($user->member_bank > '3'){
