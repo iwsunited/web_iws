@@ -301,7 +301,7 @@
                 <?php echo form_close(); ?>
                 <?php $this->load->model('jaringanmodel'); ?>
                 <center>
-		  <?php if ($this->session->userdata('secure_id') == '317'){
+                  <?php if ($this->session->userdata('secure_id') == '317'){ 
                     $dissss = '<a href="javascript:" style="cursor: not-allowed;" class="treebox treebox-unavailable"><p><span class="label" style="background-color: #999">UNAVAILABLE</span></p><img class="img-thumbnail img-circle" src="'.base_url('assets/img/user_lock.png').'" width="70"><br></a>';
                     ?>
                     <div class="tree">

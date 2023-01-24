@@ -23,6 +23,16 @@ class Bonusmodel extends CI_Model {
 
 	public function add_bonus_ro($userid='', $amount='0')
 	{
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		$this->db->where('secure_id', $userid);
+		$secure = $this->db->get('master_secure');
+		
+		if ($secure->num_rows() != 0){
+			if ($secure->row()->member_bank == 0){
+				$bns['bonus_status'] = 'arsip';
+				$bns['bonus_notes'] = 'REKENING KOSONG';
+			}
+		}
 		$bns['bonus_secureid'] = $userid;
 		$bns['bonus_amount'] = $amount;
 		$bns['bonus_name'] = 'CASHBACK';

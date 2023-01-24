@@ -326,13 +326,9 @@
 		        <div class="input-group">
 		        	<select name="namabank" id="namabank" class="form-control text-uppercase" required="required">
 		        		<option value="0">Tidak Punya Rekening</option>
-								<?php 
-									$this->db->where('bank_active', 'T');
-									$get_bank  = $this->db->get('master_bank');
-									foreach ($get_bank->result() as $bank) { 
-										echo '<option value="'.$bank->bank_id.'">'.$bank->bank_nama.'</option>';
-									}
-								?>
+		        		<option value="1">BCA</option>
+		        		<option value="2">BRI</option>
+		        		<option value="3">BNI</option>
 							</select>
 		        </div>
 		      </div>

@@ -1,7 +1,14 @@
 <?php 
-	$this->db->where('sale_id', get('id'));
-	$sale = $this->db->get('master_sale')->row();
-	$kurir_pilihan_member = json_decode($sale->sale_datapengiriman);
+	if (get('sc') == true){
+		$this->db->where('order_id', get('id'));
+		$sale = $this->db->get('sc_order')->row();
+		$kurir_pilihan_member = json_decode($sale->sale_kurir);
+	}else{
+		$this->db->where('sale_id', get('id'));
+		$sale = $this->db->get('master_sale')->row();
+		$kurir_pilihan_member = json_decode($sale->sale_datapengiriman);
+	}
+
 	if (strtolower($kurir_pilihan_member->kirim_kurir) == 'iws'){
 ?>
 	<?=form_open('', ['id' =>'ganti_kurir'], ['shop_id' => get('id')]);?>

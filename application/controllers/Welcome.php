@@ -34,24 +34,12 @@ public function cekBonus($value='')
 				$saldo_awal = $get->saldo_keluar;
 				$saldo_akhir = $saldo_awal + $data->bonus_amount;
 
-				$upd['saldo_keluar'] = $saldo_akhir;
-				$this->db->where('saldo_id', $get->saldo_id);
-				$this->db->update('master_saldo', $upd);
-			}
-		}
-
-		echo "<pre>";
-		print_r ($upd);
-		echo "</pre>";
-	}
-
-public function cek_jaringan($secureid='68')
+	public function cek_jaringan($secureid='68')
 	{
 		$this->load->model('jaringanmodel');
 		$ok = $this->jaringanmodel->get_upline_keatas_mode_baru($secureid);
 		echo "<pre>";
 		print_r ($ok);
-		echo "</pre>";	
 }
 
 public function pindah_th()
@@ -59,6 +47,14 @@ public function pindah_th()
 $this->db->where('bvhistori_id >=', '1058820' );
 		$this->db->where('bvhistori_id <=', '1072830' );
 $get = $this->db->get('master_bvhistori_backupJanganDihapus');
+		echo "</pre>";
+	}
+
+	public function pindah_th($sampai='01')
+	{
+		$this->db->where('YEAR(bvhistori_date)', date('Y', strtotime('2022')) );
+		$this->db->where('MONTH(bvhistori_date)', date('m', strtotime($sampai)) );
+		$get = $this->db->get('master_bvhistori_backupJanganDihapus');
 		$no = 0;
 		foreach ($get->result() as $data) {
 			$insertt[$no]['bvhistori_userid'] = $data->bvhistori_userid;
@@ -68,23 +64,58 @@ $get = $this->db->get('master_bvhistori_backupJanganDihapus');
 			$insertt[$no]['bvhistori_detail'] = $data->bvhistori_detail;
 			$no++;
 		}
-		//$this->db->insert_batch('master_bvhistori', $insertt);
+		$this->db->insert_batch('master_bvhistori2', $insertt);
 	}
-	
+
 	public function cek_va($value='')
 	{
-		$kodekotanya = '247-63153';
-    $ex = explode('-', $kodekotanya);
-    if (isset($ex[1])){
-      $kodekotanya = $ex[0];
-    }
 
-    echo $kodekotanya;
+		$no = '90020133';
+		if (substr($no, 0,1) == '9'){ //khusus skincare
+					$nomerID = substr($no, 1,7);
+					$this->db->join('sc_user', 'user_id = order_user', 'left');
+					$this->db->where('order_id', $nomerID);
+					$get = $this->db->get('sc_order');
 
-		// $a = $this->paymentapi->BNI_CEK_VA('shop-487841643090201');
-		// echo "<pre>";
-		// print_r ($a);
-		// echo "</pre>";
+					$ret["CompanyCode"] = 'asd';
+			    $ret["CustomerNumber"] = $no;
+			    $ret["RequestID"] = 'RequestID';
+			    $ret["InquiryStatus"] = "01";
+			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan3';
+			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+			    $ret["CustomerName"] = "";
+			    $ret["CurrencyCode"] = "IDR";
+			    $ret["TotalAmount"] = "";
+
+					if ($get->num_rows() == 1){
+						// Return True
+						$data_sale = $get->row();
+						if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
+							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan1';
+				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+						}else if ($data_sale->order_total < 10){
+							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan2';
+				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+						}else{
+							if ($data_sale->order_status == 'unpaid'){
+								$harga_total = $data_sale->order_total;
+						    $ret["InquiryStatus"] = "00";
+						    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
+						    $ret["InquiryReason"]["English"] = 'Success';
+						    $ret["CustomerName"] = substr($data_sale->user_name, 0, 30);
+						    $ret["CurrencyCode"] = "IDR";
+						    $ret["TotalAmount"] = $harga_total.".00";
+					    }else{
+					    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
+				    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
+					    }
+					  }
+				  }
+				}
+
+			echo "<pre>";
+			print_r ($ret);
+			echo "</pre>";
 	}
 
 	public function bri($value='')

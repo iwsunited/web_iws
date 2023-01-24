@@ -109,11 +109,10 @@
                 <i class="mdi mdi-minus"></i>
                 <div class="form-group">
                   <select name="tahun" class="form-control" id="tahun">
-                    <?php for ($thn=2019; $thn <= date('Y'); $thn++) {
+                    <?php for ($thn=2022; $thn <= date('Y'); $thn++) {
                       $selected = ($tahun == $thn)? 'selected' : ''; 
                       echo '<option value="'.$thn.'" '.$selected.'>'.$thn.'</option>';
                     } ?>
-                    
                   </select>
                 </div>
               <?php echo form_close(); ?> 

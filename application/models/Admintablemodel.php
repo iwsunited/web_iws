@@ -2206,7 +2206,259 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
-////////////////////////////////////////
+	////////////////////////////////////////
+	// ALL ORDER
+	  function get_order($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='')
+	  {
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(order_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($metode_pembayaran != ''){
+	  		$this->db->where('order_paymentmode', $metode_pembayaran);	
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(order_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	if ($filter_status != ''){
+	  		if ($filter_status == 'done'){
+	  			$this->db->or_where('order_status', 'review');
+	  		}
+	  		$this->db->where('order_status', $filter_status);
+	  		
+	  	}
+
+	  	$this->db->join('master_payment', 'payment_id = order_paymentmode', 'left');
+	  	$this->db->join('sc_user', 'user_id = order_user', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'order_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'order_code';
+	  			break;
+	  		case '2':
+	  			$ordering = 'order_date';
+	  			break;
+	  		case '3':
+	  			$ordering = 'user_id';
+	  			break;
+	  		case '4':
+	  			$ordering = 'order_total';
+	  			break;
+	  		case '5':
+	  			$ordering = 'order_status';
+	  			break;
+	  		case '6':
+	  			$ordering = 'order_paymentmode';
+	  			break;
+	  		default:
+	  			$ordering = 'order_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['sc_order', 'sc_user']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_order($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='')
+	  {	
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(order_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($metode_pembayaran != ''){
+	  		$this->db->where('order_paymentmode', $metode_pembayaran);	
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(order_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	if ($filter_status != ''){
+	  		if ($filter_status == 'done'){
+	  			$this->db->or_where('order_status', 'review');
+	  		}
+	  		$this->db->where('order_status', $filter_status);
+	  		
+	  	}
+	  	
+	  	$this->db->join('master_payment', 'payment_id = order_paymentmode', 'left');
+	  	$this->db->join('sc_user', 'user_id = order_user', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'order_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'order_code';
+	  			break;
+	  		case '2':
+	  			$ordering = 'order_date';
+	  			break;
+	  		case '3':
+	  			$ordering = 'user_id';
+	  			break;
+	  		case '4':
+	  			$ordering = 'order_total';
+	  			break;
+	  		case '5':
+	  			$ordering = 'order_status';
+	  			break;
+	  		case '6':
+	  			$ordering = 'order_paymentmode';
+	  			break;
+	  		default:
+	  			$ordering = 'order_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['sc_order', 'sc_user']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// ALL PENGIRIMAN SKINCARE
+	  function get_pengiriman_sc($filter_status= 'resi', $nama = '') 
+	  {
+	  	if ($nama != ''){
+	  		$this->db->like('user_username', $nama, 'BOTH');
+	  	}
+	  	if ($filter_status != ''){
+	  		$this->db->where('order_status', $filter_status);
+	  	}
+	  	$this->db->join('sc_user', 'user_id = order_user', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'order_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'order_code';
+	  			break;
+	  		case '3':
+	  			$ordering = 'order_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'user_username';
+	  			break;
+	  		default:
+	  			$ordering = 'order_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['sc_order', 'sc_user']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_pengiriman_sc($filter_status= 'resi', $nama = '')
+	  {	
+	  	if ($nama != ''){
+	  		$this->db->like('user_username', $nama, 'BOTH');
+	  	}
+	  	if ($filter_status != ''){
+	  		$this->db->where('order_status', $filter_status);
+	  	}
+	  	$this->db->join('sc_user', 'user_id = order_user', 'left');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'order_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'order_code';
+	  			break;
+	  		case '3':
+	  			$ordering = 'order_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'user_username';
+	  			break;
+	  		default:
+	  			$ordering = 'order_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['sc_order', 'sc_user']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// ALL LIST RESELLER
+	  function get_list_reseller($filter_nama='')
+	  {
+	  	$this->db->join('sc_user', 'user_id = reseller_user', 'left');
+	  	$this->db->join('master_city', 'city_id = reseller_kota', 'left');
+	  	if ($filter_nama != ''){
+	  		$this->db->where('user_username', $filter_nama);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'reseller_date';
+	  			break;
+	  		case '2':
+	  			$ordering = 'reseller_status';
+	  			break;
+	  		case '3':
+	  			$ordering = 'reseller_type';
+	  			break;
+	  		case '4':
+	  			$ordering = 'user_username';
+	  			break;
+	  		case '5':
+	  			$ordering = 'city_name';
+	  			break;
+	  		default:
+	  			$ordering = 'reseller_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['sc_reseller', 'sc_user', 'master_city']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_list_reseller($filter_nama='')
+	  {	
+	  	$this->db->join('sc_user', 'user_id = reseller_user', 'left');
+	  	$this->db->join('master_city', 'city_id = reseller_kota', 'left');
+	  	if ($filter_nama != ''){
+	  		$this->db->where('user_username', $filter_nama);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'reseller_date';
+	  			break;
+	  		case '2':
+	  			$ordering = 'reseller_status';
+	  			break;
+	  		case '3':
+	  			$ordering = 'reseller_type';
+	  			break;
+	  		case '4':
+	  			$ordering = 'user_username';
+	  			break;
+	  		case '5':
+	  			$ordering = 'city_name';
+	  			break;
+	  		default:
+	  			$ordering = 'reseller_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['sc_reseller', 'sc_user', 'master_city']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+>>>>>>> c75f1bda745b61a94a195255580080797bb64f37
 	// ALL LIST JARINGAN
 	  function get_list_jaringan($filter_pin='')
 	  {
@@ -2308,6 +2560,8 @@ class Admintablemodel extends CI_Model {
 	  }
   ////////////////////////////////////////
 }
+
+
 
 /* End of file Admintablemodel.php */
 /* Location: ./application/models/Admintablemodel.php */

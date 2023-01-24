@@ -61,20 +61,36 @@ class Payment extends CI_Controller {
 						'bni_payment_ntb' => $data_asli['payment_ntb'],
 						'bni_datetime_payment' => $data_asli['datetime_payment']
 					); 
+					
+					if (substr($data_asli['trx_id'], 0,1) == '9'){ //khusus skincare
+						$nomerID = substr($data_asli['trx_id'], 1,7);
+						$this->db->join('sc_user', 'user_id = order_user', 'left');
+						$this->db->where('order_id', $nomerID);
+						$ordern = $this->db->get('sc_order');
 
-					$this->db->where('sale_orderid', $data_asli['trx_id']);
-					$sale = $this->db->get('master_sale')->row();
+						$object_updatesale['order_pamentdate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
+						$object_updatesale['order_tglbayar'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
+						$object_updatesale['order_totalbayar'] =  date('Y-m-d H:i:s');
+						$this->db->where('order_id', $ordern->order_id);
+						$this->db->update('sc_order', $object_updatesale);
 
-					$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
-					$object_update_sale['sale_totalbayar'] = $data_asli['payment_amount'];
-					$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
-					$this->db->where('sale_id', $sale->sale_id);
-					$this->db->update('master_sale', $object_update_sale);
+						$this->load->model('adminmodel');
+						$this->adminmodel->konfirmasi_pembelian_skincare($ordern->order_id, 'paid', 'callback');
 
-					$this->load->model('adminmodel');
-					$this->adminmodel->konfirmasi_pembelian($sale->sale_id, 'sukses', 'callback');
-					$this->send_wa($sale->sale_id, $sale->sale_secureid);
+					}else{
+						$this->db->where('sale_orderid', $data_asli['trx_id']);
+						$sale = $this->db->get('master_sale')->row();
 
+						$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
+						$object_update_sale['sale_totalbayar'] = $data_asli['payment_amount'];
+						$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
+						$this->db->where('sale_id', $sale->sale_id);
+						$this->db->update('master_sale', $object_update_sale);
+
+						$this->load->model('adminmodel');
+						$this->adminmodel->konfirmasi_pembelian($sale->sale_id, 'sukses', 'callback');
+						$this->send_wa($sale->sale_id, $sale->sale_secureid);
+					}
 					$this->db->insert('master_callback_bni', $data_aslixx);
 					echo '{"status":"000"}';
 					exit;

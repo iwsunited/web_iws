@@ -20,6 +20,21 @@
 	    $ci->before_title = $title;
 	}
 
+	function getAddress($value='', $by = 'subdistrict')
+	{
+		$ci =& get_instance();
+		$get = $ci->db->get_where('master_'.$by, [$by.'_id' => $value])->row_array();
+		$ret = ($by == 'city')? $get[$by.'_type'] : '';
+		$name = ($by == 'provinsi')? $get[$by.'_nama'] : $get[$by.'_name'];
+		$ret .= ' '. $name;
+		return $ret;
+	}
+	
+	function reseller_type($typs = '1'){
+		if ($typs == '1'){$model='Gold';}else if($typs == '2'){$model='Silver';}else{$model='Stockis';}
+		return $model;
+	}
+
 	function get_before() {
 	    $ci =& get_instance();
 	    $ret = '';
@@ -330,4 +345,9 @@
 			}
 			return $ret;
 		}
+	}
+
+	function sc_url($value='')
+	{
+		return 'https://skincare.iwsunited.net/'.$value;
 	}

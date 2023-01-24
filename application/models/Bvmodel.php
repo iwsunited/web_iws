@@ -181,7 +181,8 @@ class Bvmodel extends CI_Model {
 	{
 		$this->load->model('officemodel');
 		$member_baru = $user->secure_id;
-		$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv >=' => $jumlah_bv, 'paket_active' => 'T'])->row()->paket_sponsor;
+		
+		$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv >=' => $jumlah_bv, 'paket_active' => 'T'])->row()->paket_sponsor; 
 		$this->bonusmodel->add_bonus($user, $nominal_bonus_sponsor);
 
 		$sponsor['username'] = userdata(['secure_id' => $user->secure_sponsor])->secure_username;

@@ -421,7 +421,7 @@ class Usermodel extends CI_Model {
 					$return['message'] 	= 'User Terblokir, silahkan aktivasi ulang';
 					$return['button']		= 'AKTIVASI';
 					$this->db->where('secure_username', $username);					
-					$this->db->update('master_secure', ['secure_status' => 'N']);
+					$this->db->update('master_secure', ['secure_status' => 'pasif']);
 					$return['status']		= FALSE;
 				}else{
 					$user = $cek_user->row();
@@ -437,7 +437,7 @@ class Usermodel extends CI_Model {
 								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 1th';
 								$return['status']		= FALSE;
 								$return['button']		= 'AKTIVASI';
-							}						}else{
+						}else{
 							$this->db->where('login_userid', $username);
 							$this->db->delete('master_secure_attemp');
 
@@ -634,9 +634,11 @@ class Usermodel extends CI_Model {
 			if (post('namabank') != '0'){
 				$this->form_validation->set_rules('norekening', 'No Rekening', 'trim|required');
 			}
+			if (post('namabank') > '3'){
+				$this->form_validation->set_rules('setuju', 'Biaya Admin', 'trim|required');
+			}
 		}
 
-		$this->form_validation->set_rules('nickname', 'Nama Panggilan', 'trim|required');
 		$this->form_validation->set_rules('kota_lahir', 'Kota Tempat Lahir', 'trim|required');
 		$this->form_validation->set_rules('tgllahir', 'Tanggal Lahir', 'trim|required');
 		$this->form_validation->set_rules('sex', 'Jenis Kelamin', 'trim|required');
@@ -716,12 +718,15 @@ class Usermodel extends CI_Model {
 		$this->form_validation->set_rules('nama_rekening', 'Nama Rekening', 'trim|required');
 		$this->form_validation->set_rules('nomer_rekening', 'Nomer Rekening', 'trim|required');
 		$this->form_validation->set_rules('bank_id', 'Nama Bank', 'trim|required');
+		if (post('bank_id') > 3){
+			$this->form_validation->set_rules('setuju', 'Biaya Admin', 'trim|required');
+		}
 		if ($this->form_validation->run() == false) {
 			$return['status'] = false;
 			$return['message'] = validation_errors(' ',' <br>');
 		}	
 
-		$userid = secureid();
+		$userid = post('userid');
 
 		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
 		$this->db->where('secure_id', $userid);
