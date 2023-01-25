@@ -2053,6 +2053,7 @@ class Adminmodel extends CI_Model {
 		
 		if ($return['status']){
 			$objects['undangan_theme'] = post('event');
+			$objects['undangan_code'] = strtoupper('HYPNO'.(random_string('alnum', 6)));
 			$objects['undangan_for'] = post('pin');
 			$objects['undangan_name'] = post('name');
 			$this->db->insert('master_undangan', $objects);
