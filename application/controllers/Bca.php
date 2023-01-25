@@ -253,6 +253,38 @@ class Bca extends CI_Controller {
 					    }
 					  }
 				  }
+				}else if (substr($post->CustomerNumber, 0,1) == '8'){ //khusus undangan
+					$nomerID = substr($post->CustomerNumber, 1,7);
+					$this->db->where('undangan_id', $nomerID);
+					$this->db->join('master_themeundangan', 'themeundangan_id = undangan_theme', 'left');
+					$get = $this->db->get('master_undangan');
+
+					$ret["CompanyCode"] = $this->CompanyCode;
+			    $ret["CustomerNumber"] = $post->CustomerNumber;
+			    $ret["RequestID"] = $post->RequestID;
+			    $ret["InquiryStatus"] = "01";
+			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+			    $ret["CustomerName"] = "";
+			    $ret["CurrencyCode"] = "IDR";
+			    $ret["TotalAmount"] = "";
+
+					if ($get->num_rows() == 1){
+						// Return True
+						$data_invite = $get->row();
+						if ($data_invite->undangan_status == 'unpaid'){
+							$harga_total = $data_invite->themeundangan_price;
+					    $ret["InquiryStatus"] = "00";
+					    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
+					    $ret["InquiryReason"]["English"] = 'Success';
+					    $ret["CustomerName"] = substr($data_invite->undangan_name, 0, 30);
+					    $ret["CurrencyCode"] = "IDR";
+					    $ret["TotalAmount"] = $harga_total.".00";
+				    }else{
+				    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
+			    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
+				    }
+				  }
 				}else{
 					$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
 					$this->db->join('master_member', 'secure_member_id = member_id', 'left');
@@ -524,6 +556,69 @@ class Bca extends CI_Controller {
 					    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
 				    		$ret["PaymentFlagReason"]["English"] = 'Failed, Already Paid';
 					    }
+					  }
+				  }
+				}else if (substr($post->CustomerNumber, 0,1) == '8'){ //khusus undangan
+					$nomerID = substr($post->CustomerNumber, 1,7);
+					
+					$this->db->where('undangan_id', $nomerID);
+					$this->db->join('master_themeundangan', 'themeundangan_id = undangan_theme', 'left');
+					$get = $this->db->get('master_undangan');
+
+					$ret["CompanyCode"] = $post->CompanyCode;
+			    $ret["CustomerNumber"] = $post->CustomerNumber;
+			    $ret["RequestID"] = $post->RequestID;
+			    $ret["PaymentFlagStatus"] = "01";
+			    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    $ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
+			    $ret["CustomerName"] = "";
+			    $ret["CurrencyCode"] = "IDR";
+			    $ret["PaidAmount"] = "0";
+			    $ret["TotalAmount"] = "0";
+
+					if ($get->num_rows() == 1){
+						// Return True
+						$data_invite = $get->row();
+						
+						if ($data_invite->undangan_status == 'unpaid'){
+							$harga_total = $data_invite->themeundangan_price;
+							$ret["CustomerName"] = substr($data_invite->undangan_name, 0, 30);
+					    $ret["CurrencyCode"] = "IDR";
+							if ($post->PaidAmount != $harga_total){
+								$ret["PaymentFlagStatus"] = "01";
+						    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembayaran Tidak Sesuai';
+						    $ret["PaymentFlagReason"]["English"] = 'Failed, Payment not match';
+						    $ret["PaidAmount"] = "";
+						    $ret["TotalAmount"] = "";
+							}else{
+								$ret["CompanyCode"] = $this->CompanyCode;
+						    $ret["PaymentFlagStatus"] = "00";
+						    $ret["PaymentFlagReason"]["Indonesian"] = 'Sukses';
+						    $ret["PaymentFlagReason"]["English"] = 'Success';
+						    $ret["PaidAmount"] = $harga_total.".00";
+						    $ret["TotalAmount"] = $harga_total.".00";
+						    // ADMIN MODEL PEMBAYARAN SUKSES
+
+						    // insert data asli ke db
+								$data_aslixx = array(
+									'bca_trx_id' => $post->CustomerNumber,
+									'bca_virtual_account' => $this->CompanyCode.''.$post->CustomerNumber,
+									'bca_customer_name' => $post->CustomerName,
+									'bca_trx_amount' => $harga_total,
+									'bca_payment_amount' => $harga_total,
+									'bca_cumulative_payment_amount' => '',
+									'bca_payment_ntb' => $post->FlagAdvice,
+									'bca_datetime_payment' => $post->TransactionDate
+								); 
+
+								$this->load->model('adminmodel');
+								$object_updatesale['undangan_paymentcode'] = 'Tanggal Bayar : '.date('Y-m-d H:i:s');
+								$object_updatesale['undangan_status'] = 'paid';
+								$this->db->where('undangan_id', $data_invite->undangan_id);
+								$this->db->update('master_undangan', $object_updatesale);
+
+								$this->db->insert('master_callback_bca', $data_aslixx);
+						  }
 					  }
 				  }
 				}else{
