@@ -2011,6 +2011,7 @@ class Admintable extends CI_Controller {
       $row[] = humanize($view->undangan_status);
       $row[] = $view->undangan_for;
       $row[] = $view->undangan_name;
+      $row[] = '0'.$view->member_telf;
       $row[] = $view->undangan_paymentcode;
       $this->allow_delete = $this->accessmodel->CheckHakAccess('delete');
       $hapus = ($this->allow_delete)? '<a href="javascript:void(0);" onclick="hapus_data('.$view->undangan_id.', \'undangan\' )" title="Hapus" class="btn btn-danger btn-sm ml-1" data-id="'.$view->undangan_id.'"><i class="fas fa-trash"></i></a>' : '';

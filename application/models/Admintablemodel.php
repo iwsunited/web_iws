@@ -2565,6 +2565,8 @@ class Admintablemodel extends CI_Model {
 	  {
 		  $this->db->where('themeundangan_id', $filter_event);
 	  	$this->db->join('master_themeundangan', 'themeundangan_id = undangan_theme', 'left');
+	  	$this->db->join('master_secure', 'secure_id = undangan_secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		  
 	  	if ($filter_pin != ''){
 	  		$this->db->where('undangan_for', $filter_pin);
@@ -2593,7 +2595,7 @@ class Admintablemodel extends CI_Model {
 	  			break;
 	  	}
 	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
-	    $this->_get_datatables_query(['master_undangan', 'master_themeundangan']);
+	    $this->_get_datatables_query(['master_undangan', 'master_themeundangan','master_secure','master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
 	    $query = $this->db->get();
@@ -2604,6 +2606,8 @@ class Admintablemodel extends CI_Model {
 	  {
 		  $this->db->where('themeundangan_id', $filter_event);
 	  	$this->db->join('master_themeundangan', 'themeundangan_id = undangan_theme', 'left');
+	  	$this->db->join('master_secure', 'secure_id = undangan_secure_id', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		  
 	  	if ($filter_pin != ''){
 	  		$this->db->where('undangan_for', $filter_pin);
@@ -2632,7 +2636,7 @@ class Admintablemodel extends CI_Model {
 	  			break;
 	  	}
 	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
-	    $this->_get_datatables_query(['master_undangan', 'master_themeundangan']);
+	    $this->_get_datatables_query(['master_undangan', 'master_themeundangan','master_secure','master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }
