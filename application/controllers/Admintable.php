@@ -126,7 +126,7 @@ class Admintable extends CI_Controller {
 
   function userlist(){
 
-    $list = $this->admintablemodel->get_member(get('filter_pin'), get('filter_nama') );
+    $list = $this->admintablemodel->get_member(get('filter_pin'), get('filter_nama'), get('filter_aktif') );
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -159,6 +159,7 @@ class Admintable extends CI_Controller {
       $row[] = number_format($knan, 0, ',','.');
 
       $row[] = '<span style="display:none;">'.strtotime($view->secure_created).'</span>'.date('d F Y H:i:s', strtotime($view->secure_created));
+      $row[] = '<span style="display:none;">'.strtotime($view->secure_last_login).'</span>'.date('d F Y H:i:s', strtotime($view->secure_last_login));
       
       $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
       $jaringan = '<a href="'.base_url('networktree/'.$view->secure_id).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="fas fa-sitemap"></i></a>';
@@ -186,8 +187,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama') ),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama') ),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama'), get('filter_aktif') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama'), get('filter_aktif') ),
       "data" => $data,
     );
     echo json_encode($output);
