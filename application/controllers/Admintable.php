@@ -439,7 +439,11 @@ class Admintable extends CI_Controller {
       $no++;
       $row = array();
       $row[] = $no;
-      $row[] = '<input value="'.date('Y-m-d', strtotime($view->bonus_date)).'|'.$view->bonus_secureid.'|'.$view->bonus_amount.'" type="hidden"> ';
+      $hasil_potongan = $view->bonus_amount;
+      if (($view->member_bank > 3) || ($view->member_bank == '')){
+        $hasil_potongan = $view->bonus_amount-7500;
+      }
+      $row[] = '<input value="'.date('Y-m-d', strtotime($view->bonus_date)).'|'.$view->bonus_secureid.'|'.$hasil_potongan.'" type="hidden"> ';
       $row[] = $view->secure_username;
       $row[] = $view->member_nama;
       $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
@@ -461,7 +465,8 @@ class Admintable extends CI_Controller {
         }
       }
       $row[] = $det;
-      $row[] = uang($view->bonus_amount);
+      
+      $row[] = uang($hasil_potongan);
       $row[] = $view->bank_nama.'<br>'.$view->member_nama_rekening.'<br>'.$view->member_no_rekening;
       $row[] = humanize($view->bonus_status);
       $transfer = '';
@@ -489,7 +494,7 @@ class Admintable extends CI_Controller {
             type="button" 
             data-mode="transferbca"
             data-bank="bca"
-            data-nominal="'.$view->bonus_amount.'"
+            data-nominal="'.$hasil_potongan.'"
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
             class="btn btn-sm btn-warning ml-1 transfer'.$no.'">Online Transfer</button>';
@@ -615,7 +620,11 @@ class Admintable extends CI_Controller {
         $isi .= $key.' ('.$value.') <br>';
       }
       $row[] = $isi;
-      $row[] = uang($view->bonus_amount);
+      $hasil_potongan = $view->bonus_amount;
+      if (($view->member_bank > 3) || ($view->member_bank == '')){
+        $hasil_potongan = $view->bonus_amount-7500;
+      }
+      $row[] = uang($hasil_potongan);
       $row[] = $view->bank_nama.'<br>'.$view->member_nama_rekening.'<br>'.$view->member_no_rekening;
       $row[] = humanize($view->bonus_status);
       $transfer = '';
@@ -624,7 +633,7 @@ class Admintable extends CI_Controller {
         $transfer = '<button 
             type="button" 
             data-mode="terkirim"
-            data-nominal="'.$view->bonus_amount.'"
+            data-nominal="'.$hasil_potongan.'"
             data-bank="bni"
             data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
             data-user="'.$view->bonus_secureid.'"
@@ -635,7 +644,7 @@ class Admintable extends CI_Controller {
             $transfer .= '<button 
                 type="button" 
                 data-mode="transferbni";
-                data-nominal="'.$view->bonus_amount.'"
+                data-nominal="'.$hasil_potongan.'"
                 data-bank="bni";
                 data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
                 data-user="'.$view->bonus_secureid.'"
@@ -764,7 +773,11 @@ class Admintable extends CI_Controller {
       $row[] = 'IFT_BULK';
       $row[] = date('d/m/Y').'&nbsp;';
       $row[] = 'IDR';
-      $row[] = $view->bonus_amount.'&nbsp;';
+      $hasil_potongan = $view->bonus_amount;
+      if (($view->member_bank > 3) || ($view->member_bank == '')){
+        $hasil_potongan = $view->bonus_amount-7500;
+      }
+      $row[] = $view->hasil_potongan.'&nbsp;';
       $keterangan_tambahan = '';
       $cek_saldo = $this->db->get_where('master_saldo', ['saldo_secureid' => $view->bonus_secureid]);
       if ($cek_saldo->num_rows() > 0){
@@ -1051,7 +1064,11 @@ class Admintable extends CI_Controller {
         $isi .= $key.' ('.$value.') <br>';
       }
       $row[] = $isi;
-      $row[] = uang($view->bonus_amount);
+      $hasil_potongan = $view->bonus_amount;
+      if (($view->member_bank > 3) || ($view->member_bank == '')){
+        $hasil_potongan = $view->bonus_amount-7500;
+      }
+      $row[] = uang($hasil_potongan);
       $data[] = $row;
     }
 
@@ -1082,7 +1099,11 @@ class Admintable extends CI_Controller {
       $row[] = $view->bank_nama;
       $row[] = $view->member_nama_rekening;
       $row[] = $view->member_no_rekening;
-      $row[] = uang($view->bonus_amount);
+      $hasil_potongan = $view->bonus_amount;
+      if (($view->member_bank > 3) || ($view->member_bank == '')){
+        $hasil_potongan = $view->bonus_amount-7500;
+      }
+      $row[] = uang($hasil_potongan);
       $data[] = $row;
     }
 
