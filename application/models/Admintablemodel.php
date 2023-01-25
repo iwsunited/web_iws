@@ -2558,6 +2558,85 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// ALL LIST UNDANGAN
+	  function get_list_undangan($filter_pin='',$filter_nama='', $filter_event='1')
+	  {
+		  $this->db->where('themeundangan_id', $filter_event);
+	  	$this->db->join('master_themeundangan', 'themeundangan_id = undangan_theme', 'left');
+		  
+	  	if ($filter_pin != ''){
+	  		$this->db->where('undangan_for', $filter_pin);
+	  	}
+	  	if ($filter_nama != ''){
+	  		$this->db->like('undangan_name', $filter_nama, 'BOTH');
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'undangan_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'undangan_for';
+	  			break;
+	  		case '3':
+	  			$ordering = 'undangan_name';
+	  			break;
+	  		case '4':
+	  			$ordering = 'undangan_paymentcode';
+	  			break;
+	  		case '5':
+	  			$ordering = 'undangan_id';
+	  			break;
+	  		default:
+	  			$ordering = 'undangan_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_undangan', 'master_themeundangan']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_list_undangan($filter_pin='',$filter_nama='', $filter_event='1')
+	  {
+		  $this->db->where('themeundangan_id', $filter_event);
+	  	$this->db->join('master_themeundangan', 'themeundangan_id = undangan_theme', 'left');
+		  
+	  	if ($filter_pin != ''){
+	  		$this->db->where('undangan_for', $filter_pin);
+	  	}
+	  	if ($filter_nama != ''){
+	  		$this->db->like('undangan_name', $filter_nama, 'BOTH');
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'undangan_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'undangan_for';
+	  			break;
+	  		case '3':
+	  			$ordering = 'undangan_name';
+	  			break;
+	  		case '4':
+	  			$ordering = 'undangan_paymentcode';
+	  			break;
+	  		case '5':
+	  			$ordering = 'undangan_id';
+	  			break;
+	  		default:
+	  			$ordering = 'undangan_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_undangan', 'master_themeundangan']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 

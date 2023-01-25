@@ -2025,6 +2025,45 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function save_invite($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = 'Gagal Menyimpan';
+		
+		if ($return['status']){
+			$objects['undangan_status'] = post('status');
+			$objects['undangan_for'] = post('pin');
+			$objects['undangan_name'] = post('name');
+			$this->db->where('undangan_id', post('id'));
+			$this->db->update('master_undangan', $objects);
+
+			$return['type'] = 'success';
+			$return['message'] = 'Tersimpan';
+		}
+	
+		return $return;
+	}
+
+	public function new_invite($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = 'Gagal Menyimpan';
+		
+		if ($return['status']){
+			$objects['undangan_theme'] = post('event');
+			$objects['undangan_for'] = post('pin');
+			$objects['undangan_name'] = post('name');
+			$this->db->insert('master_undangan', $objects);
+
+			$return['type'] = 'success';
+			$return['message'] = 'Tersimpan';
+		}
+	
+		return $return;
+	}
+
 }
 
 /* End of file  */
