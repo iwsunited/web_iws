@@ -857,6 +857,43 @@
       document.execCommand("copy");
     }
 
+    $(function() {
+      <?php
+        if ($this->session->userdata('type') != 'admin'){
+        if (userdata()->secure_webversion != 5){
+      ?>
+      Swal.fire({
+        title: '<strong>Pemberitahuan kepada seluruh member PT. IWSGA</strong>',
+        icon: 'info',
+        html:
+'<p style="text-align:left">Nomor : 13/05.24/IWSGA/I/2023<br>'+
+'<br>'+
+'Sehubungan dengan peningkatan kualitas pelayanan perusahaan dan Menurut KBBI transfer dalam keuangan, Mengacu pada hal tersebut kami pertimbangkan perubahan peraturan tata tertib PT. Indonesia Wijaya Sejahtera Global Asia maka perlu diingatkan Untuk administrasi selain Bank BCA, BRI, dan BNI dikenakan biaya potongan langsung sebesar Rp 6.500 dan tambahan biaya penanganan sebesar Rp 1.000 pada setiap transakasi. <br>'+
+'Untuk pencairan bonus lebih dari 1 bulan yang tidak di cairkan di karenakan data bank kosong maka akan dikenakan potongan sebesar 5%, sedangkan Untuk pencairan bonus lebih dari 1 Tahun akan dikenakan potongan sebesar 10% per tahunnya. Dan untuk lebih dari 2 tahun dengan rekening kosong dengan total bonus di bawah Rp. 10.000.000,- akan kami anggap bonus tersebut hangus.<br>'+
+'Demikian Syarat dan ketentuan ini di atur dalam peraturan perusahaan, menghimbau supaya member selalu aktif dengan menginputkan baik biodata pribadi maupun data bank dengan benar. kami sampaikan agar menjadi perhatian dan dilaksanakan sesuai dengan ketentuan yang berlaku.<br></p>',
+        showCancelButton: false,
+        focusConfirm: false,
+        confirmButtonText:'<i class="fa fa-thumbs-up"></i> Setuju!',
+        confirmButtonAriaLabel: 'Thumbs up, Setuju!',
+      }).then((result) => {
+          if (result.value) {
+            event.preventDefault();
+            $.ajax({
+              url: '<?=base_url('user/agree') ?>',
+              type: 'get',
+              dataType: 'json',
+              data: {new_version:'5'},
+            })
+            .done(function( data ) {
+              location.reload();
+            })
+          }
+        })
+      <?php 
+        }}
+      ?>
+    }); 
+
   </script>
 </body>
 </html>
