@@ -103,7 +103,13 @@ class Main extends CI_Controller {
 		if ($filename == 'register'){
 			$this->load->view('app_registeroutsite', '');
 		}else if($filename == 'undangan'){
-			$this->load->view('app_undangan', ['code' => $pages]);
+			if ($pages == 'pay'){
+				$this->data['pageTitle']	= 'PEMBAYARAN UNDANGAN';
+				$this->load->view('app_payment', ['code' => $userid]);
+			}else{
+				$this->data['pageTitle']	= 'UNDANGAN';
+				$this->load->view('app_undangan', ['code' => $pages]);
+			}
 		}else{
 			
 			if ( isset($_POST['submit_login']) ) {

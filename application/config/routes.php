@@ -25,6 +25,7 @@ $route['adminmodal/(:any)'] 				= 'admin/modal/$1';
 $route['usermodal/(:any)'] 					= 'user/modal/$1';
 
 $route['undangan/(:any)'] 					= 'main/index/undangan/$1';
+$route['undangan/pay/(:any)'] 			= 'main/index/undangan/pay/$1';
 
 $route['default_controller'] = 'main';
 $route['404_override'] = 'main/empatkosongempat';

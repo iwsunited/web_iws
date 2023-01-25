@@ -176,6 +176,22 @@ class Usermodel extends CI_Model {
 		return $return;
 	}
 
+	public function cek_status_bayar_undangan()
+	{
+		$return['status'] = false;
+
+		$this->db->where('undangan_code', post('trx_id'));
+		$get = $this->db->get('master_undangan')->row();
+
+		if ($get->undangan_status == 'paid'){
+			$return['status'] = true;
+			$return['message'] = 'Pembayaran Berhasil';
+			$return['type'] = 'success';
+		}
+
+		return $return;
+	}
+
 	public function save_token($value='')
 	{
 

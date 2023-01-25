@@ -1,5 +1,5 @@
-<?php
 
+<?php
 	$this->db->join('master_themeundangan', 'themeundangan_id = undangan_theme', 'left');
 	$this->db->where('undangan_code', $code);
 	$cek = $this->db->get('master_undangan');
@@ -16,7 +16,7 @@
 	require_once ('fpdf/autoload.php');
 
 	$pdf = new Fpdi();
-	
+	$pdf->SetTitle('Undangan Training : '.$undangan->undangan_name);
 	$pageCount = $pdf->setSourceFile("assets/uploads/others/".$undangan->themeundangan_file);
 
 	$setting_font = json_decode($undangan->themeundangan_font)->font;
@@ -36,11 +36,15 @@
 			$pdf->SetTextColor($setting_color->R, $setting_color->G, $setting_color->B);
 			$pdf->SetXY($setting_x, $setting_y);
 			$pdf->Write(0, humanize($undangan->undangan_name));
+
+
+			$pdf->SetFont($setting_font,$setting_style,$setting_size);
+			$pdf->link($setting_x+30, $setting_y+90, 70, 10, base_url('undangan/pay/'.$code));
+
+
     }
 	}
 	
-	
-
 	$pdf->Output();
 
 ?>
