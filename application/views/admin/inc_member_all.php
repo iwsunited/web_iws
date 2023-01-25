@@ -28,6 +28,13 @@
         <div class="form-group">
             <input type="text" name="nama" id="nama" value="" class="form-control" placeholder="By Nama" >
         </div>
+        <div class="form-group">
+          <select id="aktif" class="form-control">
+            <option value="">Default</option>
+            <option value="1">Tidak Aktif Lebih dari 1 Th</option>
+            <option value="2">Tidak Aktif Lebih dari 2 Th</option>
+          </select>
+        </div>
       <?php echo form_close(); ?> 
 
       <div class="table-responsive ">
@@ -42,6 +49,7 @@
               <th width="5%">KIRI</th>
               <th width="5%">KANAN</th>
               <th width="15%">TANGGAL JOIN</th>
+              <th width="15%">LAST ONLINE</th>
               <th width="5%">OPSI</th>
             </tr>
           </thead>
@@ -74,6 +82,7 @@
             "data": function(data){
               data.filter_pin       = $('#pin').val();
               data.filter_nama      = $('#nama').val();
+              data.filter_aktif      = $('#aktif').val();
             }
         },
         "bFilter": true,
@@ -109,7 +118,7 @@
 
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
-    $('#pin, #nama').change( function() {
+    $('#pin, #nama, #aktif').change( function() {
         $('#data_table').DataTable().ajax.reload();  
     } );
 
