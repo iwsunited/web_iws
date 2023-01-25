@@ -2045,6 +2045,27 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function get_user($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = 'User Tidak Ditemukan';
+		
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		$this->db->where('secure_username', 'IWS'.post('iws'));
+		$cek = $this->db->get('master_secure');
+
+		if ($return['status']){
+			$user = $cek->row();
+			$return['name'] = $user->member_nama;
+			$return['secureid'] = $user->secure_id;
+			$return['type'] = 'success';
+			$return['message'] = '';
+		}
+	
+		return $return;
+	}
+
 	public function new_invite($value='')
 	{
 		$return['status'] = true;
@@ -2054,7 +2075,8 @@ class Adminmodel extends CI_Model {
 		if ($return['status']){
 			$objects['undangan_theme'] = post('event');
 			$objects['undangan_code'] = strtoupper('HYPNO'.(random_string('alnum', 6)));
-			$objects['undangan_for'] = post('pin');
+			$objects['undangan_secure_id'] = post('secure_id');
+			$objects['undangan_for'] = 'IWS'.post('pin');
 			$objects['undangan_name'] = post('name');
 			$this->db->insert('master_undangan', $objects);
 
