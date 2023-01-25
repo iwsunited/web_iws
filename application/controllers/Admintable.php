@@ -441,9 +441,16 @@ class Admintable extends CI_Controller {
       $row = array();
       $row[] = $no;
       $hasil_potongan = $view->bonus_amount;
-      if (($view->member_bank > 3) || ($view->member_bank == '')){
-        $hasil_potongan = $view->bonus_amount-7500;
+      if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Month')) ){
+        $hasil_potongan -= (0.05 * $hasil_potongan);
       }
+      if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Year')) ){
+        $hasil_potongan -= (0.1 * $hasil_potongan);
+      }
+      if (($view->member_bank > 3) || ($view->member_bank == '')){
+        $hasil_potongan -= 7500;
+      }
+
       $row[] = '<input value="'.date('Y-m-d', strtotime($view->bonus_date)).'|'.$view->bonus_secureid.'|'.$hasil_potongan.'" type="hidden"> ';
       $row[] = $view->secure_username;
       $row[] = $view->member_nama;
@@ -622,9 +629,17 @@ class Admintable extends CI_Controller {
       }
       $row[] = $isi;
       $hasil_potongan = $view->bonus_amount;
-      if (($view->member_bank > 3) || ($view->member_bank == '')){
-        $hasil_potongan = $view->bonus_amount-7500;
+      
+      if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Month')) ){
+        $hasil_potongan -= (0.05 * $hasil_potongan);
       }
+      if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Year')) ){
+        $hasil_potongan -= (0.1 * $hasil_potongan);
+      }
+      if (($view->member_bank > 3) || ($view->member_bank == '')){
+        $hasil_potongan -= 7500;
+      }
+
       $row[] = uang($hasil_potongan);
       $row[] = $view->bank_nama.'<br>'.$view->member_nama_rekening.'<br>'.$view->member_no_rekening;
       $row[] = humanize($view->bonus_status);
@@ -775,8 +790,14 @@ class Admintable extends CI_Controller {
       $row[] = date('d/m/Y').'&nbsp;';
       $row[] = 'IDR';
       $hasil_potongan = $view->bonus_amount;
+      if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Month')) ){
+        $hasil_potongan -= (0.05 * $hasil_potongan);
+      }
+      if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Year')) ){
+        $hasil_potongan -= (0.1 * $hasil_potongan);
+      }
       if (($view->member_bank > 3) || ($view->member_bank == '')){
-        $hasil_potongan = $view->bonus_amount-7500;
+        $hasil_potongan -= 7500;
       }
       $row[] = $view->hasil_potongan.'&nbsp;';
       $keterangan_tambahan = '';
@@ -1065,9 +1086,14 @@ class Admintable extends CI_Controller {
         $isi .= $key.' ('.$value.') <br>';
       }
       $row[] = $isi;
-      $hasil_potongan = $view->bonus_amount;
+      if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Month')) ){
+        $hasil_potongan -= (0.05 * $hasil_potongan);
+      }
+      if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Year')) ){
+        $hasil_potongan -= (0.1 * $hasil_potongan);
+      }
       if (($view->member_bank > 3) || ($view->member_bank == '')){
-        $hasil_potongan = $view->bonus_amount-7500;
+        $hasil_potongan -= 7500;
       }
       $row[] = uang($hasil_potongan);
       $data[] = $row;
@@ -1101,8 +1127,14 @@ class Admintable extends CI_Controller {
       $row[] = $view->member_nama_rekening;
       $row[] = $view->member_no_rekening;
       $hasil_potongan = $view->bonus_amount;
+      if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Month')) ){
+        $hasil_potongan -= (0.05 * $hasil_potongan);
+      }
+      if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Year')) ){
+        $hasil_potongan -= (0.1 * $hasil_potongan);
+      }
       if (($view->member_bank > 3) || ($view->member_bank == '')){
-        $hasil_potongan = $view->bonus_amount-7500;
+        $hasil_potongan -= 7500;
       }
       $row[] = uang($hasil_potongan);
       $data[] = $row;
