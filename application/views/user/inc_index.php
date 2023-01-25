@@ -10,6 +10,7 @@
                  <!--breaking news-->
                  <div class="carousel-inner">
                     <?php 
+                    $this->db->order_by('breaking_id', 'desc');
                   $get_breaking = $this->db->get_where('master_breaking', ['breaking_show' => 'Y']);
                   $no = 1;
                   foreach ($get_breaking->result_array() as $data_breaking) {
