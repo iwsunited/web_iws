@@ -57,6 +57,7 @@
               <th width="15%">STATUS</th>
               <th width="10%">PIN</th>
               <th width="15%">Nama</th>
+              <th width="15%">Telf</th>
               <th width="15%">INFO</th>
               <th width="10%">OPSI</th>
             </tr>
