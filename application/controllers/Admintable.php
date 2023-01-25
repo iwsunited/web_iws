@@ -2011,7 +2011,17 @@ class Admintable extends CI_Controller {
       $row[] = humanize($view->undangan_status);
       $row[] = $view->undangan_for;
       $row[] = $view->undangan_name;
-      $row[] = '0'.$view->member_telf;
+      $modal_wa  = ' <button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Kirim WA" 
+          data-modalsize="modal-md"
+          data-href="'.base_url('adminmodal/kirim_wa_undangan?tel='.$view->member_telf.'&wa='.$view->member_wa.'&id='.$view->secure_id.'&code='.$view->undangan_code).'" 
+          class="btn btn-sm btn-success ml-1" 
+          data-target="#ajax-modal">
+          <i class="mdi mdi-whatsapp"></i>
+        </button>';
+      $row[] = '0'.$view->member_telf.$modal_wa;
       $row[] = $view->undangan_paymentcode;
       $this->allow_delete = $this->accessmodel->CheckHakAccess('delete');
       $hapus = ($this->allow_delete)? '<a href="javascript:void(0);" onclick="hapus_data('.$view->undangan_id.', \'undangan\' )" title="Hapus" class="btn btn-danger btn-sm ml-1" data-id="'.$view->undangan_id.'"><i class="fas fa-trash"></i></a>' : '';
@@ -2025,8 +2035,10 @@ class Admintable extends CI_Controller {
           data-target="#ajax-modal">
           <i class="fa fa-edit"></i>
         </button>' : '';
-        $copy = '<div class="input-group"><input class="form-control" type="text" id="link'.$no.'" value="'.base_url('undangan/'.$view->undangan_code).'"><button onclick="copy_text(\'link'.$no.'\')" class="input-group-text btn-success" style="cursor: pointer;" id="basic-addon1"><i class="fa fa-copy"></i></button></div>';
+      $copy = '<div class="input-group"><input class="form-control" type="text" id="link'.$no.'" value="'.base_url('undangan/'.$view->undangan_code).'"><button onclick="copy_text(\'link'.$no.'\')" class="input-group-text btn-success" style="cursor: pointer;" id="basic-addon1"><i class="fa fa-copy"></i></button></div>';
       $row[] = $copy.'<a class="btn btn-sm btn-info ml-1"  href="'.base_url('undangan/'.$view->undangan_code).'" target="_blank"><i class="fa fa-search" title="Lihat Undangan"></i></a>'.$edit.$hapus;
+     
+      $kirim_wa = '<button type="button" class="btn btn-warning send_wa"><i class="fa fa-whatsapp"></i></button>';
       $data[] = $row;
     }
 
