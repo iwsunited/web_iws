@@ -2024,7 +2024,8 @@ class Admintable extends CI_Controller {
           data-target="#ajax-modal">
           <i class="fa fa-edit"></i>
         </button>' : '';
-      $row[] = '<a class="btn btn-sm btn-info ml-1"  href="'.base_url('undangan/'.$view->undangan_code).'" target="_blank"><i class="fa fa-search" title="Lihat Undangan"></i></a>'.$edit.$hapus;
+        $copy = '<div class="input-group"><input class="form-control" type="text" id="link'.$no.'" value="'.base_url('undangan/'.$view->undangan_code).'"><button onclick="copy_text(\'link'.$no.'\')" class="input-group-text btn-success" style="cursor: pointer;" id="basic-addon1"><i class="fa fa-copy"></i></button></div>';
+      $row[] = $copy.'<a class="btn btn-sm btn-info ml-1"  href="'.base_url('undangan/'.$view->undangan_code).'" target="_blank"><i class="fa fa-search" title="Lihat Undangan"></i></a>'.$edit.$hapus;
       $data[] = $row;
     }
 

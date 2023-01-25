@@ -25,6 +25,10 @@
       	<option <?=($invite->undangan_status == 'skip')? 'selected' : ''?> value="skip">Tidak Ikut Acara</option>
       </select>
     </div>
+		<div class="input-group">
+			<input class="form-control" type="text" id="link" value="<?=base_url('undangan/'.$invite->undangan_code)?>">
+			<button type="button" onclick="copy_text('link')" class="input-group-text btn-success" style="cursor: pointer;" id="basic-addon1"><i class="fa fa-copy"></i></button>
+			</div>
 
     <input type="submit" name="ok" value="SIMPAN" class="btn btn-success">
 	</div>
