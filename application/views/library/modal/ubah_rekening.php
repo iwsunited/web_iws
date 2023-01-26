@@ -86,7 +86,7 @@
 		<script type="text/javascript">
 			$('#bank_id').change(function(event) {
 				if ($(this).val() > 3){
-				  title = "Anda akan dikenakan biaya 6.500 setiap transaksi bonus apabila menggunakan Bank ini";
+				  title = "Anda akan dikenakan biaya 6.500 + 1000 setiap transaksi bonus apabila menggunakan Bank ini";
 				  $('.notis').show();
 				  $('#notif').html('Biaya Admin');
 				  $('#contexs').html('<span class="input-group-text" id="basic-addon1"><input type="checkbox" required name="setuju"></span><textarea disabled class="form-control">'+title+'</textarea>');
