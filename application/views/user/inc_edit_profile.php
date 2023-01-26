@@ -343,7 +343,7 @@
 										<script type="text/javascript">
 											$('#piliBank').change(function(event) {
 												if ($(this).val() > 3){
-												  title = "Anda akan dikenakan biaya 6.500 setiap transaksi bonus apabila menggunakan Bank ini";
+												  title = "Anda akan dikenakan biaya 6.500 + 1.000 setiap transaksi bonus apabila menggunakan Bank ini";
 												  $('.notis2').show();
 												  $('#notif2').html('Biaya Admin');
 												  $('#contexs2').html('<span class="input-group-text" id="basic-addon1"><input type="checkbox" required name="setuju"></span><textarea disabled class="form-control">'+title+'</textarea>');
