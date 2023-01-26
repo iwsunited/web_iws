@@ -799,7 +799,7 @@ class Admintable extends CI_Controller {
       if (($view->member_bank > 3) || ($view->member_bank == '')){
         $hasil_potongan -= 7500;
       }
-      $row[] = $view->hasil_potongan.'&nbsp;';
+      $row[] = $hasil_potongan.'&nbsp;';
       $keterangan_tambahan = '';
       $cek_saldo = $this->db->get_where('master_saldo', ['saldo_secureid' => $view->bonus_secureid]);
       if ($cek_saldo->num_rows() > 0){
