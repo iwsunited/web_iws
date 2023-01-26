@@ -1,8 +1,3 @@
-<?php 
-	$this->db->join('master_secure', 'secure_id = rekening_userid', 'left');
-	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-	$data = $this->db->get_where('master_rekening', ['rekening_id' => get('id')])->row();
-?>
 <style type="text/css">
 	.img-container {
 	  position: relative;
@@ -25,170 +20,126 @@
 	  cursor: pointer;
 	  text-align: center;
 	}
+	input::-webkit-outer-spin-button,
+	input::-webkit-inner-spin-button {
+	    /* display: none; <- Crashes Chrome on hover */
+	    -webkit-appearance: none;
+	    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+	}
+
+	input[type=number] {
+	    -moz-appearance:textfield; /* Firefox */
+	}
 
 	.img-container .i:hover {
 	  background-color: black;
 	}
-	.zoom {
-	  transition: transform .2s; /* Animation */
-	  margin: 0 auto;
-	}
-
-	.zoom:hover {
-		margin: 0 auto;
-		display: table;
-	  transform: scale(2); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
-	  z-index: 9999;
-	  position: relative;
-	}
 </style>
 
-<?php echo form_open('', array('id' => 'ubah_rekening'), null); 
-	$ava = $data->rekening_image;
+<?php echo form_open('userdata/ubah_rekening', array('enctype' => 'multipart/form-data', 'id' => 'ubah_rekening'), null); 
+	$ava = 'white.png';
 ?>
+<?=form_hidden('userid', get('userid'));?>
 <div class="row">
 	<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 ">
 		<center class="m-t-30"> 
 			<div class="img-container">
-				<img id="blah" class="zoom" src="<?php echo base_url('assets/uploads/user/rekening/'.$ava) ?>" width="300px">
+				<img id="blah2" src="<?=base_url('assets/uploads/user/rekening/'.$ava)?>" alt="your image" class="text-center" style="padding: 3px; border: 1px solid #ebebeb; cursor: pointer;" width="136" height="136" onClick="$('#upload_files').click()">
 			</div>
-			<p style="font-size: 10px">Buku Rekening Baru</p>
+			<p style="font-size: 10px">Upload Buku/Mutasi Rekening</p>
 		</center>
-	</div>
-	<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-		<legend>Data Member</legend>
-		<div class="form-group">
-			<label>PIN :</label>
-			<span><?=$data->secure_username?></span>
-		</div> 
-		<div class="form-group">
-			<label>Nama Member :</label>
-			<span><?=$data->member_nama?></span>
-		</div>
-	</div>
-	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 ">
-		<legend>Data Lama</legend>
+	
+		<br>
 		<div class="form-group">
 			<label>Nama Pada Rekening :</label>
-			<input type="text" disabled="" class="form-control" value="<?=$data->member_nama_rekening?>">
+			<input type="text" name="nama_rekening" class="form-control" required="">
 		</div>
+		<script type="text/javascript">
+			function isNumberKey(evt){
+		    var charCode = (evt.which) ? evt.which : evt.keyCode;
+		    if (charCode > 31 && (charCode < 48 || charCode > 57))
+		        return false;
+		    return true;
+			}
+		</script>
 		<div class="form-group">
 			<label>Nomer Rekening :</label>
-			<input type="text" disabled="" class="form-control" value="<?=$data->member_no_rekening?>">
+			<input type="number" name="nomer_rekening" onblur="this.value=this.value.replace(/[^\d]/,'')" onkeypress="return isNumberKey(event)" class="form-control" required="">
 		</div>
 
 		<div class="form-group">
 			<label>Jenis Bank :</label>
-			<select class="form-control" disabled="">
+			<select name="bank_id" class="form-control" id="bank_id" required="">
 				<option value="-"> - </option>
 				<?php 
 					$get_bank = $this->db->get('master_bank');
 					foreach ($get_bank->result() as $data_bank) {
-						$selected = ($data_bank->bank_id == $data->member_bank)? 'selected' : '';
-						echo '<option '.$selected.' value="'.$data_bank->bank_id.'">'.$data_bank->bank_nama.'</option>';
+						echo '<option value="'.$data_bank->bank_id.'">'.$data_bank->bank_nama.'</option>';
 					}
 				?>
 			</select>
 		</div>
-	
-	</div>
-	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 " style="border-left: 1px solid #ebebeb">
-		<legend>Data Baru</legend>
-		<div class="form-group">
-			<label>Nama Pada Rekening :</label>
-			<input type="text" name="nama_rekening" class="form-control" value="<?=$data->rekening_name?>">
+		<div class="form-group notis" style="display:none">
+			<label id="notif"></label>
+			<div id="contexs" class="input-group"></div>
 		</div>
-		<div class="form-group">
-			<label>Nomer Rekening :</label>
-			<input type="text" name="nomer_rekening" class="form-control" value="<?=$data->rekening_nomer?>">
-			<input type="hidden" name="member_id" value="<?=$data->member_id?>">
-			<input type="hidden" name="secure_id" value="<?=$data->secure_id?>">
-			<input type="hidden" name="id_rek" value="<?=get('id')?>">
-			<input type="hidden" name="rekening_status" value="suk">
-		</div>
-
-		<div class="form-group">
-			<label>Jenis Bank :</label>
-			<select name="bank_id" class="form-control">
-				<option value="-"> - </option>
-				<?php 
-					$get_bank = $this->db->get('master_bank');
-					foreach ($get_bank->result() as $data_bank) {
-						$selected = ($data_bank->bank_id == $data->rekening_bank)? 'selected' : '';
-						echo '<option '.$selected.' value="'.$data_bank->bank_id.'">'.$data_bank->bank_nama.'</option>';
-					}
-				?>
-			</select>
-		</div>
-	
+		<script type="text/javascript">
+			$('#bank_id').change(function(event) {
+				if ($(this).val() > 3){
+				  title = "Anda akan dikenakan biaya 6.500 + 1.000 setiap transaksi bonus apabila menggunakan Bank ini";
+				  $('.notis').show();
+				  $('#notif').html('Biaya Admin');
+				  $('#contexs').html('<span class="input-group-text" id="basic-addon1"><input type="checkbox" required name="setuju"></span><textarea disabled class="form-control">'+title+'</textarea>');
+				}else{
+					$('.notis').hide();
+				  $('#notif').html('');
+				  $('#contexs').html('');
+				}
+			});
+		</script>
 	</div>
 	<input type="file" name="userfile" id="upload_files" class="" onchange="readURL(this);" style="display: none"><br>
-	<?php if ($data->rekening_status != 'success'){ ?>
-		<button type="submit" class="btn btn-success">SETUJU PERUBAHAN</button>
-		<button type="button" class="btn btn-danger ml-1" data-dismiss="modal" id="taksetuju">TIDAK SETUJU</button>
-	<?php }else{ ?>
-		<button type="button" class="btn btn-danger ml-1" data-dismiss="modal">Close</button>
-	<?php } ?>
-	
+	<button type="submit" class="btn btn-success">SIMPAN</button>
+	<div class="row" style="font-size: 12px">
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 p-3">
+			<b>Info : </b> 
+			<ol>
+				<li>Perubahan data rekening akan berdampak pada semua akun Anda yang terkoneksi</li> 
+				<li>Nama Pemilik Rekening harus disesuaikan dengan Nama sesuai KTP</li>
+				<li>Tim Validasi kami membutuhkan Maksimal 2*24 Jam untuk melakukan pengecekan data</li>
+			</ol>
+		</div>
+	</div>
 	
 </div>
 <?php echo form_close(); ?>
 
 <script type="text/javascript">
-	$('#taksetuju').click(function(event) {
-		id_rek = "<?=get('id')?>";
-    Swal.fire({
-      title: 'Tolak Pengajuan?',
-      input: 'text',
-      text:  'Masukkan Alasan Anda',
-      inputAttributes: {
-        autocapitalize: 'off',
-      },
-      showCancelButton: true,
-      confirmButtonText: 'SIMPAN',
-      preConfirm: (notes) => {
-        return fetch(`<?=base_url('admindata/ubah_rekening_member')?>`, {
-          method: "POST",
-          body: JSON.stringify({notes,rekening_status:'gagal',id_rek})
-          
-        })
-          .then(response => {
-            if (!response.ok) {
-              throw new Error(response.statusText)
-            }
-            return response.json()
-          })
-          .catch(error => {
-            Swal.showValidationMessage(
-              `Request failed: ${error}`
-            )
-          })
-      },
-      allowOutsideClick: () => !Swal.isLoading()
-    }).then((results) => {
-      if (results.value){
-        Swal.fire({
-          title: results.value.message,
-          icon: results.value.type
-        }).then(() => {
-          if (results.value.status){
-            $('#data_table').DataTable().ajax.reload();
-            $('#ajax-modal').modal('hide');
-          }
-        });
 
-      }
-    })
-	});
+	function readURL(input) {
+    if (input.files && input.files[0]) {
+      var reader = new FileReader();
+
+      reader.onload = function (e) {
+          $('#blah2').attr('src', e.target.result);
+      };
+
+      reader.readAsDataURL(input.files[0]);
+    }
+	}
+
 	$('#ubah_rekening').on('submit',(function(e) {
     e.preventDefault();
     var formData = new FormData(this);
     $('body').loading();
     $.ajax({
-      url: '<?php echo base_url('admindata/ubah_rekening_member') ?>',
-      type: 'post',
+      type:'POST',
+      url: '<?=base_url('userdata/ubah_rekening')?>',
+      data:formData,
       dataType: 'json',
-      data: $('#ubah_rekening').serialize(),
+      cache:false,
+      contentType: false,
+      processData: false
 	  })
 		.done(function(data) {
 			$('input[name=csrf_iws]').val( data.csrf_data );
@@ -197,8 +148,7 @@
 	      html: data.message,
 	      icon: data.type
 	    }).then(function(){
-	      if (data.status){$('#data_table').DataTable().ajax.reload();}
-	      $('#ajax-modal').modal('hide');
+	      if (data.status){location.reload();}
 	    });
     })
     .always(function(){
