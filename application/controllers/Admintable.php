@@ -2070,7 +2070,7 @@ class Admintable extends CI_Controller {
           data-toggle="modal" 
           data-title="Kirim WA" 
           data-modalsize="modal-md"
-          data-href="'.base_url('adminmodal/kirim_wa_undangan?id='.$view->undangan_theme.'&tel='.$view->member_telf.'&wa='.$view->member_wa.'&id='.$view->secure_id.'&code='.$view->undangan_code).'" 
+          data-href="'.base_url('adminmodal/kirim_wa_undangan?idundangan='.$view->undangan_theme.'&tel='.$view->member_telf.'&wa='.$view->member_wa.'&id='.$view->secure_id.'&code='.$view->undangan_code).'" 
           class="btn btn-sm btn-success ml-1" 
           data-target="#ajax-modal">
           <i class="mdi mdi-whatsapp"></i>
