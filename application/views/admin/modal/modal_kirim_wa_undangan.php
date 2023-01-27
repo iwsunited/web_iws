@@ -18,4 +18,4 @@
 			<label><a href="https://wa.me/62<?=get('wa')?>" target="_blank">Kirim Ke Nomer WA</a></label>
 		</div>
 	</div>
-</div> 
+</div>
