@@ -1,4 +1,5 @@
 <?php 
+	//$undangan = $this->db->get_where('master_themeundangan', ['themeundangan_id' => get('idundangan')])->row();
 	$user = userdata(['secure_id' => get('id')]);
 	$text_wa = "Halo *".$user->member_nama."* \nAnda Adalah Orang Terpilih,\nIWS Mengundang Anda Secara Ekslusif. \n \nTahun baru, semangat baru!!!\nMasih dalam rangka resolusi di tahun 2023.\n \nIngin Lebih Sukses di IWS ?\nBagaimana caranya mengelola diri yang lebih baik?\nYakinkan pada diri Anda !\nSemua itu akan diungkap dalam Training yang Luar Biasa.\n \nBagi Anda yang terpilih *WAJIB* Untuk mengikuti Training ini.\nBuka Undangan Anda >> ".base_url('undangan/'.get('code'))." \nSelesaikan Administrasi Anda >> ".base_url('undangan/pay/'.get('code'))." \n \nPelatihan ini bukan hanya akan melejitkan kemampuan dan potensi individu, tetapi juga tim kerja.";
 ?>
