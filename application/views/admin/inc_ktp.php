@@ -31,7 +31,7 @@
         <select id="status" class="form-control ml-2" name="status">
             <option value="">Semua</option> 
             <option value="pending" selected="">Pending</option>
-            <option value="sukses">Success</option>
+            <option value="success">Success</option>
             <option value="failed">Ditolak</option>
           </select>
       <?php echo form_close(); ?> 

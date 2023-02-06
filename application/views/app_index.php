@@ -894,6 +894,22 @@
       ?>
     }); 
 
+    function viewPass(vari,vari2 = '') {
+        var x = document.getElementById(vari);
+        if (vari2 !== ''){
+          var y = document.getElementById(vari2);
+        }
+        if (x.type === "password") {
+          x.type = "text";
+          if (vari2 !== ''){ y.type = "text"; }
+          $('.viewPass').addClass('fa-eye-slash');
+        } else {
+          x.type = "password";
+          if (vari2 !== ''){ y.type = "password"; }
+          $('.viewPass').removeClass('fa-eye-slash');
+        }
+      }
+
   </script>
 </body>
 </html>

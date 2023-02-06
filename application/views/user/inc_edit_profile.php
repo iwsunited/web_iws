@@ -86,9 +86,14 @@
 									</div>
 									<div class="col-md-6 col-lg-6">
 										<div class="form-group">
-											<label>Nomor Serial :</label>
-											<input type="text" class="form-control text-uppercase" value="<?=($user->secure_serial == 'no_serial')? 'LAKUKAN PEMBELIAN PRODUK' : $user->secure_serial?>" required="required" readonly disabled>
-										</div>
+                      <label for="showSerial" class="text-uppercase">Serial</label>
+                      <div class="input-group">
+                        <input type="password" class="form-control text-uppercase" value="<?=($user->secure_serial == 'no_serial')? 'LAKUKAN PEMBELIAN PRODUK' : $user->secure_serial?>" required="required" readonly disabled id="showSerial">
+                        <div class="input-group-append">
+                          <button class="btn btn-outline-primary" onclick="viewPass('showSerial')" type="button"><i class="fa fa-eye viewPass"></i></button>
+                        </div>
+                      </div>
+                    </div>
 									</div>
 								</div>
 								<div class="row">

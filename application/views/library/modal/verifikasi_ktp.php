@@ -4,14 +4,15 @@
 ?>
 
 <form id="konfirm_ktp" enctype='multipart/form-data'>
-    <div class="form-group">
-      <label>NO. KTP</label>
-      <input type="text" name="nomor_ktp" class="form-control" width="100%" required="">
-    </div>
-    <div class="form-group">
-      <label>Nama Sesuai KTP</label>
-      <input type="text" name="nama_ktp" class="form-control" width="100%" required="">
-    </div>
+  <input type="hidden" name="userid" class="form-control" value="<?=get('userid')?>">
+  <div class="form-group">
+    <label>NO. KTP</label>
+    <input type="text" name="nomor_ktp" class="form-control" width="100%" required="">
+  </div>
+  <div class="form-group">
+    <label>Nama Sesuai KTP</label>
+    <input type="text" name="nama_ktp" class="form-control" width="100%" required="">
+  </div>
 	<div class="row">
 		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
 			<div class="form-group text-center"><center>

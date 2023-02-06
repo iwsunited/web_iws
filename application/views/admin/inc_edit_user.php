@@ -49,9 +49,14 @@
 									</div>
 									<div class="col-md-6 col-lg-6">
 										<div class="form-group">
-											<label>Nomor Serial :</label>
-											<input type="text" class="form-control text-uppercase" value="<?=($user->secure_serial == 'no_serial')? 'LAKUKAN PEMBELIAN PODUK' : $user->secure_serial?>" required="required" readonly disabled>
-										</div>
+                      <label for="showSerial" class="text-uppercase">Serial</label>
+                      <div class="input-group">
+                        <input type="password" class="form-control text-uppercase" value="<?=($user->secure_serial == 'no_serial')? 'LAKUKAN PEMBELIAN PRODUK' : $user->secure_serial?>" required="required" readonly disabled id="showSerial">
+                        <div class="input-group-append">
+                          <button class="btn btn-outline-primary" onclick="viewPass('showSerial')" type="button"><i class="fa fa-eye viewPass"></i></button>
+                        </div>
+                      </div>
+                    </div>
 									</div>
 								</div>
 								<div class="row">
@@ -73,6 +78,9 @@
 		              	<div class="form-group">
 											<label>Nomor KTP :</label>
 											<input type="text" name="noktp" class="form-control text-uppercase" disabled value="<?=$user->member_ktp?>">
+											<?php if (verified_status($user->secure_id) != 'pending'){ ?>
+												<a data-toggle="modal" data-modalsize="modal-md" data-title="Verifikasi KTP" data-href="<?=base_url('user/modal/verifikasi_ktp?userid='.$user->secure_id)?>" class="" data-target="#ajax-modal" href="javascript:void(0)">Ajukan Koreksi Nama Dan No.KTP</a>
+											<?php }else{ echo '<p class="text-danger">Data sedang dalam proses check oleh Admin</p>'; } ?>
 										</div>
 									</div>
 									<div class="col-md-6 col-lg-6">

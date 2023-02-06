@@ -1083,7 +1083,11 @@ class Usermodel extends CI_Model {
 		$return['status'] = true;
 		$return['type'] = 'error';
 		$return['message'] = 'Gagal Simpan';
-		$userdata = userdata();
+		if (post('userid') != ''){
+			$userdata = userdata(['secure_id' => post('userid')]);
+		}else{
+			$userdata = userdata();
+		}
 		
 		$config['upload_path'] = './assets/uploads/ktp/';
 		$config['allowed_types'] = 'gif|jpg|png|jpeg';
@@ -1128,9 +1132,10 @@ class Usermodel extends CI_Model {
 		}
 	
 		if ($return['status']){
-      $insert['ktp_secureid'] = secureid();
+      $insert['ktp_secureid'] = $userdata->secure_id;
       $insert['ktp_status'] = 'pending';
       $insert['ktp_nama'] = post('nama_ktp');
+      $insert['ktp_nomor'] = post('nomor_ktp');
       $this->db->insert('master_ktp', $insert);
 			
 			$return['type'] = 'success';
