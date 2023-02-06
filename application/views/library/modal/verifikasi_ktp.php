@@ -6,7 +6,7 @@
 <form id="konfirm_ktp" enctype='multipart/form-data'>
     <div class="form-group">
       <label>NO. KTP</label>
-      <input type="text" name="nomor_ktp" class="form-control" width="100%" value="<?=$get->ktp_nomor?>" required="">
+      <input type="text" name="nomor_ktp" class="form-control" width="100%" required="">
     </div>
     <div class="form-group">
       <label>Nama Sesuai KTP</label>
