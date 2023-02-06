@@ -288,9 +288,7 @@
 										<div class="form-group">
 											<label>Nomor Rekening :</label>
 											<input type="text" disabled  class="form-control text-uppercase" required value="<?=$user->member_no_rekening?>" minlength="6" >
-											<?php if ($this->accessmodel->CheckHakAccess('edit') == false){ ?>
 												<div class="text-right"><label><a data-toggle="modal" data-modalsize="modal-md" data-title="Edit Data Rekening" data-href="<?=base_url('user/modal/ubah_rekening?userid='.$user->secure_id)?>" class="" data-target="#ajax-modal" href="javascript:void(0)">Ubah Data Rekening ?</a></label></div>
-											<?php } ?>
 										</div>
 
 									</div>
