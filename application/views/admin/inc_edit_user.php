@@ -9,6 +9,13 @@
 	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 	$user = userdata(['secure_id' => $id_kiriman]);
 	
+	$labelBiaya = '';
+	$labelSetuju = '';
+
+	if ($user->member_bank > '3'){
+		$labelBiaya = 'Biaya Admin';
+		$labelSetuju = '<input type="checkbox" readonly disabled checked> &nbsp;&nbsp;Anda Setuju untuk dikenakan biaya 6.500 setiap transaksi bonus apabila menggunakan Bank ini';
+	}
 ?>
 
 	<div class="page-breadcrumb">
@@ -261,10 +268,10 @@
 							</div>
 							<div class="col-md-12 col-lg-12">
 								<div class="row">
-									<div class="col-md-4 col-lg-4">
+									<div class="col-md-6 col-lg-6">
 		              	<div class="form-group">
 											<label>Nama Bank :</label>
-											<select name="<?=($disabled == false)? 'namabank' : 'bank'?>" class="form-control" disabled>
+											<select disabled id="piliBank" class="form-control" required="required">
 												<option value="0">Tidak Punya Rekening</option>
 												<?php 
 													$this->db->where('bank_active', 'T');
@@ -277,22 +284,35 @@
 											</select>
 										</div>
 									</div>
-									<div class="col-md-4 col-lg-4">
-										<div class="form-group">
-											<label>Nama Rekening :</label>
-											<input type="text" name="<?=($disabled == false)? 'namarekening' : 'namarek'?>"  class="form-control text-uppercase"  value="<?=$user->member_nama_rekening?>" disabled >
-										</div>
-
-									</div>
-									<div class="col-md-4 col-lg-4">
+									<div class="col-md-6 col-lg-6">
 										<div class="form-group">
 											<label>Nomor Rekening :</label>
-											<input type="text" name="<?=($disabled == false)? 'norekening' : 'rek'?>"  class="form-control text-uppercase"  value="<?=$user->member_no_rekening?>" disabled >
+											<input type="text" disabled  class="form-control text-uppercase" required value="<?=$user->member_no_rekening?>" minlength="6" >
 											<?php if ($this->accessmodel->CheckHakAccess('edit') == false){ ?>
 												<div class="text-right"><label><a data-toggle="modal" data-modalsize="modal-md" data-title="Edit Data Rekening" data-href="<?=base_url('user/modal/ubah_rekening?userid='.$user->secure_id)?>" class="" data-target="#ajax-modal" href="javascript:void(0)">Ubah Data Rekening ?</a></label></div>
 											<?php } ?>
 										</div>
 
+									</div>
+									<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+										<div class="form-group notis2">
+											<label id="notif2"><?=$labelBiaya?></label>
+											<div id="contexs2" class="input-group"><?=$labelSetuju?></div>
+										</div>
+										<script type="text/javascript">
+											$('#piliBank').change(function(event) {
+												if ($(this).val() > 3){
+												  title = "Anda akan dikenakan biaya 6.500 + 1.000 setiap transaksi bonus apabila menggunakan Bank ini";
+												  $('.notis2').show();
+												  $('#notif2').html('Biaya Admin');
+												  $('#contexs2').html('<span class="input-group-text" id="basic-addon1"><input type="checkbox" required name="setuju"></span><textarea disabled class="form-control">'+title+'</textarea>');
+												}else{
+													$('.notis2').hide();
+												  $('#notif2').html('');
+												  $('#contexs2').html('');
+												}
+											});
+										</script>
 									</div>
 								</div>
 								<br>
