@@ -68,7 +68,7 @@
 					<div class="form-group">
 		        <label for="ktp">No KTP :</label>
 		        <div class="input-group">
-		        	<input type="text" minlength="16" maxlength="16" name="ktp" id="ktp" class="form-control text-uppercase" required="required">
+		        	<input type="text" minlength="16" maxlength="16" name="ktp" id="ktp" class="form-control text-uppercase" required>
 		        </div>
 		      </div> 
 
