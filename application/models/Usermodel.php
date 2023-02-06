@@ -858,7 +858,7 @@ class Usermodel extends CI_Model {
 			$data_email['content'] = 'forgot';
 			$data_email['additional']['pin_forget'] = $pin;
 			// $this->mainmodel->send_email($userdata->member_email, 'Forget Password', $this->load->view('app_email', $data_email, TRUE));
-			$text = "Hallo, ". $userdata->member_nama." Anda baru saja melupakan password IWS Anda, tenang saja kami akan membantu Anda \nUntuk memastikan akun email ini adalah milikmu, silahkan masukkan kode ini di halaman reset password IWS : \n *".$pin."*\nJika informasi ini dirasa tidak tepat, silakan hubungi kami dalam waktu 48 jam (sejak email ini dikirimkan) untuk meluruskan kesalahan atau mengakses platform yang diberikan untuk meluruskan data pribadi anda. Jika kami tidak menerima informasi dari anda setelah 48 jam, perubahan kontak akan diproses seperti biasa.\n\nSalam hangat,\nTim IWS";
+			$text = "Hallo, ". $userdata->member_nama." Anda baru saja melupakan password IWS Anda, tenang saja kami akan membantu Anda \nUntuk memastikan akun ini adalah milikmu, silahkan masukkan kode ini di halaman reset password IWS : \n *".$pin."*\nJika informasi ini dirasa tidak tepat, silakan hubungi kami dalam waktu 48 jam (sejak pesan ini dikirimkan) untuk meluruskan kesalahan atau mengakses platform yang diberikan untuk meluruskan data pribadi anda. Jika kami tidak menerima informasi dari anda setelah 48 jam, perubahan data kontak akan diproses seperti biasa.\n\nSalam hangat,\nTim IWS";
 			if ($userdata->member_wa != ''){
 				$this->smsmodel->send_wa($userdata->member_wa, $text);
 			}
