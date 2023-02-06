@@ -4,28 +4,37 @@
 ?>
 
 <form id="konfirm_ktp" enctype='multipart/form-data'>
+    <div class="form-group">
+      <label>NO. KTP</label>
+      <input type="text" name="nomor_ktp" class="form-control" width="100%" value="<?=$get->ktp_nomor?>" required="">
+    </div>
+    <div class="form-group">
+      <label>Nama Sesuai KTP</label>
+      <input type="text" name="nama_ktp" class="form-control" width="100%" required="">
+    </div>
 	<div class="row">
 		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-			<div class="form-group text-center">
+			<div class="form-group text-center"><center>
 		    <label for="tanggal" >Foto KTP Anda</label> 
-		    <div class="img-container">
-		      <img id="blah" src="<?=base_url('assets/uploads/ktp/'.$foto)?>" alt="Upload Here" style="padding: 3px; border: 1px solid #ebebeb; cursor: pointer;" width="200" accept="image/*" height="136" onClick="$('#upload_file').click()">
+		    <div class="img-containers">
+		      <img id="blah3" src="<?=base_url('assets/uploads/ktp/'.$foto)?>" alt="Upload Here" style="padding: 3px; border: 1px solid #ebebeb; cursor: pointer;" width="300px" accept="image/*" height="186" onClick="$('#upload_file3').click()">
 		    </div>
 		    <p style="font-size: 10px">Klik untuk mengubah foto</p>
-		    <input type="file" name="ktp" id="upload_file" class="" onchange="readURL(this);" style="display: none">
+		    <input type="file" name="ktp" id="upload_file3" class="" onchange="readURL(this);" style="display: none">
+      </center>
 		  </div>
 		</div>
 	</div>
 
 	<div class="row">
 		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-			<div class="form-group text-center">
-		    <label for="tanggal" >Foto Swafoto dengan KTP</label> 
-		    <div class="img-container">
-		      <img id="blah2" src="<?=base_url('assets/uploads/ktp/'.$swa)?>" alt="Upload Here" style="padding: 3px; border: 1px solid #ebebeb; cursor: pointer;" width="200" accept="image/*" height="136" onClick="$('#upload_file2').click()">
+			<div class="form-group text-center"><center>
+		    <label for="tanggal" >Swafoto dengan KTP</label> 
+		    <div class="img-containers">
+		      <img id="blah2" src="<?=base_url('assets/uploads/ktp/'.$swa)?>" alt="Upload Here" style="padding: 3px; border: 1px solid #ebebeb; cursor: pointer;" width="300px" accept="image/*" height="186" onClick="$('#upload_file2').click()">
 		    </div>
 		    <p style="font-size: 10px">Klik untuk mengubah foto</p>
-		    <input type="file" name="swafoto" id="upload_file2" class="" onchange="readURL2(this);" style="display: none">
+		    <input type="file" name="swafoto" id="upload_file2" class="" onchange="readURL2(this);" style="display: none"></center>
 		  </div>
 		</div>
 	</div>
@@ -38,7 +47,7 @@
       var reader = new FileReader();
 
       reader.onload = function (e) {
-          $('#blah').attr('src', e.target.result);
+          $('#blah3').attr('src', e.target.result);
       };
 
       reader.readAsDataURL(input.files[0]);

@@ -1868,19 +1868,20 @@ class Adminmodel extends CI_Model {
 		if ($return['status']){
 			$get_ktp = $this->db->get_where('master_ktp', ['ktp_id' => post('id')])->row();
 
-			$this->db->where('secure_id', $get_ktp->ktp_secureid);
-			$this->db->update('master_secure', ['secure_verified' => post('data')]);
-
 			$status = (post('data') == 'T')? 'success' : 'failed';
 			$this->db->where('ktp_id', $get_ktp->ktp_id);
 			$this->db->update('master_ktp', ['ktp_status' => $status]);
+			$user = userdata(['secure_id' => $get_ktp->ktp_secureid]);
 
 			$return['type'] = 'success';
 			if (post('data') == 'T'){
+				
+				$this->db->where('member_id', $user->secure_member_id);
+				$updted['member_ktp'] = post('nomor');
+				$updted['member_nama']  = post('nama');
+				$this->db->update('master_member', $updted);
 				$return['message'] = 'KTP Telah di verifikasi';
 			}else{
-
-				$user = userdata(['secure_id' => $get_ktp->ktp_secureid]);
 				$token = $user->secure_tokenweb;
 				$token2 = $user->secure_token;
 				$text_wa = 'Maaf KTP Anda tidak sesuai. Mohon upload ulang data KTP dan pastikan Anda memberikan data yang valid!';

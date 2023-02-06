@@ -1758,7 +1758,7 @@ class Admintable extends CI_Controller {
       $row[] = '<button 
           type="button" 
           data-toggle="modal" 
-          data-modalsize="modal-sm" 
+          data-modalsize="modal-md" 
           data-title="Cek KTP" 
           data-href="'.base_url('adminmodal/ktp?id='.$view->ktp_id).'" 
           class="btn btn-sm btn-info ml-1" 
