@@ -12,6 +12,9 @@
     <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
     <![endif]-->
     <link href="<?=base_url('assets/plugin/bootstrap/css/bootstrap.min.css')?>" rel="stylesheet" id="bootstrap-css">
+    <style type="text/css">
+      @import "assets/dist/css/icons/font-awesome/css/fontawesome-all.css";
+    </style>
     <link href="<?=base_url()?>assets/plugin/sweet-alert/sweetalert.css" rel="stylesheet">
     <script src="<?=base_url('assets/plugin/jquery/jquery.min.js')?>"></script> 
 
@@ -136,12 +139,19 @@
                         <input type="text" name="username" class="form-control text-uppercase" placeholder="IWSXXXXXXX">
                       </div>
                       <div class="form-group">
-                        <label for="exampleInputPassword1">Password Baru</label>
-                        <input type="password" name="password" id="password" class="form-control" placeholder="">
+                        <label for="exampleInputPassword1" class="text-uppercase">Password Baru</label>
+                        <div class="input-group">
+                          <input type="password" name="password" class="form-control" required="" id="password" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                          <div class="input-group-append">
+                            <button class="btn btn-outline-primary" onclick="viewPass('password', 'repassword')" type="button"><i class="fa fa-eye viewPass"></i></button>
+                          </div>
+                        </div>
                       </div>
                       <div class="form-group">
-                        <label for="exampleInputPassword1">Ulangi Password</label>
-                        <input type="password" name="repassword" id="repassword" class="form-control" placeholder="">
+                        <label for="exampleInputPassword1" class="text-uppercase">Ulangi Password</label>
+                        <div class="input-group">
+                          <input type="password" name="repassword" class="form-control" required="" id="repassword" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                        </div>
                       </div>
                       <div class="form-check">
                         <button type="submit" class="btn btn-login float-right">RESET PASSWORD</button>
@@ -186,12 +196,18 @@
                       <p>Selamat Datang di IWS United</p>
                       <div class="form-group">
                         <label for="exampleInputEmail1" class="text-uppercase">ID. Member</label>
-                        <input type="text" name="username" value="<?=get('user')?>" required="" class="form-control text-uppercase" placeholder="">
+                        <input type="text" name="username" value="<?=get('user')?>" required="" class="form-control text-uppercase" placeholder="IWSXXXXXXX">
                       </div>
                       <div class="form-group">
                         <label for="exampleInputPassword1" class="text-uppercase">Sandi</label>
-                        <input type="password" name="password" required="" class="form-control" placeholder="">
+                        <div class="input-group">
+                          <input type="password" name="password" class="form-control" required="" id="pass" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                          <div class="input-group-append">
+                            <button class="btn btn-outline-primary" onclick="viewPass('pass')" type="button"><i class="fa fa-eye viewPass"></i></button>
+                          </div>
+                        </div>
                       </div>
+
                       <div class="form-check pl-0">
                         <label class="form-check-label">
                         <a class="btn btn-default pl-0" href="?forget=true">Lupa Password ?</a>
@@ -255,6 +271,21 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
     </div>
 
     <script type="text/javascript">
+      function viewPass(vari,vari2 = '') {
+        var x = document.getElementById(vari);
+        if (vari2 !== ''){
+          var y = document.getElementById(vari2);
+        }
+        if (x.type === "password") {
+          x.type = "text";
+          if (vari2 !== ''){ y.type = "text"; }
+          $('.viewPass').addClass('fa-eye-slash');
+        } else {
+          x.type = "password";
+          if (vari2 !== ''){ y.type = "password"; }
+          $('.viewPass').removeClass('fa-eye-slash');
+        }
+      }
       function showmodalaktivasi() {
         $('#modal_aktivasi').modal('show');
       }

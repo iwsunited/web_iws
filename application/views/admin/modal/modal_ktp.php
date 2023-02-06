@@ -1,5 +1,5 @@
 <?php 
-	$get = $this->db->get('master_ktp', ['ktp_id' => get('id')])->row();
+	$get = $this->db->get_where('master_ktp', ['ktp_id' => get('id')])->row();
 ?>
 
 <style type="text/css">
@@ -25,10 +25,20 @@
 		<img id="blah" src="<?=base_url('assets/uploads/ktp/'.$get->ktp_swafoto)?>" alt="Upload Here" style="padding: 3px; border: 1px solid #ebebeb; cursor: pointer;" width="200" accept="image/*" height="136" class="zoom">
 	</div>
 </div>
+<br><br>
+<div class="form-group">
+  <label>NO. KTP</label>
+  <input type="text" name="nomor_ktp" id="nomor_ktp" class="form-control" width="100%" value="<?=$get->ktp_nomor?>" required="">
+</div>
+<div class="form-group">
+  <label>Nama Sesuai KTP</label>
+  <input type="text" name="nama_ktp" id="nama_ktp" class="form-control" width="100%" value="<?=$get->ktp_nama?>" required="">
+</div>
 <br>
 <hr>
 <?php if ($get->ktp_status == 'pending'){ ?>
 <div class="row">
+
 	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 		<button type="button" class="btn btn-danger konfirmasi" data-status="F">KTP SALAH</button>		
 	</div>
@@ -42,13 +52,15 @@
 <script type="text/javascript">
 	$('.konfirmasi').click(function(event) {
 		data = $(this).data('status');
+		nomor = $('#nomor_ktp').val();
+		nama = $('#nama_ktp').val();
 		event.preventDefault();
 		$('body').loading();
 		$.ajax({
 		  url: '<?=base_url('admindata/konfirmasi_ktp') ?>',
 		  type: 'post',
 		  dataType: 'json',
-		  data: {id:'<?=get('id')?>', data},
+		  data: {id:'<?=get('id')?>', data, nomor, nama},
 		})
 		.done(function( data ) {
 		  Swal.fire({

@@ -858,7 +858,7 @@ class Usermodel extends CI_Model {
 			$data_email['content'] = 'forgot';
 			$data_email['additional']['pin_forget'] = $pin;
 			// $this->mainmodel->send_email($userdata->member_email, 'Forget Password', $this->load->view('app_email', $data_email, TRUE));
-			$text = "Hallo, ". $userdata->member_nama." Anda baru saja melupakan password IWS Anda, tenang saja kami akan membantu Anda \nUntuk memastikan akun email ini adalah milikmu, silahkan masukkan kode ini di halaman reset password IWS : \n *".$pin."*\nJika informasi ini dirasa tidak tepat, silakan hubungi kami dalam waktu 48 jam (sejak email ini dikirimkan) untuk meluruskan kesalahan atau mengakses platform yang diberikan untuk meluruskan data pribadi anda. Jika kami tidak menerima informasi dari anda setelah 48 jam, perubahan kontak akan diproses seperti biasa.\n\nSalam hangat,\nTim IWS";
+			$text = "Hallo, ". $userdata->member_nama." Anda baru saja melupakan password IWS Anda, tenang saja kami akan membantu Anda \nUntuk memastikan akun ini adalah milikmu, silahkan masukkan kode ini di halaman reset password IWS : \n *".$pin."*\nJika informasi ini dirasa tidak tepat, silakan hubungi kami dalam waktu 48 jam (sejak pesan ini dikirimkan) untuk meluruskan kesalahan atau mengakses platform yang diberikan untuk meluruskan data pribadi anda. Jika kami tidak menerima informasi dari anda setelah 48 jam, perubahan data kontak akan diproses seperti biasa.\n\nSalam hangat,\nTim IWS";
 			if ($userdata->member_wa != ''){
 				$this->smsmodel->send_wa($userdata->member_wa, $text);
 			}
@@ -1097,7 +1097,7 @@ class Usermodel extends CI_Model {
 		$config['width']            =   500;
 		$config['file_name']        =   'KTP-'.$userdata->secure_username.'-'.time();
     $this->load->library('upload', $config);
-		
+		$this->upload->initialize($config);
 		if ( ! $this->upload->do_upload('ktp') ){
 			$return['status'] = false;
 			$return['message'] = $this->upload->display_errors();
@@ -1106,8 +1106,19 @@ class Usermodel extends CI_Model {
 			$insert['ktp_foto'] = $upload_data['file_name'];
 		}
 
-		$config['file_name']        =   'SWA-'.$userdata->secure_username.'-'.time();
-		$this->load->library('upload', $config);
+		$config2['upload_path'] = './assets/uploads/ktp/';
+		$config2['allowed_types'] = 'gif|jpg|png|jpeg';
+		$config2['max_size']  = '5000';
+		$config2['max_width']  = '5000';
+		$config2['max_height']  = '5000';
+		$config2['image_library']    =   'gd2';
+		$config2['create_thumb']     =   false;
+		$config2['maintain_ratio']   =   TRUE;
+		$config2['quality']          =   '80%';
+		$config2['width']            =   500;
+		$config2['file_name']        =   'SWA-'.$userdata->secure_username.'-'.time();
+		$this->load->library('upload', $config2);
+		$this->upload->initialize($config2);
 		if ( ! $this->upload->do_upload('swafoto') ){
 			$return['status'] = false;
 			$return['message'] = $this->upload->display_errors();
@@ -1119,10 +1130,18 @@ class Usermodel extends CI_Model {
 		if ($return['status']){
       $insert['ktp_secureid'] = secureid();
       $insert['ktp_status'] = 'pending';
+      $insert['ktp_nama'] = post('nama_ktp');
       $this->db->insert('master_ktp', $insert);
 			
 			$return['type'] = 'success';
 			$return['message'] = 'KTP Tersimpan, tunggu 1x24 Jam untuk kami melakukan check data Anda. Terima Kasih';
+
+			$text = 'User '.$userdata->member_nama.' Melakukan Perubahan Data KTP';
+			makeNotif($text,'1','2','adminpage/rekening');
+			$this->androidmodel->sendPushNotif($text);
+			$this->androidmodel->sendPushWeb('token_admin', $text,'admin');
+			$this->androidmodel->sendPushAdmin('token_admin', $text, 'admin');
+			$this->smsmodel->send_wa(option('wa_server'),'User *'.$userdata->member_nama.'* Melakukan Perubahan Data KTP');
 		}
 		
 		return $return;

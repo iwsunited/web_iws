@@ -315,20 +315,6 @@
 		}
 	}
 
-	if ( ! function_exists( 'is_verified' ) ) {
-		function is_verified($id='')
-		{
-			$CI 	=& get_instance();
-			$user = ($id == '')? secureid() : $id;
-			$ret = false;
-			$get = $CI->db->get_where('master_secure', ['secure_id' => $user])->row();
-			if ($get->secure_verified == 'T'){
-				$ret = true;
-			}
-			return $ret;
-		}
-	}
-
 	if ( ! function_exists( 'verified_status' ) ) {
 		function verified_status($id='')
 		{
