@@ -36,8 +36,22 @@
 	}
 </style>
 
-<?php echo form_open('userdata/ubah_rekening', array('enctype' => 'multipart/form-data', 'id' => 'ubah_rekening'), null); 
+<?php 
+	$notes = '';
+	$available = true;
+
+	$this->db->order_by('rekening_id', 'desc');
+	$this->db->where('rekening_status', 'sukses');
+	$this->db->where('rekening_userid', get('userid'));
+	$reks = $this->db->get('master_rekening');
+	if ($reks->num_rows() > 0){
+		$rek = $reks->row();
+		if (date('Y-m-d', strtotime($rek->rekening_created)) >= date('Y-m-d', strtotime('-30 days'))){ $available = false; }
+	}
+
 	$ava = 'white.png';
+	if ($available){
+		echo form_open('userdata/ubah_rekening', array('enctype' => 'multipart/form-data', 'id' => 'ubah_rekening'), null); 
 ?>
 <?=form_hidden('userid', get('userid'));?>
 <div class="row">
@@ -99,6 +113,7 @@
 		</script>
 	</div>
 	<input type="file" name="userfile" id="upload_files" class="" onchange="readURL(this);" style="display: none"><br>
+	
 	<button type="submit" class="btn btn-success">SIMPAN</button>
 	<div class="row" style="font-size: 12px">
 		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 p-3">
@@ -107,10 +122,29 @@
 				<li>Perubahan data rekening akan berdampak pada semua akun Anda yang terkoneksi</li> 
 				<li>Nama Pemilik Rekening harus disesuaikan dengan Nama sesuai KTP</li>
 				<li>Tim Validasi kami membutuhkan Maksimal 2*24 Jam untuk melakukan pengecekan data</li>
+				<li>Anda baru dapat mengubah rekening setelah lebih dari 30 Hari</li>
 			</ol>
 		</div>
 	</div>
-	
+<?php }else{ ?>
+	<div class="row" style="font-size: 12px">
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 p-3">
+			<b>Info : </b> 
+			<ol>
+				<?php 
+					if (!$available){
+						$notes = '<li class="text-danger">Data terakhir perubahan rekening '.date('d F Y', strtotime($rek->rekening_created)); 
+						$notes .= "<br>Anda dapat mengubah rekening Anda setelah ".date('d F Y', strtotime($rek->rekening_created.'+30 Days')).'</li>';
+						echo $notes;
+					}
+				?>
+				<li>Perubahan data rekening akan berdampak pada semua akun Anda yang terkoneksi</li> 
+				<li>Nama Pemilik Rekening harus disesuaikan dengan Nama sesuai KTP</li>
+				<li>Tim Validasi kami membutuhkan Maksimal 2*24 Jam untuk melakukan pengecekan data</li>
+			</ol>
+		</div>
+	</div>
+	<?php } ?>
 </div>
 <?php echo form_close(); ?>
 
