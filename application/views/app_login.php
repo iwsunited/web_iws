@@ -13,7 +13,7 @@
     <![endif]-->
     <link href="<?=base_url('assets/plugin/bootstrap/css/bootstrap.min.css')?>" rel="stylesheet" id="bootstrap-css">
     <style type="text/css">
-      @import "assets/dist/css/icons/font-awesome/css/fontawesome-all.css";
+      @import "assets/dist/css/icons/font-awesome/css/fontawesome-all.css?v=";
     </style>
     <link href="<?=base_url()?>assets/plugin/sweet-alert/sweetalert.css" rel="stylesheet">
     <script src="<?=base_url('assets/plugin/jquery/jquery.min.js')?>"></script> 
