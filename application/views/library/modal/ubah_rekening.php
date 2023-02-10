@@ -46,7 +46,7 @@
 	$reks = $this->db->get('master_rekening');
 	if ($reks->num_rows() > 0){
 		$rek = $reks->row();
-		if (date('Y-m-d', strtotime($rek->rekening_created)) >= date('Y-m-d', strtotime('-30 days'))){ $available = false; }
+		if (date('Y-m-d', strtotime($rek->rekening_updated)) >= date('Y-m-d', strtotime('-30 days'))){ $available = false; }
 	}
 
 	$ava = 'white.png';
@@ -133,8 +133,8 @@
 			<ol>
 				<?php 
 					if (!$available){
-						$notes = '<li class="text-danger">Data terakhir perubahan rekening '.date('d F Y', strtotime($rek->rekening_created)); 
-						$notes .= "<br>Anda dapat mengubah rekening Anda setelah ".date('d F Y', strtotime($rek->rekening_created.'+30 Days')).'</li>';
+						$notes = '<li class="text-danger">Data terakhir perubahan rekening '.date('d F Y', strtotime($rek->rekening_updated)); 
+						$notes .= "<br>Anda dapat mengubah rekening Anda setelah ".date('d F Y', strtotime($rek->rekening_updated.'+30 Days')).'</li>';
 						echo $notes;
 					}
 				?>
