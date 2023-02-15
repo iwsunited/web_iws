@@ -5,6 +5,7 @@
 	<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
 		Pengiriman : <br>
 	<?php echo form_open('', ['id' => 'formShipping']); ?>
+
 		<div class="row">
     	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
     		<div class="custom-control custom-radio">
@@ -13,31 +14,37 @@
 	      </div>
     	</div>
     	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+    		<?php 
+					$userdata = userdata();
+					$penerima = $userdata->member_nama;
+					$alamat   = $userdata->member_alamat;
+					$provinsi = $userdata->member_provinsi;
+					$kota     = $userdata->member_kota;
+					$kecamatan     = $userdata->member_kecamatan;
+					$kodepos  = $userdata->member_kodepost;
+					$email    = $userdata->member_email;
+					$notes    = option('add_notes');
+					if (count(explode('+62', $userdata->member_telf)) > 1){
+						$telp = explode('+62', $userdata->member_telf)[1];
+					}else{
+						$telp = explode('+62', $userdata->member_telf)[0];
+					}
+
+					if (($kecamatan == '') || ($alamat == '') || ($provinsi == '') || ($kota == '') || ($kodepos == '') ){
+						echo '<b><a href="'.base_url('page/edit_profile').'">Klik disini untuk melengkapi Alamat Anda di halaman profil.</a></b><br>Silahkan lengkapi alamat jika ingin dikirim langsung ke rumah Anda';
+					}else{
+			
+		?>
     		<div class="custom-control custom-radio">
 	        <input type="radio" id="pengiriman2" required="" name="pengiriman" value="2" class="custom-control-input pilihan" data-id='rumah'>
-	        <label class="custom-control-label" for="pengiriman2">Pengiriman Berbeda</label>
+	        <label class="custom-control-label" for="pengiriman2">Dikirim Ke Rumah</label>
 	      </div>
+	    <?php } ?>
     	</div>
 		</div>
 		<hr>
 
-		<?php 
-			$userdata = userdata();
-			$penerima = $userdata->member_nama;
-			$alamat   = $userdata->member_alamat;
-			$provinsi = $userdata->member_provinsi;
-			$kota     = $userdata->member_kota;
-			$kecamatan     = $userdata->member_kecamatan;
-			$kodepos  = $userdata->member_kodepost;
-			$email    = $userdata->member_email;
-			$notes    = option('add_notes');
-			if (count(explode('+62', $userdata->member_telf)) > 1){
-				$telp = explode('+62', $userdata->member_telf)[1];
-			}else{
-				$telp = explode('+62', $userdata->member_telf)[0];
-			}
-			
-		?>
+
 
 		<script type="text/javascript">
 			var model_kirim = 1;
@@ -53,6 +60,19 @@
 					$('#ongkirnya').show();
 					$('#deskripsi').val('');
 					model_kirim = 2;
+
+	    		$('#kurir').html('<select class="form-control" ><option value=""> Loading </option>;</select>');
+	    		$('#service').html('<select class="form-control" ><option value=""> - </option>;</select>');
+			    $.ajax({
+			    	url: '<?=base_url('ongkirmodel/getkurir')?>',
+			    	type: 'get',
+			    	dataType: 'json',
+			    	data: {kecamatan: <?=$kecamatan?>, provinsi:<?=$provinsi?>},
+			    })
+			    .done(function(data) {
+			    	$('#select_kurir').html(data.view);
+			    });
+
 				}
 			});
 		</script>
@@ -70,14 +90,14 @@
 		    <div class="form-group">
 		      <label for="alamat" >Alamat Penerima :</label>
 		      <div class="input-group">
-		      	<input type="text" name="alamat" id="alamat" value="<?=$alamat?>" class="form-control text-uppercase" >
+		      	<input type="text" disabled id="alamat" value="<?=$alamat?>" class="form-control text-uppercase" >
 		      </div>
 		    </div>
 
 		    <div class="form-group">
 		      <label for="email" >E-Mail :</label>
 		      <div class="input-group">
-		      	<input type="email" name="email" id="email" value="<?=$email?>" class="form-control text-uppercase">
+		      	<input type="email" disabled id="email" value="<?=$email?>" class="form-control text-uppercase">
 		      </div>
 		    </div>
 
@@ -85,7 +105,7 @@
 	        <label for="telp" >No. Telfon :</label>
 	        <div class="input-group">
 						<span class="input-group-text" id="basic-addon1">+62</span>
-	        	<input type="number" name="telp" id="telp" value="<?=ltrim($telp, '0');?>" class="form-control">
+	        	<input type="number" disabled id="telp" value="<?=ltrim($telp, '0');?>" class="form-control">
 	        </div>
 	      </div>
 		    
@@ -95,7 +115,7 @@
 		  	<div class="form-group">
 		      <label for="provinsi" >Provinsi :</label>
 		      <div class="input-group">
-		      	<select name="provinsi" class="form-control text-uppercase" id="provinsi">
+		      	<select disabled class="form-control text-uppercase">
 		      		<option value="" selected="" disabled="">PILIH</option>
 		      		<?php 
 		      			$get_provinsi = $this->db->get('master_provinsi');
@@ -108,38 +128,10 @@
 		      </div>
 		    </div>
 
-		    <script type="text/javascript">
-		    	$('#alamat').change(function(event) {
-						$('#provinsi').val('');
-						$('#kota').html('<select class="form-control" ><option value=""> - </option>;</select>');
-						$('#kecamatan').html('<select class="form-control" ><option value=""> - </option>;</select>');
-						$('#kurir').html('<select class="form-control" ><option value=""> - </option>;</select>');
-						$('#service').html('<select class="form-control" ><option value=""> - </option>;</select>');
-						$('#kodepos').val('');
-					});
-		    	$('#provinsi').change(function(event) {
-		    		$('#kota').html('<select class="form-control" ><option value=""> - </option>;</select>');
-		    		$('#kecamatan').html('<select class="form-control" ><option value=""> - </option>;</select>');
-		    		$('#kurir').html('<select class="form-control" ><option value=""> - </option>;</select>');
-		    		$('#service').html('<select class="form-control" ><option value=""> - </option>;</select>');
-		    		$('#kodepos').val('');
-				    $.ajax({
-				    	url: '<?=base_url('ongkirmodel/loadcity')?>',
-				    	type: 'get',
-				    	dataType: 'json',
-				    	data: {provinsi: $(this).val()},
-				    })
-				    .done(function(data) {
-				    	$('#select_kota').html(data.view);
-				    });
-
-		    	});
-		    </script>
-
 		    <div class="form-group">
 		      <label for="kota">Kota / Kabupaten :</label>
 		      <div class="input-group" id="select_kota">
-		      	<select name="kota" id="kota" class="form-control" >
+		      	<select disabled class="form-control" >
 		      		<option value="" selected="" disabled="">-</option>
 		      		<?php  
 		      			$this->db->where('city_provinceid', $provinsi);
@@ -152,33 +144,13 @@
 		      	</select>
 		      </div>
 		    </div>
-
-		    <script type="text/javascript">
-		    	$('#kota').change(function(event) {
-		    		$('#kecamatan').html('<select class="form-control" ><option value=""> - </option>;</select>');
-		    		$('#kurir').html('<select class="form-control" ><option value=""> - </option>;</select>');
-		    		$('#service').html('<select class="form-control" ><option value=""> - </option>;</select>');
-		    		$('#kodepos').val('');
-				    $.ajax({
-				    	url: '<?=base_url('ongkirmodel/getkecamatan')?>',
-				    	type: 'get',
-				    	dataType: 'json',
-				    	data: {provinsi: $('#provinsi').val(), city: $(this).val()},
-				    })
-				    .done(function(data) {
-				    	$('#select_kecamatan').html(data.view);
-				    	$('#kodepos').val(data.post);
-				    });
-
-		    	});
-		    </script>
 		    
 		    <div class="row">
 		    	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 		    		<div class="form-group">
 				      <label for="kecamatan">Kecamatan :</label>
 				      <div class="input-group" id="select_kecamatan">
-				      	<select name="kecamatan" id="kecamatan" class="form-control" >
+				      	<select disabled class="form-control" >
 				      		<option value=""> - </option>
 				      		<?php  
 				      			$this->db->where('subdistrict_cityid', $kota);
@@ -191,22 +163,6 @@
 				      	</select>
 				      </div>
 				    </div>
-				    <script type="text/javascript">
-				    	$('#kecamatan').change(function(event) {
-				    		$('#kurir').html('<select class="form-control" ><option value=""> - </option>;</select>');
-				    		$('#service').html('<select class="form-control" ><option value=""> - </option>;</select>');
-						    $.ajax({
-						    	url: '<?=base_url('ongkirmodel/getkurir')?>',
-						    	type: 'get',
-						    	dataType: 'json',
-						    	data: {kecamatan: $(this).val(), provinsi:<?=$provinsi?>},
-						    })
-						    .done(function(data) {
-						    	$('#select_kurir').html(data.view);
-						    });
-
-				    	});
-				    </script>
 		    	</div>
 		    	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 		    		<div class="form-group">
