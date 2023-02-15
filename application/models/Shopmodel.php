@@ -158,6 +158,7 @@ class Shopmodel extends CI_Model {
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 		$harga  = $this->cart->total();
 		$userdata = userdata();
+		$penerima  = $userdata->member_nama;
 		$alamat    = $userdata->member_alamat;
 		$provinsi  = $userdata->member_provinsi;
 		$kota      = $userdata->member_kota;
@@ -200,7 +201,7 @@ class Shopmodel extends CI_Model {
 
 		if (post('pengiriman') == 2){
 
-			$this->form_validation->set_rules('penerima', 'Nama Penerima', 'trim|required');
+			// $this->form_validation->set_rules('penerima', 'Nama Penerima', 'trim|required');
 			// $this->form_validation->set_rules('kodepos', 'Kode Pos', 'trim|required');
 			// $this->form_validation->set_rules('email', 'E-Mail', 'trim|required');
 			// $this->form_validation->set_rules('telp', 'No. Telefon', 'trim|required');
@@ -276,7 +277,7 @@ class Shopmodel extends CI_Model {
 			$object['sale_checkoutby']		= 'web';
 			if (post('pengiriman') == 2){
 
-				$sale_datamember['member_name']  			= post('penerima');
+				$sale_datamember['member_name']  			= $penerima;
 				$sale_datamember['member_alamat']  		= $alamat;
 				$sale_datamember['member_email'] 			= strtolower($email);
 				$sale_datamember['member_telf'] 			= ltrim($telp, '0');

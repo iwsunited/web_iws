@@ -83,21 +83,21 @@
 				<div class="form-group">
 		      <label for="penerima" >Nama Penerima :</label>
 		      <div class="input-group">
-		      	<input type="text" name="penerima" id="penerima" value="<?=$penerima?>" class="form-control text-uppercase" >
+		      	<input type="text" disabled value="<?=$penerima?>" class="form-control text-uppercase" >
 		      </div>
 		    </div>
 
 		    <div class="form-group">
 		      <label for="alamat" >Alamat Penerima :</label>
 		      <div class="input-group">
-		      	<input type="text" disabled id="alamat" value="<?=$alamat?>" class="form-control text-uppercase" >
+		      	<input type="text" disabled value="<?=$alamat?>" class="form-control text-uppercase" >
 		      </div>
 		    </div>
 
 		    <div class="form-group">
 		      <label for="email" >E-Mail :</label>
 		      <div class="input-group">
-		      	<input type="email" disabled id="email" value="<?=$email?>" class="form-control text-uppercase">
+		      	<input type="email" disabled value="<?=$email?>" class="form-control text-uppercase">
 		      </div>
 		    </div>
 
