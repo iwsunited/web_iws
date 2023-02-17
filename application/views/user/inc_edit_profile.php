@@ -376,6 +376,7 @@
 					<script type="text/javascript">
 						$('#bigForm').submit(function(event) {
 							event.preventDefault();
+							$('body').loading();
 							$.ajax({
 								url: '<?=base_url('userdata/save_profile')?>',
 								type: 'post',
@@ -389,7 +390,7 @@
 				          html: data.message,
 				          icon: data.type
 		            }).then(function(){
-			            if (data.status){location.reload();}
+			            if (data.status){location.reload();}else{$('body').loading('stop');}
 			          });
 		          });
 						});
@@ -564,6 +565,7 @@
 									});
 									$('#save_password').submit(function(event) {
 										event.preventDefault();
+										$('body').loading();
 										if ($('#new_pass').val() != $('#re_pass').val()){
 											Swal.fire({
 					              title: "PASSWORD",
@@ -584,7 +586,7 @@
 								          html: data.message,
 								          icon: data.type
 						            }).then(function(){
-							            if (data.status){location.reload();}
+							            if (data.status){location.reload();}else{$('body').loading('stop');}
 							          });
 						          });
 										}
