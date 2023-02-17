@@ -390,8 +390,11 @@
 				          html: data.message,
 				          icon: data.type
 		            }).then(function(){
-			            if (data.status){location.reload();}else{$('body').loading('stop');}
+			            if (data.status){location.reload();}
 			          });
+		          });
+		          .always(function(){
+		            $('body').loading('stop');
 		          });
 						});
 					</script>
@@ -586,8 +589,11 @@
 								          html: data.message,
 								          icon: data.type
 						            }).then(function(){
-							            if (data.status){location.reload();}else{$('body').loading('stop');}
+							            if (data.status){location.reload();}
 							          });
+						          });
+						          .always(function(){
+						            $('body').loading('stop');
 						          });
 										}
 									});
