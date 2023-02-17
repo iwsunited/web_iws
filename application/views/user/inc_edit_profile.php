@@ -392,7 +392,7 @@
 		            }).then(function(){
 			            if (data.status){location.reload();}
 			          });
-		          });
+		          })
 		          .always(function(){
 		            $('body').loading('stop');
 		          });
@@ -591,7 +591,7 @@
 						            }).then(function(){
 							            if (data.status){location.reload();}
 							          });
-						          });
+						          })
 						          .always(function(){
 						            $('body').loading('stop');
 						          });
