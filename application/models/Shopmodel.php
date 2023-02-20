@@ -255,7 +255,7 @@ class Shopmodel extends CI_Model {
 		if ($return['status']){
 			$now = strtotime("now");
 			$nomer_order = 'shop-'.$secureid.$now;
-			$pengiriman = (post('pengiriman') == 1)? 'kirim' : 'ambil';
+			$pengiriman = (post('pengiriman') == 1)? 'ambil' : 'kirim';
 
 			$object['sale_orderid'] 			= $nomer_order;
 			$object['sale_secureid'] 			= $secureid;
