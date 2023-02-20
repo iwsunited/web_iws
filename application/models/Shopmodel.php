@@ -182,33 +182,9 @@ class Shopmodel extends CI_Model {
 				$return['message'] = 'Anda sudah melakukan pembelian untuk aktivasi akun, silahkan menunggu konfirmasi Admin apabila Anda sudah melakukan pembayaran, namun apabila Anda ingin mengubah data pembelian, silahkan untuk melakukan pembatalan pembelian sebelumnya dan lakukan pembelian ulang. Terima Kasih';
 			}
 		}
-		/*else{
-			$this->db->where('sale_secureid', $secureid);
-			$this->db->where('sale_status', 'sukses');
-			$cek_sale = $this->db->get('master_sale');
-			if ($cek_sale->num_rows() > 0){
-				foreach( $this->cart->contents() as $cart ){
-					if ($cart['bv'] >= 1000){
-						$return['status'] = false;
-						$return['message'] = 'Akun Anda telah aktif. Anda tidak dapat melakukan pembelian ulang produk Aktivasi';
-						// $this->cart->destroy();
-					}
-				}
-			}
-		}*/
-
-
 
 		if (post('pengiriman') == 2){
 
-			// $this->form_validation->set_rules('penerima', 'Nama Penerima', 'trim|required');
-			// $this->form_validation->set_rules('kodepos', 'Kode Pos', 'trim|required');
-			// $this->form_validation->set_rules('email', 'E-Mail', 'trim|required');
-			// $this->form_validation->set_rules('telp', 'No. Telefon', 'trim|required');
-			// $this->form_validation->set_rules('alamat', 'Alamat', 'trim|required');
-			// $this->form_validation->set_rules('provinsi', 'Provinsi', 'trim|required');
-			// $this->form_validation->set_rules('kota', 'Kota / Kabupaten', 'trim|required');
-			// $this->form_validation->set_rules('kecamatan', 'Kecamatan', 'trim|required');
 			$this->form_validation->set_rules('kurir', 'Kurir', 'trim|required');
 			$this->form_validation->set_rules('service', 'Service Kurir', 'trim|required');
 			$this->form_validation->set_rules('hasil_ongkir', 'Jasa Pengiriman', 'trim|required');
@@ -217,6 +193,24 @@ class Shopmodel extends CI_Model {
 				$return['message'] = validation_errors(' ',' <br>');
 			}
 			$alamat_pengiriman = $alamat;
+		}else if (post('pengiriman') == 3){
+
+			$this->form_validation->set_rules('penerima', 'Nama Penerima', 'trim|required');
+			$this->form_validation->set_rules('kodepos', 'Kode Pos', 'trim|required');
+			$this->form_validation->set_rules('email', 'E-Mail', 'trim|required');
+			$this->form_validation->set_rules('telp', 'No. Telefon', 'trim|required');
+			$this->form_validation->set_rules('alamat', 'Alamat', 'trim|required');
+			$this->form_validation->set_rules('provinsi', 'Provinsi', 'trim|required');
+			$this->form_validation->set_rules('kota', 'Kota / Kabupaten', 'trim|required');
+			$this->form_validation->set_rules('kecamatan', 'Kecamatan', 'trim|required');
+			$this->form_validation->set_rules('kurir', 'Kurir', 'trim|required');
+			$this->form_validation->set_rules('penanganan', 'penanganan', 'trim|required');
+			$this->form_validation->set_rules('service', 'Service Kurir', 'trim|required');
+			$this->form_validation->set_rules('hasil_ongkir', 'Jasa Pengiriman', 'trim|required');
+			if ($this->form_validation->run() == FALSE) {
+				$return['status'] = false;
+				$return['message'] = validation_errors(' ',' <br>');
+			}
 		}else{
 			$alamat_pengiriman = 'DIAMBIL KE KANTOR PUSAT';
 		}
@@ -261,7 +255,7 @@ class Shopmodel extends CI_Model {
 		if ($return['status']){
 			$now = strtotime("now");
 			$nomer_order = 'shop-'.$secureid.$now;
-			$pengiriman = (post('pengiriman') == 2)? 'kirim' : 'ambil';
+			$pengiriman = (post('pengiriman') == 1)? 'kirim' : 'ambil';
 
 			$object['sale_orderid'] 			= $nomer_order;
 			$object['sale_secureid'] 			= $secureid;
@@ -292,10 +286,35 @@ class Shopmodel extends CI_Model {
 				$object['sale_datamember'] 			= json_encode($sale_datamember);
 				$object['sale_datapengiriman'] 	= json_encode($sale_datapengiriman);
 				$object['sale_ongkir']					= $hasil_ongkir;
+			}else if (post('pengiriman') == 3){
+
+				$sale_datamember['member_name']  			= post('penerima');
+				$sale_datamember['member_alamat']  		= post('alamat');
+				$sale_datamember['member_email'] 			= strtolower(post('email'));
+				$sale_datamember['member_telf'] 			= ltrim(post('telp'), '0');
+				$sale_datamember['member_kota']  			= post('kota');
+				$sale_datamember['member_kecamatan']  = post('kecamatan');
+				$sale_datamember['member_provinsi']		= post('provinsi');
+				$sale_datamember['member_pos']				= post('kodepos');
+
+				$sale_datapengiriman['kirim_kurir']   = post('kurir');
+				$sale_datapengiriman['kirim_service'] = explode('-', post('service'))[0];
+
+				$sale_databiayalain['biaya_asuransi'] = post('asuransi');
+				$sale_databiayalain['biaya_bublewrap'] = post('bublewrap');
+				$sale_databiayalain['biaya_penanganan'] = post('penanganan');
+
+
+				$object['sale_datamember'] 			= json_encode($sale_datamember);
+				$object['sale_datapengiriman'] 	= json_encode($sale_datapengiriman);
+				$object['sale_databiayalain'] 	= json_encode($sale_databiayalain);
+				$object['sale_ongkir']					= $hasil_ongkir;
+				$object['sale_biayalain']				= post('asuransi') + post('bublewrap') + post('penanganan');
 			}else{
 				$object['sale_datamember'] 			= '';
 				$object['sale_datapengiriman'] 	= '';
 				$object['sale_ongkir']					= '0';
+				$object['sale_biayalain']				= '0';
 			}
 		
 			$this->db->insert('master_sale', $object);
