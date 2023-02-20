@@ -104,7 +104,7 @@ Data Pembelian
       ?>
     </div>
     <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-right">
-      Biaya Penanganan : 
+      Biaya Lain-lain : 
     </div>
     <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
       <?=uang($sale_biayalain)?>
