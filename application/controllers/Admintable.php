@@ -2104,6 +2104,62 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   }  
 
+  public function warna($status='')
+  {
+    if ($status != 'open'){
+      return '<span class="text-success"><i class="fa fa-lock"></i> '.humanize($status).'</span>';
+    }else{
+      return '<span class="text-danger"><i class="fa fa-lock-open"></i> '.humanize($status).'</span>';
+    }
+  }
+
+  function get_rtiket(){
+
+    $list = $this->admintablemodel->get_rtiket(get('status'), get('mindate'), get('maxdate'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $this->warna($view->tiket_status);
+      $row[] = $view->tiket_no;
+      $row[] = date('d F Y H:i:s', strtotime($view->tiket_created));
+      if ($this->session->userdata('type') == 'admin'){ 
+        $this->db->where('secure_id', $view->tiket_userid);
+        $this->db->join('master_member', 'member_id = secure_member_id', 'left');
+        $cek = $this->db->get('master_secure');
+        if ($cek->num_rows() == 0){
+          $row[] = '';
+          $row[] = '';
+        }else{
+          $user = $cek->row();
+          $row[] = $user->secure_username;
+          $row[] = $user->member_nama;  
+        }
+      }
+      $row[] = $view->topik_name;
+      $row[] = $view->tiket_judul;
+
+      $explode = explode(', ', $view->karyawan_nama);
+      $isi = '';
+      foreach (array_count_values($explode) as $key => $value) {
+        $isi .= $key.', ';
+      }
+      $row[] = substr($isi, 0, -2);
+
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_rtiket(get('status'), get('mindate'), get('maxdate')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_rtiket(get('status'), get('mindate'), get('maxdate')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
 }
 
 /* End of file  */
