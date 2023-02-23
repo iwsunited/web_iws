@@ -2647,6 +2647,94 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// REPORT TIKET
+	  function get_rtiket($status = '', $date_start = '', $date_end = '')
+	  {
+	  	$this->db->join('master_topik', 'topik_id = tiket_topik', 'left');
+  		$this->db->join('master_chat', 'chat_tiketid = tiket_id', 'left');
+  		$this->db->join('master_karyawan', 'karyawan_id = chat_from', 'left');
+  		if ($status != ''){
+  			$this->db->where('tiket_status', $status);
+  		}
+  		if ($date_start != ''){
+	  		$this->db->where('DATE(tiket_created) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(tiket_created) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+  		$this->db->select('*');
+  		$this->db->select('GROUP_CONCAT((karyawan_nama) SEPARATOR "," ) as karyawan_nama');
+  		$this->db->group_by('tiket_no');
+  		$this->_get_datatables_query(['master_tiket', 'master_topik','master_karyawan']);
+  	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'tiket_id';
+	  			break;
+	  		case '2':
+	  			$ordering = 'tiket_created';
+	  			break;
+	  		case '4':
+	  			$ordering = 'tiket_topik';
+	  			break;
+	  		case '5':
+	  			$ordering = 'tiket_judul';
+	  			break;
+	  		default:
+	  			$ordering = 'tiket_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_rtiket($status = '', $date_start = '', $date_end = '')
+	  {	
+	  	$this->db->join('master_topik', 'topik_id = tiket_topik', 'left');
+  		$this->db->join('master_chat', 'chat_tiketid = tiket_id', 'left');
+  		$this->db->join('master_karyawan', 'karyawan_id = chat_from', 'left');
+  		if ($status != ''){
+  			$this->db->where('tiket_status', $status);
+  		}
+  		if ($date_start != ''){
+	  		$this->db->where('DATE(tiket_created) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(tiket_created) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+  		$this->db->select('*');
+  		$this->db->select('GROUP_CONCAT((karyawan_nama) SEPARATOR "," ) as karyawan_nama');
+  		$this->db->group_by('tiket_no');
+  		$this->_get_datatables_query(['master_tiket', 'master_topik','master_karyawan']);
+	  
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'tiket_id';
+	  			break;
+	  		case '2':
+	  			$ordering = 'tiket_created';
+	  			break;
+	  		case '4':
+	  			$ordering = 'tiket_topik';
+	  			break;
+	  		case '5':
+	  			$ordering = 'tiket_judul';
+	  			break;
+	  		default:
+	  			$ordering = 'tiket_created';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
 }
 
 
