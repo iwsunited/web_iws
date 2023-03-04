@@ -1367,7 +1367,7 @@ class Admintable extends CI_Controller {
 
   function transaksi_bank(){
 
-    $list = $this->admintablemodel->get_transaksi_bank(get('date_start'), get('date_end'), get('bank'));
+    $list = $this->admintablemodel->get_transaksi_bank(get('date_start'), get('date_end'));
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -1383,8 +1383,10 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_transaksi_bank(get('date_start'), get('date_end'), get('bank')),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_transaksi_bank(get('date_start'), get('date_end'), get('bank')),
+      "totalMasuk" => uang($this->admintablemodel->sum_transaksi_bank(get('date_start'), get('date_end'),'C')->total),
+      "totalKeluar" => uang($this->admintablemodel->sum_transaksi_bank(get('date_start'), get('date_end'),'D')->total),
+      "recordsTotal" => $this->admintablemodel->count_filtered_transaksi_bank(get('date_start'), get('date_end')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_transaksi_bank(get('date_start'), get('date_end')),
       "data" => $data,
     );
     echo json_encode($output);
@@ -1410,6 +1412,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
+      "totalMasuk" => uang($this->admintablemodel->sum_mutasi_bank(get('date_start'), get('date_end'), get('bank'),'C')->total),
+      "totalKeluar" => uang($this->admintablemodel->sum_mutasi_bank(get('date_start'), get('date_end'), get('bank'),'D')->total),
       "recordsTotal" => $this->admintablemodel->count_filtered_mutasi_bank(get('date_start'), get('date_end'), get('bank')),
       "recordsFiltered" => $this->admintablemodel->count_filtered_mutasi_bank(get('date_start'), get('date_end'), get('bank')),
       "data" => $data,
