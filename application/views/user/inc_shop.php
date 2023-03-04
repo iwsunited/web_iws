@@ -25,7 +25,7 @@
   .product-grid2 .social li button:after{content:'';height:15px;width:15px;border-radius:0;transform:translateX(50%) rotate(45deg);top:-22px;z-index:-1}
   .product-grid2 .social li button:hover:after,.product-grid2 .social li button:hover:before{opacity:1}
   .product-grid2 .add-to-cart{color:#fff;background-color:#404040;font-size:15px;text-align:center;width:100%;padding:10px 0;display:block;position:absolute;left:0;bottom:-100%;transition:all .3s}
-  .product-grid2 .add-to-cart:hover{background-color:#3498db;text-decoration:none}
+  .product-grid2 .add-to-cart:hover{background-color:var(--primary);text-decoration:none}
   .product-grid2:hover .add-to-cart{bottom:0}
   .product-grid2 .product-new-label{background-color:#3498db;color:#fff;font-size:17px;padding:5px 10px;position:absolute;right:0;top:0;transition:all .3s}
   .product-grid2:hover .product-new-label{opacity:0}
