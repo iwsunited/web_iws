@@ -27,7 +27,7 @@
       $array_css  = array();
       $array_js   = array();
 
-      $array_css[]  = 'assets/css/login-page.css?v=1.2';
+      $array_css[]  = 'assets/css/login-page.css?v=1.3';
 
       foreach ($array_css as $css) {
         echo '<link rel="stylesheet" href="'.base_url($css).'">';
