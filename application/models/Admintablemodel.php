@@ -1333,11 +1333,9 @@ class Admintablemodel extends CI_Model {
 
   ////////////////////////////////////////
 	// TRANSAKSI_BNI
-	  function get_transaksi_bank($date_start = '', $date_end = '', $bank = '')
+	  function get_transaksi_bank($date_start = '', $date_end = '')
 	  {
-	  	if ($bank != ''){
-	  		$this->db->where('trbank_bank', $bank);
-	  	}
+	  	$this->db->where('trbank_bank', 'BNI');
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(trbank_date) >= ', date('Y-m-d', strtotime($date_start)));
 	  	}
@@ -1372,11 +1370,9 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_transaksi_bank($date_start = '', $date_end = '', $bank = '')
+	  function count_filtered_transaksi_bank($date_start = '', $date_end = '')
 	  {	
-	  	if ($bank != ''){
-	  		$this->db->where('trbank_bank', $bank);
-	  	}
+	  	$this->db->where('trbank_bank', 'BNI');
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(trbank_date) >= ', date('Y-m-d', strtotime($date_start)));
 	  	}
@@ -1407,6 +1403,26 @@ class Admintablemodel extends CI_Model {
 	    $this->_get_datatables_query(['master_trbank']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
+	  }
+
+	  function sum_transaksi_bank($date_start = '', $date_end = '', $summing = '')
+	  {	
+	  	$this->db->where('trbank_bank', 'BNI');
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(trbank_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(trbank_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	
+	    $this->_get_datatables_query(['master_trbank']);
+	    if ($summing == 'C'){
+	    	$this->db->select_sum('trbank_masuk', 'total');
+	    }else{
+	    	$this->db->select_sum('trbank_keluar', 'total');
+	    }
+	    $query = $this->db->get();
+	    return $query->row();
 	  }
   ////////////////////////////////////////
 
@@ -1486,6 +1502,26 @@ class Admintablemodel extends CI_Model {
 	    $this->_get_datatables_query(['master_mutasi']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
+	  }
+
+	  function sum_mutasi_bank($date_start = '', $date_end = '', $bank = '', $summing = '')
+	  {	
+	  	if ($bank != ''){
+	  		$this->db->where('mutasi_bank', $bank);
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(mutasi_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(mutasi_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	
+	  	$this->db->where('mutasi_type', $summing);
+	  	
+	    $this->_get_datatables_query(['master_mutasi']);
+	    $this->db->select_sum('mutasi_amount', 'total');
+	    $query = $this->db->get();
+	    return $query->row();
 	  }
   ////////////////////////////////////////
 

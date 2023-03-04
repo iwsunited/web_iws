@@ -246,6 +246,12 @@
                 <th width="15%">DESKRIPSI</th> 
               </tr>
             </thead>
+            <tfoot>
+              <th colspan="2">&nbsp;</th>
+              <th>Total : <span id="totalmasuk"></span></th>
+              <th>Total : <span id="totalkeluar"></span></th>
+              <th>&nbsp;</th>
+            </tfoot>
           </table>
         </div>
       </div>
@@ -298,7 +304,6 @@
               data.bank         = $('#bankfilter').val();
             }
         },
-
         "bFilter": true,
         "dom": 'lBfrtip', //lBfrtip
         "buttons": [
@@ -312,30 +317,33 @@
             "extend": 'print',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
             "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
-            }
+              "columns": [ 0, 1, 2, 3, 4]
+            },"footer": true
           },
           {
             "extend": 'excel',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
             "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
-            }
+              "columns": [ 0, 1, 2, 3, 4]
+            },"footer": true
           },{
             "extend": 'copy',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
             "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
-            }
+              "columns": [ 0, 1, 2, 3, 4]
+            },"footer": true
           },{
             "extend": 'pdf',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
             "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
-            }
+              "columns": [ 0, 1, 2, 3, 4]
+            },"footer": true
           }
         ],
-            
+        "footerCallback": function (row, data, start, end, display) {
+            $('#totalmasuk').html(table.ajax.json().totalMasuk);
+            $('#totalkeluar').html(table.ajax.json().totalKeluar);
+        }, 
     });
 
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );

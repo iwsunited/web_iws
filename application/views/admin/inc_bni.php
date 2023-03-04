@@ -90,13 +90,6 @@
             <div class="form-group">
                 <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
             </div>
-            <div class="form-group">
-              <select class="form-control" name="filter_status" id="filter_status">
-                <option value="">Semua</option>
-                <option value="BNI">BNI</option>
-                <option value="BCA">BCA</option>
-              </select>
-            </div>
           <?php echo form_close(); ?> 
             <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/transaksi_bank')?>">
               <thead>
@@ -108,6 +101,12 @@
                   <th width="15%">DESKRIPSI</th> 
                 </tr>
               </thead>
+              <tfoot>
+                <th colspan="2">&nbsp;</th>
+                <th>Total : <span id="totalmasuk"></span></th>
+                <th>Total : <span id="totalkeluar"></span></th>
+                <th>&nbsp;</th>
+              </tfoot>
             </table>
           </div>
         </div>
@@ -137,9 +136,8 @@
             "url": $('#data_table').data('url'),
             "type": "GET",
             "data": function(data){
-              data.mindate      = $('#min').val();
-              data.maxdate      = $('#max').val();
-              data.bank         = $('#bank').val();
+              data.date_start      = $('#min').val();
+              data.date_end      = $('#max').val();
             }
         },
 
@@ -151,38 +149,45 @@
             "className": 'btn btn-success float-right ml-1',
             "action": function ( e, dt, node, config ) {
               $('#data_table').DataTable().ajax.reload();  
-            }
+            },"footer": true
           },{
             "extend": 'print',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
             "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
-            }
+              "columns": [ 0, 1, 2, 3, 4 ]
+            },"footer": true
           },
           {
             "extend": 'excel',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
             "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
-            }
+              "columns": [ 0, 1, 2, 3, 4 ]
+            },"footer": true
           },{
             "extend": 'copy',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
             "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
-            }
+              "columns": [ 0, 1, 2, 3, 4 ]
+            },"footer": true
           },{
             "extend": 'pdf',
             "className": 'btn btn-primary float-right ml-1 hidden-phone',
             "exportOptions": {
-              "columns": [ 0, 1, 2, 3, 4, 5, 6 ]
-            }
+              "columns": [ 0, 1, 2, 3, 4 ]
+            },"footer": true
           }
         ],
-            
+        "footerCallback": function (row, data, start, end, display) {
+            $('#totalmasuk').html(table.ajax.json().totalMasuk);
+            $('#totalkeluar').html(table.ajax.json().totalKeluar);
+        },  
     });
 
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
+
+    $('#min, #max').change( function() {
+        $('#data_table').DataTable().ajax.reload();   
+    } );
 
   });
   
