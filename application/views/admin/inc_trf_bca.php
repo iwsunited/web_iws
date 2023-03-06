@@ -68,7 +68,75 @@
 
 <div class="row">
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-      <div class="card">
+    <div class="card">
+      <div class="card-body">
+        Transfer Ke Rekening <br>
+        <?=form_open('', ['id' => 'kirimuang']);?>
+          <table class="table table-sm" >
+            <tr>
+              <td width="30%">
+                <div class="form-group">
+                  <label for="bank" class="control-label">Tujuan</label>
+                  <select name="bank" class="form-control" id="bank">
+                    <option value="BCA1">BCA 444</option>
+                    <option value="BNI">BNI 8005758596</option>
+                    <option value="BRI">BRI 003301004228306</option>
+                    <option value="BCA2">M. NASIR - 0331960160</option>
+                    <option value="BCA3">F. Sany - 2980604830</option>
+                    <option value="BCA4">Andreas - 0190546306</option>
+                  </select>
+                </div>
+              </td>
+              <td width="30%">
+                <div class="form-group">
+                  <label for="amount" class="control-label">Amount </label>
+                  <div class="col-sm-12">
+                    <input type="text" name="amount" id="amount" class="form-control" value="" required="required">
+                  </div>
+                </div>
+              </td>
+              <td width="30%">
+                <div class="form-group">
+                  <label for="remark" class="control-label">Remark </label>
+                  <div class="col-sm-12">
+                    <input type="text" name="remark" id="remark" maxlength="18" class="form-control" value="" required="required">
+                  </div>
+                </div>
+              </td>
+              <td width="10%">
+                <div class="form-group">
+                  <label for="btnkirim" class="col-sm-12 control-label">&nbsp;</label>
+                  <button type="submit" id="btnkirim" class="btn btn-success">KIRIM</button>
+                </div>
+              </td>
+            </tr>
+          </table>
+        <?=form_close();?>
+        <script type="text/javascript">
+          $('#kirimuang').submit(function(event) {
+            event.preventDefault();
+            $('body').loading();
+            $.ajax({
+              url: '<?=base_url('admindata/send_money') ?>',
+              type: 'post',
+              dataType: 'json',
+              data: $('#kirimuang').serialize(),
+            })
+            .done(function( data ) {
+              Swal.fire({
+                title: data.heading,
+                html: data.message,
+                icon: data.type
+              }).then(function(){
+                if (data.status) {location.reload();}
+              })
+            })
+            .always(function(){
+              $('body').loading('stop');
+            });
+          });
+        </script>
+        
         <div class="card-body">
           In / Out
           <div class="table-responsive ">
