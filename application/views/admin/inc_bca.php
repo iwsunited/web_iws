@@ -9,39 +9,19 @@
 </style>
 <div class="card gredient-info-bg m-t-0 mb-0">
   <div class="card-body" >
-    <h4 class="card-title text-white" style="width: 50%">KEUANGAN</h4>
-    <h5 class="card-subtitle text-white op-5">Dashboard</h5>
+    <h4 class="card-title text-white" style="width: 50%">KEUANGAN BCA</h4>
+    <h5 class="card-subtitle text-white op-5"></h5>
     <div class="row m-t-30 m-b-20 reload-div"> 
       <div class="col-sm-12 col-lg-12">
         <div class="row"> 
-          <div class="col-sm-12 col-md-6">
-            <div class="info d-flex align-items-center bca-reload">
+          <div class="col-sm-12 col-md-12">
+            <div class="info d-flex align-items-center" id="bca-reload">
               <div class="mr-2">
-                <span class="text-big">BCA 444</span>
+                <span class="text-big">BCA</span>
               </div>
               <?php 
                 $this->db->order_by('keuangan_id', 'desc');
-                $this->db->where('keuangan_bank', 'BCA444');
-                $get = $this->db->get('master_keuangan')->row();
-              ?>
-              <div>
-                <h3 class="text-white mb-0" title="<?=uang($get->keuangan_saldo)?>">
-                  <?php 
-                    echo uang($get->keuangan_saldo);
-                  ?>
-                </h3>
-                <span class="text-white op-5"><?php echo $get->keuangan_date;?></span> <br>
-              </div>
-            </div>
-          </div> 
-          <div class="col-sm-12 col-md-6">
-            <div class="info d-flex align-items-center bca-reload">
-              <div class="mr-2">
-                <span class="text-big">BCA 706</span>
-              </div>
-              <?php 
-                $this->db->order_by('keuangan_id', 'desc');
-                $this->db->where('keuangan_bank', 'BCA706');
+                $this->db->where('keuangan_bank', 'BNI');
                 $get = $this->db->get('master_keuangan')->row();
               ?>
               <div>
@@ -54,9 +34,11 @@
               </div>
             </div>
             <div class="row">
-              <div class="col-12 text-right">
-                <!-- <button class="btn get_saldo bg-white ml-1" data-reload="bca-reload" style="float: right;">Get Saldo</button>
-                <button class="btn btn-reload bg-white" id="relll" data-reload="bca-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>  -->
+              <div class="col-8 text-left text-white">
+                SISA API HIT : <?=angka(1000 - option('counter_bni'))?>
+              </div>
+              <div class="col-4 text-right">
+                <button class="btn btn-reload bg-white" data-reload="bca-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
               </div>
             </div>
           </div> 
@@ -70,155 +52,7 @@
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
     <div class="card">
       <div class="card-body">
-        Transfer Ke Rekening <br>
-        <?=form_open('', ['id' => 'kirimuang']);?>
-        <table class="table table-sm" >
-          <tr>
-            <td width="30%">
-              <div class="form-group">
-                <label for="bank" class="control-label">Tujuan</label>
-                <select name="bank" class="form-control" id="bank">
-                  <option value="BCA1">BCA 444</option>
-                  <option value="BNI">BNI 8005758596</option>
-                  <option value="BRI">BRI 003301004228306</option>
-                  <option value="BCA2">M. NASIR - 0331960160</option>
-                  <option value="BCA3">F. Sany - 2980604830</option>
-                  <option value="BCA4">Andreas - 0190546306</option>
-                </select>
-              </div>
-            </td>
-            <td width="30%">
-              <div class="form-group">
-                <label for="amount" class="control-label">Amount </label>
-                <div class="col-sm-12">
-                  <input type="text" name="amount" id="amount" class="form-control" value="" required="required">
-                </div>
-              </div>
-            </td>
-            <td width="30%">
-              <div class="form-group">
-                <label for="remark" class="control-label">Remark </label>
-                <div class="col-sm-12">
-                  <input type="text" name="remark" id="remark" maxlength="18" class="form-control" value="" required="required">
-                </div>
-              </div>
-            </td>
-            <td width="10%">
-              <div class="form-group">
-                <label for="btnkirim" class="col-sm-12 control-label">&nbsp;</label>
-                <button type="submit" id="btnkirim" class="btn btn-success">KIRIM</button>
-              </div>
-            </td>
-          </tr>
-        </table>
-        <?=form_close();?>
-        <script type="text/javascript">
-          $('#kirimuang').submit(function(event) {
-            event.preventDefault();
-            $('body').loading();
-            $.ajax({
-              url: '<?=base_url('admindata/send_money') ?>',
-              type: 'post',
-              dataType: 'json',
-              data: $('#kirimuang').serialize(),
-            })
-            .done(function( data ) {
-              Swal.fire({
-                title: data.heading,
-                html: data.message,
-                icon: data.type
-              }).then(function(){
-                if (data.status) {location.reload();}
-              })
-            })
-            .always(function(){
-              $('body').loading('stop');
-            });
-          });
-        </script>
-        
-        <div style="display:none">
-          Transfer Ke Virtual Acoount <br>
-          <?=form_open('', ['id' => 'kirimva']);?>
-          <table class="table table-sm" >
-            <tr>
-              <td width="50%">
-                <div class="form-group">
-                  <label for="va" class="control-label">Nomer VA</label>
-                  <div class="col-sm-12">
-                    <input type="text" name="va" id="va" class="form-control" value="" required="required">
-                  </div>
-                </div>
-              </td>
-              <td width="10%">
-                <div class="form-group">
-                  <label for="btnkirim" class="col-sm-12 control-label">&nbsp;</label>
-                  <button type="submit" id="btncekva" class="btn btn-success">CEK VA</button>
-                </div>
-              </td>
-              <td width="20%">
-                <div class="form-group">
-                  <label for="amount" class="control-label">Amount </label>
-                  <div class="col-sm-12">
-                    <input type="text" name="amount" disabled id="amount" class="form-control" value="">
-                  </div>
-                </div>
-              </td>
-              <td width="10%">
-                <div class="form-group">
-                  <label for="btnkirim" class="col-sm-12 control-label">&nbsp;</label>
-                  <button type="submit" id="btnva" disabled class="btn btn-success">KIRIM</button>
-                </div>
-              </td>
-            </tr>
-          </table>
-          <?=form_close();?>
-          <script type="text/javascript">
-            $('#btncekva').click(function(event) {
-              event.preventDefault();
-              $('body').loading();
-              $.ajax({
-                url: '<?=base_url('admindata/cek_va_dulu') ?>',
-                type: 'post',
-                dataType: 'json',
-                data: $('#kirimva').serialize(),
-              })
-              .done(function( data ) {
-                if (data.status) {$('#amount').val(data.val); $('#va').prop('disabled' , true);$('#btnva').prop('disabled' , false);$('#amount').prop('disabled' , false);}
-              })
-              .always(function(){
-                $('body').loading('stop');
-              });
-            });
-            $('#btnva').click(function(event) {
-              event.preventDefault();
-              $('body').loading();
-              $.ajax({
-                url: '<?=base_url('admindata/send_va') ?>',
-                type: 'post',
-                dataType: 'json',
-                data: $('#kirimva').serialize(),
-              })
-              .done(function( data ) {
-                Swal.fire({
-                  title: data.heading,
-                  html: data.message,
-                  icon: data.type
-                }).then(function(){
-                  if (data.status) {location.reload();}
-                })
-              })
-              .always(function(){
-                $('body').loading('stop');
-              });
-            });
-          </script>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-body">
-        Mutasi Rekening
+        Filter Data Rekening
         <div class="table-responsive ">
           <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
           <div class="form-group">
@@ -227,6 +61,13 @@
           <i class="mdi mdi-minus"></i>
           <div class="form-group">
               <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
+          </div>
+          <div class="form-group">
+            <select class="form-control" name="money" id="moneyfilter">
+              <option value="">Semua</option>
+              <option value="C">Uang Masuk</option>
+              <option value="D">Uang Keluar</option>
+            </select>
           </div>
           <div class="form-group">
             <select class="form-control" name="bank" id="bankfilter">
@@ -302,6 +143,7 @@
               data.date_start      = $('#min').val();
               data.date_end      = $('#max').val();
               data.bank         = $('#bankfilter').val();
+              data.type         = $('#moneyfilter').val();
             }
         },
         "bFilter": true,
@@ -348,7 +190,7 @@
 
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
-    $('#bankfilter , #min, #max').change( function() {
+    $('#bankfilter , #min, #max, #moneyfilter').change( function() {
         $('#data_table').DataTable().ajax.reload();   
     } );
   });
