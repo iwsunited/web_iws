@@ -9,7 +9,7 @@
 </style>
 <div class="card gredient-info-bg m-t-0 mb-0">
   <div class="card-body" >
-    <h4 class="card-title text-white" style="width: 50%">KEUANGAN BNI</h4>
+    <h4 class="card-title text-white" style="width: 50%">MUTASI KEUANGAN BNI</h4>
     <h5 class="card-subtitle text-white op-5"></h5>
     <div class="row m-t-30 m-b-20 reload-div"> 
       <div class="col-sm-12 col-lg-12">
