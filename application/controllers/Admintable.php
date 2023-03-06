@@ -1367,7 +1367,7 @@ class Admintable extends CI_Controller {
 
   function transaksi_bank(){
 
-    $list = $this->admintablemodel->get_transaksi_bank(get('date_start'), get('date_end'));
+    $list = $this->admintablemodel->get_transaksi_bank(get('date_start'), get('date_end'), get('bank'));
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -1383,10 +1383,10 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "totalMasuk" => uang($this->admintablemodel->sum_transaksi_bank(get('date_start'), get('date_end'),'C')->total),
-      "totalKeluar" => uang($this->admintablemodel->sum_transaksi_bank(get('date_start'), get('date_end'),'D')->total),
-      "recordsTotal" => $this->admintablemodel->count_filtered_transaksi_bank(get('date_start'), get('date_end')),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_transaksi_bank(get('date_start'), get('date_end')),
+      "totalMasuk" => uang($this->admintablemodel->sum_transaksi_bank(get('date_start'), get('date_end'), get('bank'),'C')->total),
+      "totalKeluar" => uang($this->admintablemodel->sum_transaksi_bank(get('date_start'), get('date_end'), get('bank'),'D')->total),
+      "recordsTotal" => $this->admintablemodel->count_filtered_transaksi_bank(get('date_start'), get('date_end'), get('bank')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_transaksi_bank(get('date_start'), get('date_end'), get('bank')),
       "data" => $data,
     );
     echo json_encode($output);
@@ -1394,7 +1394,7 @@ class Admintable extends CI_Controller {
 
   function mutasi_bca(){
 
-    $list = $this->admintablemodel->get_mutasi_bank(get('date_start'), get('date_end'), get('bank'));
+    $list = $this->admintablemodel->get_mutasi_bank(get('date_start'), get('date_end'), get('bank'), get('type'));
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -1410,12 +1410,20 @@ class Admintable extends CI_Controller {
       $data[] = $row;
     }
 
+    $total_masuk = uang($this->admintablemodel->sum_mutasi_bank(get('date_start'), get('date_end'), get('bank'), get('type'),'C')->total);
+    $total_keluar = uang($this->admintablemodel->sum_mutasi_bank(get('date_start'), get('date_end'), get('bank'), get('type'),'D')->total);
+    if (get('type') == 'C'){
+      $total_keluar = 0;
+    }else if (get('type') == 'D'){
+      $total_masuk = 0;
+    }
+
     $output = array(
       "draw" => get('draw'),
-      "totalMasuk" => uang($this->admintablemodel->sum_mutasi_bank(get('date_start'), get('date_end'), get('bank'),'C')->total),
-      "totalKeluar" => uang($this->admintablemodel->sum_mutasi_bank(get('date_start'), get('date_end'), get('bank'),'D')->total),
-      "recordsTotal" => $this->admintablemodel->count_filtered_mutasi_bank(get('date_start'), get('date_end'), get('bank')),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_mutasi_bank(get('date_start'), get('date_end'), get('bank')),
+      "totalMasuk" => $total_masuk,
+      "totalKeluar" => $total_keluar,
+      "recordsTotal" => $this->admintablemodel->count_filtered_mutasi_bank(get('date_start'), get('date_end'), get('bank'), get('type')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_mutasi_bank(get('date_start'), get('date_end'), get('bank'), get('type')),
       "data" => $data,
     );
     echo json_encode($output);

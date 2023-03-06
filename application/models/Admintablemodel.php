@@ -1333,9 +1333,9 @@ class Admintablemodel extends CI_Model {
 
   ////////////////////////////////////////
 	// TRANSAKSI_BNI
-	  function get_transaksi_bank($date_start = '', $date_end = '')
+	  function get_transaksi_bank($date_start = '', $date_end = '', $bank='')
 	  {
-	  	$this->db->where('trbank_bank', 'BNI');
+	  	$this->db->where('trbank_bank', $bank);
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(trbank_date) >= ', date('Y-m-d', strtotime($date_start)));
 	  	}
@@ -1370,9 +1370,9 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_transaksi_bank($date_start = '', $date_end = '')
+	  function count_filtered_transaksi_bank($date_start = '', $date_end = '', $bank='')
 	  {	
-	  	$this->db->where('trbank_bank', 'BNI');
+	  	$this->db->where('trbank_bank', $bank);
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(trbank_date) >= ', date('Y-m-d', strtotime($date_start)));
 	  	}
@@ -1405,9 +1405,9 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
 
-	  function sum_transaksi_bank($date_start = '', $date_end = '', $summing = '')
+	  function sum_transaksi_bank($date_start = '', $date_end = '', $bank='', $summing = '')
 	  {	
-	  	$this->db->where('trbank_bank', 'BNI');
+	  	$this->db->where('trbank_bank', $bank);
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(trbank_date) >= ', date('Y-m-d', strtotime($date_start)));
 	  	}
@@ -1428,8 +1428,13 @@ class Admintablemodel extends CI_Model {
 
   ////////////////////////////////////////
 	// TRANSAKSI_BCA
-	  function get_mutasi_bank($date_start = '', $date_end = '', $bank = '')
+	  function get_mutasi_bank($date_start = '', $date_end = '', $bank = '', $type='')
 	  {
+	  	if ($type == 'C'){
+	  		$this->db->where('mutasi_type', 'C');
+	  	}else if ($type == 'D'){
+	  		$this->db->where('mutasi_type', 'D');
+	  	}
 	  	if ($bank != ''){
 	  		$this->db->where('mutasi_bank', $bank);
 	  	}
@@ -1467,8 +1472,13 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_mutasi_bank($date_start = '', $date_end = '', $bank = '')
+	  function count_filtered_mutasi_bank($date_start = '', $date_end = '', $bank = '', $type='')
 	  {	
+	  	if ($type == 'C'){
+	  		$this->db->where('mutasi_type', 'C');
+	  	}else if ($type == 'D'){
+	  		$this->db->where('mutasi_type', 'D');
+	  	}
 	  	if ($bank != ''){
 	  		$this->db->where('mutasi_bank', $bank);
 	  	}
@@ -1504,8 +1514,15 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
 
-	  function sum_mutasi_bank($date_start = '', $date_end = '', $bank = '', $summing = '')
+	  function sum_mutasi_bank($date_start = '', $date_end = '', $bank = '',$type='', $summing = '')
 	  {	
+	  	if ($type == 'C'){
+	  		$this->db->where('mutasi_type', 'C');
+	  	}else if ($type == 'D'){
+	  		$this->db->where('mutasi_type', 'D');
+	  	}else{
+	  		$this->db->where('mutasi_type', $summing);
+	  	}
 	  	if ($bank != ''){
 	  		$this->db->where('mutasi_bank', $bank);
 	  	}
@@ -1515,8 +1532,6 @@ class Admintablemodel extends CI_Model {
 	  	if ($date_end != ''){
 	  		$this->db->where('DATE(mutasi_date) <= ', date('Y-m-d', strtotime($date_end)));
 	  	}
-	  	
-	  	$this->db->where('mutasi_type', $summing);
 	  	
 	    $this->_get_datatables_query(['master_mutasi']);
 	    $this->db->select_sum('mutasi_amount', 'total');
