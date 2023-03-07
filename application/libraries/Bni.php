@@ -344,6 +344,25 @@ class Bni {
 		echo json_encode( $hasil );
 	}
 
+	public function cek_mutasi()
+	{
+		$ci =& get_instance();
+		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
+		$payload = [
+			"accountNumber" => $this->nomer_rekening, 
+		];
+		$signature = $this->signature($payload);
+		$token = $this->get_token();
+		$url = 'rdn/inquiry/account/history?access_token='.$token;
+		$post = ['signature' => $signature,'companyId' => 'IWS', 'parentCompanyId' => 'IWS', 'requestUuid' => '123123']; 
+		$posts = array_merge($payload,$post);
+		$rs = $this->bni_curl($header, $url, json_encode($posts) );
+		$hasil = $rs->getPaymentStatusResponse->parameters;
+		
+		$ci->output->set_content_type('application/json');
+		echo json_encode( $hasil );
+	}
+
 }
 
 /* End of file Bni.php */
