@@ -21,7 +21,7 @@ class Welcome extends CI_Controller {
 
 public function FunctionName($value='')
 {
-	echo strtoupper('HYPNO'.(random_string('alnum', 6)));
+	$this->bni->cek_mutasi();
 }
 
 public function cekBonus($value='')
