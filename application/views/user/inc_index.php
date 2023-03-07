@@ -213,10 +213,13 @@
                     ?>
                     <?php // echo '<h5 class="card-title">Index Payout Hari Ini : '.$persen.'%</h5>'; ?>
                     <?php 
-                      $pop = $this->db->get('master_popup')->row();
+                      $this->db->order_by('bilik_id', 'desc');
+                      $this->db->where('bilik_for', 'user');
+                      foreach($this->db->get('master_bilik')->result() as $bilik){
                     ?>
-                    <h5 class="card-title"><?=$pop->popup_title?></h5>
-                    <p class="card-text"><?=$pop->popup_text?></p>
+                    <h6 class="card-title"><?=$bilik->bilik_title?></h6>
+                    <p class="card-text"><?=$bilik->bilik_text?></p>
+                    <?php } ?>
                   </div>
                 </div>
               </div>
