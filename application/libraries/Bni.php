@@ -357,7 +357,7 @@ class Bni {
 		$post = ['signature' => $signature,'companyId' => 'IWS', 'parentCompanyId' => 'IWS', 'requestUuid' => '123123']; 
 		$posts = array_merge($payload,$post);
 		$rs = $this->bni_curl($header, $url, json_encode($posts) );
-		$hasil = $rs->getPaymentStatusResponse->parameters;
+		$hasil = $rs;
 		
 		$ci->output->set_content_type('application/json');
 		echo json_encode( $hasil );
