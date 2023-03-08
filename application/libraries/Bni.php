@@ -358,7 +358,8 @@ class Bni {
 		];
 		$signature = $this->signature($payload);
 		$token = $this->get_token();
-		$header = ["Content-Type: application/json","x-signature" => $signature, "x-timestamp" => date('c'),"x-api-key: ".$this->x_api_key, 'bnidirect-api-key' => SHA256('INDOWSGA+IWS01+'.$this->x_api_key)];
+		$bniDirectApi = hash('sha256', 'INDOWSGA+IWS01+'.$this->x_api_key);
+		$header = ["Content-Type: application/json","x-signature" => $signature, "x-timestamp" => date('c'),"x-api-key: ".$this->x_api_key, 'bnidirect-api-key' => $bniDirectApi];
 		$url = 'bnidirect/api/Account/InquiryTransaction?access_token='.$token;
 		$post = ['signature' => $signature,'companyId' => 'IWS', 'parentCompanyId' => 'IWS', 'requestUuid' => '123123']; 
 		$posts = array_merge($payload,$post);
