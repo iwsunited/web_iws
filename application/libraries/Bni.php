@@ -363,7 +363,20 @@ class Bni {
 		$url = 'bnidirect/api/Account/InquiryTransaction?access_token='.$token;
 		$post = ['signature' => $signature]; 
 		$posts = array_merge($payload,$post);
-		$rs = $this->bni_curl($header, $url, json_encode($posts) );
+		$rs = $this->bni_curl($header, $url, json_encode($payload) );
+		echo 'Url : '.$this->url.$url;
+		echo "<pre>";
+		print_r ('Header : '. $header);
+		echo "</pre>";
+		echo "<pre>";
+		print_r ('Token : '.$token);
+		echo "</pre>";
+		echo "<pre>";
+		print_r ('Payload : '.$payload);
+		echo "</pre>";
+		echo "<pre>";
+		print_r ('Signature : '.$signature);
+		echo "</pre>";
 		$hasil = $rs;
 		
 		$ci->output->set_content_type('application/json');
