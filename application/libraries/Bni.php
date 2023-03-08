@@ -375,9 +375,7 @@ class Bni {
 		echo "Payload : <pre>";
 		print_r (json_encode($payload));
 		echo "</pre>";
-		echo "Signature : <pre>";
-		print_r ($signature);
-		echo "</pre>";
+		echo "Signature : ".$signature;
 		echo "<pre>";
 		print_r (json_encode( $hasil ));
 		echo "</pre>";
