@@ -369,7 +369,7 @@ class Bni {
 		echo "</pre>";
 		echo "<br>Signature : ".$signature;
 		echo "<pre><br>Output : ";
-		print_r (json_encode( $hasil ));
+		print_r ($hasil );
 		echo "</pre>";
 	}
 
