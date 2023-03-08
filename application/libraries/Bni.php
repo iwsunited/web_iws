@@ -348,14 +348,7 @@ class Bni {
 	{
 		$ci =& get_instance();
 		
-		$payload = [
-	    "corporateId" => "INDOWSGA",
-	    "userId" => "IWS01",
-	    "fromDate" => "20230301",
-	    "toDate" => "20230303",
-	    "transactionType" => "All",
-	    "accountList" => "8005758596" 
-		];
+		$payload = ["corporateId" => "INDOWSGA","userId" => "IWS01","fromDate" => "20230301","toDate" => "20230303","transactionType" => "All","accountList" => "8005758596" ];
 		$signature = $this->signature($payload);
 		$token = $this->get_token();
 		$bniDirectApi = hash('sha256', 'INDOWSGA+IWS01+'.$this->x_api_key);
@@ -371,7 +364,6 @@ class Bni {
 		echo "<pre><br>Header : ";
 		print_r (json_encode($header));
 		echo "</pre>";
-		echo "<br>Token : ".$token;
 		echo "<pre><br>Payload :";
 		print_r (json_encode($payload));
 		echo "</pre>";
