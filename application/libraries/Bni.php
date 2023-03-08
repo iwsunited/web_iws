@@ -362,13 +362,16 @@ class Bni {
 		$ci->output->set_content_type('application/json');
 		echo 'Url : '.$this->url.$url;
 		echo "<br>Signature : ".$signature;
-		echo "<pre><br>Header : ";
+		echo '<br>Header : ';
+		echo "<pre>";
 		print_r ($header);
 		echo "</pre>";
-		echo "<pre><br>Payload :";
+		echo '<br>Payload : ';
+		echo "<pre>";
 		print_r ($payload);
 		echo "</pre>";
-		echo "<pre><br>Output : ";
+		echo '<br>Output : ';
+		echo "<pre>";
 		print_r ($hasil );
 		echo "</pre>";
 	}
