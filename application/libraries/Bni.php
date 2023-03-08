@@ -367,7 +367,9 @@ class Bni {
 		$hasil = $rs;
 		
 		$ci->output->set_content_type('application/json');
-		echo json_encode( $hasil );
+		echo "<pre>";
+		print_r (json_encode( $hasil ));
+		echo "</pre>";
 	}
 
 }
