@@ -366,9 +366,9 @@ class Bni {
 		$rs = $this->bni_curl($header, $url, json_encode($payload) );
 		echo 'Url : '.$this->url.$url;
 		echo "<pre>";
-		print_r ('Header : '. json_encode($header));
+		print_r ('Header : '. json_decode(json_encode($header)));
 		echo "</pre>";
-		echo "'Token : '.$token";
+		echo "Token : ".$token;
 		echo "<pre>";
 		print_r ('Payload : '.json_encode($payload));
 		echo "</pre>";
