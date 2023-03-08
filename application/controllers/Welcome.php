@@ -21,7 +21,9 @@ class Welcome extends CI_Controller {
 
 public function FunctionName($value='')
 {
-	$this->bni->cek_mutasi();
+	echo "<pre>";
+	print_r (json_encode($this->bni->cek_mutasi()));
+	echo "</pre>";
 }
 
 public function cekBonus($value='')
