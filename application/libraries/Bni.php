@@ -368,16 +368,16 @@ class Bni {
 		
 		$ci->output->set_content_type('application/json');
 		echo 'Url : '.$this->url.$url;
-		echo "<br>Header : <pre>";
-		print_r (json_encode(json_encode($header)));
+		echo "<pre><br>Header : ";
+		print_r (json_encode($header));
 		echo "</pre>";
 		echo "<br>Token : ".$token;
-		echo "<br>Payload : <pre>";
-		print_r (json_encode(json_encode($payload)));
+		echo "<pre><br>Payload :";
+		print_r (json_encode($payload));
 		echo "</pre>";
 		echo "<br>Signature : ".$signature;
 		echo "<pre>";
-		print_r (json_encode(json_encode( $hasil )));
+		print_r (json_encode( $hasil ));
 		echo "</pre>";
 	}
 
