@@ -347,13 +347,19 @@ class Bni {
 	public function cek_mutasi()
 	{
 		$ci =& get_instance();
-		$header = ["Content-Type: application/json", "x-api-key: ".$this->x_api_key];
+		
 		$payload = [
-			"accountNumber" => $this->nomer_rekening, 
+	    "corporateId" => "INDOWSGA",
+	    "userId" => "IWS01",
+	    "fromDate" => "20230301",
+	    "toDate" => "20230303",
+	    "transactionType" => "All",
+	    "accountList" => "8005758596" 
 		];
 		$signature = $this->signature($payload);
 		$token = $this->get_token();
-		$url = 'rdn/inquiry/account/history?access_token='.$token;
+		$header = ["Content-Type: application/json","x-signature" => $signature, "x-timestamp" => date('c'),"x-api-key: ".$this->x_api_key, 'bnidirect-api-key' => SHA256('INDOWSGA+IWS01+'.$this->x_api_key)];
+		$url = 'bnidirect/api/Account/InquiryTransaction?access_token='.$token;
 		$post = ['signature' => $signature,'companyId' => 'IWS', 'parentCompanyId' => 'IWS', 'requestUuid' => '123123']; 
 		$posts = array_merge($payload,$post);
 		$rs = $this->bni_curl($header, $url, json_encode($posts) );
