@@ -247,7 +247,7 @@
               	<div class="row">
 									<div class="col-md-6 col-lg-6">
 										<div class="form-group">
-							        <label for="telp" >Nomor Telepons :</label>
+							        <label for="telp" >Nomor Telepon :</label>
 							        <div class="input-group">
 												<span class="input-group-text" id="basic-addon1">+62</span>
 							        	<input type="text" name="tlf" data-name="<?=($disabled != false)? 'tlf' : 'telepon'?>" id="telp" value="<?php $ltrim1 = ltrim($user->member_telf, '0'); $ltrim2 = ltrim($ltrim1, '+62'); echo $ltrim2?>" class="form-control">
