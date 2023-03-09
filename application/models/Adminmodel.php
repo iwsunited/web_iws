@@ -1578,29 +1578,21 @@ class Adminmodel extends CI_Model {
 		$return['csrf_data'] = $this->security->get_csrf_hash();
 
 		if ($this->accessmodel->CheckHakAccess('edit', '28') == true){
-			$this->form_validation->set_rules('nama', 'Nama', 'trim|required');
-			$this->form_validation->set_rules('ktp', 'No KTP', 'trim|required|min_length[16]');
-			$this->form_validation->set_rules('namabank', 'Nama Bank', 'trim|required');
-			if (post('namabank') != '0'){
-				$this->form_validation->set_rules('norekening', 'No Rekening', 'trim|required');
-				$this->form_validation->set_rules('namarekening', 'Nama Rekening', 'trim|required');
-			}
+			$this->form_validation->set_rules('kota_lahir', 'Kota Tempat Lahir', 'trim|required');
+			$this->form_validation->set_rules('tgllahir', 'Tanggal Lahir', 'trim|required');
+			$this->form_validation->set_rules('sex', 'Jenis Kelamin', 'trim|required');
+			$this->form_validation->set_rules('provinsi', 'Provinsi', 'trim|required');
+			$this->form_validation->set_rules('kota', 'Kota', 'trim|required');
+			$this->form_validation->set_rules('kecamatan', 'Kecamatan', 'trim|required');
+			$this->form_validation->set_rules('kodepos', 'Kode Pos', 'trim|required');
+			$this->form_validation->set_rules('alamat', 'Alamat', 'trim|required');
+			$this->form_validation->set_rules('tlf', 'No. Telf', 'trim|required');
+			$this->form_validation->set_rules('wa', 'No. Whatsapp', 'trim|required');
+
+			$this->form_validation->set_rules('member_nama_ibu', 'Nama Ibu', 'trim|required');
+			$this->form_validation->set_rules('member_nama_ahli_waris', 'Nama Ahli Waris', 'trim|required');
+			$this->form_validation->set_rules('member_hubungan_aw', 'Hubungan Ahli Waris', 'trim|required');	
 		}
-
-		// $this->form_validation->set_rules('kota_lahir', 'Kota Tempat Lahir', 'trim|required');
-		// $this->form_validation->set_rules('tgllahir', 'Tanggal Lahir', 'trim|required');
-		// $this->form_validation->set_rules('sex', 'Jenis Kelamin', 'trim|required');
-		// $this->form_validation->set_rules('provinsi', 'Provinsi', 'trim|required');
-		// $this->form_validation->set_rules('kota', 'Kota', 'trim|required');
-		// $this->form_validation->set_rules('kecamatan', 'Kecamatan', 'trim|required');
-		// $this->form_validation->set_rules('kodepos', 'Kode Pos', 'trim|required');
-		// $this->form_validation->set_rules('alamat', 'Alamat', 'trim|required');
-		// $this->form_validation->set_rules('tlf', 'No. Telf', 'trim|required');
-		// $this->form_validation->set_rules('wa', 'No. Whatsapp', 'trim|required');
-
-		// $this->form_validation->set_rules('member_nama_ibu', 'Nama Ibu', 'trim|required');
-		// $this->form_validation->set_rules('member_nama_ahli_waris', 'Nama Ahli Waris', 'trim|required');
-		// $this->form_validation->set_rules('member_hubungan_aw', 'Hubungan Ahli Waris', 'trim|required');
 
 		if ($this->form_validation->run() == false) {
 			$return['status'] = false;
@@ -1609,13 +1601,6 @@ class Adminmodel extends CI_Model {
 
 		if ($return['status']){
 			$userdata = userdata(['secure_id' => post('user_id')]);
-			if ($this->accessmodel->CheckHakAccess('edit', '28') == true){
-				$member_data['member_nama'] = post('nama');
-				$member_data['member_ktp'] = post('ktp');
-				$member_data['member_no_rekening'] = preg_replace('/(\s|-)+/', '', post('norekening'));
-				$member_data['member_bank'] = post('namabank');
-				$member_data['member_nama_rekening'] = post('namarekening');
-			}
 			$member_data['member_kelamin'] = post('sex');
 			$member_data['member_telf'] = post('tlf');
 			$member_data['member_wa'] = post('wa');
@@ -1630,7 +1615,7 @@ class Adminmodel extends CI_Model {
 			$member_data['member_nama_ibu'] = post('member_nama_ibu');
 			$member_data['member_nama_ahli_waris'] = post('member_nama_ahli_waris');
 			$member_data['member_hubungan_aw'] = post('member_hubungan_aw');
-			// $member_data['member_foto'] = (post('jk') == '1')? 'user_man.png' : 'user_girl.png';
+			
 			$perubahan['member'] = $member_data;
 			$perubahan['member_old'] = $userdata;
 			$this->historymodel->insert($perubahan);
