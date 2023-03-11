@@ -10,15 +10,15 @@
 				<input type="hidden" name="karyawan_id" value="<?=$this->session->userdata('member_id')?>">
 					<div class="form-group">
 						<label>Password Lama :</label>
-						<input type="password" name="old_pass" class="form-control" required="required">
+						<input type="password" autocomplete="on" name="old_pass" class="form-control" required="required">
 					</div>
 					<div class="form-group">
 						<label>Password Baru :</label>
-						<input type="password" name="new_pass" id="new_pass" class="form-control" required="required">
+						<input type="password" autocomplete="on" name="new_pass" id="new_pass" class="form-control" required="required">
 					</div>
 					<div class="form-group">
 						<label>Ulangi Password :</label>
-						<input type="password" name="re_pass" id="re_pass" class="form-control" required="required">
+						<input type="password" autocomplete="on" name="re_pass" id="re_pass" class="form-control" required="required">
 					</div>
 					<button type="submit" name="update_pass" value="true" class="btn btn-success btn-block">SIMPAN</button>
 				<?php echo form_close(); ?>
