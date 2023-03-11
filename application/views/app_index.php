@@ -400,15 +400,15 @@
             <?php echo form_open('', array('id' => 'change-password-form', 'class' => 'form-horizontal'), null); ?> 
               
               <label>Password Sekarang:</label>
-              <input type="password" name="password_sekarang" class="form-control">
+              <input type="password" autocomplete="on" name="password_sekarang" class="form-control">
               
               
               <label>Password Baru:</label>
-              <input type="password" name="new_password" class="form-control">
+              <input type="password" autocomplete="on" name="new_password" class="form-control">
               
               
               <label>Ulangi Password:</label>
-              <input type="password" name="confirmasi_password" class="form-control">
+              <input type="password" autocomplete="on" name="confirmasi_password" class="form-control">
               
               <br>
 

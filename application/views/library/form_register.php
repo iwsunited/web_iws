@@ -281,7 +281,7 @@
 		        <label for="password" >Password :</label>
 		        <div class="input-group">
 		        	<span class="input-group-text"><i class="mdi mdi-key"></i></span>
-		        	<input type="password" name="password" id="password" required="" class="form-control">
+		        	<input type="password" autocomplete="on" name="password" id="password" required="" class="form-control">
 		        	<span class="input-group-text show_pass"><i id="eye" class="mdi mdi-eye"></i></span>
 		        </div>
 		      </div>
@@ -316,7 +316,7 @@
 		        <label for="repassword" >Ulangi Password :</label>
 		        <div class="input-group">
 		        	<span class="input-group-text"><i class="mdi mdi-key"></i></span>
-		        	<input type="password" name="repassword" id="repassword" required="" class="form-control">
+		        	<input type="password" autocomplete="on" name="repassword" id="repassword" required="" class="form-control">
 		        </div>
 		      </div>
 					

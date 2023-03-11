@@ -88,7 +88,7 @@
 										<div class="form-group">
                       <label for="showSerial" class="text-uppercase">Serial</label>
                       <div class="input-group">
-                        <input type="password" class="form-control text-uppercase" value="<?=($user->secure_serial == 'no_serial')? 'LAKUKAN PEMBELIAN PRODUK' : $user->secure_serial?>" required="required" readonly disabled id="showSerial">
+                        <input type="password" autocomplete="on" class="form-control text-uppercase" value="<?=($user->secure_serial == 'no_serial')? 'LAKUKAN PEMBELIAN PRODUK' : $user->secure_serial?>" required="required" readonly disabled id="showSerial">
                         <div class="input-group-append">
                           <button class="btn btn-outline-primary" onclick="viewPass('showSerial')" type="button"><i class="fa fa-eye viewPass"></i></button>
                         </div>
@@ -547,16 +547,16 @@
 									 ?>
 										<div class="form-group">
 											<label>Password Lama :</label>
-											<input type="password" name="old_pass" class="form-control" required="required">
+											<input type="password" autocomplete="on" name="old_pass" class="form-control" required="required">
 										</div>
 									<?php } ?>
 									<div class="form-group">
 										<label>Password Baru :</label>
-										<input type="password" name="new_pass" id="new_pass" class="form-control" required="required">
+										<input type="password" autocomplete="on" name="new_pass" id="new_pass" class="form-control" required="required">
 									</div>
 									<div class="form-group">
 										<label>Ulangi Password :</label>
-										<input type="password" name="re_pass" id="re_pass" class="form-control" required="required">
+										<input type="password" autocomplete="on" name="re_pass" id="re_pass" class="form-control" required="required">
 									</div>
 									<button type="submit" name="update_pass" value="true" class="btn btn-success btn-block">SIMPAN</button>
 								<?php echo form_close(); ?>
