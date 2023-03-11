@@ -766,24 +766,32 @@
 
     jQuery(document).ready(function($) {
       requestPermission();
-      console.log('here');
     });
 
     function requestPermission() {
       // console.log('Requesting permission...');
       Notification.requestPermission().then((permission) => {
         if (permission === 'granted') {
-          // console.log('Notification permission granted.');
+          console.log('Notification permission granted.');
           // TODO(developer): Retrieve a registration token for use with FCM.
           // In many cases once an app has been granted notification permission,
           // it should update its UI reflecting this.
-          if (window.localStorage.getItem('sentToServer') === '1' ){
+          if (localStorage.getItem('sentToServer') === '1' ){
             resetUI();
+          }else{
+            localStorage.setItem('sentToServer', '1');
           }
         } else {
-          // console.log('Unable to get permission to notify.');
+          console.log('Unable to get permission to notify.');
         }
       });
+    }
+
+    function showToken(text = '', err = ''){
+      console.log(text);
+      if (err != ''){
+        console.log(err);
+      }
     }
 
     function resetUI() {
@@ -844,11 +852,11 @@
     } 
 
     function isTokenSentToServer() {
-      return window.localStorage.getItem('sentToServer') === '1';
+      return localStorage.getItem('sentToServer') === '1';
     }
 
     function setTokenSentToServer(sent) {
-      window.localStorage.setItem('sentToServer', sent ? '1' : '0');
+      localStorage.setItem('sentToServer', sent ? '1' : '0');
     }
 
     function copy_text(input_text) {
