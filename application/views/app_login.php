@@ -141,7 +141,7 @@
                       <div class="form-group">
                         <label for="exampleInputPassword1" class="text-uppercase">Password Baru</label>
                         <div class="input-group">
-                          <input type="password" name="password" class="form-control" required="" id="password" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                          <input type="password" autocomplete="on" name="password" class="form-control" required="" id="password" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
                           <div class="input-group-append">
                             <button class="btn btn-outline-primary" onclick="viewPass('password', 'repassword')" type="button"><i class="fa fa-eye viewPass"></i></button>
                           </div>
@@ -150,7 +150,7 @@
                       <div class="form-group">
                         <label for="exampleInputPassword1" class="text-uppercase">Ulangi Password</label>
                         <div class="input-group">
-                          <input type="password" name="repassword" class="form-control" required="" id="repassword" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                          <input type="password" autocomplete="on" name="repassword" class="form-control" required="" id="repassword" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
                         </div>
                       </div>
                       <div class="form-check">
@@ -201,7 +201,7 @@
                       <div class="form-group">
                         <label for="exampleInputPassword1" class="text-uppercase">Sandi</label>
                         <div class="input-group">
-                          <input type="password" name="password" class="form-control" required="" id="pass" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                          <input type="password" autocomplete="on" name="password" class="form-control" required="" id="pass" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
                           <div class="input-group-append">
                             <button class="btn btn-outline-primary" onclick="viewPass('pass')" type="button"><i class="fa fa-eye viewPass"></i></button>
                           </div>
