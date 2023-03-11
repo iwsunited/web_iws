@@ -472,7 +472,6 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
               showConfirmButton: false,
               timer: 1500
             });
-            console.log(data.redirect);
             if (data.redirect != ''){
               window.location.href = '<?=base_url('page/edit_profile')?>';
             }else{
