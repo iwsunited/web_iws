@@ -776,11 +776,7 @@
           // TODO(developer): Retrieve a registration token for use with FCM.
           // In many cases once an app has been granted notification permission,
           // it should update its UI reflecting this.
-          if (localStorage.getItem('sentToServer') === '1' ){
-            resetUI();
-          }else{
-            localStorage.setItem('sentToServer', '1');
-          }
+          resetUI();
         } else {
           console.log('Unable to get permission to notify.');
         }
@@ -795,7 +791,6 @@
     }
 
     function resetUI() {
-      showToken('loading...');
       // Get registration token. Initially this makes a network call, once retrieved
       // subsequent calls to getToken will return from cache.
 
@@ -811,7 +806,7 @@
             data: {currentToken},
           })
           .done(function() {
-            console.log("success tok");
+            console.log("success");
           })
           .fail(function() {
             console.log("error");
