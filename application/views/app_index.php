@@ -766,6 +766,7 @@
 
     jQuery(document).ready(function($) {
       requestPermission();
+      console.log('here');
     });
 
     function requestPermission() {
