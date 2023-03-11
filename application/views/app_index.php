@@ -759,9 +759,14 @@
       });
       const audio = new Audio('<?=base_url('assets/sound/notification.mp3')?>');
       audio.play();
-      // setTimeout(function(){
-      //   notificationObj.close();
-      // }, 10000);
+      Swal.fire({
+        position: 'top-end',
+        icon: 'info',
+        title: 'IWS Notification',
+        text: payload.notification.body+'',
+        showConfirmButton: false,
+        timer: 5000
+      });
     });
 
     jQuery(document).ready(function($) {
