@@ -1465,11 +1465,13 @@ class Adminmodel extends CI_Model {
 		if ($return['status']){
 			$return['type'] = 'success';
 
-			if ($data['sc'] == 'yes'){
-				$this->db->where('order_id', $data['shopID']);
-				$object['order_resi'] = $data['resi'];
-				$object['order_status'] = 'proses';
-				$this->db->update('sc_order', $object);
+			if (isset($data['sc'])){
+				if ($data['sc'] == 'yes'){
+					$this->db->where('order_id', $data['shopID']);
+					$object['order_resi'] = $data['resi'];
+					$object['order_status'] = 'proses';
+					$this->db->update('sc_order', $object);
+				}
 			}else{
 				$this->db->where('sale_id', $data['shopID']);
 				$object['sale_resi'] = $data['resi'];
