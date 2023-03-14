@@ -27,6 +27,11 @@
 		$lacak = $this->jnemodel->lacak($shop->sale_resi);
 		$desc = 'Saat ini status tidak tersedia. Harap coba lagi nanti.';
 		$status = (isset($lacak->cnote->cnote_no))? true : false;
+		$foto = '';
+		if ($lacak->cnote->pod_status == 'DELIVERED'){
+			$foto = $lacak->cnote->photo;
+		}
+
 		if ($status){
 			$track = array_reverse($lacak->history, true);
 		}
@@ -63,6 +68,9 @@
 		</thead>
 		<tbody>
 			<?php 
+				if ($foto != ''){
+					echo '<tr><td colspan="4"><img src="'.$foto.'" class="img-responsive img-thumbnail"></tr>';
+				}
 				$no = 1;
 				if (is_null($track)){
 					foreach ($manifests as $manifest) {
