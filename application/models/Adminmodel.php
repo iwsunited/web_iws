@@ -951,7 +951,7 @@ class Adminmodel extends CI_Model {
 								$this->bvmodel->insertBv($get_bv, $user,'no');
 								$this->register_2($user->secure_id, $secure_data, $get_bv);
 								// add bonus cashback 
-								$this->bonusmodel->add_bonus_ro($user->secure_id, '300000'); //Pakek model ini saja karena intinya sama
+								// $this->bonusmodel->add_bonus_ro($user->secure_id, '300000'); //Pakek model ini saja karena intinya sama
 							}else if ($get_jml_join == 7){
 								$insert_kaki['kaki_kiri'] = '0';
 								$insert_kaki['kaki_kanan'] = '0';
@@ -960,7 +960,7 @@ class Adminmodel extends CI_Model {
 								$this->bvmodel->insertBv($get_bv, $user,'no');
 								$this->register_6($user->secure_id, $secure_data, $get_bv);
 								// add bonus cashback 
-								$this->bonusmodel->add_bonus_ro($user->secure_id, '1500000'); //Pakek model ini saja karena intinya sama
+								// $this->bonusmodel->add_bonus_ro($user->secure_id, '1500000'); //Pakek model ini saja karena intinya sama
 							}
 						}else{
 							// khusus daftar 1 PIN
