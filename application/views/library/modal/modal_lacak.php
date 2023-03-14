@@ -69,7 +69,7 @@
 		<tbody>
 			<?php 
 				if ($foto != ''){
-					echo '<tr><td colspan="4"><img src="'.$foto.'" class="img-responsive img-thumbnail"></tr>';
+					echo '<tr><td colspan="4" class="text-center"><img src="'.$foto.'" class="img-responsive img-thumbnail" width="400px"></tr>';
 				}
 				$no = 1;
 				if (is_null($track)){
