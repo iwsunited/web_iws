@@ -17,6 +17,8 @@
 	}
 </style>
 
+<?php $user = userdata(['secure_id' => $get->ktp_secureid]); ?>
+
 <div class="row">
 	<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-center">
 		<label>KTP</label> <br>
@@ -26,19 +28,38 @@
 	</div>
 </div>
 <br><br>
-<div class="form-group">
-  <label>NO. KTP</label>
-  <input type="text" name="nomor_ktp" id="nomor_ktp" class="form-control" width="100%" value="<?=$get->ktp_nomor?>" required="">
+<div class="row">
+	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+  	<div class="form-group">
+		  <label>NO. KTP Lama</label>
+		  <input type="text" name="nomor_ktp" id="nomor_ktp" class="form-control" width="100%" value="<?=$user->member_ktp?>" required="">
+		</div>
+  	<div class="form-group">
+		  <label>Nama Lama</label>
+		  <input type="text" name="nama_ktp" id="nama_ktp" class="form-control" width="100%" value="<?=$user->member_nama?>" required="">
+		</div>
+	</div>
+	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+		<div class="form-group">
+		  <label>NO. KTP</label>
+		  <input type="text" name="nomor_ktp" id="nomor_ktp" class="form-control" width="100%" value="<?=$get->ktp_nomor?>" required="">
+		</div>
+  	<div class="form-group">
+		  <label>Nama Sesuai KTP</label>
+		  <input type="text" name="nama_ktp" id="nama_ktp" class="form-control" width="100%" value="<?=$get->ktp_nama?>" required="">
+		</div>
+	</div>
 </div>
-<div class="form-group">
-  <label>Nama Sesuai KTP</label>
-  <input type="text" name="nama_ktp" id="nama_ktp" class="form-control" width="100%" value="<?=$get->ktp_nama?>" required="">
-</div>
+
+<?php 
+	echo 'User ini <b>'.$this->db->get_where('master_ktp', ['ktp_secureid' => get('ktp_secureid')])->num_rows();
+	echo '</b> Mengganti data KTP';
+?>
+
 <br>
 <hr>
 <?php if ($get->ktp_status == 'pending'){ ?>
 <div class="row">
-
 	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 		<button type="button" class="btn btn-danger konfirmasi" data-status="F">KTP SALAH</button>		
 	</div>
