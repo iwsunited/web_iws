@@ -23,11 +23,11 @@
 			$pilihan_kurir = $kurir->kirim_kurir;
 		}
 	}
+	$foto = '';
 	if ($traking_jne){
 		$lacak = $this->jnemodel->lacak($shop->sale_resi);
 		$desc = 'Saat ini status tidak tersedia. Harap coba lagi nanti.';
 		$status = (isset($lacak->cnote->cnote_no))? true : false;
-		$foto = '';
 		if ($lacak->cnote->pod_status == 'DELIVERED'){
 			$foto = $lacak->cnote->photo;
 		}
