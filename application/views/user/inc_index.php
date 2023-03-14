@@ -186,14 +186,14 @@
           </style>
 
           <div>
-            <hr>
+            <!-- <hr>
             <div class="card-header bg-transparent text-center font-weight-bold"><h5>Panduan</h5></div>
             <center><hr style="width: 20%;margin-top: -10px;" class="text-blink"></center>
             <div class="row">
               <div class="col-md-3 mb-2">
                 <a href="<?=base_url('main/panduan/iBca')?>" target="_blank"><img width="100%"  onmouseover="this.src='<?=base_url('assets/button/i-bca.png')?>';" onmouseout="this.src='<?=base_url('assets/button/i-bca.png')?>';" src="<?=base_url('assets/button/i-bca.png')?>"></a>
               </div> 
-            </div>
+            </div> -->
             <div class="row mt-2">
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                 <hr>
