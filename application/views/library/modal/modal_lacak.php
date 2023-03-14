@@ -28,9 +28,11 @@
 		$lacak = $this->jnemodel->lacak($shop->sale_resi);
 		$desc = 'Saat ini status tidak tersedia. Harap coba lagi nanti.';
 		$status = (isset($lacak->cnote->cnote_no))? true : false;
-		if ($lacak->cnote->pod_status == 'DELIVERED'){
-			$foto = $lacak->cnote->photo;
-			$ket = $lacak->cnote->keterangan;
+		if (isset($lacak->cnote->pod_status)){
+			if ($lacak->cnote->pod_status == 'DELIVERED'){
+				$foto = $lacak->cnote->photo;
+				$ket = $lacak->cnote->keterangan;
+			}
 		}
 
 		if ($status){
