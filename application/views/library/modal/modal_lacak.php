@@ -70,7 +70,7 @@
 		<tbody>
 			<?php 
 				if ($foto != ''){
-					echo '<tr><td colspan="4" class="text-center"><img src="'.$foto.'" class="img-responsive img-thumbnail" width="400px"><td></tr><tr><td colspan="4" class="text-center"><i>'.$ket.'</i><td></tr>';
+					echo '<tr><td colspan="4" class="text-center"><img src="'.$foto.'" class="img-responsive img-thumbnail" width="400px"><td></tr><tr><td colspan="4" class="text-center">Ket : <i>'.$ket.'</i><td></tr>';
 				}
 				$no = 1;
 				if (is_null($track)){
