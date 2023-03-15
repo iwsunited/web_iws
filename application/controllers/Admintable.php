@@ -833,8 +833,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bni'),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bni'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bri'),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_bonus(get('mindate'),get('maxdate'), get('status'), get('bank'),'khusus_bri'),
       "data" => $data,
     );
     echo json_encode($output);
