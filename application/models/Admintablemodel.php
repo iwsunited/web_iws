@@ -907,30 +907,7 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
-	  	switch ($_GET['order'][0]['column']) {
-	  		case '1':
-	  			$ordering = ($status == 'terkirim')? 'bonus_date' : '';
-	  			break;
-	  		case '2':
-	  			$ordering = ($status == 'terkirim')? 'bonus_senddate' : 'secure_username';
-	  			break;
-	  		case '3':
-	  			$ordering = ($status == 'terkirim')? 'secure_username' : 'member_nama';
-	  			break;
-	  		case '4':
-	  			$ordering = ($status == 'terkirim')? 'member_nama' : 'bonus_date';
-	  			break;
-	  		case '6':
-	  			$ordering = 'bonus_amount';
-	  			break;
-	  		case '8':
-	  			$ordering = 'bonus_status';
-	  			break;
-	  		default:
-	  			$ordering = 'member_nama';
-	  			break;
-	  	}
-	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	  	
 	    $this->_get_datatables_query(['master_bonus','master_secure', 'master_bank', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
