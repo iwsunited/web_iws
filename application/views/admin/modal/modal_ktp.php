@@ -32,11 +32,11 @@
 	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
   	<div class="form-group">
 		  <label>NO. KTP Lama</label>
-		  <input type="text" name="nomor_ktp" id="nomor_ktp" class="form-control" width="100%" value="<?=$user->member_ktp?>" required="">
+		  <input type="text" class="form-control" width="100%" value="<?=$user->member_ktp?>">
 		</div>
   	<div class="form-group">
 		  <label>Nama Lama</label>
-		  <input type="text" name="nama_ktp" id="nama_ktp" class="form-control" width="100%" value="<?=$user->member_nama?>" required="">
+		  <input type="text" class="form-control" width="100%" value="<?=$user->member_nama?>">
 		</div>
 	</div>
 	<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
