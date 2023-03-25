@@ -22,7 +22,7 @@ class Welcome extends CI_Controller {
 public function FunctionName($value='')
 {
 	echo "<pre>";
-	print_r (json_decode($this->bni->cek_mutasi()));
+	print_r ($this->bonusmodel->antrikan_bonus_kemarin());
 	echo "</pre>";
 }
 
