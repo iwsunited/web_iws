@@ -18,6 +18,7 @@ class Main extends CI_Controller {
 				$this->cek_mutasi();
 			}
 			$this->mainmodel->hapus_notif_serial();
+			$this->bonusmodel->antrikan_bonus_kemarin();
 		}
 	}
 
