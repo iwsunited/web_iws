@@ -33,7 +33,7 @@
               </div>
             <?php echo form_close(); ?> 
             </div>
-            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 pull-right">
               <button class="btn btn-danger antrian">ANTRIKAN BONUS KEMARIN</button>
             </div>
           </div>
@@ -182,7 +182,7 @@
       $('#data_table2').DataTable().ajax.reload();  
     });
 
-    $('#antrian').click(function(event) {
+    $('.antrian').click(function(event) {
       event.preventDefault();
       $('body').loading();
       $.ajax({
