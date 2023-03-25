@@ -20,16 +20,24 @@
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
       <div class="card">
         <div class="card-body">
-        Filter Tanggal  
-        <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
-          <div class="form-group">
-            <input type="date" name="dari_tanggal" id="min" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Dari tanggal" >
+          <div class="row">
+            <div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+            Filter Tanggal  
+            <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
+              <div class="form-group">
+                <input type="date" name="dari_tanggal" id="min" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Dari tanggal" >
+              </div>
+              <i class="mdi mdi-minus"></i>
+              <div class="form-group">
+                  <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
+              </div>
+            <?php echo form_close(); ?> 
+            </div>
+            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+              <button class="btn btn-danger antrian">ANTRIKAN BONUS KEMARIN</button>
+            </div>
           </div>
-          <i class="mdi mdi-minus"></i>
-          <div class="form-group">
-              <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
-          </div>
-        <?php echo form_close(); ?> 
+        </div>
         <div class="table-responsive ">
           <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/get_rekap_bonus')?>">
             <thead>
@@ -170,9 +178,27 @@
     table2.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
     $('#min, #max').change( function() {
-        $('#data_table').DataTable().ajax.reload();  
-        $('#data_table2').DataTable().ajax.reload();  
-    } );
+      $('#data_table').DataTable().ajax.reload();  
+      $('#data_table2').DataTable().ajax.reload();  
+    });
+
+    $('#antrian').click(function(event) {
+      event.preventDefault();
+      $('body').loading();
+      $.ajax({
+        url: '<?=base_url('admin/postdata/bonusmodel/antrikan_bonus_kemarin') ?>',
+        type: 'post',
+        dataType: 'json',
+        data: {value:''},
+      })
+      .done(function( data ) {
+        console.log(data);
+      })
+      .always(function(){
+        $('body').loading('stop');
+        console.log('DONE');
+      });
+    });
 
     });
   </script>
