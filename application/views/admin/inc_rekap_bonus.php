@@ -33,7 +33,7 @@
               </div>
             <?php echo form_close(); ?> 
             </div>
-            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 pull-right">
+            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 text-right">
               <button class="btn btn-danger antrian">ANTRIKAN BONUS KEMARIN</button>
             </div>
           </div>
