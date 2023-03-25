@@ -104,7 +104,7 @@ class Bonusmodel extends CI_Model {
 			$this->db->where('bonus_id', $bonusid);
 		}else{
 			$this->db->where('date(bonus_date) <', date('Y-m-d'));
-			$this->db->where('bonus_secureid' => $secureid);
+			$this->db->where('bonus_secureid', $secureid);
 			$this->db->where('bonus_status !=', 'terkirim');
 		}
 		$bonus_update['bonus_status'] = 'antri';
