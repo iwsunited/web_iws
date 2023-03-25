@@ -78,7 +78,6 @@ class Bonusmodel extends CI_Model {
 		$get = $this->db->get('master_bonus');
 		if ($get->num_rows() > 0){
 			foreach ($get->result() as $data_trf) {
-				echo 'bonus_id'. $data_trf->bonus_id.'<br>';
 				$this->antrikan($data_trf->bonus_id,$data_trf->bonus_secureid);
 			}
 		}
