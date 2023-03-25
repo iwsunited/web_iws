@@ -22,7 +22,7 @@ class Welcome extends CI_Controller {
 public function FunctionName($value='')
 {
 	echo "<pre>";
-	print_r ($this->bonusmodel->antrikan_bonus_kemarin());
+	print_r ($this->mainmodel->checkRegisterJaringan());
 	echo "</pre>";
 }
 
