@@ -16,7 +16,7 @@ class Mainmodel extends CI_Model {
 		$this->db->select('notif_created, notif_text, notif_id');
 		$cek = $this->db->get('master_notif');
 		foreach($cek->result() as $data){
-			echo $tgl = date('Y-m-d', strtotime('-1 Day'));
+			$tgl = date('Y-m-d', strtotime('-1 Day'));
 			if (date('Y-m-d', strtotime($data->notif_created)) <= $tgl ){
 				$this->db->where('notif_id', $data->notif_id);
 				$this->db->delete('master_notif');
