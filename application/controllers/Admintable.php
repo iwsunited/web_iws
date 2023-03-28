@@ -2172,6 +2172,46 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function member_vakum(){
+
+    $list = $this->admintablemodel->get_member_vakum(get('status') );
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('d F Y H:i:s', strtotime($view->vakum_created));
+      $row[] = humanize($view->vakum_status);
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = $view->city_name;
+      if (($view->member_bank != '0') && ($view->member_bank != '') && ($view->member_no_rekening != '')){
+        $norek = $view->member_no_rekening;
+        $norek2 = (substr($norek, 0, 1) == '0')? "'".$norek : $norek;
+        $bank = $view->bank_nama.', <br>'."\n".$view->member_nama_rekening.', <br>'.$norek2;
+      }else{
+        $bank = 'Tidak Punya Rekening';
+      }
+      
+      $row[] = $bank;
+      $button = '';
+      $this->allow_update = $this->accessmodel->CheckHakAccess('update');
+      $button .= '<button type="button" id="button'.$view->secure_id.'" onclick="aktifkan_member('.$view->vakum_secureid.')" class="btn btn-xs btn-danger">Aktifkan Member</button>';
+      $row[] = ($view->vakum_status == 'pending')? $button : 'Member Aktif';
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member_vakum(get('status') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member_vakum(get('status') ),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  }  
+
 }
 
 /* End of file  */

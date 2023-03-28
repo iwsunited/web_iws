@@ -2240,6 +2240,7 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+  
 	////////////////////////////////////////
 	// ALL ORDER
 	  function get_order($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='')
@@ -2758,6 +2759,68 @@ class Admintablemodel extends CI_Model {
 	  			break;
 	  	}
 	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// ALL MEMBER VAKUM
+	  function get_member_vakum($status= '')
+	  {
+	  	$this->db->join('master_secure', 'secure_id = vakum_secureid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_city', 'city_id = member_kota', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	if ($status != ''){
+	  		$this->db->where('vakum_status', $status);
+	  	}
+
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'vakum_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'vakum_created';
+	  			break;
+	  		case '2':
+	  			$ordering = 'vakum_status';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '5':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '6':
+	  			$ordering = 'city_name';
+	  			break;
+	  		case '7':
+	  			$ordering = 'bank_nama';
+	  			break;
+	  		default:
+	  			$ordering = 'vakum_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_vakum','master_secure', 'master_member','master_city', 'master_bank']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_member_vakum($status= '')
+	  {	
+	  	$this->db->join('master_secure', 'secure_id = vakum_secureid', 'left');
+	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+	  	$this->db->join('master_city', 'city_id = member_kota', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	if ($status != ''){
+	  		$this->db->where('vakum_status', $status);
+	  	}
+
+	    $this->_get_datatables_query(['master_vakum','master_secure', 'master_member','master_city', 'master_bank']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }
