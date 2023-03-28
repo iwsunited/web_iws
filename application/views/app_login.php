@@ -190,6 +190,35 @@
                         <button type="submit" class="btn btn-login float-right">VERIFIKASI ULANG</button>
                       </div>
                     <?php echo form_close(); ?>
+                  <?php }else if ($this->input->get('vakum')){ ?>
+                    <?php echo form_open('', ['id' => 'formVakum']); ?>
+                      <h2 class="text-center">Aktivasi Ulang Member</h2>
+                      <div class="row">
+                        <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+                          <div class="form-group">
+                            <label for="exampleInputEmail1">PIN</label>
+                            <input type="text" value="<?=$this->input->get('vakum')?>" required="" name="pin" class="form-control text-uppercase" placeholder="IWSXXXXXXX">
+                          </div>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+                          <div class="form-group">
+                            <label for="exampleInputPassword1">Serial</label>
+                            <input type="text" required="" name="serial" class="form-control text-uppercase" placeholder="IWSXXXXXXXXXX">
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputPassword1">Tanggal Lahir</label>
+                        <input type="date" required="" name="tanggal" style="background-color:#fff" class="form-control" placeholder="">
+                      </div>
+                      <div class="div-notice" style="font-size:12px" onClick="showmodalaktivasi2()" style="cursor:pointer;">
+                        <b>Pemberitahuan Penting</b> <br>
+                        Anda akan dikenakan tarif sebesar <?=uang(option('biaya_vakum'))?> untuk aktivasi ulang akun tersebut, Anda dapat langsung menghubungi nomer Official Resmi PT di : 08133 409 6660 dengan melampirkan Foto bukti pembayaran aktifasi ulang. Terima Kasih
+                      </div>
+                      <div class="form-check mt-2">
+                        <button type="submit" class="btn btn-login float-right">VERIFIKASI ULANG</button>
+                      </div>
+                    <?php echo form_close(); ?>
                   <?php }else{ ?>
                     <?php echo form_open('', ['id' => 'formLogin']); ?>
                       
@@ -255,6 +284,21 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
       </div> 
     </div>
 
+    <div id="modal_aktivasi2" style="margin: 5.75rem auto;" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false">
+      <div class="modal-dialog modal-md" id="modal-size">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title" id="myModalLabel">Pemberitahuan Penting</h4>
+            <button type="button" id='closeModal' class="close" data-dismiss="modal" aria-hidden="true">×</button>
+          </div>
+          <div class="modal-body">
+            Anda akan dikenakan tarif sebesar <?=uang(option('biaya_vakum'))?> untuk aktivasi ulang akun tersebut, Anda dapat langsung menghubungi nomer Official Resmi PT di : 08133 409 6660 dengan melampirkan Foto bukti pembayaran aktifasi ulang. Terima Kasih
+          </div>
+
+        </div> 
+      </div> 
+    </div>
+
     <div id="modal_login" style="margin: 5.75rem auto;" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false">
       <div class="modal-dialog modal-md" id="modal-size">
         <div class="modal-content">
@@ -288,6 +332,9 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
       }
       function showmodalaktivasi() {
         $('#modal_aktivasi').modal('show');
+      }
+      function showmodalaktivasi2() {
+        $('#modal_aktivasi2').modal('show');
       }
       function showmodallogin() {
         $('#modal_login').modal('show');
@@ -402,6 +449,31 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
 
       });
 
+      $('#formVakum').submit(function(event) {
+        event.preventDefault();
+        $('body').loading();
+        $.ajax({
+          url: '<?php echo base_url('userdata/do_vakum') ?>',
+          type: 'post',
+          dataType: 'json',
+          data: $('#formVakum').serialize(),
+        })
+        .done(function( data ) {
+          Swal.fire({
+            title: data.heading,
+            html: data.message,
+            icon: data.type
+          }).then(function(){
+            if (data.status) {window.location.href = '<?=base_url('')?>';}
+          })
+
+        })
+        .always(function(){
+          $('body').loading('stop');
+        });
+
+      });
+
       $('#formReset').submit(function(event) {
         event.preventDefault();
         $('body').loading();
@@ -452,6 +524,17 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
                 if (result.value) {
                   window.location.href = '<?=base_url('?reactivasi=true')?>';
                 }
+              })
+            }else if (data.button == 'VAKUM'){
+              Swal.fire({
+                title: data.heading,
+                html: data.message,  
+                icon: data.type,
+                showCloseButton: true, 
+                showCancelButton: true,
+                confirmButtonText: 'Lakukan Aktivasi Ulang',
+              }).then((result) =>{
+                window.location.href = '<?=base_url('?vakum=')?>'+data.redirect;
               })
             }else{
               Swal.fire({

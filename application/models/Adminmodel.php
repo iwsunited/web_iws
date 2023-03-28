@@ -2075,6 +2075,29 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function aktifkan_member_vakum($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = 'Sukses';
+	
+		if ($return['status']){
+			$vakum['vakum_status'] = 'sukses';
+			$this->db->where('vakum_secureid', post('id'));
+			$this->db->where('vakum_status', 'pending');
+			$this->db->update('master_vakum', $vakum);
+
+			$secure['secure_last_login'] = date('Y-m-d');
+			$this->db->where('secure_id', post('id'));
+			$this->db->update('master_secure', $secure);
+
+			$return['type'] = 'success';
+			$return['message'] = 'Sukses Aktifkan Member';
+		}
+	
+		return $return;
+	}
+
 }
 
 /* End of file  */

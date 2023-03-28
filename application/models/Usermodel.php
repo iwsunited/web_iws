@@ -253,6 +253,56 @@ class Usermodel extends CI_Model {
 			$this->db->where('login_userid', strtoupper(post('pin')));
 			$this->db->delete('master_secure_attemp');
 			$return['message'] = 'Data member sudah active kembali, silahkan login ke virtual office Anda';
+			makeNotif('Member '.post('pin').' melakukan aktifasi ulang','1', '2', 'notif');
+		}
+	
+		return $return;
+	}
+
+
+	public function do_vakum()
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = 'Mohon segera lakukan pembayaran, dan konfirmasi ke Admin kami.';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		$this->form_validation->set_rules('pin', 'PIN', 'trim|required|min_length[10]');
+		$this->form_validation->set_rules('serial', 'SERIAL', 'trim|required|min_length[8]');
+		$this->form_validation->set_rules('tanggal', 'Tanggal Lahir', 'trim|required');
+
+		if ($this->form_validation->run() == false) {
+			$return['status'] = false;
+			$return['message'] = validation_errors(' ',' <br>');
+		}
+		
+		$this->db->where('secure_username', strtoupper(post('pin')) );
+		$this->db->where('UPPER(secure_serial)', strtoupper(post('serial')) );
+		$this->db->where('member_tanggallahir', date('Y-m-d', strtotime(post('tanggal'))) );
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		$get_anggota = $this->db->get('master_secure');
+
+		if ($get_anggota->num_rows() == 0){
+			$return['status'] = false;
+			$return['message'] = 'Maaf data tidak Sesuai!';
+		}else{
+			$userid = $get_anggota->row();
+
+			$this->db->where('vakum_secureid', $userid->secure_id);
+			$this->db->where('vakum_status', 'pending');
+			$cek = $this->db->get('master_vakum');
+			if ($cek->num_rows() > 0){
+				$return['status'] = false;
+				$return['message'] = 'Anda sudah mengisi Form, tunggu Admin untuk lakukan check Data, dan pastikan anda sudah melakukan pembayarannya';
+			}
+		}
+
+		if ($return['status']){
+			$return['type'] = 'success';
+			
+			$ins['vakum_secureid'] = $userid->secure_id;
+			$this->db->insert('master_vakum', $ins);
+			makeNotif('Member '.$userid->secure_username.' melakukan aktifasi ulang akun yang Vakum 2Th','1', '2', 'notif');
 		}
 	
 		return $return;
@@ -447,8 +497,10 @@ class Usermodel extends CI_Model {
 					}else{
 						if (($user->secure_last_login != '0000-00-00 00:00:00') && ( date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-1 year')) )){
 							if (date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-2 year'))){
-								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 2th, Mohon hubungi Kantor IWS United untuk proses selanjutnya';
+								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 2th, Mohon isi form dan segera lakukan konfirmasi ke Admin.';
 								$return['status']		= FALSE;
+								$return['button']		= 'VAKUM';
+								$return['redirect']		= $username;
 							}else{
 								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 1th';
 								$return['status']		= FALSE;
