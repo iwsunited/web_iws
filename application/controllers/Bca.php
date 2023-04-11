@@ -55,33 +55,37 @@ class Bca extends CI_Controller {
 	{
 		header('Content-Type: application/json');
 		$this->output->set_content_type('application/json');
-		if ($_SERVER['HTTP_AUTHORIZATION'] == 'Basic SVdTeEJDQTIyOnVma3V3NzJmLWNrM2Qta2pzZDktc2NsYS1oa2poODN1ZGg5MmU='){
-			if (post('grant_type') == 'client_credentials'){
-				$hash = hash('sha256',date('c'));
-				$return['access_token'] = $hash;
-				$return['token_type'] = "Bearer";
-				$return['expires_in'] = 120;
-				$return['scope'] = "resource.WRITE resource.READ";
+		if (isset($_SERVER['HTTP_AUTHORIZATION'])){
+			if ($_SERVER['HTTP_AUTHORIZATION'] == 'Basic SVdTeEJDQTIyOnVma3V3NzJmLWNrM2Qta2pzZDktc2NsYS1oa2poODN1ZGg5MmU='){
+				if (post('grant_type') == 'client_credentials'){
+					$hash = hash('sha256',date('c'));
+					$return['access_token'] = $hash;
+					$return['token_type'] = "Bearer";
+					$return['expires_in'] = 120;
+					$return['scope'] = "resource.WRITE resource.READ";
 
-				$ins['token_user'] = 'BCA';
-				$ins['token_pass'] = 'TOKEN';
-				$ins['token_access'] = 'Bearer '.$hash;
-				$ins['token_expires'] = date('Y-m-d H:i:s', strtotime('+200 Minutes'));
-				$ins['token_created'] = date('Y-m-d H:i:s');
-				$this->db->insert('master_api_token', $ins);
+					$ins['token_user'] = 'BCA';
+					$ins['token_pass'] = 'TOKEN';
+					$ins['token_access'] = 'Bearer '.$hash;
+					$ins['token_expires'] = date('Y-m-d H:i:s', strtotime('+200 Minutes'));
+					$ins['token_created'] = date('Y-m-d H:i:s');
+					$this->db->insert('master_api_token', $ins);
 
-				$this->db->where('token_expires<', date('Y-m-d H:i:s'));
-				$this->db->delete('master_api_token');
+					$this->db->where('token_expires<', date('Y-m-d H:i:s'));
+					$this->db->delete('master_api_token');
 
+				}else{
+					$return['error'] = 'Invalid Client Data';
+					$return['error_description'] = 'Failed when get data grant_type';
+				}
 			}else{
-				$return['error'] = 'Invalid Client Data';
-				$return['error_description'] = 'Failed when get data grant_type';
-			}
+				$return['error'] = 'Invalid OAuth';
+				$return['error_description'] = 'Invalid ID or Secrets';
+			} 
+			echo json_encode($return, JSON_PRETTY_PRINT);
 		}else{
-			$return['error'] = 'Invalid OAuth';
-			$return['error_description'] = 'Invalid ID or Secrets';
-		} 
-		echo json_encode($return, JSON_PRETTY_PRINT);
+			$this->smsmodel->send_wa('628517511818', 'BCA error, gak bisa get Token');
+		}
 	}
 
 	public function check_token($token='')
