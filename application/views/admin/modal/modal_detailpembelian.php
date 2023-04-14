@@ -26,6 +26,7 @@
 }
 </style>
 <?php
+	$this->db->join('master_payment', 'sale_payment = payment_id', 'left');
 	$sale = $this->db->get_where('master_sale', ['sale_id' => get('id')])->row();
 ?>
 Data Pembelian
@@ -154,6 +155,16 @@ Data Pembelian
 	?>
 	<div class="row">
 		<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+			<?php 
+				if ($sale->sale_method == 'otomatis'){
+			?>
+				<div class="form-group col-6">
+			    <label for="nomerVA" >Nomer Virtual Akun <?=$sale->payment_name?></label>
+			    <div class="input-group">
+			      <input type="text" name="nomerVA" value="<?=json_decode($sale->payment_code)->no.''.sprintf("%08d", $sale->sale_id)?>" id="nomerVA" class="form-control">
+			    </div>
+			  </div>
+			<?php }else{ ?>
 		  <div class="form-group text-center">
 		    <label for="tanggal" >Foto Bukti Pembayaran</label> 
 		    <div class="img-container">
@@ -163,22 +174,23 @@ Data Pembelian
 		  <div class="form-group col-6">
 		    <label for="rekening" >Nomer Rekening Pembayaran</label>
 		    <div class="input-group">
-		      <input type="text" name="rekening" value="<?=($sale->sale_rekening != '')? $sale->sale_rekening : ''?>" id="rekening" required class="form-control">
+		      <input type="text" name="rekening" value="<?=($sale->sale_rekening != '')? $sale->sale_rekening : ''?>" id="rekening" class="form-control">
 		    </div>
 		  </div>
 		  <div class="form-group col-6">
 		    <label for="hp_sponsor" >Nomer HP Sponsor / Leader</label>
 		    <div class="input-group">
-		      <input type="text" name="hp_sponsor" value="<?=($sale->sale_nomerhp != '')? $sale->sale_nomerhp : ''?>" id="hp_sponsor" required class="form-control">
+		      <input type="text" name="hp_sponsor" value="<?=($sale->sale_nomerhp != '')? $sale->sale_nomerhp : ''?>" id="hp_sponsor" class="form-control">
 		    </div>
 		  </div>
 		  <div class="form-group col-6">
 		    <label for="tanggal" >Tanggal Transfer</label>
 		    <div class="input-group">
 		      <span class="input-group-text" id="basic-addon1"><i class="mdi mdi-calendar"></i></span>
-		      <input type="date" name="tanggal" value="<?=($sale->sale_datetrf != '')? date('Y-m-d', strtotime($sale->sale_datetrf)) : ''?>" id="tanggal" required class="form-control datepicker" data-format='yy-mm-dd'>
+		      <input type="date" name="tanggal" value="<?=($sale->sale_datetrf != '')? date('Y-m-d', strtotime($sale->sale_datetrf)) : ''?>" id="tanggal" class="form-control datepicker" data-format='yy-mm-dd'>
 		    </div>
 		  </div>
+			<?php } ?>
 		</div>
 	  <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 
