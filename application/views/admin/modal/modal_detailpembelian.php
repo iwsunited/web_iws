@@ -155,6 +155,7 @@ Data Pembelian
 	?>
 	<div class="row">
 		<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+			<hr>
 			<?php 
 				if ($sale->sale_method == 'otomatis'){
 			?>
@@ -177,6 +178,7 @@ Data Pembelian
 		      <input type="text" name="rekening" value="<?=($sale->sale_rekening != '')? $sale->sale_rekening : ''?>" id="rekening" class="form-control">
 		    </div>
 		  </div>
+		<?php } ?>
 		  <div class="form-group col-6">
 		    <label for="hp_sponsor" >Nomer HP Sponsor / Leader</label>
 		    <div class="input-group">
@@ -190,7 +192,6 @@ Data Pembelian
 		      <input type="date" name="tanggal" value="<?=($sale->sale_datetrf != '')? date('Y-m-d', strtotime($sale->sale_datetrf)) : ''?>" id="tanggal" class="form-control datepicker" data-format='yy-mm-dd'>
 		    </div>
 		  </div>
-			<?php } ?>
 		</div>
 	  <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 
