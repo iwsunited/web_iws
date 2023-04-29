@@ -9,7 +9,7 @@ $route['networktree'] 							= 'main/networktree';
 $route['networktest'] 							= 'main/networktest';
 $route['networktest/(:any)'] 				= 'main/networktest/$1';
 $route['networktree/(:any)']				= 'main/networktree/$1';
-$route['register/(:any)/(:any)']		= 'main/register/$1/$2';
+$route['register/(:any)/(:any)/(:any)']		= 'main/register/$1/$2/$3';
 $route['userdata/(:any)']				 		= 'user/getmodel/usermodel/$1';
 $route['shopdata/(:any)']				 		= 'user/getmodel/shopmodel/$1';
 $route['ongkirmodel/(:any)']				= 'user/getmodel/ongkirmodel/$1';
@@ -17,6 +17,7 @@ $route['chatdata/(:any)']				 		= 'user/getmodel/chatmodel/$1';
 $route['admindata/(:any)']				 	= 'admin/postdata/adminmodel/$1';
 $route['kode_etik']									= 'main/index/kode_etik/page';
 $route['perhitungan_kok']						= 'admin/postdata/perhitunganmodel/running';
+$route['hitungdata/(:any)']					= 'admin/postdata/perhitunganmodel/$1';
 $route['persentase']								= 'admin/postdata/adminmodel/persen_index_bonus';
 $route['cek_upline/(:any)']					= 'user/getmodel/jaringanmodel/get_upline_keatas/$1';
 
