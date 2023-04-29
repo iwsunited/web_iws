@@ -37,24 +37,25 @@ class Perhitunganmodel extends CI_Model {
 			}
 		}
 	}*/
-
-	public function omset($tanggal='')
+	
+	public function omset($tanggal_omsets='')
 	{
+		$tanggal_omset = ($tanggal_omsets == '')? date('Y-m-d') : $tanggal_omsets;
 		$this->db->where('sale_status', 'sukses');
-		$this->db->where('DATE(sale_date)', date('Y-m-d', strtotime($tanggal)));
-		$this->db->where('sale_type !=', 'Repeat Order');
-		$this->db->where('date(sale_date)', date('Y-m-d'));
-		$data = $this->db->get('master_sale');
-		$omset = 0;
-		foreach ($data->result() as $oms) {
-			if ($oms->sale_type == 'Upgrade'){
-				$omset += $oms->sale_price/2;  
-			}else{
-				$omset += $oms->sale_price;
-			}
-		}
+    $this->db->where('DATE(sale_date)', date('Y-m-d', strtotime($tanggal_omset)));
+    $this->db->where('sale_type !=', 'Repeat Order');
+    $this->db->where('date(sale_date)', date('Y-m-d'));
+    $data = $this->db->get('master_sale');
+    $omset = 0;
+    foreach ($data->result() as $oms) {
+      if ($oms->sale_type == 'Upgrade'){
+        $omset += $oms->sale_price/2;  
+      }else{
+        $omset += $oms->sale_price;
+      }
+    }
 
-		return $omset;
+    return $omset;
 	}
 
 	public function running($value='')
@@ -161,6 +162,152 @@ class Perhitunganmodel extends CI_Model {
 			$this->db->insert_batch('master_bonustemp_histori', $histori);
 			$this->db->truncate('master_bonustemp');
 		}*/
+	}
+
+	public function retriveAll()
+	{
+		$proses = false;
+		if (post('index') != ''){
+			option_update('index_bonus', post('index'));
+			$proses = false;
+		}else if (post('fixed') != ''){
+			$proses = true;			
+		}
+
+		$this->db->order_by('bonustemp_id', 'desc');
+		$this->db->join('master_secure', 'secure_id = bonustemp_secureid', 'left');
+		$this->db->join('master_paket', 'paket_id = secure_paket', 'left');
+    $get = $this->db->get('master_bonustemp');
+    $histori = $get->result_array();
+    $data_bonus = $get->result();
+    $tanggal_omset = $get->row()->bonustemp_created;
+    $omset = $this->omset($tanggal_omset);
+
+    if ($omset > 0){
+      $indexnya = option('index_bonus');
+
+      $indexbonus = ($indexnya/100 * $omset);
+			
+			$return['total_omset']= angka($omset);
+
+      $total_bonus = 0;
+      $sisa_bonus = 0;
+      $penerima_bonus_200 = 0;
+      foreach ($data_bonus as $bonustemp) {
+        if ($bonustemp->bonustemp_type == 'P'){
+          $total_bonus += $bonustemp->bonustemp_amount;
+        }
+        if ($bonustemp->bonustemp_amount == '200000'){
+        	$penerima_bonus_200++;
+        }
+      }
+
+      $titik = 4.6;
+			$generasi = 8.4;
+
+			$return['generasi_real'] = angka($generasi/100 * $omset);
+			$return['titik_real'] = angka($titik/100 * $omset);
+
+
+      $return['bonus_sponsor'] = angka($this->view_bonus('SPONSOR'));
+      $return['bonus_generasi'] = angka($this->view_bonus('GENERASI'));
+      $return['bonus_titik'] = angka($this->view_bonus('TITIK'));
+
+      $persen_generasi = number_format(($this->view_bonus('GENERASI')/$omset)*100,2,'.',','); 
+      $persen_titik = number_format(($this->view_bonus('TITIK')/$omset)*100,2,'.',',');
+
+      $return['persen_generasi'] = $persen_generasi;
+      $return['persen_titik'] = $persen_titik;
+      
+      $return['bonus_pasangan_bentuk'] = $penerima_bonus_200;
+      
+      $simpanan_bonussss = $this->view_bonus_simpanan('GENERASI')+$this->view_bonus_simpanan('TITIK');
+      $return['simpanan_bonus'] = angka($simpanan_bonussss);
+
+      $total_bonus_asli = $total_bonus + $this->view_bonus('SPONSOR')+$this->view_bonus('GENERASI')+$this->view_bonus('TITIK');
+
+      $return['total_bonus']= angka($total_bonus_asli);
+      $return['total_sisa'] = angka($omset-$total_bonus_asli);
+
+      // Cek apakah bonus lebih dari perkiraan index bonus
+      if ($proses){
+        // Semua member mendapatkan bonus pasangan sesuai dengan amount awal
+
+        $total_ficed = post('fixed')*$penerima_bonus_200;
+        $indexnya = ($total_ficed/$omset)*100;
+        option_update('index_bonus', $indexnya);
+
+        $return['bonus_pasangan'] = post('fixed');
+        $return['bonus_pasangan_all'] = angka($total_ficed);
+      	
+      	$total_sisa_index = $total_ficed + $this->view_bonus('SPONSOR')+$this->view_bonus('GENERASI')+$this->view_bonus('TITIK');
+
+      	$return['total_bonus_index'] = angka($total_sisa_index);
+      	$return['total_sisa_index'] = angka($omset-$total_sisa_index);
+
+      }else{
+	      if ($total_bonus <= $indexbonus){
+	        // Semua member mendapatkan bonus pasangan sesuai dengan amount awal
+	        $return['bonus_pasangan'] = 200000;
+	        $return['bonus_pasangan_all'] = angka($total_bonus);
+
+	        $indexnya = ($total_bonus/$omset)*100;
+	        option_update('index_bonus', $indexnya);
+
+	        $return['total_bonus_index'] = angka($total_bonus_asli);
+	      	$return['total_sisa_index'] = angka($omset-$total_bonus_asli);
+	      }else{
+	        $bonus200=0;
+	        $totalbonus200400 = 0;
+
+	        foreach ($data_bonus as $bonus) {
+	          $bonus200++;
+	        }
+
+	        $nominal_bonus = floor($indexbonus/$bonus200);
+
+	        $totalharga = ceil($nominal_bonus);
+	        $minus_amiunt = substr($totalharga,-3);
+	        $amountbonus_200 = $nominal_bonus - $minus_amiunt;
+	        
+	        foreach ($data_bonus as $bonus) {
+	          if ($bonus->bonustemp_amount == '200000'){
+	            $totalbonus200400 += $amountbonus_200;
+	          }
+	        }
+	        $sisa_bonus = $indexbonus - $totalbonus200400;
+	        
+	        $return['bonus_pasangan_all'] = angka($totalbonus200400);
+	        $return['bonus_pasangan'] = $amountbonus_200;
+	      	$total_sisa_index = $totalbonus200400 + $this->view_bonus('SPONSOR')+$this->view_bonus('GENERASI')+$this->view_bonus('TITIK');
+
+	      	$return['total_bonus_index'] = angka($total_sisa_index);
+	      	$return['total_sisa_index'] = angka($omset-$total_sisa_index+$sisa_bonus);
+	      }
+	    }
+      $return['index_payout']= number_format($indexnya,'2','.',',');
+      $return['simpanan_bonus2'] = angka($sisa_bonus);
+     
+    }
+    $total_pers = 16+$persen_generasi+$persen_titik+number_format($indexnya,'2','.',',');
+    $return['total_persen'] = '16% + '.$persen_generasi.'% + '.$persen_titik.'% + '.number_format($indexnya,'2','.',',').'% = '.$total_pers.'%';
+
+    return $return;
+	}
+
+
+	public function view_bonus($value='TITIK')
+	{
+		$this->db->where('bonus_name', $value);
+		$this->db->select_sum('bonus_amount');
+		return $this->db->get('master_bonus')->row()->bonus_amount;
+	}
+
+	public function view_bonus_simpanan($value='TITIK')
+	{
+		$this->db->where('simpan_name', $value);
+		$this->db->select_sum('simpan_amount');
+		return $this->db->get('master_simpan')->row()->simpan_amount;
 	}
 
 }
