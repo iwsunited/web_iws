@@ -260,7 +260,7 @@ class Bca extends CI_Controller {
 				}else if (substr($data_asli['trx_id'], 0,1) == '1'){ //khusus registrasi
 					$nomerID = substr($post->CustomerNumber, 1,7);
 					$this->db->where('formregis_secureid', $nomerID);
-					$ordern = $this->db->get('master_formregis');
+					$get = $this->db->get('master_formregis');
 
 					$ret["CompanyCode"] = $this->CompanyCode;
 			    $ret["CustomerNumber"] = $post->CustomerNumber;
