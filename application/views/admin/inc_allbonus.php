@@ -130,12 +130,20 @@
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12"><hr></div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                Bonus Sponsor 8%<br>
+                Bonus Sponsor 10%<br>
                 Rp. <span id="bonus_sponsor_real"></span>
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                Bonus Pasangan <?=option('index_bonus')?>%<br>
+                Bonus Pasangan 29.25%<br>
                 Rp. <span id="bonus_pasangan_real"></span>
+              </div>
+					<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Bonus Generasi 4.60%<br>
+                Rp. <span id="bonus_generasi_real"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Bonus Titik 8.40%<br>
+                Rp. <span id="bonus_titik_real"></span>
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12"><hr></div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
@@ -178,6 +186,8 @@
       $('#bonus_sponsor_real').html(data.bonus_sponsor_real);
       // $('#bonus_pasangan_real').html(data.payout_pasangan);
       $('#bonus_pasangan_real').html(data.bonus_pasangan_real);
+		$('#bonus_generasi_real').html(data.bonus_generasi_real);
+		$('#bonus_titik_real').html(data.bonus_titik_real);
       $('#bonus_over').html(data.bonus_over);
       $('#diambil').html(data.diambil);
       $('#dikirim').html(data.dikirim);

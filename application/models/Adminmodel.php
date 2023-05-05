@@ -328,6 +328,8 @@ class Adminmodel extends CI_Model {
 		$all_bonus = 0;
 		$bonus_pasangan = 0;
 		$bonus_sponsor = 0;
+		$bonus_generasi = 0;
+		$bonus_titik = 0;
 		$ongkir = 0;
 		$diambil = 0;
 		$dikirim = 0;
@@ -352,9 +354,13 @@ class Adminmodel extends CI_Model {
 				$bonus_pasangan += $data->bonus_amount;
 			}else if ($data->bonus_name == 'SPONSOR'){
 				$bonus_sponsor += $data->bonus_amount;
+			}else if($data->bonus_name == 'GENERASI'){
+				$bonus_generasi += $data->bonus_amount;
+			}else if($data->bonus_name == 'TITIK'){
+				$bonus_titik += $data->bonus_amount;
 			}
 		}
-		$all_bonus = $bonus_sponsor + $bonus_pasangan;
+		$all_bonus = $bonus_sponsor + $bonus_pasangan + $bonus_generasi +$bonus_titik;
 
 		if ($pilihan == 'tanggal'){
 			$this->db->where('date(sale_date) >=', date('Y-m-d', strtotime($tanggal1)));
@@ -415,10 +421,12 @@ class Adminmodel extends CI_Model {
 		$return['diambil'] = $diambil;
 		$return['dikirim'] = $dikirim;
 		$return['the_prod_is'] = $the_prod_is;
-		$return['bonus_sponsor_real'] = angka($omset * 8/100);
-		$return['bonus_pasangan_real'] = angka($omset * 51.25/100);
+		$return['bonus_sponsor_real'] = angka($omset * 10/100);
+		$return['bonus_pasangan_real'] = angka($omset * 29.25/100);
+		$return['bonus_generasi_real'] = angka($bonus_generasi);
+		$return['bonus_titik_real'] = angka($bonus_titik);
 
-		$return['bonus_over'] = angka((($omset * 12.5/100)+($omset * 26.25/100))-($bonus_sponsor+$bonus_pasangan));
+		$return['bonus_over'] = angka((($omset * 10/100)+($omset * 29.25/100) + $bonus_titik + $bonus_generasi )-($bonus_sponsor+$bonus_pasangan + $bonus_generasi + $bonus_titik));
 		return $return;
 	}
 
