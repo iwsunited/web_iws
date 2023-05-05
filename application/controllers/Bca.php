@@ -272,7 +272,7 @@ class Bca extends CI_Controller {
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
-			    $ret["TotalAmount"] = '';
+			    $ret["TotalAmount"] = '100000';
 
 			    if ($get->num_rows() == 1){
 						// Return True
