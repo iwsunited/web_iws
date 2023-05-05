@@ -141,7 +141,7 @@
           })
           .done(function( data ) {
             if (data.status) {
-              clearInterval(theInterval);
+              // clearInterval(theInterval);
               $('body').loading();
               Swal.fire({
                 title: 'Status Pembayaran',
@@ -157,7 +157,7 @@
           });
         }
       </script>
-      <script>theInterval = setInterval(cek_bayar, 5000);</script>
+      
     <?php
   }
 ?>
@@ -482,7 +482,6 @@
                             }
                             $('.mode_manual').hide();
                             $('#nomer_va').val(data.nomer_va);
-                            theInterval = setInterval(cek_bayar2, 5000);
                           }
                           $('#nav-show').addClass('show active');
                           $('#nav-channel').removeClass('show active');
@@ -512,7 +511,7 @@
                       })
                       .done(function( data ) {
                         if (data.status) {
-                          clearInterval(theInterval);
+                          // clearInterval(theInterval);
                           $('body').loading();
                           Swal.fire({
                             title: 'Status Pembayaran',
