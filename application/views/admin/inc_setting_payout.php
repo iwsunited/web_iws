@@ -31,8 +31,15 @@
       <div class="card-body">
         <div class="row" >
           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-            <?php echo form_open('', array('class' => 'form-inline mb-2', 'id' => 'form_payout'), null); ?>
-	            <div class="input-group">
+
+            <?php echo form_open('', array('class' => 'form-inline', 'id' => 'form_payout'), null); ?>
+	            
+              <div class="input-group">
+                <span class="input-group-text" id="basic-addon1">Add Pasangan</span>
+                <input type="number" class="form-control" value="0" id="pass" name="pass">
+                <button type="submit" class="input-group-text btn-success" id="pass2" style="cursor: pointer;">Tambahkan</button>
+              </div>
+              <div class="input-group">
 	              <span class="input-group-text" id="basic-addon1">Index Payout</span>
 	            	<input type="number" step="any" id="index" name="index" max="100" class="form-control" placeholder="<?php echo option('index_bonus') ?>" >
 	            	<button type="submit" class="input-group-text btn-success" id="first" style="cursor: pointer;">CHECK</button>

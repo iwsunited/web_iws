@@ -62,6 +62,21 @@ class Paymentapi extends CI_Controller {
 		echo json_encode($return);
 	}
 
+	public function change_method_regis($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+	
+		if ($return['status']){
+			$return['type'] = 'success';
+			$this->db->where('formregis_secureid', post('secureid'));
+			$this->db->delete('master_formregis');
+		}
+	
+		echo json_encode($return);
+	}
+
 	public function choose($value='')
 	{
 		$this->db->order_by('sale_id', 'desc');
@@ -153,6 +168,79 @@ class Paymentapi extends CI_Controller {
 				$this->db->update('master_sale', $object);
 				if ($sale->member_wa != ''){
 					$this->smsmodel->send_wa($sale->member_wa, $text_wa);
+				}
+			}
+		}
+
+		echo json_encode($data);
+	}
+
+	public function choose_regis($value='')
+	{
+		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+		$user = $this->db->get_where('master_secure', ['secure_id' => post('secureid')])->row();
+		
+		$date_limit = date('d-m-Y H:i:s', strtotime($user->secure_created."+24 Hours"));
+		$data['status'] = true;
+		$text_wa = 'Silahkan lakukan pembayaran Anda melalui Portal pilihan Anda.';
+
+		// cek limit pembayaran
+		if (date('d-m-Y H:i:s') > $date_limit) {
+			$data['status'] = false;
+			$data['message'] = 'Anda tidak memproses pembelian ini. Karena waktu pembayaran sudah habis, silahkan lakukan pembelian ulang';
+		}else{
+
+			$this->db->where('payment_id', post('payment'));
+			$payment = $this->db->get('master_payment')->row();
+
+			$harga_total = '100000';
+			$data['price'] = uang($harga_total);
+			$data['date_limit'] = $date_limit;
+			$data['bank'] = base_url('assets/uploads/payment/'.$payment->payment_icon);
+
+			if ($payment->payment_mode == 'o'){
+				$data['mode'] = 'mode_va';
+				if (post('payment') == '1'){
+					$nomer_va_bni = '1'.sprintf("%07d", $user->secure_id);
+					if ($this->BNI_CREATE_VA($nomer_va_bni, $user->member_nama, $harga_total, post('secureid'))){
+						$decode = json_decode($payment->payment_code);
+						$nomer_vaaaa = $decode->no.''.$nomer_va_bni;
+						$data['nomer_va'] = $nomer_vaaaa;
+						$data['status'] = true;
+						$text_wa .= "\nNomer BNI VA : *".$nomer_vaaaa.'*. Segera lakukan pembayaran sebelum jam '.$date_limit. "\nTerima Kasih"; 
+					}else{
+						$cek_inquiry = $this->BNI_CEK_VA(post('secureid'));
+						if ($cek_inquiry['status']){
+							$decode = json_decode($payment->payment_code);
+							$data['nomer_va'] = $cek_inquiry['virtual_account'];
+							$data['date_limit'] = $date_limit;
+							$data['status'] = true;
+						}else{
+							$this->BNI_UPDATE_VA(post('secureid'));
+							$data['status'] = false;
+							$data['message'] = 'Mohon selesaikan pembayaran Anda sebelumnya';
+						}
+					}
+				}if (post('payment') == '2'){
+					$pay = $this->db->get_where('master_payment', ['payment_id' => '2'])->row();
+					$nomer_va = json_decode($pay->payment_code)->no;
+					$num_padded = '1'.sprintf("%07d", $user->secure_id);
+					$data['nomer_va'] = $nomer_va.''.$num_padded;
+					$data['date_limit'] = $date_limit;
+					$data['status'] = true;
+					$text_wa .= "\nNomer BCA VA : *".$nomer_va.''.$num_padded.'*. '."\n".'Segera lakukan pembayaran sebelum jam '.$date_limit. "\n*Terima Kasih*";
+				}
+			}
+
+			if ($data['status']){
+				
+				$object['formregis_secureid'] = post('secureid');
+				$object['formregis_payment'] = post('payment');
+				$object['formregis_datelimt'] = date('Y-m-d H:i:s', strtotime($user->secure_created."+24 Hours"));;
+				$this->db->insert('master_formregis', $object);
+				
+				if ($user->member_wa != ''){
+					$this->smsmodel->send_wa($user->member_wa, $text_wa);
 				}
 			}
 		}

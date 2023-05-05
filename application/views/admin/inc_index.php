@@ -95,17 +95,6 @@
               <center><hr style="width: 20%;margin-top: -10px;" class="text-blink"></center>
               <div class="card-body">
                 <?php 
-                  $CI =& get_instance();
-                  $CI->load->model('adminmodel');
-                  $omset = $CI->adminmodel->cek_omzet(date('Y-m-d'));
-                  if ($omset == 0){
-                    $persen = '100';
-                  }else{
-                    $persen = $CI->adminmodel->persen_index_bonus()/$omset*100;  
-                  }
-                ?>
-                <?php // echo '<h5 class="card-title">Index Payout Hari Ini : '.$persen.'%</h5>'; ?>
-                <?php 
                   $this->db->order_by('bilik_id', 'desc');
                   $this->db->where('bilik_for', 'admin');
                   foreach($this->db->get('master_bilik')->result() as $bilik){

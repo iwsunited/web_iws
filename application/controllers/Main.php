@@ -7,18 +7,27 @@ class Main extends CI_Controller {
 		parent::__construct();
 		// Proses cek posisi pembelian
 		$date = date('Y-m-d');
+		$jam = date('H:i:s');
+		if (($jam >= date('H:i:s', strtotime('23:30:00'))) || ($jam <= date('H:i:s', strtotime('00:30:00')))){
+			$this->mainmodel->ubah_hak_akses_member('notdefault');
+			$this->mainmodel->hapus_semua_penjualan_yang_belum_terbayar();
+			$this->bonusmodel->antrikan_bonus_generasi_titik('GENERASI');
+			$this->bonusmodel->antrikan_bonus_generasi_titik('TITIK');
+			$this->mainmodel->hapus_notif_serial();
+		}
 		if ($date != option('running_modul')){
 			$this->mainmodel->checkRegisterJaringan();
 			// Proses arsip bonus kemarin
 			$this->bonusmodel->antrikan_bonus_kemarin();
 			$this->mainmodel->checkPengirimanProduk();
 			$this->mainmodel->ubah_hak_akses_member('default');
-			option_update('running_modul', $date);
 			if ($_SERVER['HTTP_HOST'] != 'localhost'){
 				$this->cek_mutasi();
 			}
-			$this->mainmodel->hapus_notif_serial();
+			$this->bonusmodel->antrikan_bonus_generasi_titik('GENERASI');
+			$this->bonusmodel->antrikan_bonus_generasi_titik('TITIK');
 			$this->bonusmodel->antrikan_bonus_kemarin();
+			option_update('running_modul', $date);
 		}
 	}
 
@@ -174,10 +183,11 @@ class Main extends CI_Controller {
 		
 	}
 
-	public function register($upline='',$posisi='1',$token='')
+	public function register($upline='',$posisi='1',$pcc='')
 	{
 		$data['upline'] = $upline;
 		$data['posisi'] = $posisi;
+		$data['pcc'] = $pcc;
 		if ($this->check_login()){
 			$this->load->view('app_register', $data, FALSE);
 		}

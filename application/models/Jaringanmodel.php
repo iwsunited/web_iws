@@ -96,6 +96,36 @@ class Jaringanmodel extends CI_Model {
 		}
 	}
 
+	public function get_sponsor_keatas( $user_id = '60469', $where = '')
+	{
+
+		$userid = ( $user_id == null ) ? userid() : $user_id ;
+
+		$get = $this->db->query('
+			SELECT
+				`secure_id`,
+				`secure_username`,
+				`secure_sponsor`,
+				`secure_posisi`,
+				`secure_jmlkiri`,
+				`secure_jmlkanan`,
+				`secure_paket`,
+				`secure_access`,
+				`secure_status`,
+				`secure_tokenweb`,
+				`secure_token`,
+				`secure_member_id`,
+				`member_nama`,
+				`bv_amount`
+			FROM(SELECT	* FROM master_secure 
+			INNER JOIN master_member ON member_id = secure_member_id 
+			INNER JOIN master_bv ON bv_userid = secure_id 
+			ORDER BY `secure_id`,`secure_sponsor`) tb_users_sorted, (SELECT @pv := '.$userid.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
+			AND @pv := concat(@pv, ",", `secure_sponsor`) ORDER BY secure_id DESC
+		');
+		return $get->result();
+	}
+
 	public function get_upline_keatas( $user_id = '60469', $where = '')
 	{
 
@@ -115,9 +145,11 @@ class Jaringanmodel extends CI_Model {
 				`secure_tokenweb`,
 				`secure_token`,
 				`secure_member_id`,
-				`member_nama`
+				`member_nama`,
+				`bv_amount`
 			FROM(SELECT	* FROM master_secure 
 			INNER JOIN master_member ON member_id = secure_member_id 
+			INNER JOIN master_bv ON bv_userid = secure_id 
 			ORDER BY `secure_id`,`secure_upline`) tb_users_sorted, (SELECT @pv := '.$userid.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
 			AND @pv := concat(@pv, ",", `secure_upline`) ORDER BY secure_id DESC
 		');
@@ -245,6 +277,25 @@ class Jaringanmodel extends CI_Model {
 			ORDER BY tanggal_join,level ;'
 		);	
 		return $coba_query->result_array();
+	}
+
+	public function cek_posisi_sponsor($upline='', $posisi='')
+	{
+		$active_user = $this->session->userdata('secure_id');
+		if ($upline != $active_user){
+			$spon = $this->get_upline_keatas($upline);
+			$new_list = array(); 
+			foreach($spon as $list){
+				$new_list[] = $list; 
+				if ($list->secure_id == $active_user){
+					break;
+				}
+			}
+			$jml = count($new_list) - 2;
+			$posisi = $new_list[$jml]->secure_posisi;
+		}
+
+		return ($posisi == '1')? 'left' : 'right';
 	}
 
 }

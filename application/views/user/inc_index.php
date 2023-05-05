@@ -1,3 +1,166 @@
+<style type="text/css">
+  .pays:hover{
+    background-color: #ebebeb;
+  }
+  .faded{
+    display: none;
+  }
+  .show{
+    display: block;
+  }
+  .back{
+    margin: -8px !important;
+  }
+  .payment{
+    cursor: pointer;
+    margin-top: -0.6rem;
+  }
+  .text-actionable-bold{
+    font-weight: 700;
+    font-size: 1em;
+    color: #666666;
+    margin: 0;
+    line-height: 1;
+  }
+  .text-actionable-caption{
+    font-weight: 400;
+    font-size: 0.8em;
+    color: #666666;
+    margin: 0;
+    line-height: 1;
+  }
+  .text-price{
+    font-size: 20px;
+    font-weight: bold;
+    color: yellowgreen;
+  }
+  .order-id{
+    font-size: 0.7em;
+  }
+  .desc{
+    background-color: #f9f9f9;
+    margin: 0.01em;
+    border: 1px solid green;
+  }
+  .row-1 {
+    border: 1px solid rgba(0, 0, 0, 0.137);
+    padding: 0.5rem;
+    outline: none;
+    width: 100%;
+    min-width: unset;
+    border-radius: 5px;
+    background-color: rgba(221, 228, 236, 0.301);
+    border-color: rgba(221, 228, 236, 0.459);
+    margin: 2vh 0;
+    overflow: hidden
+  }
+  .nomer_va{
+    font-weight: bold;
+    font-size: 1.5rem;
+    font-family: monospace;
+    border: 3px solid #ebebeb;
+    background-color: transparent;
+    text-align: center;
+  }
+  .copy{
+    cursor: pointer;
+    font-weight: 700;
+    font-family: sans-serif;
+    font-size: 15px;
+  }
+  .header-title{
+    font-weight: bold;
+    font-family: sans-serif;
+  }
+  .desc-title{
+    font-size: 0.7rem;
+    font-family: sans-serif;
+    font-weight: 500;
+  }
+  .nomer_rekening, .atas_nama, .date_limit{
+    font-weight: bold;
+  }
+  .date_limit{
+    font-size: 20px;
+  }
+  #back:hover{
+    text-decoration: underline;
+  }
+  .tab {overflow: hidden; border: 1px solid #ccc; background-color: #f1f1f1;}
+  .tabcontent {display: none; padding: 6px 12px; border: 1px solid #ccc;border-top: none;}
+  .tab button {background-color: inherit; border: none;outline: none; cursor: pointer; padding: 14px 16px; transition: 0.3s;}
+  .tab button:hover {background-color: #ddd;}
+  .tab .active {background-color: #ccc;}
+  .tabcontent {display: none; padding: 6px 12px;}
+</style>
+<?php
+  $userdata = userdata();
+  $mode_bayar_bni = '';
+  $mode_bayar_bca = '';
+  $this->db->join('master_payment', 'payment_id = formregis_payment', 'left');
+  $userget = $this->db->get_where('master_formregis', ['formregis_secureid' => $userdata->secure_id]);
+  $mode_va = '';
+  if ($userget->num_rows() == 0){
+    $show_chanel = 'show active';
+    $show_pay = '';
+    $uang = '';
+    $no_va = '';
+    $no = '';
+    $nama = '';
+    $formregis_secureid = '';
+    $formregis_payment_icon = '';
+    $formregis_formregis_datelimt = '';
+  }else{
+    $formregis = $userget->row();
+    $show_chanel = ($formregis->formregis_payment == '')? 'show active' : '';
+    $show_pay = ($formregis->formregis_payment != '')? 'show active' : '';
+
+    $mode_bayar_bni = ($formregis->formregis_payment == 1)? 'display : block' : 'display: none';
+    $mode_bayar_bca = ($formregis->formregis_payment == 2)? 'display : block' : 'display: none';
+    
+    $harganya = '100000';
+    
+    $uang = uang($harganya);
+    $kode_va = json_decode($formregis->payment_code)->no;
+    $no_va = $kode_va.'1'.sprintf("%07d", $formregis->formregis_secureid);
+    
+    $formregis_secureid = $formregis->formregis_secureid;
+    $formregis_payment_icon = $formregis->payment_icon;
+    $formregis_formregis_datelimt = $formregis->formregis_datelimt;
+
+    $no = json_decode($formregis->payment_code)->no;
+    $nama = json_decode($formregis->payment_code)->nama;
+  ?>
+      <script type="text/javascript">
+        function cek_bayar(){
+          $.ajax({
+            url: '<?=base_url('userdata/cek_status_bayar_regis') ?>',
+            type: 'post',
+            dataType: 'json',
+            data: {trx_id : '<?=$formregis->formregis_secureid?>'},
+          })
+          .done(function( data ) {
+            if (data.status) {
+              clearInterval(theInterval);
+              $('body').loading();
+              Swal.fire({
+                title: 'Status Pembayaran',
+                html: data.message,
+                icon: data.type
+              }).then(function(){
+                location.reload();
+              })
+            }
+          })
+          .always(function(){
+            $('body').loading('stop');
+          });
+        }
+      </script>
+      <script>theInterval = setInterval(cek_bayar, 5000);</script>
+    <?php
+  }
+?>
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css">
   <div class="row background-opaciti">
     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
@@ -65,13 +228,12 @@
   
     <div class="row">
       <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-        <?php /* if (!is_verified(secureid())){ 
-            if ((verified_status() == '-') || (verified_status() == 'failed')){
-          ?>
-          <div class="text-center p-3 text-danger mb-1" style="background-color: #ebebeb;"><h4 class="">VERIFIKASI DATA KTP ANDA</h4> <a data-toggle="modal" data-modalsize="modal-md" data-title="Verifikasi KTP" data-href="<?=base_url('user/modal/verifikasi_ktp')?>" class="" data-target="#ajax-modal" href="javascript:void(0)">Disini</a></div>
-        <?php }else if(verified_status() == 'pending'){
-          echo '<div class="text-center p-3 text-danger mb-1" style="background-color: #ebebeb;"><h4 class="">KTP ANDA DALAM TAHAP VERIFIKASI</h4></div>';
-        }} */?>
+        <?php //if (!is_verified(secureid())){ 
+            //if ((verified_status() == '-') || (verified_status() == 'failed')){
+          //<div class="text-center p-3 text-danger mb-1" style="background-color: #ebebeb;"><h4 class="">VERIFIKASI DATA KTP ANDA</h4> <a data-toggle="modal" data-modalsize="modal-md" data-title="Verifikasi KTP" data-href="<?=base_url('user/modal/verifikasi_ktp')" class="" data-target="#ajax-modal" href="javascript:void(0)">Disini</a></div>
+        //}else if(verified_status() == 'pending'){
+          //echo '<div class="text-center p-3 text-danger mb-1" style="background-color: #ebebeb;"><h4 class="">KTP ANDA DALAM TAHAP VERIFIKASI</h4></div>';
+        //}} ?> 
       </div>
       <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8" style="margin-bottom: 1rem; border-right: 1px solid #ebebeb; ">
         <div class="row">
@@ -108,9 +270,9 @@
           </div>
           <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mt-1 pt-1" id='content-menu'>
             <?php 
-              $userdata = userdata();
               $col = ($userdata->member_stockis == 'Y')? 'col-xs-12 col-sm-4 col-md-2 col-lg-2' : 'col-xs-12 col-sm-3 col-md-3 col-lg-3';
             ?>
+            <?php if ($userdata->secure_access != '101'){ ?>
             <div class="row">
               <div class="col mb-1">
                 <a href="<?=base_url('main/ilearn')?>" target="_blank"><img width="100%"  onmouseover="this.src='<?=base_url('assets/button/i-learn.png')?>';" onmouseout="this.src='<?=base_url('assets/button/i-learn2.png')?>';" src="<?=base_url('assets/button/i-learn2.png')?>"></a>
@@ -143,6 +305,7 @@
                 <?php } ?>
               <?php } ?>
             </div>
+          <?php } ?>
           </div>  
 
           <style type="text/css">
@@ -202,17 +365,6 @@
                   <center><hr style="width: 20%;margin-top: -10px;" class="text-blink"></center>
                   <div class="card-body"> 
                     <?php 
-                      $CI =& get_instance();
-                      $CI->load->model('adminmodel');
-                      $omset = $CI->adminmodel->cek_omzet(date('Y-m-d'));
-                      if ($omset == 0){
-                        $persen = '100';
-                      }else{
-                        $persen = $CI->adminmodel->persen_index_bonus()/$omset*100;  
-                      }
-                    ?>
-                    <?php // echo '<h5 class="card-title">Index Payout Hari Ini : '.$persen.'%</h5>'; ?>
-                    <?php 
                       $this->db->order_by('bilik_id', 'desc');
                       $this->db->where('bilik_for', 'user');
                       foreach($this->db->get('master_bilik')->result() as $bilik){
@@ -234,50 +386,243 @@
             <a href="https://play.google.com/store/apps/details?id=com.iws.concept" target="_blank"><img src="<?=base_url('assets/img/gplay.png')?>" width="100%"></a>
           </div>
         </div>
-        <div class="card">
-          <div class="card-body">
-            <h3>Bonus Hari Ini</h3>
-            <div class="table-responsive">
-              <table id="zero_config2" class="table table-hover table-sm" style="margin-bottom: 20px">
-                <thead>
-                  <tr>
-                    <th class="text-uppercase"><strong>Bonus</strong></th>
-                    <th class="text-uppercase"><strong>Jumlah</strong></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <?php 
-                    $this->db->where('bonus_date >=', date('Y-m-d'));
-                    $this->db->order_by('bonus_id', 'desc');
-                    $get_bonus = $this->db->get_where('master_bonus', ['bonus_secureid' => secureid()]); 
-                    foreach ($get_bonus->result() as $data_bonus) {
-                      echo '
-                        <tr>
-                          <td style="font-size:12px">'.$data_bonus->bonus_name.'</td>
-                          <td style="font-size:12px">'.uang($data_bonus->bonus_amount).'</td>
-                        </tr>
-                      ';
-                    }
-                  ?>
-                </tbody>
-                <tfoot>
-                  <tr>
+        <?php if ($userdata->secure_access != '101'){ ?>
+          <div class="card">
+            <div class="card-body">
+              <h3>Bonus Hari Ini</h3>
+              <div class="table-responsive">
+                <table id="zero_config2" class="table table-hover table-sm" style="margin-bottom: 20px">
+                  <thead>
+                    <tr>
+                      <th class="text-uppercase"><strong>Bonus</strong></th>
+                      <th class="text-uppercase"><strong>Jumlah</strong></th>
+                    </tr>
+                  </thead>
+                  <tbody>
                     <?php 
+                      $this->db->where('bonus_date >=', date('Y-m-d'));
+                      $this->db->order_by('bonus_id', 'desc');
+                      $get_bonus = $this->db->get_where('master_bonus', ['bonus_secureid' => secureid()]); 
+                      foreach ($get_bonus->result() as $data_bonus) {
+                        echo '
+                          <tr>
+                            <td style="font-size:12px">'.$data_bonus->bonus_name.'</td>
+                            <td style="font-size:12px">'.uang($data_bonus->bonus_amount).'</td>
+                          </tr>
+                        ';
+                      }
+                    ?>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <?php 
 
-                    $this->db->select('SUM(bonus_amount) as total');
-                    $getTotalBonus = $this->db->get_where('master_bonus', ['bonus_secureid' => secureid(), 'date(bonus_date) >=' => date('Y-m-d') ])->row(); ?>
-                    <th colspan="2">Total Bonus : <?=uang($getTotalBonus->total)?></th>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
-            <div class="clearfix" style="margin-bottom: 1rem;"><hr></div>
-            <div class="row text-right">
-              <a href="<?=base_url('page/daily_bonus')?>" class="btn btn-success btn-block">Semua Bonus</a>
-              <a href="<?=base_url('page/statement_bank')?>" class="btn btn-warning btn-block">History Transfer</a>
+                      $this->db->select('SUM(bonus_amount) as total');
+                      $getTotalBonus = $this->db->get_where('master_bonus', ['bonus_secureid' => secureid(), 'date(bonus_date) >=' => date('Y-m-d') ])->row(); ?>
+                      <th colspan="2">Total Bonus : <?=uang($getTotalBonus->total)?></th>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+              <div class="clearfix" style="margin-bottom: 1rem;"><hr></div>
+              <div class="row text-right">
+                <a href="<?=base_url('page/daily_bonus')?>" class="btn btn-success btn-block">Semua Bonus</a>
+                <a href="<?=base_url('page/statement_bank')?>" class="btn btn-warning btn-block">History Transfer</a>
+              </div>
             </div>
           </div>
-        </div>
+        <?php }else{ ?>
+          <div class="card">
+            <div class="card-body">
+              <h3 class="text-blink text-white p-3">Pembayaran Formulir Pendaftaran IWS United</h3>
+              <h6 style="font-weight: normal;">Batas akhir permbayaran Anda : <b><?=date('d-m-Y H:i:s', strtotime($userdata->secure_created."+24 Hours"));?> </b><br>
+              Silahkan Lakukan Pembayaran Menggunakan Pilihan Metode Pembayaran Dibawah Ini : </h6><hr>
+              <div id="nav-channel" class="faded <?=$show_chanel?>" style="margin-top: 20px;">
+                <?php 
+                  $this->db->where('payment_status', 'T');
+                  $this->db->where('payment_mode', 'o');
+                  $get = $this->db->get('master_payment');
+
+                  foreach ($get->result() as $data_payment) {
+                ?>
+                <style type="text/css">
+                  .payment{
+                    border : 1px solid #ebebeb;
+                  }
+                </style>
+                  <div class="row pays" style="cursor:pointer;" onclick="click_payments('<?=$data_payment->payment_id?>')">
+                    <div class="col-3">
+                      <img class="img-fluid" src="<?=base_url('assets/uploads/payment/').$data_payment->payment_icon?>" /></div>
+                    <div class="col-9 p-2">
+                      <span class="text-actionable-bold"><?=$data_payment->payment_name?></span> <br><span class="text-actionable-caption"><?=$data_payment->payment_desc?></span></div>
+                  </div>
+
+                  <script type="text/javascript">
+                    function click_payments(payment) {
+                      $('body').loading();
+                      secureid = '<?=$userdata->secure_id?>';
+                      $.ajax({
+                        url: '<?=base_url('paymentapi/choose_regis') ?>',
+                        type: 'post',
+                        dataType: 'json',
+                        data: {payment,secureid},
+                      })
+                      .done(function( data ) {
+                        if (data.status){
+                          $('#payment_total_price').html(data.price);
+                          $('.image_bank').attr('src', data.bank);
+                          $('.date_limit').html(data.date_limit);
+                          if (data.mode == 'mode_va'){
+                            if (payment == 1){
+                              $('.mode_va_bni').show();
+                              $('.mode_va_bca').hide();
+                            }else{
+                              $('.mode_va_bca').show();
+                              $('.mode_va_bni').hide();
+                            }
+                            $('.mode_manual').hide();
+                            $('#nomer_va').val(data.nomer_va);
+                            theInterval = setInterval(cek_bayar2, 5000);
+                          }
+                          $('#nav-show').addClass('show active');
+                          $('#nav-channel').removeClass('show active');
+                          $('.nav-show').loading();
+                          $('.order_id_text').html(secureid);
+                        }else{
+                          Swal.fire({
+                            title: 'Pembelian',
+                            html: data.message,
+                            icon: data.type
+                          }).then(function(){
+                            location.reload();
+                          })
+                        }
+                      })
+                      .always(function(){
+                        $('body').loading('stop');
+                      });
+                    }
+
+                    function cek_bayar2(){
+                      $.ajax({
+                        url: '<?=base_url('userdata/cek_status_bayar') ?>',
+                        type: 'post',
+                        dataType: 'json',
+                        data: {trx_id : '<?=$userdata->secure_id?>'},
+                      })
+                      .done(function( data ) {
+                        if (data.status) {
+                          clearInterval(theInterval);
+                          $('body').loading();
+                          Swal.fire({
+                            title: 'Status Pembayaran',
+                            html: data.message,
+                            icon: data.type
+                          }).then(function(){
+                            location.reload();
+                          })
+                        }
+                      })
+                      .always(function(){
+                        $('body').loading('stop');
+                      });
+                    }
+                    
+                  </script>
+                <?php } ?>
+              </div>
+              
+              <div class="tab-pane faded <?=$show_pay?>" id="nav-show" role="tabpanel" aria-labelledby="nav-show-tab">
+                <div class="row row-1" >
+                  <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <div class="row order-id">
+                      <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
+                        Order ID : 
+                      </div>
+                      <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right">
+                        <span class="order_id_text"><?=$formregis_secureid?></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <hr>
+                <div class="row">
+                  <div class="col-12 text-center">
+                    <img class="img-fluid image_bank" src="<?=base_url('assets/uploads/payment/'.$formregis_payment_icon)?>" /> 
+                  </div>
+                  
+                  <div class="col-12 mode_va" style="<?=$mode_va?>">
+                    <div class="text-center"> 
+                      <b><h4>Nomer Virtual Akun</h4></b> <br>
+                      <input type="text" id="nomer_va" class="nomer_va" value="<?=$no_va?>">
+                      <br>
+                      <span onclick="copy_text('nomer_va')" class="copy">COPY</span>
+                    </div>
+                  </div>
+
+                  <div class="col-12 text-center">
+                    <br>
+                    Total Pembayaran <br>
+                    <span class="text-right text-price" id="payment_total_price"><?=$uang?></span>
+                  </div>
+                  <div class="col-12 text-center mt-2">
+                    Silahkan lakukan pembayaran sebelum jam<br>
+                    <span class="date_limit"><?=date('d-m-Y H:i', strtotime($formregis_formregis_datelimt));?></span>
+                  </div>
+                  <div class="col-12 text-center">
+                    <a href="javascript:void(0)" id="back" class="text-blink text-white p-1">Ubah Cara Pembayaran</a>
+                    <script type="text/javascript">
+                      $('#back').click(function(event) {
+                        secureid = '<?=$userdata->secure_id?>';
+                        Swal.fire({
+                          title: '<strong>Ubah Cara Pembayaran ?</strong>',
+                          icon: 'question',
+                          html: '',
+                          showCloseButton: true,
+                          showCancelButton: true,
+                          focusConfirm: true,
+                          confirmButtonText: 'Ya!',
+                          cancelButtonText: 'Tidak'
+                        }).then((result) => {
+                          if (result.value) {
+                            event.preventDefault();
+                            $('body').loading();
+                            $.ajax({
+                              url: '<?=base_url('paymentapi/change_method_regis') ?>',
+                              type: 'post',
+                              dataType: 'json',
+                              data: {secureid},
+                            })
+                            .done(function( data ) {
+                              if (data.status) {$('#nav-show').removeClass('show active');
+                            $('#nav-channel').addClass('show active');}else{location.reload();}
+                            })
+                            .always(function(){
+                              $('body').loading('stop');
+                              clearInterval(theInterval);
+                            });
+                            
+                          }
+                        })
+                      });
+                    </script>
+                  </div>
+                </div>
+
+                <div class="mode_va row row-1" style="<?=$mode_va?>">
+                  <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-center butx">
+                    <i>Klick Jika Anda Sudah Melakukan Transfer dengan Virtual Account</i> <br><br>
+                    <button class="btn btn-success" id="kliktunggu">CEK PEMBAYARAN</button>
+                  </div>
+                  <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 text-center spix" style="display:none">
+                    <i class="fa fa-spinner fa-spin"></i> <br>
+                    System Sedang Cek Pembayaran Anda, Mohon menunggu.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        <?php } ?>
       </div>
         </div>
       </div>
@@ -287,6 +632,7 @@
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
 <script type="text/javascript" src="https://cdn.datatables.net/v/dt/jszip-2.5.0/dt-1.10.20/b-1.6.1/b-flash-1.6.1/b-html5-1.6.1/b-print-1.6.1/datatables.min.js"></script>
+
 <script type="text/javascript">
   var table;
   table = $('#zero_config').DataTable({ 
@@ -300,5 +646,5 @@
     "pageLength" : 5,
   });
 
-table.buttons().container().appendTo( $('.placing', table.table().container() ) );
+  table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 </script>

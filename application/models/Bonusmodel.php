@@ -11,31 +11,63 @@ class Bonusmodel extends CI_Model {
 	
 	}
 
-	public function create_bonustemp($type='', $user='', $nominal='', $grade='1')
+	public function antrikan_bonus_generasi_titik($nama_bonus = 'GENERASI')
 	{
-		$object['bonustemp_secureid'] = $user;
-		$object['bonustemp_type'] = $type;
-		$object['bonustemp_grade'] = $grade;
-		$object['bonustemp_amount'] = $nominal;
-		$this->db->insert('master_bonustemp', $object);
-		// Digunakan untuk perhitungan bonus setiap malam;
+		$this->db->group_by('bonus_secureid');
+		$this->db->where('bonus_name', $nama_bonus);
+		$this->db->where('bonus_status', 'arsip');
+		$this->db->select('*');
+		$this->db->select_sum('bonus_amount');
+		$bonus = $this->db->get('master_bonus')->result();
+		$i = 0;
+		foreach ($bonus as $data) {
+			$sisa = 0;
+			$jumlah_trf = $data->bonus_amount / 200000;
+			if ($jumlah_trf >= 1){
+				$perkalian =  floor($jumlah_trf);
+				$sisa = ($data->bonus_amount - ($perkalian * 200000));
+				$bonus_secureid[$i]['secureid'] = $data->bonus_secureid;				
+				$bonus_secureid[$i]['perkalian'] = $perkalian;				
+				$bonus_secureid[$i]['sisa'] = $sisa;				
+				$i++;
+			}
+		}
+		if (isset($bonus_secureid)){
+
+			foreach ($bonus_secureid as $kirim) {
+				$this->db->where('bonus_secureid', $kirim['secureid']);
+				$this->db->where('bonus_name', $nama_bonus);
+				$this->db->where('bonus_status', 'arsip');
+				$bonus2 = $this->db->get('master_bonus')->result();
+				$amount = 0;
+				foreach ($bonus2 as $data2) {
+					if ($amount < ($kirim['perkalian'] * 200000)){
+						$amount += $data2->bonus_amount;
+						$this->db->where('bonus_id', $data2->bonus_id);
+						$ubah['bonus_status'] = 'antri';
+						$this->db->update('master_bonus', $ubah);	
+					}
+				}
+			}
+		}
+
 	}
 
-	public function add_bonus_ro($userid='', $amount='0')
+	public function add_bonus_ro($userid='', $amount='0', $title='CASHBACK')
 	{
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$this->db->where('secure_id', $userid);
 		$secure = $this->db->get('master_secure');
-		
 		if ($secure->num_rows() != 0){
 			if ($secure->row()->member_bank == 0){
-				$bns['bonus_status'] = 'arsip';
 				$bns['bonus_notes'] = 'REKENING KOSONG';
 			}
 		}
+		// Semua Bonus di arsipkan
+		$bns['bonus_status'] = 'arsip';
 		$bns['bonus_secureid'] = $userid;
 		$bns['bonus_amount'] = $amount;
-		$bns['bonus_name'] = 'CASHBACK';
+		$bns['bonus_name'] = $title;
 		$this->db->insert('master_bonus', $bns);
 		$bonus_ro['username']	= userdata(['secure_id' => $userid])->secure_username;
 		$bonus_ro['nominal'] = $amount;
@@ -175,6 +207,32 @@ class Bonusmodel extends CI_Model {
 		$query 	= $this->db->get('master_bonus')->row();
 
 		if ( $query->bonus_amount >= $limit ) {
+			$status_flashout 	= FALSE;
+		}
+
+		return $status_flashout;
+	}
+
+	public function create_bonustemp($type='', $user='', $nominal='', $grade='1')
+	{
+		$object['bonustemp_secureid'] = $user;
+		$object['bonustemp_type'] = $type;
+		$object['bonustemp_grade'] = $grade;
+		$object['bonustemp_amount'] = $nominal;
+		$this->db->insert('master_bonustemp', $object);
+	}
+
+	public function cek_flashout_index($secure_id='', $limit='')
+	{
+		$status_flashout 	= TRUE;
+		
+		$this->db->where('DATE(bonustemp_created)', date('Y-m-d'));
+		$this->db->where('bonustemp_secureid', $secure_id);
+		$this->db->where('bonustemp_type', 'P');
+		$this->db->select_sum('bonustemp_amount');
+		$query 	= $this->db->get('master_bonustemp')->row();
+
+		if ( $query->bonustemp_amount >= $limit ) {
 			$status_flashout 	= FALSE;
 		}
 

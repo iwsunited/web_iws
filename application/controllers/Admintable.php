@@ -126,14 +126,16 @@ class Admintable extends CI_Controller {
 
   function userlist(){
 
-    $list = $this->admintablemodel->get_member(get('filter_pin'), get('filter_nama'), get('filter_aktif') );
+    $list = $this->admintablemodel->get_member(get('filter_pin'), get('filter_nama'), get('filter_aktif'), get('filter_passed') );
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
       $no++;
       $row = array();
       $row[] = $no;
-      $row[] = '<span style="display:none">'.$view->secure_id.'</span>'.$view->secure_username;
+      $cek_pass = $this->bvmodel->cek_passed($view->secure_id);
+      $badge = ($cek_pass)? 'mdi mdi-bookmark-check-outline' : '';
+      $row[] = '<span style="display:none">'.$view->secure_id.'</span>'.$view->secure_username.' <i class="'.$badge.' text-info" title="Bonus Passed"></i>';
       $row[] = $view->member_nama;
       if (($view->secure_sponsor != 0) || ($view->secure_upline != 0)){
         $sponsor = userdata(['secure_id' => $view->secure_sponsor]);
@@ -161,15 +163,15 @@ class Admintable extends CI_Controller {
       $row[] = '<span style="display:none;">'.strtotime($view->secure_created).'</span>'.date('d F Y H:i:s', strtotime($view->secure_created));
       $row[] = '<span style="display:none;">'.strtotime($view->secure_last_login).'</span>'.date('d F Y H:i:s', strtotime($view->secure_last_login));
       
-      $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a>';
-      $jaringan = '<a href="'.base_url('networktree/'.$view->secure_id).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="fas fa-sitemap"></i></a>';
+      $edit = '<a href="'.base_url('adminpage/edit_user/'.$view->secure_id).'" target="_blank" title="Edit Profil" class="btn btn-warning btn-sm" ><i class="mdi mdi-account-edit"></i></a>';
+      $jaringan = '<a href="'.base_url('networktree/'.$view->secure_id).'" target="_blank" title="Lihat Jaringan" class="btn btn-info btn-sm" ><i class="mdi mdi-sitemap"></i></a>';
 
       $coba_notif = "<button title='Check Bonus' type='button' data-toggle='modal' data-title='Lihat Bonus' data-href='".base_url('adminmodal/lihat_bonus?id=').$view->secure_id."' class='btn btn-sm btn-success' data-target='#ajax-modal'> <i class='mdi mdi-briefcase-check'></i></button>";
 
       if ($view->secure_status == 'pasif'){
-        $blokir = '<a href="javascript:void(0);" onclick="blokir_sementara('.$view->secure_id.', \''.$view->secure_username.'\',\'unblack\')" title="Hilangkan Blokir Sementara" class="btn btn-warning btn-sm " data-id="'.$view->secure_id.'"><i class="fa fa-user-circle"></i></a>';
+        $blokir = '<a href="javascript:void(0);" onclick="blokir_sementara('.$view->secure_id.', \''.$view->secure_username.'\',\'unblack\')" title="Hilangkan Blokir Sementara" class="btn btn-warning btn-sm " data-id="'.$view->secure_id.'"><i class="mdi mdi-account-circle-outline"></i></a>';
       }else{
-        $blokir = '<a href="javascript:void(0);" onclick="blokir_sementara('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blokir Sementara" class="btn btn-default btn-sm " data-id="'.$view->secure_id.'"><i class="fa fa-window-close"></i></a>';
+        $blokir = '<a href="javascript:void(0);" onclick="blokir_sementara('.$view->secure_id.', \''.$view->secure_username.'\')" title="Blokir Sementara" class="btn btn-default btn-sm " data-id="'.$view->secure_id.'"><i class="mdi mdi-window-close"></i></a>';
       }
 
       if ($view->secure_access == '99'){
@@ -180,15 +182,17 @@ class Admintable extends CI_Controller {
 
       $rjaringan = "<button title='Report Jaringan' type='button' data-toggle='modal' data-title='Report Jaringan' data-href='".base_url('adminmodal/report_jaringan?pin=').$view->secure_id."' class='btn btn-sm btn-dark' data-target='#ajax-modal'> <i class='mdi mdi-network'></i></button>";	
 
-      $row[] = $edit.' '.$jaringan.' '.$rjaringan.' '.$coba_notif.' '.$blokir.' '.$hapus;
+      $cek_sponsorisasi = "<button title='Garis Sponsor' type='button' data-toggle='modal' data-title='Garis Sponsor' data-href='".base_url('adminmodal/report_sponsor?id=').$view->secure_id."' class='btn btn-sm btn-light' data-target='#ajax-modal'> <i class='mdi mdi-account-network'></i></button>"; 
+
+      $row[] = $edit.''.$jaringan.''.$cek_sponsorisasi.''.$rjaringan.''.$coba_notif.''.$blokir.''.$hapus;
 
       $data[] = $row;
     }
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama'), get('filter_aktif') ),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama'), get('filter_aktif') ),
+      "recordsTotal" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama'), get('filter_aktif'), get('filter_passed') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_member(get('filter_pin'), get('filter_nama'), get('filter_aktif'), get('filter_passed') ),
       "data" => $data,
     );
     echo json_encode($output);

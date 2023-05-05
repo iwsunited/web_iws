@@ -24,6 +24,19 @@ class Mainmodel extends CI_Model {
 		}
 	}
 
+	public function hapus_semua_penjualan_yang_belum_terbayar($value='')
+	{
+		$this->db->where('sale_status', 'belum_bayar');
+		$cek = $this->db->get('master_sale');
+		foreach ($cek->result() as $data) {
+			$object['sale_datefailed'] = date('Y-m-d H:i:s');
+			$object['sale_adminid'] = '1';
+			$object['sale_response'] = 'EOD';
+			$this->db->update('master_sale', $object);
+		}
+
+	}
+
 	public function ubah_hak_akses_member($model='notdefault')
 	{
 		if ($model != 'default'){

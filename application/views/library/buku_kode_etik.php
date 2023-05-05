@@ -7,11 +7,7 @@
 		<table width="100%" >
 			<tr style="vertical-align: top">
 				<td><input type="checkbox" id="setuju1" name="setuju1" required=""></td>
-				<td style="margin-left: 8px"> <label for="setuju1">Saya setuju untuk melakukan pembelian seharga <?=uang(option('harga_join_iws'))?></label></td>
-			</tr>
-			<tr style="vertical-align: top">
-				<td><input type="checkbox" id="setuju2" name="setuju2" required=""></td>
-				<td style="margin-left: 8px"> <label for="setuju2">Saya setuju untuk mentaati segala macam syarat dan ketentuan</label></td>
+				<td style="margin-left: 8px"> <label for="setuju1">Saya setuju untuk melakukan pembelian formulir pendaftaran seharga Rp. 100.000</label></td>
 			</tr>
 			<tr style="vertical-align: top">
 				<td><input type="checkbox" id="setuju3" name="setuju3" required=""></td>
@@ -23,11 +19,15 @@
 			</tr>
 			<tr style="vertical-align: top">
 				<td><input type="checkbox" id="setuju5" name="setuju5" required=""></td>
-				<td style="margin-left: 8px"> <label for="setuju5">Saya setuju untuk menjadi anggota member IWS. dan telah memahami tentang kode etik perusahaan. apabila saya melanggar maka saya bersedia di berikan sanksi dari perusahaan sesuai dengan yang telah di jelaskan dalam kode etik. dan apabila di hari yang sama saya tidak melakukan Pembelian Produk Pertama saya. saya tidak keberatan ID saya Hapus.</label></td>
+				<td style="margin-left: 8px"> <label for="setuju5">Saya setuju untuk menjadi anggota member IWS. dan telah memahami tentang kode etik perusahaan. apabila saya melanggar maka saya bersedia di berikan sanksi dari perusahaan sesuai dengan yang telah di jelaskan dalam kode etik. dan apabila dalam 60 hari yang  saya tidak melakukan Pembelian Produk Pertama maka Saya tidak keberatan ID saya di Hapus.</label></td>
 			</tr>
 			<tr style="vertical-align: top">
 				<td><input type="checkbox" id="setuju6" name="setuju6" required=""></td>
-				<td style="margin-left: 8px"> <label for="setuju6">Saya setuju bahwa apabila dalam kurun waktu <?=option('register_end')?> akun tidak diaktifasi maka akan otomatis dihapus oleh system</label></td>
+				<td style="margin-left: 8px"> <label for="setuju6">Saya setuju bahwa apabila dalam kurun waktu 24 Jam akun tidak diaktifasi maka akan otomatis dihapus oleh system</label></td>
+			</tr>
+			<tr style="vertical-align: top">
+				<td><input type="checkbox" id="setuju2" name="setuju2" required=""></td>
+				<td style="margin-left: 8px"> <label for="setuju2">Saya setuju untuk mentaati segala macam syarat dan ketentuan</label></td>
 			</tr>
 			
 		</table>
@@ -42,6 +42,7 @@
 				
 				<input type="hidden" name="upline" value="<?=$upline?>">
 				<input type="hidden" name="posisi" value="<?=$posisi?>">
+				<input type="hidden" name="pcc" value="<?=$pcc?>">
 				<button type="submit" class="btn btn-success" style="min-width:200px;"><i class="fa fa-check"></i> Setuju</a>
 				<?=form_close()?>
 				<script type="text/javascript">
@@ -62,7 +63,7 @@
                   html: data.message,
                   icon: data.type
                 }).then(function(){
-                  location.href = "<?=base_url('register/'.$upline.'/'.$posisi.'?default=true')?>";
+                  location.href = "<?=base_url('register/'.$upline.'/'.$posisi.'/'.$pcc.'?default=true')?>";
                 });
 		          }else{
 			          if (data.status == false) {

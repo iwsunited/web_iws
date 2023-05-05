@@ -15,6 +15,13 @@
   </div>
 </div>
 
+<style type="text/css">
+  #data_table tbody tr td .btn{
+    width: 35px !important;
+    margin: 2px;
+  }
+</style>
+
 <div class="row">
   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
     <div class="card">
@@ -35,6 +42,14 @@
             <option value="2">Tidak Aktif Lebih dari 2 Th</option>
           </select>
         </div>
+        <i class="mdi mdi-dots-vertical"></i>
+        <div class="form-group">
+          <select id="passed" class="form-control">
+            <option value="">Semua Bonus</option>
+            <option value="T">Lolos Bonus Generasi dan Titik</option>
+            <option value="F">Tidak Lolos Bonus Generasi dan Titik</option>
+          </select>
+        </div>
       <?php echo form_close(); ?> 
 
       <div class="table-responsive ">
@@ -42,15 +57,15 @@
           <thead>
             <tr> 
               <th width="5%">NO.</th>
-              <th width="10%">PIN</th>
-              <th width="15%">Nama</th>
-              <th width="15%">SPONSOR</th>
+              <th width="7%">PIN</th>
+              <th width="10%">Nama</th>
+              <th width="10%">SPONSOR</th>
               <th width="5%">BV</th>
               <th width="5%">KIRI</th>
               <th width="5%">KANAN</th>
               <th width="15%">TANGGAL JOIN</th>
               <th width="15%">LAST ONLINE</th>
-              <th width="5%">OPSI</th>
+              <th width="10%">OPSI</th>
             </tr>
           </thead>
         </table>
@@ -83,6 +98,7 @@
               data.filter_pin       = $('#pin').val();
               data.filter_nama      = $('#nama').val();
               data.filter_aktif      = $('#aktif').val();
+              data.filter_passed      = $('#passed').val();
             }
         },
         "bFilter": true,
@@ -118,7 +134,7 @@
 
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
-    $('#pin, #nama, #aktif').change( function() {
+    $('#pin, #nama, #aktif, #passed').change( function() {
         $('#data_table').DataTable().ajax.reload();  
     } );
 

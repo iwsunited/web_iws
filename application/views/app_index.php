@@ -99,6 +99,16 @@
     .message-unread{
       background-color: aliceblue !important;
     }
+
+    .dataTables_wrapper .dataTables_processing{
+      background-color: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 25%, rgba(255, 255, 255, 0.9) 75%, rgba(255, 255, 255, 0) 100%) !important;
+      top: 0% !important;
+      left : 0% !important;
+      height: 100% !important;
+      margin-left : 1px !important;
+      margin-top: 1px !important;
+      padding-top: 50% !important;
+    }
   </style>
   <?php 
     if ($this->session->userdata('type') != 'member'){
@@ -747,6 +757,11 @@
       return 'Rp. ' + num.toFixed(2).replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
     }
 
+    function angka(num) {
+      num = num*1;
+      return 'Rp. ' + num.toFixed(0).replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
+    }
+
     const messaging = firebase.messaging();
     messaging.usePublicVapidKey('BKxrrco-1dNiWiFgHs38Eo6yozo2gEOk9ifc-r1weCXQN1UlvNi1vSBBdmQk3PeKKK0G1wAfugOg7XEt7jVysIE');
 
@@ -904,20 +919,20 @@
     }); 
 
     function viewPass(vari,vari2 = '') {
-        var x = document.getElementById(vari);
-        if (vari2 !== ''){
-          var y = document.getElementById(vari2);
-        }
-        if (x.type === "password") {
-          x.type = "text";
-          if (vari2 !== ''){ y.type = "text"; }
-          $('.viewPass').addClass('fa-eye-slash');
-        } else {
-          x.type = "password";
-          if (vari2 !== ''){ y.type = "password"; }
-          $('.viewPass').removeClass('fa-eye-slash');
-        }
+      var x = document.getElementById(vari);
+      if (vari2 !== ''){
+        var y = document.getElementById(vari2);
       }
+      if (x.type === "password") {
+        x.type = "text";
+        if (vari2 !== ''){ y.type = "text"; }
+        $('.viewPass').addClass('fa-eye-slash');
+      } else {
+        x.type = "password";
+        if (vari2 !== ''){ y.type = "password"; }
+        $('.viewPass').removeClass('fa-eye-slash');
+      }
+    }
 
   </script>
 </body>
