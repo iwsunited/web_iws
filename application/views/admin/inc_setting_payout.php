@@ -55,8 +55,8 @@
             Total Bonus : Rp.<span id="total_bonus"></span><br>
             Total Sisa Normal : Rp.<span id="total_sisa"></span><br><br>
             <hr>
-            Total Generasi 8.40% : Rp.<span id="generasi_real"></span><br>
-            Total Titik 4.60% : Rp.<span id="titik_real"></span><br><br>
+            Total Titik 8.40% : Rp.<span id="generasi_real"></span><br>
+            Total Generasi 4.60% : Rp.<span id="titik_real"></span><br><br>
             <hr>
             Total Bonus Index: Rp.<span id="total_bonus_index"></span><br>
             Total Sisa Index : Rp.<span id="total_sisa_index"></span><br><br>
