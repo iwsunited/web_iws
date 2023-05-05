@@ -132,9 +132,9 @@
     })
     .done(function( data ) {
       Swal.fire({
-        title: data.heading,
-        html: data.message,
-        icon: data.type
+        title: 'Setting Payout',
+        html: 'Bonus Sudah Terealasasikan',
+        icon: 'success'
       }).then(function(){
         if (data.status) {location.reload();}
       })
