@@ -56,12 +56,11 @@
         $cekbv = $this->db->get('master_bv');
         if ($cekbv->num_rows() > 0){
           if ($cekbv->row()->bv_amount < 1000){
-            $upline = null;
+            $upline = true; //null by pass bv
           }
         }else{
           $upline = null;
         }
-        $upline = true; //By pass
       ?>
         <?php if( $upline == null ):?>
         <a href="javascript:" style="cursor: not-allowed;" class="treebox treebox-unavailable">
