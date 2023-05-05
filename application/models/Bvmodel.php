@@ -476,7 +476,9 @@ class Bvmodel extends CI_Model {
 		$int = 1;
 		foreach ($jaringan as $data) {
 			if ($data->secure_id != $secureid){
-				if ($data->bv_amount >= 2000 ){
+				$this->db->where('bv_userid', $data->secure_id);
+				$bepe = $this->db->get('master_bv')->row();
+				if ($bepe->bv_amount >= 2000 ){
 					if ($int <= 3){
 						if ($this->cek_passed($data->secure_id)){
 							$this->bonusmodel->add_bonus_ro($data->secure_id, '25000', 'GENERASI');
@@ -502,7 +504,9 @@ class Bvmodel extends CI_Model {
 		foreach ($jaringan as $data) {
 			if ($data->secure_id != $secureid){
 				if ($int <= 20){
-					if ($data->bv_amount >= 2000 ){
+					$this->db->where('bv_userid', $data->secure_id);
+					$bepe = $this->db->get('master_bv')->row();
+					if ($bepe->bv_amount >= 2000 ){
 						$this->bonusmodel->add_bonus_ro($data->secure_id, '10000', 'TITIK');
 						$int += 1;
 					}
