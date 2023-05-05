@@ -282,13 +282,12 @@ class Bca extends CI_Controller {
 				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 						}else{
 							if ($data_regis->formregis_status == 'proses'){
-								$harga_total = '100000';
 						    $ret["InquiryStatus"] = "00";
 						    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
 						    $ret["InquiryReason"]["English"] = 'Success';
 						    $ret["CustomerName"] = substr($data_regis->member_nama, 0, 30);
 						    $ret["CurrencyCode"] = "IDR";
-						    $ret["TotalAmount"] = $harga_total.".00";
+						    $ret["TotalAmount"] = "100000.00";
 					    }else{
 					    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
 				    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
