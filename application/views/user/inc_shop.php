@@ -251,7 +251,7 @@
                 $boleh_beli = false;
               }
             }
-            if ($boleh_beli = true){
+            if ($boleh_beli == true){
           ?>
           <div class="col-md-4 col-sm-6">
             <div class="product-grid2">
