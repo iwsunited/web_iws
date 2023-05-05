@@ -21,15 +21,36 @@ class Welcome extends CI_Controller {
 
 
 
-	LIST TABLE YANG HARUS DIUBAH SAAT LAUNCHING
-	TABLE PAKET BV 1000, bv pair diubah menjadi 2000 bukan 1000 lagi
+	// LIST TABLE YANG HARUS DIUBAH SAAT LAUNCHING
+	// TABLE PAKET BV 1000, bv pair diubah menjadi 2000 bukan 1000 lagi
 
 
 
 	public function cek_payout($value='')
 	{
-		$this->load->model('adminmodel');
-		echo $this->adminmodel->perhitunganpayout();
+
+		$list_id = ['8','34','5609','13810'];
+		$jumlah_terbentuk = 20;
+		$mod = floor($jumlah_terbentuk/15);
+
+		// $randomjmlpenerima = rand($mod, count($list_id));
+		$win = array();
+		for ($i=1; $i <= $jumlah_terbentuk; $i++) { 
+			$nomer_pilihan = array_rand($list_id,1);
+			if (isset($win[$list_id[$nomer_pilihan]])){
+				if ($win[$list_id[$nomer_pilihan]] <= 15){
+					$win[$list_id[$nomer_pilihan]] += 1;
+				}else{
+					$win[$list_id[$nomer_pilihan]] -= 1;
+				}
+			}else{
+				$win[$list_id[$nomer_pilihan]] = 1;
+			}
+		}
+
+		echo "<pre>";
+		print_r ($win);
+		echo "</pre>";
 	}
 
 	public function cek_posisi_sponsor($value='50')
