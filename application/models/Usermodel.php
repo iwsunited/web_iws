@@ -189,11 +189,6 @@ class Usermodel extends CI_Model {
 			$return['type'] = 'success';
 		}
 		$this->session->set_userdata(['hak_access' => '3']);
-		$object['secure_access'] = '3'; // member_belum Beli Produk, tapi sudah bayar registrasi
-		$object['secure_registered'] = 'T'; 
-		$this->db->where('secure_id', userdata()->secure_id);
-		$this->db->update('master_secure', $object); //disini
-		$this->session->set_userdata(['hak_access' => '3']);
 
 		return $return;
 	}
