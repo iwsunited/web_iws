@@ -109,7 +109,7 @@
     $nama = '';
     $formregis_secureid = '';
     $formregis_payment_icon = '';
-    $formregis_formregis_datelimt = '';
+    $formregis_formregis_datelimit = '';
   }else{
     $formregis = $userget->row();
     $show_chanel = ($formregis->formregis_payment == '')? 'show active' : '';
@@ -126,7 +126,7 @@
     
     $formregis_secureid = $formregis->formregis_secureid;
     $formregis_payment_icon = $formregis->payment_icon;
-    $formregis_formregis_datelimt = $formregis->formregis_datelimt;
+    $formregis_formregis_datelimit = $formregis->formregis_datelimit;
 
     $no = json_decode($formregis->payment_code)->no;
     $nama = json_decode($formregis->payment_code)->nama;
@@ -567,7 +567,7 @@
                   </div>
                   <div class="col-12 text-center mt-2">
                     Silahkan lakukan pembayaran sebelum jam<br>
-                    <span class="date_limit"><?=date('d-m-Y H:i', strtotime($formregis_formregis_datelimt));?></span>
+                    <span class="date_limit"><?=date('d-m-Y H:i', strtotime($formregis_formregis_datelimit));?></span>
                   </div>
                   <div class="col-12 text-center">
                     <a href="javascript:void(0)" id="back" class="text-blink text-white p-1">Ubah Cara Pembayaran</a>

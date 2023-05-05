@@ -282,7 +282,7 @@ class Bca extends CI_Controller {
 				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 						}else{
 							if ($data_regis->formregis_status == 'proses'){
-								$harga_total = 10000;
+								$harga_total = 100000;
 						    $ret["InquiryStatus"] = "00";
 						    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
 						    $ret["InquiryReason"]["English"] = 'Success';
@@ -627,7 +627,7 @@ class Bca extends CI_Controller {
 				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 						}else{
 							if ($data_regis->formregis_status == 'success'){
-								$harga_total = 10000;
+								$harga_total = 100000;
 								$ret["CustomerName"] = substr($data_regis->member_nama, 0, 30);
 						    $ret["CurrencyCode"] = "IDR";
 								if ($post->PaidAmount != $harga_total){
@@ -657,13 +657,13 @@ class Bca extends CI_Controller {
 										'bca_datetime_payment' => $post->TransactionDate
 									); 
 
+									$this->db->insert('master_callback_bca', $data_aslixx);
 									$this->load->model('adminmodel');
 									$object_updatesale['formregis_paydate'] = date('Y-m-d H:i:s');
 									$object_updatesale['formregis_totalbayar'] = $post->PaidAmount;
 									$object_updatesale['formregis_status'] = 'success';
 									$this->db->where('formregis_id', $data_regis->formregis_id);
 									$this->db->update('master_formregis', $object_updatesale);
-									$this->db->insert('master_callback_bca', $data_aslixx);
 									$this->adminmodel->konfirmasi_bayar_regis($data_regis->formregis_secureid,'success','callback');
 							  }
 					    }else{
