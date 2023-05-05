@@ -286,7 +286,7 @@ class Bca extends CI_Controller {
 						    $ret["InquiryStatus"] = "00";
 						    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
 						    $ret["InquiryReason"]["English"] = 'Success';
-						    $ret["CustomerName"] = substr($data_regis->user_name, 0, 30);
+						    $ret["CustomerName"] = substr($data_regis->member_nama, 0, 30);
 						    $ret["CurrencyCode"] = "IDR";
 						    $ret["TotalAmount"] = $harga_total.".00";
 					    }else{
