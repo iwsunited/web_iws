@@ -272,7 +272,7 @@ class Bca extends CI_Controller {
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
-			    $ret["TotalAmount"] = '100000';
+			    $ret["TotalAmount"] = '';
 
 			    if ($get->num_rows() == 1){
 						// Return True
@@ -282,12 +282,13 @@ class Bca extends CI_Controller {
 				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 						}else{
 							if ($data_regis->formregis_status == 'proses'){
+								$harga_total = 100;
 						    $ret["InquiryStatus"] = "00";
 						    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
 						    $ret["InquiryReason"]["English"] = 'Success';
 						    $ret["CustomerName"] = substr($data_regis->member_nama, 0, 30);
 						    $ret["CurrencyCode"] = "IDR";
-						    $ret["TotalAmount"] = "100000.00";
+						    $ret["TotalAmount"] = $harga_total;
 					    }else{
 					    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
 				    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
@@ -600,7 +601,7 @@ class Bca extends CI_Controller {
 					    }
 					  }
 				  }
-				}else if (substr($data_asli['trx_id'], 0,1) == '1'){ //khusus registrasi
+				}else if (substr($post->CustomerNumber, 0,1) == '1'){ //khusus registrasi
 					$nomerID = substr($post->CustomerNumber, 1,7);
 					$this->db->where('formregis_secureid', $nomerID);
 					$this->db->join('master_secure', 'secure_id = formregis_secureid', 'left');
@@ -626,7 +627,7 @@ class Bca extends CI_Controller {
 				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 						}else{
 							if ($data_regis->formregis_status == 'success'){
-								$harga_total = '100000';
+								$harga_total = 100;
 								$ret["CustomerName"] = substr($data_regis->member_nama, 0, 30);
 						    $ret["CurrencyCode"] = "IDR";
 								if ($post->PaidAmount != $harga_total){
