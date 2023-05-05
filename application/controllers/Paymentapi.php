@@ -236,7 +236,7 @@ class Paymentapi extends CI_Controller {
 				
 				$object['formregis_secureid'] = post('secureid');
 				$object['formregis_payment'] = post('payment');
-				$object['formregis_datelimt'] = date('Y-m-d H:i:s', strtotime($user->secure_created."+24 Hours"));;
+				$object['formregis_datelimit'] = date('Y-m-d H:i:s', strtotime($user->secure_created."+24 Hours"));;
 				$this->db->insert('master_formregis', $object);
 				
 				if ($user->member_wa != ''){
