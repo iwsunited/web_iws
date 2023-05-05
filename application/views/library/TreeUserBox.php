@@ -59,7 +59,7 @@
             $upline = true; //null by pass bv
           }
         }else{
-          $upline = null;
+          $upline = true;//null by pass bv
         }
       ?>
         <?php if( $upline == null ):?>
