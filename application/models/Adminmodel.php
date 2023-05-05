@@ -65,256 +65,6 @@ class Adminmodel extends CI_Model {
     return $omset;
 	}
 
-	public function perhitunganpayout($value='')
-	{
-		$this->db->order_by('bonustemp_id', 'desc');
-    $get = $this->db->get('master_bonustemp');
-    $histori = $get->result_array();
-    $data_bonus = $get->result();
-
-    // Get omset Hari Ini
-    $tanggal_omset = $get->row()->bonustemp_created;
-    $omset = $this->cek_omzet($tanggal_omset);
-
-    if ($omset > 0){
-      // Get index maksimum bonus pasangan;
-      $indexxxxxxx = option('index_bonus');
-      $indexnya = 51.25;
-      if ($indexxxxxxx != ''){
-        $indexnya = $indexxxxxxx; 
-      }
-      $indexbonus = ($indexnya/100 * $omset);
-			$return = 'Omset '.uang($omset)."<br>";
-			$return .= 'Index '.uang($indexbonus)."<br>";
-      $total_bonus = 0;
-      $sisa_bonus = 0;
-      $penerima_bonus_200 = 0;
-			$penerima_bonus_400 = 0;
-      foreach ($data_bonus as $bonustemp) {
-        if ($bonustemp->bonustemp_type == 'P'){
-          $total_bonus += $bonustemp->bonustemp_amount;
-        }
-        if ($bonustemp->bonustemp_amount == '200000'){
-        	$penerima_bonus_200++;
-        }else{
-        	$penerima_bonus_400++;
-        }
-      }
-
-      $return .= 'Jumlah Penerima 200.000 = '.$penerima_bonus_200."<br>";
-      $return .= 'Jumlah Penerima 400.000 = '.$penerima_bonus_400."<br>";
-
-      // Cek apakah bonus lebih dari perkiraan index bonus
-      if ($total_bonus < $indexbonus){
-        // Semua member mendapatkan bonus pasangan sesuai dengan amount awal
-        $return .= 'Bonus Tetap sesuai 200.000 dan 400.000'."<br>";
-        $return .= "Total Bonus = ".$total_bonus."<br>";
-        $return .= "Total Payout = ".($total_bonus/100)."<br>";
-      }else{
-        $bonus200=0;
-        $bonus400=0;
-        $totalbonus200400 = 0;
-
-        foreach ($data_bonus as $bonus) {
-          if ($bonus->bonustemp_amount == '200000'){
-            $bonus200++;
-          }else{
-            $bonus200=$bonus200+2;
-          }
-        }
-
-        $nominal_bonus = floor($indexbonus/$bonus200);
-
-        $totalharga = ceil($nominal_bonus);
-        $minus_amiunt = substr($totalharga,-3);
-        $amountbonus_200 = $nominal_bonus - $minus_amiunt;
-        
-        foreach ($data_bonus as $bonus) {
-        	$sisa_bonus += $minus_amiunt;
-          if ($bonus->bonustemp_amount == '200000'){
-            // cek flashout member
-            $this->db->where('DATE(bonus_date)', date('Y-m-d'));
-            $this->db->where('bonus_secureid', $bonus->bonustemp_secureid);
-            $this->db->where('bonus_name', 'PASANGAN');
-            $this->db->select_sum('bonus_amount');
-            $query  = $this->db->get('master_bonus')->row();
-
-            $sisa_flashout  = 2000000 - $query->bonus_amount;
-
-            if ($sisa_flashout >= $amountbonus_200){
-              $totalbonus200400 += $amountbonus_200;
-            }else{
-              if ($sisa_flashout > 0){
-                $totalbonus200400 += $sisa_flashout;
-              }
-            }
-            // $penerima_bonus_200++;
-
-          }else{
-            $this->db->where('DATE(bonus_date)', date('Y-m-d'));
-            $this->db->where('bonus_secureid', $bonus->bonustemp_secureid);
-            $this->db->where('bonus_name', 'PASANGAN');
-            $this->db->select_sum('bonus_amount');
-            $query  = $this->db->get('master_bonus')->row();
-
-            $sisa_flashout  = 4000000 - $query->bonus_amount;
-
-            if ($sisa_flashout >= ($amountbonus_200*2)){
-              $totalbonus200400 += ($amountbonus_200*2);
-            }else{
-              if ($sisa_flashout > 0){
-                $totalbonus200400 += $sisa_flashout;
-              }
-            }
-            // $penerima_bonus_400++;
-          }
-        }
-
-        
-        $return .= 'Nominal Bonus Payout 200.000 = '. uang($amountbonus_200)."<br>"; 
-        $return .= 'Nominal Bonus Payout 400.000 = '. uang($amountbonus_200*2)."<br>";
-        $return .= "Total Bonus = ".uang($totalbonus200400)."<br>";
-        
-      }
-
-      $return .= 'Sisa Hasil Pembulatan : '.$sisa_bonus."<br>";
-    }
-
-    return $return;
-	}
-
-	public function persen_index_bonus($value='')
-	{
-		// select bonustemp_secureid,count(bonustemp_secureid) as jumlah from master_bonustemp GROUP BY bonustemp_secureid order by jumlah desc
-
-		$this->db->select('bonustemp_secureid, count(bonustemp_secureid) as jumlah, bonustemp_amount, sum(bonustemp_amount) as amount');
-		$this->db->group_by('bonustemp_secureid');
-		$data = $this->db->get('master_bonustemp');
-
-		$total_payout = 0;
-		foreach ($data->result() as $bonus) {
-			if ($bonus->jumlah >= 5){
-				if ($bonus->bonustemp_amount == '400000'){
-					$total_payout += 2000000;
-				}else{
-					$total_payout += 1000000;
-				}
-			}else{
-				$total_payout += $bonus->amount;
-			}
-		}
-
-		return $total_payout;
-	}
-
-	public function report_all_bonus_old($value='')
-	{
-		$pilihan = post('pilihan');
-
-		$tanggal1 = post('date_start');
-		$tanggal2 = post('date_end');
-		$bulan = post('bulan');
-		$tahun1 = post('tahun1');
-		$tahun2 = post('tahun2');
-		$omset = 0;
-		$all_bonus = 0;
-		$bonus_pasangan = 0;
-		$bonus_sponsor = 0;
-		$ongkir = 0;
-		$diambil = 0;
-		$dikirim = 0;
-		$produk_ep1 = 0;
-		$produk_ep2 = 0;
-		$produk_combo = 0;
-		$produk_skincare = 0;
-		$produk_serum = 0;
-		$produk_lain = 0;
-		$the_prod_is = [];
-		if ($pilihan == 'tanggal'){
-			$this->db->where('date(bonus_date) >=', date('Y-m-d', strtotime($tanggal1)));
-			$this->db->where('date(bonus_date) <=', date('Y-m-d', strtotime($tanggal2)));
-		}else if ($pilihan == 'bulan'){
-			$this->db->where('month(bonus_date)', $bulan);
-			$this->db->where('year(bonus_date)', $tahun1);
-		}else{
-			$this->db->where('year(bonus_date)', date('Y', strtotime($tahun2)));
-		}
-		foreach($this->db->get('master_bonus')->result() as $data){
-			if ($data->bonus_name == 'PASANGAN'){
-				$bonus_pasangan += $data->bonus_amount;
-			}else if ($data->bonus_name == 'SPONSOR'){
-				$bonus_sponsor += $data->bonus_amount;
-			}
-		}
-		$all_bonus = $bonus_sponsor + $bonus_pasangan;
-
-		if ($pilihan == 'tanggal'){
-			$this->db->where('date(sale_date) >=', date('Y-m-d', strtotime($tanggal1)));
-			$this->db->where('date(sale_date) <=', date('Y-m-d', strtotime($tanggal2)));
-		}else if ($pilihan == 'bulan'){
-			$this->db->where('YEAR(sale_date)', $tahun1);
-			$this->db->where('MONTH(sale_date)', $bulan);
-		}else{
-			$this->db->where('year(sale_date)', date('Y', strtotime($tahun2)));
-		}
-		$this->db->where('sale_status', 'sukses');
-		
-		foreach($this->db->get('master_sale')->result() as $data){
-			$omset += $data->sale_price;
-			$ongkir += $data->sale_ongkir;
-			if ($data->sale_pengiriman == 'ambil'){
-				$diambil += 1; 
-			}else{
-				$dikirim += 1;
-			}
-			foreach(json_decode($data->sale_datapembelian) as $produk){
-				if ($produk->name == 'Energy Pendant 2'){
-					$produk_ep2 += $produk->qty; 
-				}else if ($produk->name == 'Energy Pendant 1'){
-					$produk_ep1 += $produk->qty; 
-				}else if ($produk->name == 'Combo EP1 + EP2'){ 
-				 $produk_combo += $produk->qty; 
-				}else if ($produk->name == 'Set Energy Pendant'){ 
-				 $produk_combo += $produk->qty; 
-				}else if ($produk->name == 'Set Energy Pendant + Upgrade Membership'){ 
-				 $produk_combo += $produk->qty; 
-				}else if ($produk->name == 'Serum Gold'){ 
-				 $produk_serum += $produk->qty; 
-				}else if ($produk->name == 'Skincare Premium Series'){ 
-				 $produk_skincare += $produk->qty; 
-				}else if ($produk->name == '[PROMO] Energy Pendant 1 + Energy Pendant 2'){ 
-				 // tidak dihitung
-				}else{
-					$produk_lain += $produk->qty; 
-					$the_prod_is[] = $produk->name; 
-				}
-				
-			}	
-
-		}
-		$return['total_omset'] = angka($omset);
-		$return['total_bonus'] = angka($all_bonus);
-		$return['total_sisa'] = angka($omset - $all_bonus);
-		$return['ongkir'] = angka($ongkir);
-		$return['bonus_sponsor'] = angka($bonus_sponsor);
-		$return['bonus_pasangan'] = angka($bonus_pasangan);
-		$return['payout_pasangan'] = angka($this->persen_index_bonus());
-		$return['produk_ep1'] = $produk_ep1;
-		$return['produk_ep2'] = $produk_ep2;
-		$return['produk_combo'] = $produk_combo;
-		$return['produk_skincare'] = $produk_skincare;
-		$return['produk_serum'] = $produk_serum;
-		$return['produk_lain'] = $produk_lain;
-		$return['diambil'] = $diambil;
-		$return['dikirim'] = $dikirim;
-		$return['the_prod_is'] = $the_prod_is;
-		$return['bonus_sponsor_real'] = angka($omset * 8/100);
-		$return['bonus_pasangan_real'] = angka($omset * option('index_bonus')/100);
-		$return['bonus_over'] = angka((($omset * 8/100)+($omset * option('index_bonus')/100))-($bonus_sponsor+$bonus_pasangan));
-		$return['payout'] = $this->perhitunganpayout();
-		return $return;
-	}
-
 	public function report_all_bonus($value='')
 	{
 		$pilihan = post('pilihan');
@@ -421,12 +171,18 @@ class Adminmodel extends CI_Model {
 		$return['diambil'] = $diambil;
 		$return['dikirim'] = $dikirim;
 		$return['the_prod_is'] = $the_prod_is;
-		$return['bonus_sponsor_real'] = angka($omset * 10/100);
-		$return['bonus_pasangan_real'] = angka($omset * 29.25/100);
-		$return['bonus_generasi_real'] = angka($bonus_generasi);
-		$return['bonus_titik_real'] = angka($bonus_titik);
+		$view_bonus_sponsor = $omset * 10/100;
+		$view_bonus_pasangan = $omset * option('index_bonus')/100;
+		$view_bonus_generasi = $omset * 4.6/100;
+		$view_bonus_titik = $omset * 8.4/100;
+		$return['bonus_sponsor_real'] = angka($view_bonus_sponsor);
+		$return['bonus_pasangan_real'] = angka($view_bonus_pasangan);
+		$return['bonus_generasi_real'] = angka($view_bonus_generasi);
+		$return['bonus_titik_real'] = angka($view_bonus_titik);
+		$return['bonus_generasi'] = angka($bonus_generasi);
+		$return['bonus_titik'] = angka($bonus_titik);
+		$return['bonus_over'] = angka(($view_bonus_sponsor+$view_bonus_pasangan+$view_bonus_generasi+$view_bonus_titik)-($bonus_sponsor+$bonus_pasangan+$bonus_generasi+$bonus_titik));
 
-		$return['bonus_over'] = angka((($omset * 10/100)+($omset * 29.25/100) + $bonus_titik + $bonus_generasi )-($bonus_sponsor+$bonus_pasangan + $bonus_generasi + $bonus_titik));
 		return $return;
 	}
 
@@ -866,6 +622,237 @@ class Adminmodel extends CI_Model {
 			$cek_statusnya = $this->db->get('master_sale');
 
 			if ($cek_statusnya->row()->sale_status != 'sukses'){
+				$object['sale_status'] = $status;
+				$object['sale_adminid'] = $admin_id;
+
+				$this->db->where('sale_id', $sale_id);
+				$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+				$user = $this->db->get('master_sale')->row();
+
+				if ($total_bayar == ''){
+					$total_bayar = $user->sale_price+$user->sale_ongkir+$user->sale_biayalain;;
+				}
+				$tgl_trf = (post('tgl_trf') == '')? $user->sale_datetrf : post('tgl_trf');
+
+				if ($status == 'sukses'){
+					$object['sale_datesuccess'] = date('Y-m-d H:i:s');
+					$object['sale_faktur'] = option('no_faktur');
+					$object['sale_totalbayar'] = $total_bayar;
+					$object['sale_tanggalbayar'] = $tgl_trf;
+					option_update('no_faktur', option('no_faktur') + 1);
+
+					$token = $user->secure_tokenweb;
+					$token2 = $user->secure_token;
+					$text_wa = 'Selamat '.$user->member_nama.' dengan ID '.$user->secure_username.' Pembelian Anda telah dikonfirmasi Oleh Admin';
+					$this->load->model('androidmodel');
+					if ($token != ''){
+						$this->androidmodel->sendPushWeb($token, $text_wa);	
+					}
+					if ($token2 != ''){
+						$this->androidmodel->sendPushNotification($token2, $text_wa, 'false', 'VA');	
+					}
+					if ($user->member_wa != ''){
+						$this->smsmodel->send_wa($user->member_wa, $text_wa);
+					}
+
+					$get_bv = 0;
+					$get_jml_join = 1;
+					$get_rsp = 0;
+					$is_upgrade = false;
+					$total_amount = 0;
+					foreach (json_decode($user->sale_datapembelian) as $item) {
+						$get_bv += $item->bv * $item->qty;
+						$get_rsp += $item->rsp * $item->qty;
+						$total_amount += $item->price;
+						if (isset($item->type)){
+							$is_upgrade = ($item->type == 'upgrade')? true : false; 
+						}
+						$get_jml_join = $item->join_amount;
+						// kurangi stok produk
+						$produk = $this->db->get_where('master_produk', ['produk_id' => $item->id])->row();
+						$stok['produk_stock'] = $produk->produk_stock - $item->qty;
+						$this->db->where('produk_id', $item->id);
+						$this->db->update('master_produk', $stok);
+						if ($stok['produk_stock'] <= option('produk_min_stock')){
+							$text_wa = 'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock');
+							// $this->smsmodel->send_wa(option('wa_server'), $text_wa);
+							$token = 'token_admin';
+							$this->androidmodel->sendPushNotif($text_wa,'admin');
+							$this->androidmodel->sendPushWeb($token, $text_wa,'admin');
+						}
+					}
+					// check apabila member baru
+					if ($user->secure_serial == 'no_serial'){
+						// aktifkan serial member
+						$this->aktifkan_member($user, $get_bv);
+						$bv_insert['bvjaringan_left'] = 0;
+						$bv_insert['bvjaringan_right'] = 0;
+						$bv_insert['bvjaringan_userid'] = $user->secure_id;
+						$this->db->insert('master_bvjaringan', $bv_insert);
+
+						if ($get_jml_join > 1){
+
+							// buat member sebanyak join member
+							// create PIN asdasd
+							$secure_data['secure_password'] 	= $user->secure_password;
+							$secure_data['secure_member_id'] 	= $user->secure_member_id;
+							$secure_data['secure_status'] = 'aktif';
+							$secure_data['secure_serial'] = 'no_serial';
+							$secure_data['secure_paket'] = '0';
+							$secure_data['secure_paket_old'] = '0';
+							$secure_data['secure_last_login'] = date('Y-m-d H:i:s');
+							if ($get_jml_join == 3){
+								$insert_kaki['kaki_kiri'] = '0';
+								$insert_kaki['kaki_kanan'] = '0';
+								$insert_kaki['kaki_userid'] = $user->secure_id;
+								$this->db->insert('master_kaki', $insert_kaki);
+								$this->bvmodel->insertBv($get_bv, $user,'no');
+								$this->register_2($user->secure_id, $secure_data, $get_bv);
+								// add bonus cashback 
+								// $this->bonusmodel->add_bonus_ro($user->secure_id, '300000','CASHBACK'); //Pakek model ini saja karena intinya sama
+							}else if ($get_jml_join == 7){
+								$insert_kaki['kaki_kiri'] = '0';
+								$insert_kaki['kaki_kanan'] = '0';
+								$insert_kaki['kaki_userid'] = $user->secure_id;
+								$this->db->insert('master_kaki', $insert_kaki);
+								$this->bvmodel->insertBv($get_bv, $user,'no');
+								$this->register_6($user->secure_id, $secure_data, $get_bv);
+								// add bonus cashback 
+								// $this->bonusmodel->add_bonus_ro($user->secure_id, '1500000','CASHBACK'); //Pakek model ini saja karena intinya sama
+							}
+						}else{
+							// khusus daftar 1 PIN
+							$insert_kaki['kaki_kiri'] = '0';
+							$insert_kaki['kaki_kanan'] = '0';
+							$insert_kaki['kaki_userid'] = $user->secure_id;
+							$this->db->insert('master_kaki', $insert_kaki);
+							// Insert BV sekaligus Bonus Pasangan, dan Sponsor
+							$this->bvmodel->insertBv($get_bv, $user,'no');
+						}
+						$object['sale_type'] = 'Aktivasi';
+
+					}else{
+						// cek apakah upgrade ke level gold
+						if ($is_upgrade){
+							$object['sale_type'] = 'Upgrade';
+							$this->bvmodel->insertBv($get_bv, $user,'no');
+						}else{
+							// Kirim RSP
+							$this->bvmodel->bonusRO($user->secure_id, $total_amount);
+							$object['sale_type'] = 'Repeat Order';
+							// ubah master_sale kalau ini adalah Repeat Order
+						}
+					}
+
+					// Create Jurnal Penjualan berdasarkan sale ID
+					$this->officemodel->jurnalBKM($sale_id, $admin_id);
+					if ($user->secure_token != ''){
+						$this->androidmodel->sendPushNotification($token, 'Pembayaran Anda Berhasil', 'false', 'VA');	
+					}
+					if ($user->member_wa != ''){
+						$this->smsmodel->send_wa($user->member_wa, 'Pembayaran Anda Berhasil');
+					}
+						
+				}else{
+					$object['sale_datefailed'] = date('Y-m-d H:i:s');
+					if ($user->member_wa != ''){
+						$this->smsmodel->send_wa($user->member_wa, 'Pembelian Anda Gagal, mohon cek kembali di virtual office Anda');
+					}
+				}
+				$this->db->where('sale_id', $sale_id);
+				$this->db->update('master_sale', $object);
+
+				$return['type'] = 'success';
+				$return['message'] = 'Status Berubah '.humanize($status);
+			}else{
+				$return['type'] = 'error';
+				$return['message'] = 'Pembelian telah di konfirmasi sukses sebelumnya';
+			}
+		}
+	
+		return $return;
+	}
+
+	public function passed_sponsor($sponsor='', $pcc='')
+	{
+		$passed = false;
+		$this->db->where('secure_id', $sponsor);
+		$cek_sponsor_sudah_pass_or_not = $this->db->get('master_secure')->row();
+		if ($cek_sponsor_sudah_pass_or_not->secure_passed == 'F'){
+			$passed = true; //harusnya false kalau ingin kiri kanan passed, karena ubah plan jadi always passed
+
+			$ins['passed_'.$pcc] = 'T';
+			$ins['passed_'.$pcc.'date'] = date('Y-m-d H:i:s');
+
+			$this->db->where('passed_secureid', $sponsor);
+			$cek = $this->db->get('master_passed');
+			if ($cek->num_rows() == 0){
+				$ins['passed_secureid'] = $sponsor;
+				$this->db->insert('master_passed', $ins);
+			}else{
+				// Kalau sudah ada IDnya
+				$pass_pcc = $cek->row_array();
+				if ($pass_pcc['passed_'.$pcc] == 'F'){
+					$this->db->where('passed_secureid', $sponsor);
+					$this->db->update('master_passed', $ins);
+
+					// cek passed or not
+					$this->db->where('passed_secureid', $sponsor);
+					$cek2 = $this->db->get('master_passed')->row();
+					if (($cek2->passed_left == 'T') && ($cek2->passed_right == 'T')){
+						$passed = true;
+					}
+				}
+			}
+
+
+			if ($passed){
+				$object['secure_passed'] = 'T';
+				$this->db->where('secure_id', $sponsor);
+				$this->db->update('master_secure', $object);
+			}
+		}
+
+		return $passed;
+	}
+
+	public function konfirmasi_pembelian_xxxx($get_saleid='', $get_status = '', $from = '')
+	{
+		$this->load->model('officemodel');
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+
+		if ($from != 'callback'){
+			$total_bayar = post('total_bayar');
+			if (post('status_pembelian') == ''){
+				$return['message'] = 'Silahkan Pilih Status Pembayaran';
+				$return['status'] = false;
+			}
+
+			if ((post('status_pembelian') == 'sukses') && (post('total_bayar') == '')){
+				$return['message'] = 'Masukkan Jumlah Total Pembayaran Member, Sesuai Bukti Transfer';
+				$return['status'] = false;
+			}
+			if ((post('status_pembelian') == 'sukses') && (post('tgl_trf') == '')){
+				$return['message'] = 'Masukkan Tanggal Pembayaran Member, Sesuai Bukti Transfer';
+				$return['status'] = false;
+			}
+		}
+
+		$admin_id = ($from == 'callback')? '1' : $this->session->userdata('member_id');
+		$status = ($get_status != '')? $get_status : post('status_pembelian');
+	
+		if ($return['status']){
+
+			$sale_id = ($get_saleid != '')? $get_saleid : post('sale_id');
+
+			$this->db->where('sale_id', $sale_id);
+			$cek_statusnya = $this->db->get('master_sale');
+
+			if ($cek_statusnya->row()->sale_status != 'sukses'){
 				// $objectz['sale_status'] = $status;
 				// $this->db->where('sale_id', $sale_id);
 				// $this->db->update('master_sale', $objectz);
@@ -1038,16 +1025,12 @@ class Adminmodel extends CI_Model {
 		if ($bv < 1000){
 			$paket = 0;
 		}else if ($bv < 2000){ //ok
-			$paket = 5;
+			$paket = 8; //paket baru 8
 		}else{
 			$paket = 6;
 		}
-		
-		// if ($bv < 1000){
-		// 	$paket = 0;
-		// }else{
-		// 	$paket = 4;
-		// } // sementara diubah menjadi yg paket 4 semua
+
+		$this->passed_sponsor($user->secure_sponsor,$user->secure_pcc);
 
 		$update_secure['secure_serial'] = $get_serial;
 		$update_secure['secure_access'] = '2';
@@ -1905,10 +1888,12 @@ class Adminmodel extends CI_Model {
 		$pin_1 = $this->paymentsmodel->createPinOnly($secureid,$secureid,'1','system','no_serial_active');
 		$pin_2 = $this->paymentsmodel->createPinOnly($secureid,$secureid,'2','system','no_serial_active');
 		$secure_data['secure_upline'] = $secureid;
+		$secure_data['secure_sponsor'] = $secureid;
 		$secure_data['secure_posisi'] = 1;
 		$secure_data['secure_jmlkiri'] = '0';
 		$secure_data['secure_jmlkanan'] = '0';
 		$secure_data['secure_username'] = 'IWS'.$pin_1;
+		$secure_data['secure_pcc'] = 'left';
 		$this->db->insert('master_secure', $secure_data);
 		$lastId1 = $this->db->insert_id();
 
@@ -1926,9 +1911,11 @@ class Adminmodel extends CI_Model {
 		$this->bvmodel->insertBv($get_bv, $last_user1,'no');
 
 		$secure_data['secure_upline'] = $secureid;
+		$secure_data['secure_sponsor'] = $secureid;
 		$secure_data['secure_posisi'] = 2;
 		$secure_data['secure_jmlkiri'] = '0';
 		$secure_data['secure_jmlkanan'] = '0';
+		$secure_data['secure_pcc'] = 'right';
 		$secure_data['secure_username'] = 'IWS'.$pin_2;
 		$this->db->insert('master_secure', $secure_data);
 		$lastId2 = $this->db->insert_id();
@@ -1952,9 +1939,11 @@ class Adminmodel extends CI_Model {
 
 		$pin_1 = $this->paymentsmodel->createPinOnly($secureid,$secureid,'1','system','no_serial_active'); // anak kiri
 		$secure_data['secure_upline'] = $secureid;
+		$secure_data['secure_sponsor'] = $secureid;
 		$secure_data['secure_posisi'] = 1;
 		$secure_data['secure_jmlkiri'] = '1';
 		$secure_data['secure_jmlkanan'] = '1';
+		$secure_data['secure_pcc'] = 'left';
 		$secure_data['secure_username'] = 'IWS'.$pin_1;
 		$this->db->insert('master_secure', $secure_data);
 		$id_upline1 = $this->db->insert_id();
@@ -1977,9 +1966,11 @@ class Adminmodel extends CI_Model {
 
 		$pin_2 = $this->paymentsmodel->createPinOnly($secureid,$secureid,'2','system','no_serial_active'); // anak kanan
 		$secure_data['secure_upline'] = $secureid;
+		$secure_data['secure_sponsor'] = $secureid;
 		$secure_data['secure_posisi'] = 2;
 		$secure_data['secure_jmlkiri'] = '1';
 		$secure_data['secure_jmlkanan'] = '1';
+		$secure_data['secure_pcc'] = 'right';
 		$secure_data['secure_username'] = 'IWS'.$pin_2;
 		$this->db->insert('master_secure', $secure_data);
 		$id_upline2 = $this->db->insert_id();
@@ -2105,6 +2096,126 @@ class Adminmodel extends CI_Model {
 	
 		return $return;
 	}
+
+
+	// public function perhitunganpayout_lama($value='')
+	// {
+	// 	$this->db->order_by('bonustemp_id', 'desc');
+  //   $get = $this->db->get('master_bonustemp');
+  //   $histori = $get->result_array();
+  //   $data_bonus = $get->result();
+
+  //   // Get omset Hari Ini
+  //   $tanggal_omset = $get->row()->bonustemp_created;
+  //   $omset = $this->cek_omzet($tanggal_omset);
+
+  //   if ($omset > 0){
+  //     // Get index maksimum bonus pasangan;
+  //     $indexxxxxxx = option('index_bonus');
+  //     $indexnya = 51.25;
+  //     if ($indexxxxxxx != ''){
+  //       $indexnya = $indexxxxxxx; 
+  //     }
+  //     $indexbonus = ($indexnya/100 * $omset);
+	// 		$return = 'Omset '.uang($omset)."<br>";
+	// 		$return .= 'Index '.uang($indexbonus)."<br>";
+  //     $total_bonus = 0;
+  //     $sisa_bonus = 0;
+  //     $penerima_bonus_200 = 0;
+	// 		$penerima_bonus_400 = 0;
+  //     foreach ($data_bonus as $bonustemp) {
+  //       if ($bonustemp->bonustemp_type == 'P'){
+  //         $total_bonus += $bonustemp->bonustemp_amount;
+  //       }
+  //       if ($bonustemp->bonustemp_amount == '200000'){
+  //       	$penerima_bonus_200++;
+  //       }else{
+  //       	$penerima_bonus_400++;
+  //       }
+  //     }
+
+  //     $return .= 'Jumlah Penerima 200.000 = '.$penerima_bonus_200."<br>";
+  //     $return .= 'Jumlah Penerima 400.000 = '.$penerima_bonus_400."<br>";
+
+  //     // Cek apakah bonus lebih dari perkiraan index bonus
+  //     if ($total_bonus < $indexbonus){
+  //       // Semua member mendapatkan bonus pasangan sesuai dengan amount awal
+  //       $return .= 'Bonus Tetap sesuai 200.000 dan 400.000'."<br>";
+  //       $return .= "Total Bonus = ".$total_bonus."<br>";
+  //       $return .= "Total Payout = ".($total_bonus/100)."<br>";
+  //     }else{
+  //       $bonus200=0;
+  //       $bonus400=0;
+  //       $totalbonus200400 = 0;
+
+  //       foreach ($data_bonus as $bonus) {
+  //         if ($bonus->bonustemp_amount == '200000'){
+  //           $bonus200++;
+  //         }else{
+  //           $bonus200=$bonus200+2;
+  //         }
+  //       }
+
+  //       $nominal_bonus = floor($indexbonus/$bonus200);
+
+  //       $totalharga = ceil($nominal_bonus);
+  //       $minus_amiunt = substr($totalharga,-3);
+  //       $amountbonus_200 = $nominal_bonus - $minus_amiunt;
+        
+  //       foreach ($data_bonus as $bonus) {
+  //       	$sisa_bonus += $minus_amiunt;
+  //         if ($bonus->bonustemp_amount == '200000'){
+  //           // cek flashout member
+  //           $this->db->where('DATE(bonus_date)', date('Y-m-d'));
+  //           $this->db->where('bonus_secureid', $bonus->bonustemp_secureid);
+  //           $this->db->where('bonus_name', 'PASANGAN');
+  //           $this->db->select_sum('bonus_amount');
+  //           $query  = $this->db->get('master_bonus')->row();
+
+  //           $sisa_flashout  = 2000000 - $query->bonus_amount;
+
+  //           if ($sisa_flashout >= $amountbonus_200){
+  //             $totalbonus200400 += $amountbonus_200;
+  //           }else{
+  //             if ($sisa_flashout > 0){
+  //               $totalbonus200400 += $sisa_flashout;
+  //             }
+  //           }
+  //           // $penerima_bonus_200++;
+
+  //         }else{
+  //           $this->db->where('DATE(bonus_date)', date('Y-m-d'));
+  //           $this->db->where('bonus_secureid', $bonus->bonustemp_secureid);
+  //           $this->db->where('bonus_name', 'PASANGAN');
+  //           $this->db->select_sum('bonus_amount');
+  //           $query  = $this->db->get('master_bonus')->row();
+
+  //           $sisa_flashout  = 4000000 - $query->bonus_amount;
+
+  //           if ($sisa_flashout >= ($amountbonus_200*2)){
+  //             $totalbonus200400 += ($amountbonus_200*2);
+  //           }else{
+  //             if ($sisa_flashout > 0){
+  //               $totalbonus200400 += $sisa_flashout;
+  //             }
+  //           }
+  //           // $penerima_bonus_400++;
+  //         }
+  //       }
+
+        
+  //       $return .= 'Nominal Bonus Payout 200.000 = '. uang($amountbonus_200)."<br>"; 
+  //       $return .= 'Nominal Bonus Payout 400.000 = '. uang($amountbonus_200*2)."<br>";
+  //       $return .= "Total Bonus = ".uang($totalbonus200400)."<br>";
+        
+  //     }
+
+  //     $return .= 'Sisa Hasil Pembulatan : '.$sisa_bonus."<br>";
+  //   }
+
+  //   return $return;
+	// }
+
 
 }
 

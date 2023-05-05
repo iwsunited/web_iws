@@ -257,6 +257,57 @@ class Bca extends CI_Controller {
 					    }
 					  }
 				  }
+				}else else if (substr($data_asli['trx_id'], 0,1) == '1'){ //khusus registrasi
+					$nomerID = substr($post->CustomerNumber, 1,7);
+					$this->db->where('formregis_secureid', $nomerID);
+					$ordern = $this->db->get('master_formregis');
+
+					$ret["CompanyCode"] = $this->CompanyCode;
+			    $ret["CustomerNumber"] = $post->CustomerNumber;
+			    $ret["RequestID"] = $post->RequestID;
+			    $ret["InquiryStatus"] = "01";
+			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+			    $ret["CustomerName"] = "";
+			    $ret["CurrencyCode"] = "IDR";
+			    $ret["TotalAmount"] = "";
+
+			    if ($get->num_rows() == 1){
+						// Return True
+						$data_regis = $get->row();
+						if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimt))){
+							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+						}else if ($data_regis->order_total < 10){
+							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+						}else{
+							if ($data_regis->order_status == 'unpaid'){
+								$harga_total = $data_regis->order_total;
+						    $ret["InquiryStatus"] = "00";
+						    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
+						    $ret["InquiryReason"]["English"] = 'Success';
+						    $ret["CustomerName"] = substr($data_regis->user_name, 0, 30);
+						    $ret["CurrencyCode"] = "IDR";
+						    $ret["TotalAmount"] = $harga_total.".00";
+					    }else{
+					    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
+				    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
+					    }
+					  }
+				  }
+					
+					$this->db->where('formregis_secureid', $nomerID);
+					$ordern = $this->db->get('master_formregis')->row();
+
+					$object_updatesale['formregis_paydate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
+					$object_updatesale['formregis_totalbayar'] = $data_asli['trx_amount'];
+					$this->db->where('formregis_id', $ordern->order_id);
+					$this->db->update('master_formregis', $object_updatesale);
+
+					$this->load->model('adminmodel');
+					$this->adminmodel->konfirmasi_bayar_regis($ordern->order_id, 'paid', 'callback');
+
 				}else if (substr($post->CustomerNumber, 0,1) == '8'){ //khusus undangan
 					$nomerID = substr($post->CustomerNumber, 1,7);
 					$this->db->where('undangan_id', $nomerID);

@@ -176,6 +176,22 @@ class Usermodel extends CI_Model {
 		return $return;
 	}
 
+	public function cek_status_bayar_regis()
+	{
+		$return['status'] = false;
+
+		$this->db->where('formregis_secureid', post('trx_id'));
+		$get = $this->db->get('master_formregis')->row();
+
+		if ($get->formregis_status == 'success'){
+			$return['status'] = true;
+			$return['message'] = 'Pembayaran Berhasil';
+			$return['type'] = 'success';
+		}
+
+		return $return;
+	}
+
 	public function cek_status_bayar_undangan()
 	{
 		$return['status'] = false;
@@ -458,6 +474,12 @@ class Usermodel extends CI_Model {
 				$return['message'] 		= 'User Anda terblokir, Hubungi HO untuk info lebih lanjut';
 			}
 		}else{
+			$jam = date('H:i:s');
+			if (($jam >= date('H:i:s', strtotime('09:30:00'))) || ($jam <= date('H:i:s', strtotime('00:30:00')))){
+				$return['status']		= FALSE;
+				$return['message'] 		= 'SYSTEM OUT OF SERVICE || SYSTEM SEDANG DALAM PEMELIHARAAN';
+			}
+
 			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 			$this->db->where('secure_username', $username);
 			$this->db->where('secure_password', $encrypt_pass);
@@ -560,6 +582,7 @@ class Usermodel extends CI_Model {
 	
 		$this->form_validation->set_rules('upline', 'Data Upline', 'trim|required');
 		$this->form_validation->set_rules('posisi', 'Data Posisi', 'trim|required');
+		$this->form_validation->set_rules('pcc', 'Data Posisi', 'trim|required');
 		$this->form_validation->set_rules('pin', 'PIN', 'trim|required');
 		$this->form_validation->set_rules('name', 'Nama', 'trim|required');
 		//$this->form_validation->set_rules('nickname', 'Nama Panggilan', 'trim|required');
@@ -605,7 +628,7 @@ class Usermodel extends CI_Model {
 			// cek active pin
 			if ($data_pin->pin_status != 'no_serial'){
 				$return['status'] = false;
-				$return['message'] = 'PIN Tidak Sesuai';
+				$return['message'] = 'PIN Tidak Sesuai1';
 			}
 			// Cek PIN dengan upline
 			if ($data_pin->pin_upline != post('upline')){
@@ -662,6 +685,7 @@ class Usermodel extends CI_Model {
 
 			$secure_data['secure_username'] = 'IWS'.post('pin');
 			$secure_data['secure_password'] = md5(post('password'));
+			$secure_data['secure_access'] = '101'; // Member Baru belum Beli Formulir
 			$secure_data['secure_member_id'] = $get_member_last;
 			$secure_data['secure_nickname'] = post('nickname');
 			$secure_data['secure_status'] = 'aktif';
@@ -674,6 +698,7 @@ class Usermodel extends CI_Model {
 			$secure_data['secure_paket'] = '0';
 			$secure_data['secure_paket_old'] = '0';
 			$secure_data['secure_last_login'] = date('Y-m-d H:i:s');
+			$secure_data['secure_pcc'] = post('pcc');
 			$this->db->insert('master_secure', $secure_data);
 			$this->smsmodel->add_contact(post('name'), post('wa'));
 			$return['type'] = 'success';
@@ -683,7 +708,6 @@ class Usermodel extends CI_Model {
 			$this->db->where('pin_id', post('pin'));
 			$update['pin_status'] = 'no_serial_active';
 			$this->db->update('master_pin', $update);
-
 		}
 	
 		return $return;

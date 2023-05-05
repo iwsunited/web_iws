@@ -128,6 +128,14 @@
                 Bonus Pasangan <br>
                 Rp. <span id="bonus_pasangan"></span>
               </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Bonus Generasi<br>
+                Rp. <span id="bonus_generasi"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Bonus Titik<br>
+                Rp. <span id="bonus_titik"></span>
+              </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12"><hr></div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                 Bonus Sponsor 10%<br>
@@ -137,7 +145,7 @@
                 Bonus Pasangan 29.25%<br>
                 Rp. <span id="bonus_pasangan_real"></span>
               </div>
-					<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                 Bonus Generasi 4.60%<br>
                 Rp. <span id="bonus_generasi_real"></span>
               </div>
@@ -185,6 +193,10 @@
       $('#ongkir').html(data.ongkir);
       $('#bonus_sponsor_real').html(data.bonus_sponsor_real);
       // $('#bonus_pasangan_real').html(data.payout_pasangan);
+      $('#bonus_generasi_real').html(data.bonus_generasi_real);
+      $('#bonus_generasi').html(data.bonus_generasi);
+      $('#bonus_titik_real').html(data.bonus_titik_real);
+      $('#bonus_titik').html(data.bonus_titik);
       $('#bonus_pasangan_real').html(data.bonus_pasangan_real);
 		$('#bonus_generasi_real').html(data.bonus_generasi_real);
 		$('#bonus_titik_real').html(data.bonus_titik_real);

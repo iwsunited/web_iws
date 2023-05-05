@@ -19,10 +19,40 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+
+
+	LIST TABLE YANG HARUS DIUBAH SAAT LAUNCHING
+	TABLE PAKET BV 1000, bv pair diubah menjadi 2000 bukan 1000 lagi
+
+
+
+	public function cek_payout($value='')
+	{
+		$this->load->model('adminmodel');
+		echo $this->adminmodel->perhitunganpayout();
+	}
+
+	public function cek_posisi_sponsor($value='50')
+	{
+		$active_user = '12'; //$this->session->userdata('secure_id');
+		$spon = $this->jaringanmodel->cek_posisi_sponsor($value);
+		$new_list = array(); 
+		foreach($spon as $list){
+			$new_list[] = $list; 
+			if ($list->secure_id == $active_user){
+				break;
+			}
+		}
+
+		$jml = (count($new_list) == 1 )? 0 : count($new_list) -2;
+		
+		echo ($new_list[$jml]->secure_posisi == '1')? 'Kiri' : 'Kanan';
+	}
+
 public function FunctionName($value='')
 {
 	echo "<pre>";
-	print_r ($this->mainmodel->checkRegisterJaringan());
+	print_r ($this->jaringanmodel->get_sponsor_keatas('64210'));
 	echo "</pre>";
 }
 

@@ -190,9 +190,9 @@ class Perhitunganmodel extends CI_Model {
 			
 			$return['total_omset']= angka($omset);
 
-      $total_bonus = 0;
+      $total_bonus = 0 + (post('pass') * 200000);
       $sisa_bonus = 0;
-      $penerima_bonus_200 = 0;
+      $penerima_bonus_200 = 0 + post('pass');
       foreach ($data_bonus as $bonustemp) {
         if ($bonustemp->bonustemp_type == 'P'){
           $total_bonus += $bonustemp->bonustemp_amount;
@@ -207,7 +207,6 @@ class Perhitunganmodel extends CI_Model {
 
 			$return['generasi_real'] = angka($generasi/100 * $omset);
 			$return['titik_real'] = angka($titik/100 * $omset);
-
 
       $return['bonus_sponsor'] = angka($this->view_bonus('SPONSOR'));
       $return['bonus_generasi'] = angka($this->view_bonus('GENERASI'));
@@ -257,7 +256,7 @@ class Perhitunganmodel extends CI_Model {
 	        $return['total_bonus_index'] = angka($total_bonus_asli);
 	      	$return['total_sisa_index'] = angka($omset-$total_bonus_asli);
 	      }else{
-	        $bonus200=0;
+	        $bonus200=0+post('pass');
 	        $totalbonus200400 = 0;
 
 	        foreach ($data_bonus as $bonus) {

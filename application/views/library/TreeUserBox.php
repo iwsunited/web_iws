@@ -111,7 +111,8 @@
               $text = 'DAFTAR BARU';
               $daftar = false;
               $warna = 'warning';
-              $url = base_url('register/'.$upline.'/'.$posisi.'');
+              $pcc = $this->jaringanmodel->cek_posisi_sponsor($upline,$posisi);
+              $url = base_url('register/'.$upline.'/'.$posisi.'/'.$pcc);
             }
 
           ?>

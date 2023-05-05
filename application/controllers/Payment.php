@@ -66,7 +66,7 @@ class Payment extends CI_Controller {
 						$nomerID = substr($data_asli['trx_id'], 1,7);
 						$this->db->join('sc_user', 'user_id = order_user', 'left');
 						$this->db->where('order_id', $nomerID);
-						$ordern = $this->db->get('sc_order');
+						$ordern = $this->db->get('sc_order')->row();
 
 						$object_updatesale['order_pamentdate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
 						$object_updatesale['order_tglbayar'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
@@ -76,6 +76,20 @@ class Payment extends CI_Controller {
 
 						$this->load->model('adminmodel');
 						$this->adminmodel->konfirmasi_pembelian_skincare($ordern->order_id, 'paid', 'callback');
+
+					}else if (substr($data_asli['trx_id'], 0,1) == '1'){ //khusus registrasi
+						$nomerID = substr($data_asli['trx_id'], 1,7);
+						
+						$this->db->where('formregis_secureid', $nomerID);
+						$ordern = $this->db->get('master_formregis')->row();
+
+						$object_updatesale['formregis_paydate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
+						$object_updatesale['formregis_totalbayar'] = $data_asli['trx_amount'];
+						$this->db->where('formregis_id', $ordern->order_id);
+						$this->db->update('master_formregis', $object_updatesale);
+
+						$this->load->model('adminmodel');
+						$this->adminmodel->konfirmasi_bayar_regis($ordern->order_id, 'paid', 'callback');
 
 					}else{
 						$this->db->where('sale_orderid', $data_asli['trx_id']);

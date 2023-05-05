@@ -556,7 +556,7 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
               timer: 1500
             });
             if (data.redirect != ''){
-              window.location.href = '<?=base_url('page/edit_profile')?>';
+              window.location.href = '<?=base_url('page/index')?>';
             }else{
               location.reload();
             }

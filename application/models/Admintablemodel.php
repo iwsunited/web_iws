@@ -180,12 +180,15 @@ class Admintablemodel extends CI_Model {
 
   ////////////////////////////////////////
 	// ALL MEMBER
-	  function get_member($filter_pin= '', $filter_nama='', $filter_aktif='')
+	  function get_member($filter_pin= '', $filter_nama='', $filter_aktif='', $filter_passed='')
 	  {
 	  	// $this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	if ($filter_pin != ''){
 	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
+	  	}
+	  	if ($filter_passed != ''){
+	  		$this->db->where('secure_passed', $filter_passed);
 	  	}
 	  	if ($filter_nama != 'all'){
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
@@ -227,12 +230,15 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_member($filter_pin= '', $filter_nama='', $filter_aktif='')
+	  function count_filtered_member($filter_pin= '', $filter_nama='', $filter_aktif='', $filter_passed='')
 	  {	
 	  	// $this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	if ($filter_pin != ''){
 	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
+	  	}
+	  	if ($filter_passed != ''){
+	  		$this->db->where('secure_passed', $filter_passed);
 	  	}
 	  	if ($filter_nama != 'all'){
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
