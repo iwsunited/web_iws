@@ -291,16 +291,8 @@ class Jaringanmodel extends CI_Model {
 					break;
 				}
 			}
-			$jml = count($new_list) - 3;
-			if (isset($new_list[$jml])){
-				$posisi = $new_list[$jml]->secure_posisi;
-			}else if(isset($new_list[count($new_list) - 2])){
-				$jml = count($new_list) - 2;
-				$posisi = $new_list[$jml]->secure_posisi;
-			}else{
-				$jml = count($new_list) - 1;
-				$posisi = $new_list[$jml]->secure_posisi;
-			}
+			array_flip($new_list);
+			$posisi = $new_list[1]->secure_posisi;
 		}
 
 		return ($posisi == '1')? 'left' : 'right';
