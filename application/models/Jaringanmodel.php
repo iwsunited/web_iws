@@ -292,7 +292,7 @@ class Jaringanmodel extends CI_Model {
 				}
 			}
 			$jml = count($new_list) - 2;
-			if (isset($jml)){
+			if (isset($new_list[$jml])){
 				$posisi = $new_list[$jml]->secure_posisi;
 			}else{
 				$jml = count($new_list) - 1;
