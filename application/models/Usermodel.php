@@ -193,7 +193,7 @@ class Usermodel extends CI_Model {
 		$object['secure_registered'] = 'T'; 
 		$this->db->where('secure_id', userdata()->secure_id);
 		$this->db->update('master_secure', $object); //disini
-		$this->session->set_userdata(['hak_access'] => '3');
+		$this->session->set_userdata(['hak_access' => '3']);
 
 		return $return;
 	}
