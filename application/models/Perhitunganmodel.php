@@ -374,7 +374,7 @@ class Perhitunganmodel extends CI_Model {
 
 	public function view_bonus($value='TITIK')
 	{
-		$this->db->where('date(bonus_date)', date('d-m-Y'));
+		$this->db->where('date(bonus_date)', date('Y-m-d'));
 		$this->db->where('bonus_name', $value);
 		$this->db->select_sum('bonus_amount');
 		return $this->db->get('master_bonus')->row()->bonus_amount;
