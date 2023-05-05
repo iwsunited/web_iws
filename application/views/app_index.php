@@ -11,7 +11,7 @@
   <title><?php echo 'Member Area - ' .CNF_APPNAME; ?></title>
   <link rel="shortcut icon" href="<?=base_url('assets/img/logo-only.png')?>">
 
-  <link rel="stylesheet" href="<?=base_url()?>assets/dist/css/style.min.css?v=2.9">
+  <link rel="stylesheet" href="<?=base_url()?>assets/dist/css/style.min.css?v=3.0">
   <link rel="stylesheet" href="<?=base_url()?>assets/extra-libs/c3/c3.min.css">
   <link rel="stylesheet" href="<?=base_url()?>assets/dist/css/bootstrap-spacing.css">
   
@@ -200,8 +200,8 @@
           <a class="nav-toggler waves-effect waves-light d-block d-md-none" href="javascript:void(0)"><i class=" ti-menu ti-close"></i></a>
           <a class="navbar-brand" href="<?=base_url()?>">
             <b class="logo-icon">
-              <img src="<?=base_url('assets/img/logo_hijau.gif')?>" height="50px" alt="logo" class="dark-logo" />
-              <img src="<?=base_url('assets/img/logo_hijau.gif')?>" height="50px" alt="logo" class="light-logo" />
+              <img src="<?=base_url('assets/img/logo_new3.gif')?>" height="50px" alt="logo" class="dark-logo" />
+              <img src="<?=base_url('assets/img/logo_new3.gif')?>" height="50px" alt="logo" class="light-logo" />
             </b>
             <span class="logo-text">
               <img src="<?=base_url('assets/img/logo-text.png')?>" height="50px" alt="logo" class="dark-logo" />
