@@ -174,7 +174,7 @@ class Adminmodel extends CI_Model {
 		$return['diambil'] = $diambil;
 		$return['dikirim'] = $dikirim;
 		$return['the_prod_is'] = $the_prod_is;
-		$view_bonus_sponsor = $omset * 10/100;
+		$view_bonus_sponsor = $omset * 16/100;
 		$view_bonus_pasangan = $omset * 29.25/100;
 		$view_bonus_generasi = $omset * 4.6/100;
 		$view_bonus_titik = $omset * 8.4/100;
