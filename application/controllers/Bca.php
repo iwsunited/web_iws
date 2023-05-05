@@ -257,7 +257,7 @@ class Bca extends CI_Controller {
 					    }
 					  }
 				  }
-				}else else if (substr($data_asli['trx_id'], 0,1) == '1'){ //khusus registrasi
+				}else if (substr($data_asli['trx_id'], 0,1) == '1'){ //khusus registrasi
 					$nomerID = substr($post->CustomerNumber, 1,7);
 					$this->db->where('formregis_secureid', $nomerID);
 					$ordern = $this->db->get('master_formregis');
@@ -278,9 +278,6 @@ class Bca extends CI_Controller {
 						if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimt))){
 							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-						}else if ($data_regis->order_total < 10){
-							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 						}else{
 							if ($data_regis->order_status == 'unpaid'){
 								$harga_total = $data_regis->order_total;
@@ -296,17 +293,6 @@ class Bca extends CI_Controller {
 					    }
 					  }
 				  }
-					
-					$this->db->where('formregis_secureid', $nomerID);
-					$ordern = $this->db->get('master_formregis')->row();
-
-					$object_updatesale['formregis_paydate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
-					$object_updatesale['formregis_totalbayar'] = $data_asli['trx_amount'];
-					$this->db->where('formregis_id', $ordern->order_id);
-					$this->db->update('master_formregis', $object_updatesale);
-
-					$this->load->model('adminmodel');
-					$this->adminmodel->konfirmasi_bayar_regis($ordern->order_id, 'paid', 'callback');
 
 				}else if (substr($post->CustomerNumber, 0,1) == '8'){ //khusus undangan
 					$nomerID = substr($post->CustomerNumber, 1,7);
@@ -606,6 +592,77 @@ class Bca extends CI_Controller {
 									$this->db->update('sc_order', $object_updatesale);
 									$this->adminmodel->konfirmasi_pembelian_skincare($data_sale->order_id, 'paid', 'callback');
 									$this->db->insert('master_callback_bca', $data_aslixx);
+							  }
+					    }else{
+					    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
+				    		$ret["PaymentFlagReason"]["English"] = 'Failed, Already Paid';
+					    }
+					  }
+				  }
+				}else else if (substr($data_asli['trx_id'], 0,1) == '1'){ //khusus registrasi
+					$nomerID = substr($post->CustomerNumber, 1,7);
+					$this->db->where('formregis_secureid', $nomerID);
+					$this->db->join('master_secure', 'secure_id = formregis_secureid', 'left');
+					$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+					$get = $this->db->get('master_formregis');
+
+					$ret["CompanyCode"] = $post->CompanyCode;
+			    $ret["CustomerNumber"] = $post->CustomerNumber;
+			    $ret["RequestID"] = $post->RequestID;
+			    $ret["PaymentFlagStatus"] = "01";
+			    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    $ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
+			    $ret["CustomerName"] = "";
+			    $ret["CurrencyCode"] = "IDR";
+			    $ret["PaidAmount"] = "0";
+			    $ret["TotalAmount"] = "0";
+
+			    if ($get->num_rows() == 1){
+						// Return True
+						$data_regis = $get->row();
+						if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimt))){
+							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+						}else{
+							if ($data_regis->formregis_status == 'success'){
+								$harga_total = '100000';
+								$ret["CustomerName"] = substr($data_regis->member_nama, 0, 30);
+						    $ret["CurrencyCode"] = "IDR";
+								if ($post->PaidAmount != $harga_total){
+									$ret["PaymentFlagStatus"] = "01";
+							    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembayaran Tidak Sesuai';
+							    $ret["PaymentFlagReason"]["English"] = 'Failed, Payment not match';
+							    $ret["PaidAmount"] = "";
+							    $ret["TotalAmount"] = "";
+								}else{
+									$ret["CompanyCode"] = $this->CompanyCode;
+							    $ret["PaymentFlagStatus"] = "00";
+							    $ret["PaymentFlagReason"]["Indonesian"] = 'Sukses';
+							    $ret["PaymentFlagReason"]["English"] = 'Success';
+							    $ret["PaidAmount"] = $harga_total.".00";
+							    $ret["TotalAmount"] = $harga_total.".00";
+							    // ADMIN MODEL PEMBAYARAN SUKSES
+
+							    // insert data asli ke db
+									$data_aslixx = array(
+										'bca_trx_id' => $post->CustomerNumber,
+										'bca_virtual_account' => $this->CompanyCode.''.$post->CustomerNumber,
+										'bca_customer_name' => $post->CustomerName,
+										'bca_trx_amount' => $harga_total,
+										'bca_payment_amount' => $harga_total,
+										'bca_cumulative_payment_amount' => '',
+										'bca_payment_ntb' => $post->FlagAdvice,
+										'bca_datetime_payment' => $post->TransactionDate
+									); 
+
+									$this->load->model('adminmodel');
+									$object_updatesale['formregis_paydate'] = date('Y-m-d H:i:s');
+									$object_updatesale['formregis_totalbayar'] = $post->PaidAmount;
+									$object_updatesale['formregis_status'] = 'success';
+									$this->db->where('formregis_id', $data_regis->formregis_id);
+									$this->db->update('master_formregis', $object_updatesale);
+									$this->db->insert('master_callback_bca', $data_aslixx);
+									$this->adminmodel->konfirmasi_bayar_regis($data_regis->formregis_secureid,'success','callback');
 							  }
 					    }else{
 					    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
