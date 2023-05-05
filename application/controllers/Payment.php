@@ -85,11 +85,12 @@ class Payment extends CI_Controller {
 
 						$object_updatesale['formregis_paydate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
 						$object_updatesale['formregis_totalbayar'] = $data_asli['trx_amount'];
-						$this->db->where('formregis_id', $ordern->order_id);
+						$object_updatesale['formregis_status'] = 'success';
+						$this->db->where('formregis_id', $ordern->formregis_id);
 						$this->db->update('master_formregis', $object_updatesale);
 
 						$this->load->model('adminmodel');
-						$this->adminmodel->konfirmasi_bayar_regis($ordern->order_id, 'paid', 'callback');
+						$this->adminmodel->konfirmasi_bayar_regis($ordern->formregis_secureid, 'success', 'callback');
 
 					}else{
 						$this->db->where('sale_orderid', $data_asli['trx_id']);

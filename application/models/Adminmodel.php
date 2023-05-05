@@ -586,6 +586,55 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function konfirmasi_bayar_regis($formregis_id='', $get_status = '', $from = '')
+	{
+		$this->load->model('officemodel');
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+
+		if ($from != 'callback'){
+			$total_bayar = post('total_bayar');
+			if (post('status_pembelian') == ''){
+				$return['message'] = 'Silahkan Pilih Status Pembayaran';
+				$return['status'] = false;
+			}
+
+			if ((post('status_pembelian') == 'success') && (post('total_bayar') == '')){
+				$return['message'] = 'Masukkan Jumlah Total Pembayaran Member, Sesuai Bukti Transfer';
+				$return['status'] = false;
+			}
+			if ((post('status_pembelian') == 'success') && (post('tgl_trf') == '')){
+				$return['message'] = 'Masukkan Tanggal Pembayaran Member, Sesuai Bukti Transfer';
+				$return['status'] = false;
+			}
+		}
+
+		$admin_id = ($from == 'callback')? '1' : $this->session->userdata('member_id');
+		$status = ($get_status != '')? $get_status : post('status_pembelian');
+	
+		if ($return['status']){
+			$this->db->where('formregis_secureid', $formregis_id);
+			$cek_statusnya = $this->db->get('master_formregis');
+
+			if ($cek_statusnya->row()->order_status == 'success'){
+				$object['secure_access'] = '3'; // member_belum Beli Produk, tapi sudah bayar registrasi
+				$object['secure_registered'] = 'T'; 
+
+				$this->db->where('secure_id', $formregis_id);
+				$this->db->update('master_secure', $object);
+
+				$return['type'] = 'success';
+				$return['message'] = 'Pembayaran registrasi Sukses';
+			}else{
+				$return['type'] = 'success';
+				$return['message'] = 'Pembelian telah di konfirmasi sebelumnya';
+			}
+		}
+
+		return $return;
+	}
+
 	public function konfirmasi_pembelian($get_saleid='', $get_status = '', $from = '')
 	{
 		$this->load->model('officemodel');
