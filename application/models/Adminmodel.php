@@ -625,6 +625,10 @@ class Adminmodel extends CI_Model {
 
 				$this->session->set_userdata(['hak_access' => '3']);
 
+				$insert['bv_amount'] = '1';
+				$insert['bv_userid'] = $formregis_id;
+				$this->db->insert('master_bv', $insert);
+
 				$return['type'] = 'success';
 				$return['message'] = 'Pembayaran registrasi Sukses';
 			}else{
