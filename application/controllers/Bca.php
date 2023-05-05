@@ -280,7 +280,7 @@ class Bca extends CI_Controller {
 				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 						}else{
 							if ($data_regis->order_status == 'unpaid'){
-								$harga_total = $data_regis->order_total;
+								$harga_total = '100000';
 						    $ret["InquiryStatus"] = "00";
 						    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
 						    $ret["InquiryReason"]["English"] = 'Success';
