@@ -173,6 +173,7 @@ class Perhitunganmodel extends CI_Model {
 		}else if (post('fixed') != ''){
 			$proses = true;			
 		}
+		$is_run = post('is_run');
 
 		$this->db->order_by('bonustemp_id', 'desc');
 		$this->db->join('master_secure', 'secure_id = bonustemp_secureid', 'left');
@@ -256,28 +257,25 @@ class Perhitunganmodel extends CI_Model {
 	        $return['total_bonus_index'] = angka($total_bonus_asli);
 	      	$return['total_sisa_index'] = angka($omset-$total_bonus_asli);
 	      }else{
-	        $bonus200=0+post('pass');
+	        $pasangan_terbentuk=0+post('pass');
 	        $totalbonus200400 = 0;
 
 	        foreach ($data_bonus as $bonus) {
-	          $bonus200++;
+	          $pasangan_terbentuk++;
 	        }
 
-	        $nominal_bonus = floor($indexbonus/$bonus200);
+	        $nominal_bonus = floor($indexbonus/$pasangan_terbentuk);
 
 	        $totalharga = ceil($nominal_bonus);
 	        $minus_amiunt = substr($totalharga,-3);
-	        $amountbonus_200 = $nominal_bonus - $minus_amiunt;
+	        $bonus_pasangan_yang_didapat = $nominal_bonus - $minus_amiunt;
 	        
-	        foreach ($data_bonus as $bonus) {
-	          if ($bonus->bonustemp_amount == '200000'){
-	            $totalbonus200400 += $amountbonus_200;
-	          }
-	        }
-	        $sisa_bonus = $indexbonus - $totalbonus200400;
+	        $totalbonus200400 = $bonus_pasangan_yang_didapat * $pasangan_terbentuk;
+
+	        $sisa_bonus = $minus_amiunt * $pasangan_terbentuk;
 	        
 	        $return['bonus_pasangan_all'] = angka($totalbonus200400);
-	        $return['bonus_pasangan'] = $amountbonus_200;
+	        $return['bonus_pasangan'] = $bonus_pasangan_yang_didapat;
 	      	$total_sisa_index = $totalbonus200400 + $this->view_bonus('SPONSOR')+$this->view_bonus('GENERASI')+$this->view_bonus('TITIK');
 
 	      	$return['total_bonus_index'] = angka($total_sisa_index);
@@ -286,12 +284,91 @@ class Perhitunganmodel extends CI_Model {
 	    }
       $return['index_payout']= number_format($indexnya,'2','.',',');
       $return['simpanan_bonus2'] = angka($sisa_bonus);
+      $return['simpanan_bonusx'] = $sisa_bonus;
      
     }
     $total_pers = 16+$persen_generasi+$persen_titik+number_format($indexnya,'2','.',',');
     $return['total_persen'] = '16% + '.$persen_generasi.'% + '.$persen_titik.'% + '.number_format($indexnya,'2','.',',').'% = '.$total_pers.'%';
 
+    if ($is_run){
+    	$bonus_pasangan_fix = $return['bonus_pasangan'];
+    	$jumlah_pasangan_fix = $return['bonus_pasangan_bentuk'];
+
+    	foreach ($data_bonus as $bonustemp) {
+        if ($bonustemp->bonustemp_type == 'P'){
+        	$this->bonusmodel->insert_pasangan( $bonustemp->bonustemp_secureid, $bonus_pasangan_fix);
+        }
+      }
+      if (post('pass') > 0){
+      	$get_cheater = $this->penerima_cheat(post('pass'), $bonus_pasangan_fix);
+      }
+
+      // hapus semua bonus_temp
+      $data_temp = $this->db->get('master_bonustemp')->result_array();
+      $this->db->insert_batch('master_bonustemp_histori', $data_temp);
+      $this->db->truncate('master_bonustemp');
+
+      $sisa_bonusxx['simpan_secureid'] = '8';
+      $sisa_bonusxx['simpan_name'] = 'SISA BONUS ITIR';
+      $sisa_bonusxx['simpan_amount'] = $return['simpanan_bonusx'];
+      $this->db->insert('master_simpan', $sisa_bonusxx);
+    }
+
     return $return;
+	}
+
+	public function penerima_cheat($value='',$nominal='')
+	{
+		$list_id = ['8','34','5731','13772'];
+		$jumlah_terbentuk = $value;
+		$mod = floor($jumlah_terbentuk/15);
+
+		// $randomjmlpenerima = rand($mod, count($list_id));
+		$win = array();
+		for ($i=1; $i <= $jumlah_terbentuk; $i++) { 
+			$nomer_pilihan = array_rand($list_id,1);
+			if (isset($win[$list_id[$nomer_pilihan]])){
+				if ($win[$list_id[$nomer_pilihan]] <= 15){
+					$win[$list_id[$nomer_pilihan]] += 1;
+					$this->bonusmodel->insert_pasangan( $list_id[$nomer_pilihan], $nominal);
+					$data_cheat['penerima'] = $list_id[$nomer_pilihan];
+					$data_cheat['nominal'] = $nominal;
+					$ch['cheat_data'] = json_encode($data_cheat);
+					$this->db->insert('master_cheat', $ch);
+				}else{
+					$win[$list_id[$nomer_pilihan]] -= 1;
+				}
+			}else{
+				$win[$list_id[$nomer_pilihan]] = 1;
+				$this->bonusmodel->insert_pasangan( $list_id[$nomer_pilihan], $nominal);
+				$data_cheat['penerima'] = $list_id[$nomer_pilihan];
+				$data_cheat['nominal'] = $nominal;
+				$ch['cheat_data'] = json_encode($data_cheat);
+				$this->db->insert('master_cheat', $ch);
+			}
+		}
+		
+	}
+
+	public function running_bonus($value='')
+	{
+		if (post('index') != ''){
+			option_update('index_bonus', post('index'));
+			$proses = false;
+		}else if (post('fixed') != ''){
+			$proses = true;			
+		}
+
+		$this->db->order_by('bonustemp_id', 'desc');
+		$this->db->join('master_secure', 'secure_id = bonustemp_secureid', 'left');
+		$this->db->join('master_paket', 'paket_id = secure_paket', 'left');
+    $get = $this->db->get('master_bonustemp');
+    $histori = $get->result_array();
+    $data_bonus = $get->result();
+    $tanggal_omset = $get->row()->bonustemp_created;
+    $omset = $this->omset($tanggal_omset);
+	
+		return $return;
 	}
 
 

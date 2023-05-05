@@ -106,6 +106,8 @@
           	<div class="col-3"></div>
           	<div class="col-9">Sponsor + Generasi + Titik + Pasangan</div>
 					</div>
+
+          <button class="btn btn-danger" type="button" id="runnn">JALANKAN BONUS</button>
         </div>
       </div>
     </div>
@@ -113,6 +115,34 @@
 </div>
 
 <script type="text/javascript">
+
+  $('#runnn').click(function(event) {
+    event.preventDefault();
+    $('body').loading();
+    $(this).hide();
+    pass2 = $('#pass2').val();
+    first = $('#first').val();
+    second = $('#second').val();
+
+    $.ajax({
+      url: '<?=base_url('hitungdata/retriveAll') ?>',
+      type: 'post',
+      dataType: 'json',
+      data: $('#form_payout').serialize()+'&is_run=true',
+    })
+    .done(function( data ) {
+      Swal.fire({
+        title: data.heading,
+        html: data.message,
+        icon: data.type
+      }).then(function(){
+        if (data.status) {location.reload();}
+      })
+    })
+    .always(function(){
+      $('body').loading('stop');
+    });
+  });
 
 	$('#first').click(function(event) {
 		$('#fixed').val('');
