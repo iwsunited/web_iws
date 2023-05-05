@@ -22,8 +22,8 @@
 @import "icons/crypto-icons/cryptocoins.css";
 
 :root {
-  --WARNA_UTAMA: #719A5E; /* MERAH IMLEK */ /*23a2e9 DEFAULT BIRU*/ 
-  --table-header: #719A5E;
+  --WARNA_UTAMA: #23a2e9; /* MERAH IMLEK */ /*23a2e9 DEFAULT BIRU*/ 
+  --table-header: #23a2e9;
   --blue: #23a2e9;
   --blue-dark: var(--green-hover);
   --orange: #fb8c00;
