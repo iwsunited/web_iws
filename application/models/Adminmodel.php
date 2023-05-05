@@ -110,6 +110,9 @@ class Adminmodel extends CI_Model {
 				$bonus_titik += $data->bonus_amount;
 			}
 		}
+
+		$pasa = $this->db->get('master_bonustemp');
+		$bonus_pasangan = $pasa->num_rows() * 200000; // biar cepet
 		$all_bonus = $bonus_sponsor + $bonus_pasangan + $bonus_generasi +$bonus_titik;
 
 		if ($pilihan == 'tanggal'){
