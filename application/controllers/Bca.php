@@ -267,12 +267,12 @@ class Bca extends CI_Controller {
 					$ret["CompanyCode"] = $this->CompanyCode;
 			    $ret["CustomerNumber"] = $post->CustomerNumber;
 			    $ret["RequestID"] = $post->RequestID;
-			    $ret["InquiryStatus"] = "00";
+			    $ret["InquiryStatus"] = "01";
 			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
-			    $ret["TotalAmount"] = '';
+			    $ret["TotalAmount"] = '100';
 
 			    if ($get->num_rows() == 1){
 						// Return True
