@@ -291,6 +291,7 @@ class Jaringanmodel extends CI_Model {
 					break;
 				}
 			}
+			array_flip($new_list);
 			$posisi = $new_list[1]->secure_posisi;
 		}
 
