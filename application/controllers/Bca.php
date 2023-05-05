@@ -270,7 +270,7 @@ class Bca extends CI_Controller {
 			    $ret["InquiryStatus"] = "00";
 			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-			    $ret["CustomerName"] = "";
+			    $ret["CustomerName"] = "Andreas";
 			    $ret["CurrencyCode"] = "IDR";
 			    $ret["TotalAmount"] = $nomerID.'.00';
 
