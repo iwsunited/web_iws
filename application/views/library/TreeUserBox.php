@@ -61,6 +61,7 @@
         }else{
           $upline = null;
         }
+        $upline = true; //By pass
       ?>
         <?php if( $upline == null ):?>
         <a href="javascript:" style="cursor: not-allowed;" class="treebox treebox-unavailable">
