@@ -476,7 +476,7 @@ class Usermodel extends CI_Model {
 		}else{
 			$jam = date('H:i:s');
 			// if (($jam >= date('H:i:s', strtotime('21:30:00'))) || ($jam <= date('H:i:s', strtotime('00:30:00')))){
-			if (($jam >= date('d-m-Y H:i:s', strtotime('05-05-2023 21:00:00'))){
+			if ($jam >= date('d-m-Y H:i:s', strtotime('05-05-2023 21:00:00'))) {
 				$return['status']		= FALSE;
 				$return['message'] 		= 'SYSTEM OUT OF SERVICE || SYSTEM SEDANG DALAM PEMELIHARAAN';
 			}
