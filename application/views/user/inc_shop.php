@@ -243,6 +243,15 @@
             if (file_exists('assets/uploads/produk/'.$produk->produk_image)){
               $gambar = base_url('assets/uploads/produk/'.$produk->produk_image);
             }
+            $boleh_beli = true;
+            if ($produk->produk_join_amount != 1){ //61466
+              $this->db->where('secure_upline', $userdata->secure_id);
+              $cek_downline = $this->db->get('master_secure');
+              if ($cek_downline->num_rows() > 0){
+                $boleh_beli = false;
+              }
+            }
+            if ($boleh_beli = true){
           ?>
           <div class="col-md-4 col-sm-6">
             <div class="product-grid2">
@@ -269,7 +278,7 @@
               </div>
             </div>
           </div>
-        <?php } ?>
+        <?php }} ?>
 
         </div>
       </div>
