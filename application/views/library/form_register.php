@@ -62,14 +62,14 @@
 					<div class="form-group">
 		        <label for="nama">Nama Sesuai KTP :</label>
 		        <div class="input-group">
-		        	<input type="text" name="name" id="nama" class="form-control text-uppercase" required value="ANDREAS SEPTIAN ADI">
+		        	<input type="text" name="name" id="nama" class="form-control text-uppercase" required>
 		        </div>
 		      </div>
 					
 					<div class="form-group">
 		        <label for="ktp">No KTP :</label>
 		        <div class="input-group">
-		        	<input type="text" minlength="16" maxlength="16" name="ktp" id="ktp" class="form-control text-uppercase" required value="3505501919920002">
+		        	<input type="text" minlength="16" maxlength="16" name="ktp" id="ktp" class="form-control text-uppercase" required >
 		        </div>
 		      </div> 
 
@@ -85,7 +85,7 @@
 		      		<div class="form-group">
 				        <label for="kota_lahir">Tempat Lahir :</label>
 				        <div class="input-group">
-				        	<input type="text" name="kota_lahir" id="kota_lahir" class="form-control text-uppercase" required="" value="MALANG">
+				        	<input type="text" name="kota_lahir" id="kota_lahir" class="form-control text-uppercase" required="">
 				        </div>
 				      </div>
 		      	</div>
@@ -97,7 +97,7 @@
 										<select name="tgl_lahir" class="form-control select2" required="required">
 											<?php
 											for( $i=1; $i<=31; $i++ ){
-												echo '<option value="'.$i.'" selected>'.$i.'</option>';
+												echo '<option value="'.$i.'" >'.$i.'</option>';
 											}
 											?>
 										</select>
@@ -106,7 +106,7 @@
 										<select name="bulan_lahir" class="form-control select2" required="required">
 											<?php
 											for( $i=1; $i<=12; $i++ ){
-												echo '<option value="'.$i.'" selected>'.date('F', strtotime( '2017-'.$i.'-01' )).'</option>';
+												echo '<option value="'.$i.'">'.date('F', strtotime( '2017-'.$i.'-01' )).'</option>';
 											}
 											?>
 										</select>
@@ -115,7 +115,7 @@
 										<select name="tahun_lahir" class="form-control select2" required="required">
 											<?php
 											for( $i=date('Y'); $i>=1950; $i-- ){
-												echo '<option value="'.$i.'" selected>'.$i.'</option>';
+												echo '<option value="'.$i.'">'.$i.'</option>';
 											}
 											?>
 										</select>
@@ -237,7 +237,7 @@
 			    		<div class="form-group">
 					      <label for="kodepos" >Kode Pos :</label>
 					      <div class="input-group">
-					      	<input type="text" name="kodepos" value="65151" class="form-control text-uppercase">
+					      	<input type="text" name="kodepos" class="form-control text-uppercase">
 					      </div>
 					    </div>
 			    	</div>
@@ -246,13 +246,13 @@
 
 		      <div class="form-group">
 						<label>Alamat Lengkap :</label>
-						<input type="text" name="alamat" value="JL. RAYA DERMO 93" required="required" class="form-control text-uppercase">
+						<input type="text" name="alamat" required="required" class="form-control text-uppercase">
 					</div>
 					<div class="form-group">
 		        <label for="tlf" >No. Telfon :</label>
 		        <div class="input-group">
 							<span class="input-group-text" id="basic-addon1">+62</span>
-		        	<input type="text" name="tlf" value="85157511818" id="tlf" required="" class="form-control">
+		        	<input type="text" name="tlf" id="tlf" required="" class="form-control">
 		        </div>
 		      </div>
 
@@ -260,7 +260,7 @@
 		        <label for="wa" >No. Whatsapp :</label>
 		        <div class="input-group">
 							<span class="input-group-text" id="basic-addon1">+62</span>
-		        	<input type="text" name="wa" value="85157511818" id="wa" required="" class="form-control">
+		        	<input type="text" name="wa" id="wa" required="" class="form-control">
 		        </div>
 		      </div>
 
@@ -272,7 +272,7 @@
 					<div class="form-group">
 		        <label for="email" >Email :</label>
 		        <div class="input-group">
-		        	<input type="email" name="email" value="ANDREASFLIC18@GMAIL.COM" id="email" required="" class="form-control text-uppercase">
+		        	<input type="email" name="email" id="email" required="" class="form-control text-uppercase">
 		        </div>
 		      </div>
 
@@ -282,7 +282,7 @@
 		        <label for="password" >Password :</label>
 		        <div class="input-group">
 		        	<span class="input-group-text"><i class="mdi mdi-key"></i></span>
-		        	<input type="password" autocomplete="on" value="admin123" name="password" id="password" required="" class="form-control">
+		        	<input type="password" autocomplete="on" name="password" id="password" required="" class="form-control">
 		        	<span class="input-group-text show_pass"><i id="eye" class="mdi mdi-eye"></i></span>
 		        </div>
 		      </div>
@@ -317,7 +317,7 @@
 		        <label for="repassword" >Ulangi Password :</label>
 		        <div class="input-group">
 		        	<span class="input-group-text"><i class="mdi mdi-key"></i></span>
-		        	<input type="password" autocomplete="on" value="admin123" name="repassword" id="repassword" required="" class="form-control">
+		        	<input type="password" autocomplete="on" name="repassword" id="repassword" required="" class="form-control">
 		        </div>
 		      </div>
 					
@@ -365,21 +365,21 @@
 					<div class="form-group">
 		        <label for="waris_nama_ibu" >Nama Ibu Kandung :</label>
 		        <div class="input-group">
-		        	<input type="text" value="IDA" name="waris_nama_ibu" id="waris_nama_ibu" required="" class="form-control text-uppercase">
+		        	<input type="text" name="waris_nama_ibu" id="waris_nama_ibu" required="" class="form-control text-uppercase">
 		        </div>
 		      </div>
 
 		      <div class="form-group">
 		        <label for="waris_nama_ahli" >Nama Ahli Waris :</label>
 		        <div class="input-group">
-		        	<input type="text" value="ADI" name="waris_nama_ahli" id="waris_nama_ahli" required="" class="form-control text-uppercase">
+		        	<input type="text" name="waris_nama_ahli" id="waris_nama_ahli" required="" class="form-control text-uppercase">
 		        </div>
 		      </div>
 					
 					<div class="form-group">
 		        <label for="waris_hubungan" >Hubungan Ahli Waris :</label>
 		        <div class="input-group">
-		        	<input type="text" value="IYA" name="waris_hubungan" id="waris_hubungan" required="" class="form-control text-uppercase">
+		        	<input type="text" name="waris_hubungan" id="waris_hubungan" required="" class="form-control text-uppercase">
 		        </div>
 		      </div>
 
