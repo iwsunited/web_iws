@@ -136,28 +136,7 @@
                 Bonus Titik<br>
                 Rp. <span id="bonus_titik"></span>
               </div>
-              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12"><hr></div>
-              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                Bonus Sponsor 10%<br>
-                Rp. <span id="bonus_sponsor_real"></span>
-              </div>
-              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                Bonus Pasangan 29.25%<br>
-                Rp. <span id="bonus_pasangan_real"></span>
-              </div>
-              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                Bonus Generasi 4.60%<br>
-                Rp. <span id="bonus_generasi_real"></span>
-              </div>
-              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                Bonus Titik 8.40%<br>
-                Rp. <span id="bonus_titik_real"></span>
-              </div>
-              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12"><hr></div>
-              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                Carry Forward<br>
-                Rp. <span id="bonus_over"></span>
-              </div>
+              
             </div>
           </div>
         </div>
