@@ -257,7 +257,7 @@ class Bca extends CI_Controller {
 					    }
 					  }
 				  }
-				}else if (substr($data_asli['trx_id'], 0,1) == '1'){ //khusus registrasi
+				}else if (substr($post->CustomerNumber, 0,1) == '1'){ //khusus registrasi
 					$nomerID = substr($post->CustomerNumber, 1,7);
 					$this->db->join('master_secure', 'secure_id = formregis_secureid', 'left');
 					$this->db->join('master_member', 'secure_member_id = member_id', 'left');
