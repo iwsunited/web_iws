@@ -267,34 +267,34 @@ class Bca extends CI_Controller {
 					$ret["CompanyCode"] = $this->CompanyCode;
 			    $ret["CustomerNumber"] = $post->CustomerNumber;
 			    $ret["RequestID"] = $post->RequestID;
-			    $ret["InquiryStatus"] = "01";
+			    $ret["InquiryStatus"] = "00";
 			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
-			    $ret["TotalAmount"] = "";
+			    $ret["TotalAmount"] = $nomerID.'.00';
 
-			    if ($get->num_rows() == 1){
-						// Return True
-						$data_regis = $get->row();
-						if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimt))){
-							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-						}else{
-							if ($data_regis->formregis_status == 'proses'){
-								$harga_total = '100000';
-						    $ret["InquiryStatus"] = "00";
-						    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
-						    $ret["InquiryReason"]["English"] = 'Success';
-						    $ret["CustomerName"] = substr($data_regis->member_nama, 0, 30);
-						    $ret["CurrencyCode"] = "IDR";
-						    $ret["TotalAmount"] = $harga_total.".00";
-					    }else{
-					    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
-				    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
-					    }
-					  }
-				  }
+			    // if ($get->num_rows() == 1){
+					// 	// Return True
+					// 	$data_regis = $get->row();
+					// 	if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
+					// 		$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+				  //   	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+					// 	}else{
+					// 		if ($data_regis->formregis_status == 'proses'){
+					// 			$harga_total = '100000';
+					// 	    $ret["InquiryStatus"] = "00";
+					// 	    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
+					// 	    $ret["InquiryReason"]["English"] = 'Success';
+					// 	    $ret["CustomerName"] = substr($data_regis->member_nama, 0, 30);
+					// 	    $ret["CurrencyCode"] = "IDR";
+					// 	    $ret["TotalAmount"] = $harga_total.".00";
+					//     }else{
+					//     	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
+				  //   		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
+					//     }
+					//   }
+				  // }
 
 				}else if (substr($post->CustomerNumber, 0,1) == '8'){ //khusus undangan
 					$nomerID = substr($post->CustomerNumber, 1,7);
