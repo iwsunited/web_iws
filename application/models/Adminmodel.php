@@ -617,10 +617,9 @@ class Adminmodel extends CI_Model {
 			$this->db->where('formregis_secureid', $formregis_id);
 			$cek_statusnya = $this->db->get('master_formregis');
 
-			if ($cek_statusnya->row()->order_status == 'success'){
+			if ($cek_statusnya->row()->formregis_status == 'success'){
 				$object['secure_access'] = '3'; // member_belum Beli Produk, tapi sudah bayar registrasi
 				$object['secure_registered'] = 'T'; 
-
 				$this->db->where('secure_id', $formregis_id);
 				$this->db->update('master_secure', $object);
 

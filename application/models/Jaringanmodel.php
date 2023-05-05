@@ -294,6 +294,8 @@ class Jaringanmodel extends CI_Model {
 			if (count($new_list) > 1){
 				$jml = count($new_list) - 2;
 				$posisi = $new_list[$jml]->secure_posisi;
+			}else{
+				$posisi = 'left';
 			}
 		}
 
