@@ -621,7 +621,8 @@ class Adminmodel extends CI_Model {
 				$object['secure_access'] = '3'; // member_belum Beli Produk, tapi sudah bayar registrasi
 				$object['secure_registered'] = 'T'; 
 				$this->db->where('secure_id', $formregis_id);
-				$this->db->update('master_secure', $object);
+				$this->db->update('master_secure', $object); //disini
+				$this->session->set_userdata(['hak_access'] => '3');
 
 				$return['type'] = 'success';
 				$return['message'] = 'Pembayaran registrasi Sukses';
