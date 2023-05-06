@@ -277,12 +277,12 @@ class Bca extends CI_Controller {
 			    if ($get->num_rows() == 1){
 						// Return True
 						$data_regis = $get->row();
-						if (date('Y-m-d H:i:s') < date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
-							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukans';
+						if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
+							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 						}else{
 							if ($data_regis->formregis_status == 'proses'){
-								$harga_total = 10000;
+								$harga_total = 100000;
 						    $ret["InquiryStatus"] = "00";
 						    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
 						    $ret["InquiryReason"]["English"] = 'Success';
@@ -622,12 +622,12 @@ class Bca extends CI_Controller {
 			    if ($get->num_rows() == 1){
 						// Return True
 						$data_regis = $get->row();
-						if (date('Y-m-d H:i:s') < date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
+						if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
 							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 						}else{
 							if ($data_regis->formregis_status == 'proses'){
-								$harga_total = 10000;
+								$harga_total = 100000;
 								$ret["CustomerName"] = substr($data_regis->member_nama, 0, 30);
 						    $ret["CurrencyCode"] = "IDR";
 								if ($post->PaidAmount != $harga_total){
