@@ -1841,6 +1841,7 @@ class Admintable extends CI_Controller {
       $no++;
       $row = array();
       $row[] = $no;
+      $row[] = ($view->secure_registered == 'T')? 'Belum Regis' : 'Aktif 1 Bv';
       $row[] = date('d F Y H:i:s', strtotime($view->secure_created));
       $row[] = $view->secure_username;
       $row[] = $view->member_nama;
