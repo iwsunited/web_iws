@@ -8,7 +8,7 @@ class Main extends CI_Controller {
 		// Proses cek posisi pembelian
 		$date = date('Y-m-d');
 		$jam = date('H:i:s');
-		if (($jam >= date('H:i:s', strtotime('23:30:00'))) || ($jam <= date('H:i:s', strtotime('00:30:00')))){
+		if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('00:30:00')))){
 			$this->mainmodel->ubah_hak_akses_member('notdefault');
 			$this->mainmodel->hapus_semua_penjualan_yang_belum_terbayar();
 			$this->bonusmodel->antrikan_bonus_generasi_titik('GENERASI');
@@ -17,6 +17,7 @@ class Main extends CI_Controller {
 		}
 		if ($date != option('running_modul')){
 			$this->mainmodel->checkRegisterJaringan();
+			$this->mainmodel->checkFormRegister60Days();
 			// Proses arsip bonus kemarin
 			$this->bonusmodel->antrikan_bonus_kemarin();
 			$this->mainmodel->checkPengirimanProduk();
