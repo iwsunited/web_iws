@@ -115,7 +115,7 @@ class Jaringanmodel extends CI_Model {
 				`secure_tokenweb`,
 				`secure_token`,
 				`secure_member_id`,
-				`member_nama`,
+				`member_nama`
 			FROM(SELECT	* FROM master_secure 
 			INNER JOIN master_member ON member_id = secure_member_id 
 			ORDER BY `secure_id`,`secure_sponsor`) tb_users_sorted, (SELECT @pv := '.$userid.') initialisation WHERE find_in_set(`secure_id`, @pv) > 0
