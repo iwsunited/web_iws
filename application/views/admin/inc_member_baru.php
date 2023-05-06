@@ -35,6 +35,7 @@
           <thead>
             <tr> 
               <th width="5%">NO.</th>
+              <th width="10%">STATUS</th>
               <th width="15%">TANGGAL</th>
               <th width="10%">PIN</th>
               <th width="15%">Nama</th>
@@ -148,11 +149,11 @@
         "serverSide": true, 
         "orderMulti": false,
         "columnDefs": [{ 
-            "targets": [ 6 ], 
+            "targets": [ 7 ], 
             "orderable": false, 
             "searchable": false,
         }],
-        "order": [[4, 'desc']], 
+        "order": [[5, 'desc']], 
         "ordering" : true,
         "ajax": {
             "url": '<?php echo base_url('admintable/member_baru')?>',
