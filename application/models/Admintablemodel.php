@@ -846,6 +846,9 @@ class Admintablemodel extends CI_Model {
 	  		case '4':
 	  			$ordering = ($status == 'terkirim')? 'member_nama' : 'bonus_date';
 	  			break;
+	  		case '5':
+	  			$ordering = 'bonus_name';
+	  			break;
 	  		case '6':
 	  			$ordering = 'bonus_amount';
 	  			break;
