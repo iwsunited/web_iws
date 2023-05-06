@@ -217,6 +217,24 @@ class Mainmodel extends CI_Model {
 	  curl_close($ch);
 		return json_decode($output);
 	}
+
+	public function checkFormRegister60Days($value='')
+	{
+		$this->db->where('secure_paket', '0');
+		$cek = $this->db->get('master_secure');
+		foreach ($cek->result() as $member) {
+			if (date('Y-m-d') > date('Y-m-d', strtotime($member->secure_created.'+60 days'))){
+				$object['secure_access'] = '101'; // member_belum Beli Produk, tapi sudah bayar registrasi
+				$object['secure_registered'] = 'F'; 
+				$this->db->where('secure_id', $member->secure_id);
+				$this->db->update('master_secure', $object); //disini
+				$this->session->set_userdata(['hak_access' => '101']);
+				$insert['bv_amount'] = '0';
+				$this->db->where('bv_userid', $member->secure_id);
+				$this->db->update('master_bv', $insert);
+			}
+		}
+	}
 }
 
 /* End of file  */
