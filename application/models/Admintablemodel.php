@@ -852,6 +852,9 @@ class Admintablemodel extends CI_Model {
 	  		case '6':
 	  			$ordering = 'bonus_amount';
 	  			break;
+	  		case '7':
+	  			$ordering = 'bank_nama';
+	  			break;
 	  		case '8':
 	  			$ordering = 'bonus_status';
 	  			break;
