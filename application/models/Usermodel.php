@@ -476,7 +476,7 @@ class Usermodel extends CI_Model {
 			}
 		}else{
 			$jam = date('H:i:s');
-			if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('24:00:00')))){
+			if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('24:30:00')))){
 				$return['status']		= FALSE;
 				$return['message'] 		= 'SYSTEM OUT OF SERVICE || SYSTEM SEDANG DALAM PEMELIHARAAN';
 			}
@@ -543,15 +543,11 @@ class Usermodel extends CI_Model {
 								$return['redirect'] 		= ($user->secure_paket == 0)? 'page_shop' : '';
 							}
 
-							if ($user->secure_access == '100') {
-								$return['status']		= FALSE;
-								$return['message'] 		= 'SYSTEM OUT OF SERVICE || SYSTEM SEDANG DALAM PEMELIHARAAN';
-							}else {
-								if ($data['type_user'] == 'member'){
-									$update_lastlogin['secure_last_login'] = date('Y-m-d H:i:s');
-									$this->db->where('secure_id', $user->secure_id);
-									$this->db->update('master_secure', $update_lastlogin);
-								}
+							
+							if ($data['type_user'] == 'member'){
+								$update_lastlogin['secure_last_login'] = date('Y-m-d H:i:s');
+								$this->db->where('secure_id', $user->secure_id);
+								$this->db->update('master_secure', $update_lastlogin);
 							}
 						}
 					}

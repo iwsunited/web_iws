@@ -8,7 +8,12 @@ class Main extends CI_Controller {
 		// Proses cek posisi pembelian
 		$date = date('Y-m-d');
 		$jam = date('H:i:s');
-		if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('24:00:00')))){
+		if ($this->session->userdata('type') == 'member'){
+			if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('24:30:00')))){
+				$this->logout();
+			}
+		}
+		if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('24:30:00')))){
 			$this->mainmodel->hapus_semua_penjualan_yang_belum_terbayar();
 			$this->bonusmodel->antrikan_bonus_generasi_titik('GENERASI');
 			$this->bonusmodel->antrikan_bonus_generasi_titik('TITIK');
