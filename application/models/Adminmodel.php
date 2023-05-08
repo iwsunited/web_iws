@@ -760,6 +760,7 @@ class Adminmodel extends CI_Model {
 							$secure_data['secure_status'] = 'aktif';
 							$secure_data['secure_serial'] = 'no_serial';
 							$secure_data['secure_paket'] = '0';
+							$secure_data['secure_access'] = '2';
 							$secure_data['secure_paket_old'] = '0';
 							$secure_data['secure_last_login'] = date('Y-m-d H:i:s');
 							if ($get_jml_join == 3){
@@ -1954,6 +1955,7 @@ class Adminmodel extends CI_Model {
 		$secure_data['secure_jmlkanan'] = '0';
 		$secure_data['secure_username'] = 'IWS'.$pin_1;
 		$secure_data['secure_pcc'] = 'left';
+		$secure_data['secure_access'] = '2';
 		$this->db->insert('master_secure', $secure_data);
 		$lastId1 = $this->db->insert_id();
 
@@ -1976,6 +1978,7 @@ class Adminmodel extends CI_Model {
 		$secure_data['secure_jmlkiri'] = '0';
 		$secure_data['secure_jmlkanan'] = '0';
 		$secure_data['secure_pcc'] = 'right';
+		$secure_data['secure_access'] = '2';
 		$secure_data['secure_username'] = 'IWS'.$pin_2;
 		$this->db->insert('master_secure', $secure_data);
 		$lastId2 = $this->db->insert_id();
@@ -2004,6 +2007,7 @@ class Adminmodel extends CI_Model {
 		$secure_data['secure_jmlkiri'] = '1';
 		$secure_data['secure_jmlkanan'] = '1';
 		$secure_data['secure_pcc'] = 'left';
+		$secure_data['secure_access'] = '2';
 		$secure_data['secure_username'] = 'IWS'.$pin_1;
 		$this->db->insert('master_secure', $secure_data);
 		$id_upline1 = $this->db->insert_id();
@@ -2030,6 +2034,7 @@ class Adminmodel extends CI_Model {
 		$secure_data['secure_posisi'] = 2;
 		$secure_data['secure_jmlkiri'] = '1';
 		$secure_data['secure_jmlkanan'] = '1';
+		$secure_data['secure_access'] = '2';
 		$secure_data['secure_pcc'] = 'right';
 		$secure_data['secure_username'] = 'IWS'.$pin_2;
 		$this->db->insert('master_secure', $secure_data);
