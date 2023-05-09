@@ -184,11 +184,11 @@
                     echo '
                       <div class="carousel-item '.$active.'">
                          <a style="cursor:pointer" data-toggle="modal" data-title="Breaking news IWS" data-href="'.base_url('user/modal/modal_breaking?id='.$data_breaking['breaking_id']).'" data-target="#ajax-modal">
-                            <span class="position-relative mx-2 badge badge-primary rounded-0" style="padding: 6px; margin-right: 10px">
+                            <span class="position-relative mx-2 badge badge-primary rounded-0" style="padding: 6px; margin-right: 10px; font-size:12px">
                                '.$data_breaking['breaking_badge'].'
                             </span>
                          </a>
-                         <a class="text-white" data-toggle="modal" data-title="Breaking news IWS" style="cursor:pointer"data-href="'.base_url('user/modal/modal_breaking?id='.$data_breaking['breaking_id']).'" data-target="#ajax-modal">
+                         <a class="text-white" data-toggle="modal" data-title="Breaking news IWS" style="cursor:pointer; font-size:13px" data-href="'.base_url('user/modal/modal_breaking?id='.$data_breaking['breaking_id']).'" data-target="#ajax-modal">
                                '.$data_breaking['breaking_news'].'
                          </a>
                       </div>
