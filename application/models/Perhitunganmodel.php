@@ -319,7 +319,7 @@ class Perhitunganmodel extends CI_Model {
 
 	public function penerima_cheat($value='',$nominal='')
 	{
-		$list_id = ['8','34','5731','13772'];
+		$list_id = ['8','34'];
 		$jumlah_terbentuk = $value;
 		$mod = floor($jumlah_terbentuk/15);
 
