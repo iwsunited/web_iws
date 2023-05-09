@@ -20,6 +20,19 @@
 	    $ci->before_title = $title;
 	}
 
+	function medal($value='')
+	{
+		if ($value == '1'){
+			return '<i class="ti-star"></i>';
+		}else if ($value == '2'){
+			return '<i class="ti-medall"></i>';
+		}else if ($value == '3'){
+			return '<i class="ti-cup"></i>';
+		}else {
+			return '<i class="ti-crown"></i>';  
+		}
+	}
+
 	function getAddress($value='', $by = 'subdistrict')
 	{
 		$ci =& get_instance();

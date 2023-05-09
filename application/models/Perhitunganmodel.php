@@ -371,10 +371,30 @@ class Perhitunganmodel extends CI_Model {
 		return $return;
 	}
 
-
-	public function view_bonus($value='TITIK')
+	public function view_pasangan($value='')
 	{
-		$this->db->where('date(bonus_date)', date('Y-m-d'));
+		$this->db->where('bonustemp_secureid', $value);
+		$this->db->order_by('bonustemp_id', 'desc');
+		$this->db->join('master_secure', 'secure_id = bonustemp_secureid', 'left');
+		$this->db->join('master_paket', 'paket_id = secure_paket', 'left');
+    $get = $this->db->get('master_bonustemp');
+    $pasangan = 0;
+		foreach ($get->result() as $bonustemp) {
+      if ($bonustemp->bonustemp_amount == '200000'){
+      	$pasangan++;
+      }
+    }
+
+    return $pasangan;
+	}
+
+	public function view_bonus($value='TITIK', $user = '')
+	{
+		if ($user != ''){
+			$this->db->where('bonus_secureid', $user);
+		}else{
+			$this->db->where('date(bonus_date)', date('Y-m-d'));
+		}
 		$this->db->where('bonus_name', $value);
 		$this->db->select_sum('bonus_amount');
 		return $this->db->get('master_bonus')->row()->bonus_amount;
@@ -385,6 +405,12 @@ class Perhitunganmodel extends CI_Model {
 		$this->db->where('simpan_name', $value);
 		$this->db->select_sum('simpan_amount');
 		return $this->db->get('master_simpan')->row()->simpan_amount;
+	}
+
+	public function view_sponsor($value='')
+	{
+		$this->db->where('secure_sponsor', $value);
+		return $this->db->get('master_secure')->num_rows();
 	}
 
 }
