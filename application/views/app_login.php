@@ -60,7 +60,7 @@
             <div class="swiper-container">
               <div class="swiper-wrapper">
                 <?php 
-                  $get_slide = $this->db->get_where('master_slide', ['slide_position' => 'login']);
+                  $get_slide = $this->db->get_where('master_slide', ['slide_position' => 'login', 'slide_show' => 'Y']);
                   foreach ($get_slide->result() as $data_slide) {
                 ?>
                 <div class="swiper-slide">
