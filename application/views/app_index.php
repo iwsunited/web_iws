@@ -11,7 +11,7 @@
   <title><?php echo 'Member Area - ' .CNF_APPNAME; ?></title>
   <link rel="shortcut icon" href="<?=base_url('assets/img/logo-only.png')?>">
 
-  <link rel="stylesheet" href="<?=base_url()?>assets/dist/css/style.min.css?v=3.1">
+  <link rel="stylesheet" href="<?=base_url()?>assets/dist/css/style.min.css?v=3.2">
   <link rel="stylesheet" href="<?=base_url()?>assets/extra-libs/c3/c3.min.css">
   <link rel="stylesheet" href="<?=base_url()?>assets/dist/css/bootstrap-spacing.css">
   
