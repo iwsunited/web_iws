@@ -718,28 +718,42 @@ class Adminmodel extends CI_Model {
 
 					$get_bv = 0;
 					$get_jml_join = 1;
-					$get_rsp = 0;
 					$is_upgrade = false;
 					$total_amount = 0;
+
 					foreach (json_decode($user->sale_datapembelian) as $item) {
 						$get_bv += $item->bv * $item->qty;
-						$get_rsp += $item->rsp * $item->qty;
 						$total_amount += $item->price;
 						if (isset($item->type)){
 							$is_upgrade = ($item->type == 'upgrade')? true : false; 
 						}
-						$get_jml_join = $item->join_amount;
-						// kurangi stok produk
-						$produk = $this->db->get_where('master_produk', ['produk_id' => $item->id])->row();
-						$stok['produk_stock'] = $produk->produk_stock - $item->qty;
-						$this->db->where('produk_id', $item->id);
-						$this->db->update('master_produk', $stok);
-						if ($stok['produk_stock'] <= option('produk_min_stock')){
-							$text_wa = 'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock');
-							// $this->smsmodel->send_wa(option('wa_server'), $text_wa);
-							$token = 'token_admin';
-							$this->androidmodel->sendPushNotif($text_wa,'admin');
-							$this->androidmodel->sendPushWeb($token, $text_wa,'admin');
+						$get_jml_join = 0;
+						if ($user->sale_type == 'RSP'){
+							$produk = $this->db->get_where('master_produkrsp', ['produkrsp_id' => $item->produkid])->row();
+							$stok['produkrsp_stock'] = $produk->produkrsp_stock - $item->produkqty;
+							$this->db->where('produkrsp_id', $item->produkid);
+							$this->db->update('master_produkrsp', $stok);
+							if ($stok['produkrsp_stock'] <= option('produk_min_stock')){
+								$text_wa = 'Stock Produk RSP '.$item->name.' kurang dari '.option('produk_min_stock');
+								// $this->smsmodel->send_wa(option('wa_server'), $text_wa);
+								$token = 'token_admin';
+								$this->androidmodel->sendPushNotif($text_wa,'admin');
+								$this->androidmodel->sendPushWeb($token, $text_wa,'admin');
+							}
+						}else{
+							$get_jml_join = $item->join_amount;
+							// kurangi stok produk
+							$produk = $this->db->get_where('master_produk', ['produk_id' => $item->id])->row();
+							$stok['produk_stock'] = $produk->produk_stock - $item->qty;
+							$this->db->where('produk_id', $item->id);
+							$this->db->update('master_produk', $stok);
+							if ($stok['produk_stock'] <= option('produk_min_stock')){
+								$text_wa = 'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock');
+								// $this->smsmodel->send_wa(option('wa_server'), $text_wa);
+								$token = 'token_admin';
+								$this->androidmodel->sendPushNotif($text_wa,'admin');
+								$this->androidmodel->sendPushWeb($token, $text_wa,'admin');
+							}
 						}
 					}
 					// check apabila member baru
@@ -795,14 +809,18 @@ class Adminmodel extends CI_Model {
 
 					}else{
 						// cek apakah upgrade ke level gold
-						if ($is_upgrade){
-							$object['sale_type'] = 'Upgrade';
-							$this->bvmodel->insertBv($get_bv, $user,'no');
+						if ($user->sale_type == 'RSP'){
+							$this->penjualan_rsp($user->sale_id);
 						}else{
-							// Kirim RSP
-							$this->bvmodel->bonusRO($user->secure_id, $total_amount);
-							$object['sale_type'] = 'Repeat Order';
-							// ubah master_sale kalau ini adalah Repeat Order
+							if ($is_upgrade){
+								$object['sale_type'] = 'Upgrade';
+								$this->bvmodel->insertBv($get_bv, $user,'no');
+							}else{
+								// Kirim RSP
+								$this->bvmodel->bonusRO($user->secure_id, $total_amount);
+								$object['sale_type'] = 'Repeat Order';
+								// ubah master_sale kalau ini adalah Repeat Order
+							}
 						}
 					}
 
@@ -833,6 +851,27 @@ class Adminmodel extends CI_Model {
 		}
 	
 		return $return;
+	}
+
+	public function penjualan_rsp($sale_id='')
+	{
+		$this->load->model('rspmodel');
+		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+		$this->db->where('sale_id', $sale_id);
+		$sale = $this->db->get('master_sale')->row();
+
+		//cek Pembelian
+		$cart = json_decode($sale->sale_datapembelian);
+		foreach ($cart as $item) {
+			//kirim cashback ke pembeli
+			$amount = $item->qty * $item->cashback_rsp;
+			$this->rspmodel->add_rsp($sale->secure_id, $amount);
+
+			//kirim cashback ke sponsor
+			$amount2 = $item->qty * $item->cashback_spo;
+			$this->rspmodel->add_rsp($sale->secure_sponsor, $amount2);
+		}
+
 	}
 
 	public function passed_sponsor($sponsor='', $pcc='')
@@ -954,12 +993,10 @@ class Adminmodel extends CI_Model {
 
 					$get_bv = 0;
 					$get_jml_join = 1;
-					$get_rsp = 0;
 					$is_upgrade = false;
 					$total_amount = 0;
 					foreach (json_decode($user->sale_datapembelian) as $item) {
 						$get_bv += $item->bv * $item->qty;
-						$get_rsp += $item->rsp * $item->qty;
 						$total_amount += $item->price;
 						if (isset($item->type)){
 							$is_upgrade = ($item->type == 'upgrade')? true : false; 
@@ -1031,14 +1068,18 @@ class Adminmodel extends CI_Model {
 
 					}else{
 						// cek apakah upgrade ke level gold
-						if ($is_upgrade){
-							$object['sale_type'] = 'Upgrade';
-							$this->bvmodel->insertBv($get_bv, $user,'no');
+						if ($user->sale_type == 'RSP'){
+							$this->penjualan_rsp($user->sale_id);
 						}else{
-							// Kirim RSP
-							$this->bvmodel->bonusRO($user->secure_id, $total_amount);
-							$object['sale_type'] = 'Repeat Order';
-							// ubah master_sale kalau ini adalah Repeat Order
+							if ($is_upgrade){
+								$object['sale_type'] = 'Upgrade';
+								$this->bvmodel->insertBv($get_bv, $user,'no');
+							}else{
+								// Kirim RSP
+								$this->bvmodel->bonusRO($user->secure_id, $total_amount);
+								$object['sale_type'] = 'Repeat Order';
+								// ubah master_sale kalau ini adalah Repeat Order
+							}
 						}
 					}
 

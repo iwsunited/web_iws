@@ -278,6 +278,15 @@
 		}
 	}
 
+	if ( ! function_exists( 'rsp' ) ) {
+
+		function rsp( $nominal = null )
+		{
+			return number_format($nominal,2,',','.').' RSP';
+
+		}
+	}
+
 	if ( ! function_exists( 'makeNotif' ) ) {
 		function makeNotif($text='',$to = '1', $from = 'admin', $url='')
 	  {

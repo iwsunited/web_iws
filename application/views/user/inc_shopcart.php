@@ -67,7 +67,20 @@
               <?php endforeach; ?>
             </tbody>
           </table>
-          <a class="nav-link text-center m-b-5" href="<?=base_url('page/shop')?>"> <strong>Lanjutkan Belanja</strong> <i class="fa fa-angle-right"></i> </a>
+
+          <?php 
+            $link = 'page/shop';
+            $isi_cart = $this->cart->contents();
+            foreach ($isi_cart as $key) {
+              if ($key['type'] == 'rsp'){
+                $link = 'page/shoprsp';
+              }else{
+                $link = 'page/shop';
+              }
+            }
+          ?>
+
+          <a class="nav-link text-center m-b-5" href="<?=base_url($link)?>"> <strong>Lanjutkan Belanja</strong> <i class="fa fa-angle-right"></i> </a>
 
           <p class="text-center">
             <input type="checkbox" checked="" disabled="" required="">

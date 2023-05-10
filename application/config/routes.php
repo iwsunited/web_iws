@@ -12,6 +12,7 @@ $route['networktree/(:any)']				= 'main/networktree/$1';
 $route['register/(:any)/(:any)/(:any)']		= 'main/register/$1/$2/$3';
 $route['userdata/(:any)']				 		= 'user/getmodel/usermodel/$1';
 $route['shopdata/(:any)']				 		= 'user/getmodel/shopmodel/$1';
+$route['rspdata/(:any)']				 		= 'user/getmodel/rspmodel/$1';
 $route['ongkirmodel/(:any)']				= 'user/getmodel/ongkirmodel/$1';
 $route['chatdata/(:any)']				 		= 'user/getmodel/chatmodel/$1';
 $route['admindata/(:any)']				 	= 'admin/postdata/adminmodel/$1';

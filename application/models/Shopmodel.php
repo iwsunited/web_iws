@@ -26,6 +26,15 @@ class Shopmodel extends CI_Model {
 			}
 		}*/
 
+		// cek apakah ada pembelian barang rsp
+		$isi_cart = $this->cart->contents();
+	  foreach ($isi_cart as $key) {
+	    if ($key['type'] == 'rsp'){
+	      $return['status'] = false;
+				$return['message'] = 'Anda tidak dapat melakukan pembelian ini. Mohon kosongkan keranjang belanja Anda terlebih dahulu. 1 Keranjang belanja untuk 1 Model pembelian';
+	    } 
+	  }
+
 		$this->db->join('master_promo', 'promo_produkid = produk_id', 'left');
 		$getProduk = $this->db->get_where('master_produk', ['produk_id' => get('produkId')]);
 		if ($getProduk->num_rows() == 0){
@@ -253,6 +262,14 @@ class Shopmodel extends CI_Model {
 		}
 
 		if ($return['status']){
+
+			$isi_cart = $this->cart->contents();
+		  foreach ($isi_cart as $key) {
+		    if ($key['type'] == 'rsp'){
+		      $object['sale_type'] 			= 'RSP';
+		    } 
+		  }
+
 			$now = strtotime("now");
 			$nomer_order = 'shop-'.$secureid.$now;
 			$pengiriman = (post('pengiriman') == 1)? 'ambil' : 'kirim';
