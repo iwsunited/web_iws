@@ -848,7 +848,7 @@ class Admintable extends CI_Controller {
 
   function sale_pengiriman(){
 
-    $list = $this->admintablemodel->get_pengiriman(get('status_kurir'), get('pin'), get('nama'));
+    $list = $this->admintablemodel->get_pengiriman(get('status_kurir'), get('pin'), get('nama'),get('sale_type'));
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -921,8 +921,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_pengiriman(get('status_kurir'), get('pin'), get('nama')),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_pengiriman(get('status_kurir'), get('pin'), get('nama')),
+      "recordsTotal" => $this->admintablemodel->count_filtered_pengiriman(get('status_kurir'), get('pin'), get('nama'),get('sale_type')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_pengiriman(get('status_kurir'), get('pin'), get('nama'),get('sale_type')),
       "data" => $data,
     );
     echo json_encode($output);
