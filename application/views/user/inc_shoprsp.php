@@ -44,7 +44,7 @@
 				foreach ($produk->result() as $list) {
 					?>
 						<div class="col-lg-3 col-md-6 owl-carousel owl-theme owl-loaded">
-							<div class="card">
+							<div class="card" style="border-radius:30px">
 								<div class="el-card-item">
 									<div class="owl-stage-outer el-overlay-1">
 						        <div class="owl-stage" style="cursor:grab;">
