@@ -402,6 +402,7 @@ class Perhitunganmodel extends CI_Model {
 
 	public function view_bonus_simpanan($value='TITIK')
 	{
+		$this->db->where('date(simpan_date)', date('Y-m-d'));
 		$this->db->where('simpan_name', $value);
 		$this->db->select_sum('simpan_amount');
 		return $this->db->get('master_simpan')->row()->simpan_amount;
