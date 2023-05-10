@@ -148,7 +148,9 @@ class Admintable extends CI_Controller {
       $row[] = $secure_username.' <br>'.$member_nama;
       $get_bv = $this->db->get_where('master_bv', ['bv_userid' => $view->secure_id]);
       $cek_dulu = ($get_bv->num_rows() == 0)? '0' : number_format($get_bv->row()->bv_amount, 0, ',','.');
-      $row[] = $cek_dulu;
+      $row[] = angka($cek_dulu);
+      $cek_dulu2 = ($get_bv->num_rows() == 0)? '0' : number_format($get_bv->row()->bv_rsp, 0, ',','.');
+      $row[] = rsp($cek_dulu2);
       $this->db->where('bvjaringan_userid', $view->secure_id);
       $bv_jaringan = $this->db->get('master_bvjaringan');
       $kiri = $knan = 0;
@@ -295,7 +297,7 @@ class Admintable extends CI_Controller {
 
   function data_sale(){
 
-    $list = $this->admintablemodel->get_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') );
+    $list = $this->admintablemodel->get_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran'),get('shop_type') );
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -366,8 +368,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran') ),
+      "recordsTotal" => $this->admintablemodel->count_filtered_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran'),get('shop_type') ),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_sale(get('shop_status'), get('mindate'), get('maxdate'), get('metode_pembayaran'),get('shop_type') ),
       "data" => $data,
     );
     echo json_encode($output);

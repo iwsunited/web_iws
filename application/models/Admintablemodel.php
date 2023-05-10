@@ -182,7 +182,6 @@ class Admintablemodel extends CI_Model {
 	// ALL MEMBER
 	  function get_member($filter_pin= '', $filter_nama='', $filter_aktif='', $filter_passed='')
 	  {
-	  	// $this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	if ($filter_pin != ''){
 	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
@@ -209,13 +208,13 @@ class Admintablemodel extends CI_Model {
 	  		case '3':
 	  			$ordering = 'secure_sponsor';
 	  			break;
-	  		case '5':
+	  		case '6':
 	  			$ordering = 'secure_jmlkiri';
 	  			break;
-	  		case '6':
+	  		case '7':
 	  			$ordering = 'secure_jmlkanan';
 	  			break;
-	  		case '7':
+	  		case '8':
 	  			$ordering = 'secure_created';
 	  			break;
 	  		default:
@@ -232,7 +231,6 @@ class Admintablemodel extends CI_Model {
 
 	  function count_filtered_member($filter_pin= '', $filter_nama='', $filter_aktif='', $filter_passed='')
 	  {	
-	  	// $this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
 	  	$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 	  	if ($filter_pin != ''){
 	  		$this->db->like('secure_username', $filter_pin, 'BOTH');
@@ -246,33 +244,6 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_aktif != ''){
 	  		$this->db->where('date(secure_last_login) <=', date('Y-m-d', strtotime('-'.$filter_aktif.' Year')));
 	  	}
-	  	switch ($_GET['order'][0]['column']) {
-	  		case '0':
-	  			$ordering = 'secure_id';
-	  			break;
-	  		case '1':
-	  			$ordering = 'secure_username';
-	  			break;
-	  		case '2':
-	  			$ordering = 'member_nama';
-	  			break;
-	  		case '3':
-	  			$ordering = 'secure_sponsor';
-	  			break;
-	  		case '5':
-	  			$ordering = 'secure_jmlkiri';
-	  			break;
-	  		case '6':
-	  			$ordering = 'secure_jmlkanan';
-	  			break;
-	  		case '7':
-	  			$ordering = 'secure_created';
-	  			break;
-	  		default:
-	  			$ordering = 'secure_username';
-	  			break;
-	  	}
-	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_secure', 'master_member']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -291,27 +262,6 @@ class Admintablemodel extends CI_Model {
 	  	if ($filter_nama != 'all'){
 	  		$this->db->like('member_nama', $filter_nama, 'BOTH');
 	  	}
-	  	switch ($_GET['order'][0]['column']) {
-	  		case '1':
-	  			$ordering = 'register_statuspembayaran';
-	  			break;
-	  		case '2':
-	  			$ordering = 'register_secureid';
-	  			break;
-	  		case '3':
-	  			$ordering = 'register_upline';
-	  			break;
-	  		case '4':
-	  			$ordering = 'register_created';
-	  			break;
-	  		case '5':
-	  			$ordering = 'register_end';
-	  			break;
-	  		default:
-	  			$ordering = 'register_end';
-	  			break;
-	  	}
-	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	    $this->_get_datatables_query(['master_register', 'master_secure', 'master_member']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
@@ -431,10 +381,13 @@ class Admintablemodel extends CI_Model {
 
   ////////////////////////////////////////
 	// ALL SALE
-	  function get_sale($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='')
+	  function get_sale($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='', $shop_type='')
 	  {
 	  	if ($this->accessmodel->CheckHakAccess() == false){
 	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
+	  	}
+	  	if ($shop_type != ''){
+	  		$this->db->where('sale_type', $shop_type);
 	  	}
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
@@ -489,10 +442,13 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_sale($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='')
+	  function count_filtered_sale($filter_status= 'proses', $date_start='', $date_end='', $metode_pembayaran='', $shop_type='')
 	  {	
 	  	if ($this->accessmodel->CheckHakAccess() == false){
 	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
+	  	}
+	  	if ($shop_type != ''){
+	  		$this->db->where('sale_type', $shop_type);
 	  	}
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));

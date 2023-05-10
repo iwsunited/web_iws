@@ -164,6 +164,13 @@
     $no = '';
     $nama = '';
   }
+
+  $isi_cart = json_decode($sale->sale_datapembelian);
+  foreach ($isi_cart as $key) {
+    if ($key->type == 'rsp'){
+      $active_rsp = true;
+    } 
+  }
 ?>
 <div class="back">
   <section id="tabs" class="data_payment">

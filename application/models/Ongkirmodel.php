@@ -392,7 +392,11 @@ class Ongkirmodel extends CI_Model {
 			if (get('kurir') == 'iws'){
 				$this->db->where('expedisi_provinsi', get('provinsi'));
 				$get_exp = $this->db->get('master_expedisi')->row();
-				$view .= '<option value="EXPRESS-'.$get_exp->expedisi_cost.'">'.$get_exp->expedisi_day.' Hari Kerja - '.uang($get_exp->expedisi_cost).'</option>';
+				$ongkos = ceil($get_exp->expedisi_cost*get('weight')/1000);
+				if ($ongkos < 6000){
+					$ongkos = 6000;
+				}
+				$view .= '<option value="EXPRESS-'.$ongkos.'">'.$get_exp->expedisi_day.' Hari Kerja - '.uang($ongkos).'</option>';
 			}else if (get('kurir') == 'jne'){ 
 				$get_exp = $this->jnemodel->cek_ongkir(get('tujuan'), $weight);
 				foreach (json_decode($get_exp) as $servis){
@@ -445,7 +449,11 @@ class Ongkirmodel extends CI_Model {
 			if (get('kurir') == 'iws'){
 				$this->db->where('expedisi_provinsi', get('provinsi'));
 				$get_exp = $this->db->get('master_expedisi')->row();
-				$view .= '<option value="EXPRESS-'.$get_exp->expedisi_cost.'">'.$get_exp->expedisi_day.' Hari Kerja - '.uang($get_exp->expedisi_cost).'</option>';
+				$ongkos = ceil($get_exp->expedisi_cost*get('weight')/1000);
+				if ($ongkos < 6000){
+					$ongkos = 6000;
+				}
+				$view .= '<option value="EXPRESS-'.$ongkos.'">'.$get_exp->expedisi_day.' Hari Kerja - '.uang($ongkos).'</option>';
 			}else if (get('kurir') == 'jne'){ 
 				$get_exp = $this->jnemodel->cek_ongkir(get('tujuan'), $weight);
 				foreach (json_decode($get_exp) as $servis){

@@ -61,6 +61,7 @@
               <th width="10%">Nama</th>
               <th width="10%">SPONSOR</th>
               <th width="5%">BV</th>
+              <th width="5%">RSP</th>
               <th width="5%">KIRI</th>
               <th width="5%">KANAN</th>
               <th width="15%">TANGGAL JOIN</th>
@@ -85,11 +86,12 @@
         "serverSide": true, 
         "orderMulti": false,
         "columnDefs": [{ 
-            "targets": [ 8 ], 
+            "targets": [ 9 ], 
             "orderable": false, 
             "searchable": false,
         }],
-        "order": [[4, 'desc']], 
+        // SUdah pernah buat sorting untuk RSP dan BV tapi selalu error
+        "order": [[1, 'desc']], 
         "ordering" : true,
         "ajax": {
             "url": '<?php echo base_url('admintable/userlist')?>',
