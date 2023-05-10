@@ -286,6 +286,7 @@ class Shopmodel extends CI_Model {
 			$object['sale_datelimit'] 		= date('Y-m-d H:i:s', strtotime("+4 Hours"));
 			$object['sale_discount']			= $diskonnnn; 
 			$object['sale_checkoutby']		= 'web';
+			$object['sale_type']					= '';
 			if (post('pengiriman') == 2){
 
 				$sale_datamember['member_name']  			= $penerima;
