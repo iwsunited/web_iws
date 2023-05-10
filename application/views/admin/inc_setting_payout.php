@@ -36,7 +36,7 @@
 	            
               <div class="input-group">
                 <span class="input-group-text" id="basic-addon1">Add Pasangan</span>
-                <input type="number" class="form-control" value="0" id="pass" name="pass">
+                <input type="number" class="form-control" max="30" value="0" id="pass" name="pass">
                 <button type="submit" class="input-group-text btn-success" id="pass2" style="cursor: pointer;">Tambahkan</button>
               </div>
               <div class="input-group">
