@@ -389,8 +389,6 @@ class Admintablemodel extends CI_Model {
 	  	if ($shop_type != 'ALL'){ //RSP
 	  		$this->db->where('sale_type', $shop_type);
 	  	}else{ // kecuali RSP
-	  		$this->db->where('sale_type', '');
-	  		$this->db->where('sale_type', null);
 	  		$this->db->where('sale_type !=', 'RSP');
 	  	}
 	  	if ($date_start != ''){
@@ -454,8 +452,6 @@ class Admintablemodel extends CI_Model {
 	  	if ($shop_type != 'ALL'){ //RSP
 	  		$this->db->where('sale_type', $shop_type);
 	  	}else{ // kecuali RSP
-	  		$this->db->where('sale_type', '');
-	  		$this->db->where('sale_type', null);
 	  		$this->db->where('sale_type !=', 'RSP');
 	  	}
 	  	if ($date_start != ''){
