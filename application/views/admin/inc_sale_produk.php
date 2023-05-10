@@ -83,6 +83,7 @@
             "type": "GET",
             "data": function(data){
               data.shop_status  = status_shop;
+              data.shop_type    = 'ALL';
               data.mindate      = $('#min').val();
               data.maxdate      = $('#max').val();
               data.metode_pembayaran      = $('#metode_pembayaran').val();

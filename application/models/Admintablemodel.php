@@ -386,10 +386,8 @@ class Admintablemodel extends CI_Model {
 	  	if ($this->accessmodel->CheckHakAccess() == false){
 	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
 	  	}
-	  	if ($shop_type == 'RSP'){
+	  	if ($shop_type != 'ALL'){
 	  		$this->db->where('sale_type', $shop_type);
-	  	}else{
-	  		$this->db->where('sale_type !=', 'RSP');
 	  	}
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
@@ -449,10 +447,8 @@ class Admintablemodel extends CI_Model {
 	  	if ($this->accessmodel->CheckHakAccess() == false){
 	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
 	  	}
-	  	if ($shop_type == 'RSP'){
+	  	if ($shop_type != 'ALL'){
 	  		$this->db->where('sale_type', $shop_type);
-	  	}else{
-	  		$this->db->where('sale_type !=', 'RSP');
 	  	}
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
