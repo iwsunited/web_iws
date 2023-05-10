@@ -386,8 +386,10 @@ class Admintablemodel extends CI_Model {
 	  	if ($this->accessmodel->CheckHakAccess() == false){
 	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
 	  	}
-	  	if ($shop_type != ''){
+	  	if ($shop_type == 'RSP'){
 	  		$this->db->where('sale_type', $shop_type);
+	  	}else{
+	  		$this->db->where('sale_type !=', 'RSP');
 	  	}
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
@@ -447,8 +449,10 @@ class Admintablemodel extends CI_Model {
 	  	if ($this->accessmodel->CheckHakAccess() == false){
 	  		$this->db->join('master_produk', 'produk_id = table.column', 'left');
 	  	}
-	  	if ($shop_type != ''){
+	  	if ($shop_type == 'RSP'){
 	  		$this->db->where('sale_type', $shop_type);
+	  	}else{
+	  		$this->db->where('sale_type !=', 'RSP');
 	  	}
 	  	if ($date_start != ''){
 	  		$this->db->where('DATE(sale_date) >= ', date('Y-m-d', strtotime($date_start)));
@@ -504,8 +508,13 @@ class Admintablemodel extends CI_Model {
 
   ////////////////////////////////////////
 	// ALL PENGIRIMAN
-	  function get_pengiriman($filter_status= 'resi', $pin = '', $nama = '') 
+	  function get_pengiriman($filter_status= 'resi', $pin = '', $nama = '', $sale_type='') 
 	  {
+	  	if ($sale_type == 'RSP'){
+	  		$this->db->where('sale_type', $sale_type);
+	  	}else{
+	  		$this->db->where('sale_type !=', 'RSP');
+	  	}
 	  	if ($pin != ''){
 	  		$this->db->like('secure_username', $pin, 'BOTH');
 	  	}
@@ -545,8 +554,13 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_pengiriman($filter_status= 'resi', $pin = '', $nama = '')
+	  function count_filtered_pengiriman($filter_status= 'resi', $pin = '', $nama = '', $sale_type='')
 	  {	
+	  	if ($sale_type == 'RSP'){
+	  		$this->db->where('sale_type', $sale_type);
+	  	}else{
+	  		$this->db->where('sale_type !=', 'RSP');
+	  	}
 	  	if ($pin != ''){
 	  		$this->db->like('secure_username', $pin, 'BOTH');
 	  	}
