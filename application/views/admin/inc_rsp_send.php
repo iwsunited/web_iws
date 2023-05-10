@@ -2,7 +2,7 @@
 <div class="page-breadcrumb">
   <div class="row">
     <div class="col-5 align-self-center">
-      <h4 class="page-title"><i class="mdi mdi-cart-outline"></i> KELOLA PENGIRIMAN RSP</h4>
+      <h4 class="page-title"><i class="mdi mdi-send-check"></i> KELOLA PENGIRIMAN RSP</h4>
       <div class="d-flex align-items-center">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
