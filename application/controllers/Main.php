@@ -21,7 +21,7 @@ class Main extends CI_Controller {
 		}
 		if ($date != option('running_modul')){
 			$this->mainmodel->checkRegisterJaringan();
-			$this->mainmodel->checkFormRegister60Days();
+			$this->mainmodel->checkFormRegister90Days();
 			// Proses arsip bonus kemarin
 			$this->bonusmodel->antrikan_bonus_kemarin();
 			$this->mainmodel->checkPengirimanProduk();

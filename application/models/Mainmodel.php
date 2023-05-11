@@ -218,14 +218,15 @@ class Mainmodel extends CI_Model {
 		return json_decode($output);
 	}
 
-	public function checkFormRegister60Days($value='')
+	public function checkFormRegister90Days($value='')
 	{
 		$this->db->where('secure_paket', '0');
 		$cek = $this->db->get('master_secure');
 		foreach ($cek->result() as $member) {
-			if (date('Y-m-d') > date('Y-m-d', strtotime($member->secure_created.'+60 days'))){
+			if (date('Y-m-d') > date('Y-m-d', strtotime($member->secure_created.'+90 days'))){
 				$object['secure_access'] = '101'; // member_belum Beli Produk, tapi sudah bayar registrasi
 				$object['secure_registered'] = 'F'; 
+				$object['secure_password'] = 'BANNED'; 
 				$this->db->where('secure_id', $member->secure_id);
 				$this->db->update('master_secure', $object); //disini
 				$this->session->set_userdata(['hak_access' => '101']);
