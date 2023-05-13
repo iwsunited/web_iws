@@ -147,9 +147,9 @@ class Admintable extends CI_Controller {
       }
       $row[] = $secure_username.' <br>'.$member_nama;
       $get_bv = $this->db->get_where('master_bv', ['bv_userid' => $view->secure_id]);
-      $cek_dulu = ($get_bv->num_rows() == 0)? '0' : number_format($get_bv->row()->bv_amount, 0, ',','.');
+      $cek_dulu = ($get_bv->num_rows() == 0)? '0' : $get_bv->row()->bv_amount;
       $row[] = angka($cek_dulu);
-      $cek_dulu2 = ($get_bv->num_rows() == 0)? '0' : number_format($get_bv->row()->bv_rsp, 0, ',','.');
+      $cek_dulu2 = ($get_bv->num_rows() == 0)? '0' : $get_bv->row()->bv_rsp;
       $row[] = rsp($cek_dulu2);
       $this->db->where('bvjaringan_userid', $view->secure_id);
       $bv_jaringan = $this->db->get('master_bvjaringan');
