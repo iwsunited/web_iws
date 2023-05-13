@@ -13,6 +13,7 @@ class Bonusmodel extends CI_Model {
 
 	public function antrikan_bonus_generasi_titik($nama_bonus = 'GENERASI')
 	{
+		// $bonus_secureid = array();
 		$this->db->group_by('bonus_secureid');
 		$this->db->where('bonus_name', $nama_bonus);
 		$this->db->where('bonus_status', 'arsip');
@@ -35,6 +36,7 @@ class Bonusmodel extends CI_Model {
 		if (isset($bonus_secureid)){
 
 			foreach ($bonus_secureid as $kirim) {
+				$this->db->order_by('bonus_id', 'asc');
 				$this->db->where('bonus_secureid', $kirim['secureid']);
 				$this->db->where('bonus_name', $nama_bonus);
 				$this->db->where('bonus_status', 'arsip');
