@@ -39,17 +39,18 @@ class Payment extends CI_Controller {
 		}
 		else {
 			if ($data_json['client_id'] === $client_id) {
-				$data_asli = BniEnc::decrypt(
-					$data_json['data'],
-					$client_id,
-					$secret_key
-				);
+				// $data_asli = BniEnc::decrypt(
+				// 	$data_json['data'],
+				// 	$client_id,
+				// 	$secret_key
+				// );
+
+				$data_asli = $data_json['data'];
 
 				if (!$data_asli) {
 					// handling jika waktu server salah/tdk sesuai atau secret key salah
 					echo '{"status":"000","message":"waktu server tidak sesuai NTP atau secret key salah."}';
-				}
-				else {
+				}else{
 					// insert data asli ke db
 					$data_aslixx = array(
 						'bni_trx_id' => $data_asli['trx_id'],
@@ -61,9 +62,9 @@ class Payment extends CI_Controller {
 						'bni_payment_ntb' => $data_asli['payment_ntb'],
 						'bni_datetime_payment' => $data_asli['datetime_payment']
 					); 
-					
-					if (substr($data_asli['trx_id'], 0,1) == '9'){ //khusus skincare
-						$nomerID = substr($data_asli['trx_id'], 1,7);
+					$nomer_pembayaran = substr($data_asli['virtual_account'], 8,9);;
+					if (substr($nomer_pembayaran, 0,1) == '9'){ //khusus skincare
+						$nomerID = $data_asli['trx_id'];
 						$this->db->join('sc_user', 'user_id = order_user', 'left');
 						$this->db->where('order_id', $nomerID);
 						$ordern = $this->db->get('sc_order')->row();
@@ -77,8 +78,8 @@ class Payment extends CI_Controller {
 						$this->load->model('adminmodel');
 						$this->adminmodel->konfirmasi_pembelian_skincare($ordern->order_id, 'paid', 'callback');
 
-					}else if (substr($data_asli['trx_id'], 0,1) == '1'){ //khusus registrasi
-						$nomerID = substr($data_asli['trx_id'], 1,7);
+					}else if (substr($nomer_pembayaran, 0,1) == '1'){ //khusus registrasi
+						$nomerID = $data_asli['trx_id'];
 						
 						$this->db->where('formregis_secureid', $nomerID);
 						$ordern = $this->db->get('master_formregis')->row();
