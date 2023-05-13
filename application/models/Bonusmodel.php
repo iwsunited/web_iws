@@ -137,6 +137,8 @@ class Bonusmodel extends CI_Model {
 			$this->db->where('date(bonus_date) <', date('Y-m-d'));
 			$this->db->where('bonus_secureid', $secureid);
 			$this->db->where('bonus_status !=', 'terkirim');
+			$this->db->where('bonus_name', 'PASANGAN');
+			$this->db->or_where('bonus_name', 'SPONSOR');
 		}
 		$bonus_update['bonus_status'] = 'antri';
 		$this->db->update('master_bonus', $bonus_update);
