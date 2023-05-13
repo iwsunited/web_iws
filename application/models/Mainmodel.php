@@ -229,7 +229,6 @@ class Mainmodel extends CI_Model {
 				$object['secure_password'] = 'BANNED'; 
 				$this->db->where('secure_id', $member->secure_id);
 				$this->db->update('master_secure', $object); //disini
-				$this->session->set_userdata(['hak_access' => '101']);
 				$insert['bv_amount'] = '0';
 				$this->db->where('bv_userid', $member->secure_id);
 				$this->db->update('master_bv', $insert);
