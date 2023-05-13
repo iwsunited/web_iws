@@ -187,8 +187,8 @@ class Usermodel extends CI_Model {
 			$return['status'] = true;
 			$return['message'] = 'Pembayaran Berhasil';
 			$return['type'] = 'success';
+			$this->session->set_userdata(['hak_access' => '3']);
 		}
-		$this->session->set_userdata(['hak_access' => '3']);
 
 		return $return;
 	}
