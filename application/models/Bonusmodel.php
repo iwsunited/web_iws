@@ -139,11 +139,21 @@ class Bonusmodel extends CI_Model {
 			$this->db->where('date(bonus_date) <', date('Y-m-d'));
 			$this->db->where('bonus_secureid', $secureid);
 			$this->db->where('bonus_status !=', 'terkirim');
-			$this->db->where('bonus_name', 'PASANGAN');
-			$this->db->or_where('bonus_name', 'SPONSOR');
 		}
 		$bonus_update['bonus_status'] = 'antri';
 		$this->db->update('master_bonus', $bonus_update);
+
+		if ($bonusid == 'ALL'){
+			$this->db->where('bonus_secureid', $secureid);
+			$ok = $this->db->get('master_bonus')->result();
+			foreach ($ok as $bon){
+				if (($bon->bonus_name == 'GENERASI') || ($bon->bonus_name == 'TITIK')){
+					$updt['bonus_status'] = 'arsip';
+					$this->db->where('bonus_id', $bon->bonus_id);
+					$this->db->update('master_bonus', $updt);
+				}
+			}
+		}
 	}
 
 	public function arsipkan($bonusid='',$secureid='')
