@@ -28,7 +28,8 @@ class Welcome extends CI_Controller {
 	{
 		$tanggal_omset = '2023-05-15';
 		$omset='2500000';
-		echo number_format(($this->view_bonus('GENERASI','',$tanggal_omset)/$omset)*100,2,'.',',');
+		$this->load->model('perhitunganmodel');
+		echo number_format(($this->perhitunganmodel->view_bonus('GENERASI','',$tanggal_omset)/$omset)*100,2,'.',',');
 	}
 
 
