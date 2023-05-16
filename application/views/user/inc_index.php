@@ -282,7 +282,7 @@
       <div class="card">
         <div class="card-body">
           <div class="d-flex flex-row">
-            <div class="round align-self-center round-warning display-7"><i class="ti-flickr"></i></div>
+            <div class="round align-self-center round-info display-7"><i class="ti-split-v"></i></div>
             <div class="ml-3 p-10 align-self-center">
               <h4 class="mb-0">Sponsor Generation</h4>
               <span>Bonus Generasi</span>
