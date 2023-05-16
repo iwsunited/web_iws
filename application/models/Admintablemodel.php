@@ -770,10 +770,10 @@ class Admintablemodel extends CI_Model {
 	  		// $this->db->where('bank_id >', '2');
 	  	}
 
-	  	if (($datemin != '') && ($status != 'antri')){
+	  	if (($datemin != '') && (($status != 'antri') || ($status != 'hide'))){
 	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
 	  	}
-	  	if (($datemax != '') && ($status != 'antri')){
+	  	if (($datemax != '') && (($status != 'antri') || ($status != 'hide'))){
 	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
 	  	}
 
