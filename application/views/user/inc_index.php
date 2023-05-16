@@ -224,7 +224,7 @@
 
   <div class="row">
     <!-- Column -->
-    <div class="col-sm-12 col-md-4">
+    <div class="col-sm-12 col-md-3">
       <div class="card">
         <div class="card-body">
           <div class="d-flex flex-row">
@@ -242,7 +242,7 @@
     </div>
     <!-- Column -->
     <!-- Column -->
-    <div class="col-sm-12 col-md-4">
+    <div class="col-sm-12 col-md-3">
       <div class="card">
         <div class="card-body">
           <div class="d-flex flex-row">
@@ -260,7 +260,7 @@
     </div>
     <!-- Column -->
     <!-- Column -->
-    <div class="col-sm-12 col-md-4">
+    <div class="col-sm-12 col-md-3">
       <div class="card">
         <div class="card-body">
           <div class="d-flex flex-row">
@@ -271,6 +271,24 @@
             </div>
             <div class="ml-auto align-self-center">
               <h2 class="font-medium mb-0"><?=uang($ci->perhitunganmodel->view_bonus('TITIK', $userdata->secure_id));?></h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Column -->
+    <!-- Column -->
+    <div class="col-sm-12 col-md-3">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex flex-row">
+            <div class="round align-self-center round-warning display-7"><i class="ti-flickr"></i></div>
+            <div class="ml-3 p-10 align-self-center">
+              <h4 class="mb-0">Sponsor Generation</h4>
+              <span>Bonus Generasi</span>
+            </div>
+            <div class="ml-auto align-self-center">
+              <h2 class="font-medium mb-0"><?=uang($ci->perhitunganmodel->view_bonus('GENERASI', $userdata->secure_id));?></h2>
             </div>
           </div>
         </div>
