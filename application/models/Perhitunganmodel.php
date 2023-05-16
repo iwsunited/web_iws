@@ -209,22 +209,22 @@ class Perhitunganmodel extends CI_Model {
 			$return['generasi_real'] = angka($generasi/100 * $omset);
 			$return['titik_real'] = angka($titik/100 * $omset);
 
-      $return['bonus_sponsor'] = angka($this->view_bonus('SPONSOR'));
-      $return['bonus_generasi'] = angka($this->view_bonus('GENERASI'));
-      $return['bonus_titik'] = angka($this->view_bonus('TITIK'));
+      $return['bonus_sponsor'] = angka($this->view_bonus('SPONSOR'),'',$tanggal_omset);
+      $return['bonus_generasi'] = angka($this->view_bonus('GENERASI'),'',$tanggal_omset);
+      $return['bonus_titik'] = angka($this->view_bonus('TITIK'),'',$tanggal_omset);
 
-      $persen_generasi = number_format(($this->view_bonus('GENERASI')/$omset)*100,2,'.',','); 
-      $persen_titik = number_format(($this->view_bonus('TITIK')/$omset)*100,2,'.',',');
+      $persen_generasi = number_format(($this->view_bonus('GENERASI','',$tanggal_omset)/$omset)*100,2,'.',','); 
+      $persen_titik = number_format(($this->view_bonus('TITIK','',$tanggal_omset)/$omset)*100,2,'.',',');
 
       $return['persen_generasi'] = $persen_generasi;
       $return['persen_titik'] = $persen_titik;
       
       $return['bonus_pasangan_bentuk'] = $penerima_bonus_200;
       
-      $simpanan_bonussss = $this->view_bonus_simpanan('GENERASI')+$this->view_bonus_simpanan('TITIK');
+      $simpanan_bonussss = $this->view_bonus_simpanan('GENERASI',$tanggal_omset)+$this->view_bonus_simpanan('TITIK',$tanggal_omset);
       $return['simpanan_bonus'] = angka($simpanan_bonussss);
 
-      $total_bonus_asli = $total_bonus + $this->view_bonus('SPONSOR')+$this->view_bonus('GENERASI')+$this->view_bonus('TITIK');
+      $total_bonus_asli = $total_bonus + $this->view_bonus('SPONSOR','',$tanggal_omset)+$this->view_bonus('GENERASI','',$tanggal_omset)+$this->view_bonus('TITIK','',$tanggal_omset);
 
       $return['total_bonus']= angka($total_bonus_asli);
       $return['total_sisa'] = angka($omset-$total_bonus_asli);
@@ -240,7 +240,7 @@ class Perhitunganmodel extends CI_Model {
         $return['bonus_pasangan'] = post('fixed');
         $return['bonus_pasangan_all'] = angka($total_ficed);
       	
-      	$total_sisa_index = $total_ficed + $this->view_bonus('SPONSOR')+$this->view_bonus('GENERASI')+$this->view_bonus('TITIK');
+      	$total_sisa_index = $total_ficed + $this->view_bonus('SPONSOR','',$tanggal_omset)+$this->view_bonus('GENERASI','',$tanggal_omset)+$this->view_bonus('TITIK','',$tanggal_omset);
 
       	$return['total_bonus_index'] = angka($total_sisa_index);
       	$return['total_sisa_index'] = angka($omset-$total_sisa_index);
@@ -276,7 +276,7 @@ class Perhitunganmodel extends CI_Model {
 	        
 	        $return['bonus_pasangan_all'] = angka($totalbonus200400);
 	        $return['bonus_pasangan'] = $bonus_pasangan_yang_didapat;
-	      	$total_sisa_index = $totalbonus200400 + $this->view_bonus('SPONSOR')+$this->view_bonus('GENERASI')+$this->view_bonus('TITIK');
+	      	$total_sisa_index = $totalbonus200400 + $this->view_bonus('SPONSOR','',$tanggal_omset)+$this->view_bonus('GENERASI','',$tanggal_omset)+$this->view_bonus('TITIK','',$tanggal_omset);
 
 	      	$return['total_bonus_index'] = angka($total_sisa_index);
 	      	$return['total_sisa_index'] = angka($omset-$total_sisa_index+$sisa_bonus);
@@ -388,21 +388,27 @@ class Perhitunganmodel extends CI_Model {
     return $pasangan;
 	}
 
-	public function view_bonus($value='TITIK', $user = '')
+	public function view_bonus($value='TITIK', $user = '', $tanggal='')
 	{
+		if ($tanggal == ''){
+			$tanggal = date('Y-m-d');
+		}
 		if ($user != ''){
 			$this->db->where('bonus_secureid', $user);
 		}else{
-			$this->db->where('date(bonus_date)', date('Y-m-d'));
+			$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
 		}
 		$this->db->where('bonus_name', $value);
 		$this->db->select_sum('bonus_amount');
 		return $this->db->get('master_bonus')->row()->bonus_amount;
 	}
 
-	public function view_bonus_simpanan($value='TITIK')
+	public function view_bonus_simpanan($value='TITIK', $tanggal='')
 	{
-		$this->db->where('date(simpan_date)', date('Y-m-d'));
+		if ($tanggal == ''){
+			$tanggal = date('Y-m-d');
+		}
+		$this->db->where('date(simpan_date)', date('Y-m-d', strtotime($tanggal)));
 		$this->db->where('simpan_name', $value);
 		$this->db->select_sum('simpan_amount');
 		return $this->db->get('master_simpan')->row()->simpan_amount;
