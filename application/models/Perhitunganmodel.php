@@ -43,7 +43,7 @@ class Perhitunganmodel extends CI_Model {
 		$tanggal_omset = ($tanggal_omsets == '')? date('Y-m-d') : $tanggal_omsets;
 		$this->db->where('sale_status', 'sukses');
     $this->db->where('DATE(sale_date)', date('Y-m-d', strtotime($tanggal_omset)));
-    $this->db->where('sale_type !=', 'Repeat Order');
+    $this->db->where('sale_type', 'Aktivasi');
 
     $data = $this->db->get('master_sale');
     $omset = 0;
