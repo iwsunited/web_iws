@@ -397,6 +397,7 @@ class Perhitunganmodel extends CI_Model {
 			$tanggal = date('Y-m-d');
 		}
 		if ($user != ''){
+			$this->db->where('bonus_status', 'hide');
 			$this->db->where('bonus_secureid', $user);
 		}else{
 			$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
