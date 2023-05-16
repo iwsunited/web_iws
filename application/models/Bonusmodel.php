@@ -16,7 +16,7 @@ class Bonusmodel extends CI_Model {
 		// $bonus_secureid = array();
 		$this->db->group_by('bonus_secureid');
 		$this->db->where('bonus_name', $nama_bonus);
-		$this->db->where('bonus_status', 'arsip');
+		$this->db->where('bonus_status', 'hide');
 		$this->db->select('*');
 		$this->db->select_sum('bonus_amount');
 		$bonus = $this->db->get('master_bonus')->result();
@@ -39,7 +39,7 @@ class Bonusmodel extends CI_Model {
 				$this->db->order_by('bonus_id', 'asc');
 				$this->db->where('bonus_secureid', $kirim['secureid']);
 				$this->db->where('bonus_name', $nama_bonus);
-				$this->db->where('bonus_status', 'arsip');
+				$this->db->where('bonus_status', 'hide');
 				$bonus2 = $this->db->get('master_bonus')->result();
 				$amount = 0;
 				foreach ($bonus2 as $data2) {
@@ -66,7 +66,11 @@ class Bonusmodel extends CI_Model {
 			}
 		}
 		// Semua Bonus di arsipkan
-		$bns['bonus_status'] = 'arsip';
+		if ($title == 'CASHBACK'){
+			$bns['bonus_status'] = 'pending';
+		}else{
+			$bns['bonus_status'] = 'hide';
+		}
 		$bns['bonus_secureid'] = $userid;
 		$bns['bonus_amount'] = $amount;
 		$bns['bonus_name'] = $title;
@@ -148,7 +152,7 @@ class Bonusmodel extends CI_Model {
 			$ok = $this->db->get('master_bonus')->result();
 			foreach ($ok as $bon){
 				if (($bon->bonus_name == 'GENERASI') || ($bon->bonus_name == 'TITIK')){
-					$updt['bonus_status'] = 'arsip';
+					$updt['bonus_status'] = 'hide';
 					$this->db->where('bonus_id', $bon->bonus_id);
 					$this->db->update('master_bonus', $updt);
 				}
