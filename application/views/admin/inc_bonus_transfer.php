@@ -43,7 +43,7 @@
                     echo '<option value="pending">Pending</option>
                     <option value="terkirim">Terkirim</option>
                     <option value="arsip">Arsip</option>
-                    <option value="hide">Titik & Generasi</option>
+                    <option value="hide">Hidden</option>
                     <option value="antri" selected="">Antrian</option>';
                   }
                 ?>
