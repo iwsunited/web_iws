@@ -224,7 +224,7 @@
 
   <div class="row">
     <!-- Column -->
-    <div class="col-sm-12 col-md-3">
+    <div class="col-sm-12 col-md-6">
       <div class="card">
         <div class="card-body">
           <div class="d-flex flex-row">
@@ -242,7 +242,7 @@
     </div>
     <!-- Column -->
     <!-- Column -->
-    <div class="col-sm-12 col-md-3">
+    <div class="col-sm-12 col-md-6">
       <div class="card">
         <div class="card-body">
           <div class="d-flex flex-row">
@@ -260,7 +260,7 @@
     </div>
     <!-- Column -->
     <!-- Column -->
-    <div class="col-sm-12 col-md-3">
+    <div class="col-sm-12 col-md-6">
       <div class="card">
         <div class="card-body">
           <div class="d-flex flex-row">
@@ -278,7 +278,7 @@
     </div>
     <!-- Column -->
     <!-- Column -->
-    <div class="col-sm-12 col-md-3">
+    <div class="col-sm-12 col-md-6">
       <div class="card">
         <div class="card-body">
           <div class="d-flex flex-row">
