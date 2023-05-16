@@ -183,9 +183,11 @@ class Perhitunganmodel extends CI_Model {
     $data_bonus = $get->result();
     $tanggal_omset = $get->row()->bonustemp_created;
     $omset = $this->omset($tanggal_omset);
+    $persen_generasi = 0;
+		$persen_titik = 0;
+    $indexnya = option('index_bonus');
 
     if ($omset > 0){
-      $indexnya = option('index_bonus');
 
       $indexbonus = ($indexnya/100 * $omset);
 			
