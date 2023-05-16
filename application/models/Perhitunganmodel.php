@@ -310,12 +310,13 @@ class Perhitunganmodel extends CI_Model {
       $this->db->insert_batch('master_bonustemp_histori', $data_temp);
       $this->db->truncate('master_bonustemp');
 
-      $sisa_bonusxx['simpan_secureid'] = '8';
-      $sisa_bonusxx['simpan_name'] = 'SISA BONUS ITIR';
-      $sisa_bonusxx['simpan_amount'] = $return['simpanan_bonusx'];
-      $this->db->insert('master_simpan', $sisa_bonusxx);
+      if ($return['simpanan_bonusx'] > 0){
+	      $sisa_bonusxx['simpan_secureid'] = '8';
+	      $sisa_bonusxx['simpan_name'] = 'SISA BONUS ITIR';
+	      $sisa_bonusxx['simpan_amount'] = $return['simpanan_bonusx'];
+	      $this->db->insert('master_simpan', $sisa_bonusxx);
+	    }
     }
-
     return $return;
 	}
 
