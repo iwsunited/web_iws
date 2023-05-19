@@ -215,7 +215,16 @@ class Mainmodel extends CI_Model {
 	  curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 	  $output = curl_exec($ch);
 	  curl_close($ch);
-		return json_decode($output);
+		$a = json_decode($output);
+		if (isset($a)){
+			if (isset($a->isp)){
+				return $a->isp;
+			}else{
+				return 'Check Koneksi Anda';
+			}
+		}else{
+			return 'Check Koneksi Anda';
+		}
 	}
 
 	public function checkFormRegister90Days($value='')

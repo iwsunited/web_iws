@@ -74,7 +74,7 @@
             	</select>
             </div>
             <div class="col">
-              <label><h4>ISP ANDA : </h4><h3><a href="javascript:void(0)" id="back" class="text-blink"><?=$this->mainmodel->ok()->isp?></a></h3></label>
+              <label><h4>ISP ANDA : </h4><h3><a href="javascript:void(0)" id="back" class="text-blink"><?=$this->mainmodel->ok()?></a></h3></label>
             </div>
           <?= form_close(); ?>
           <div class="table-responsive ">
