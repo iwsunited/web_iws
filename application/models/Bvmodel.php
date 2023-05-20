@@ -121,8 +121,9 @@ class Bvmodel extends CI_Model {
 
 							$presentase_bonus 	= $get_paket->paket_pasangan;
 							$flashout 					= $this->bonusmodel->cek_flashout_index($data->secure_id, $get_paket->paket_flashout);
-
-							$this->bonus_generasi($data->secure_id);
+							if ($data->secure_id >= 64271){
+								$this->bonus_generasi($data->secure_id);
+							}
 							if ( $flashout == TRUE ) {
 								if ($data->secure_status != ''){
 									if ($data->secure_access != 99){
@@ -478,24 +479,13 @@ class Bvmodel extends CI_Model {
 		$int = 1;
 		foreach ($jaringan as $data) {
 			if ($data->secure_id != $secureid){ //karena data pertama adalah dirinya sendiri
-				if ($data->secure_id == '1642'){
-					$this->bonusmodel->add_bonus_ro($data->secure_id, '25000', 'GENERASIx');
-					$int += 1;
-				}else{
-					if ($int <= 3){
-						$this->db->where('bv_userid', $data->secure_id);
-						$bepe = $this->db->get('master_bv')->row();
-						if ($bepe->bv_amount >= 2000 ){
-							if ($this->cek_passed($data->secure_id)){
-								$this->bonusmodel->add_bonus_ro($data->secure_id, '25000', 'GENERASI');
-								$int += 1;
-								
-							}else{
-								$inser['simpan_secureid'] = $data->secure_id;
-								$inser['simpan_amount'] = '25000';
-								$inser['simpan_name'] = 'GENERASI';
-								$this->db->insert('master_simpan', $inser);
-							}
+				if ($int <= 3){
+					$this->db->where('bv_userid', $data->secure_id);
+					$bepe = $this->db->get('master_bv')->row();
+					if ($bepe->bv_amount >= 2000 ){
+						if ($this->cek_passed($data->secure_id)){
+							$this->bonusmodel->add_bonus_ro($data->secure_id, '25000', 'GENERASI');
+							$int += 1;
 						}else{
 							$inser['simpan_secureid'] = $data->secure_id;
 							$inser['simpan_amount'] = '25000';
@@ -503,8 +493,13 @@ class Bvmodel extends CI_Model {
 							$this->db->insert('master_simpan', $inser);
 						}
 					}else{
-						break;
+						$inser['simpan_secureid'] = $data->secure_id;
+						$inser['simpan_amount'] = '25000';
+						$inser['simpan_name'] = 'GENERASI';
+						$this->db->insert('master_simpan', $inser);
 					}
+				}else{
+					break;
 				}
 			}
 		}
