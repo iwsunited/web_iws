@@ -80,7 +80,7 @@ class Welcome extends CI_Controller {
 public function FunctionName($value='')
 {
 	echo "<pre>";
-	print_r ($this->jaringanmodel->get_sponsor_keatas('64210'));
+	print_r ($this->jaringanmodel->get_sponsor_keatas($value));
 	echo "</pre>";
 }
 
