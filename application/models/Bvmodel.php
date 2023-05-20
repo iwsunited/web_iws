@@ -476,7 +476,9 @@ class Bvmodel extends CI_Model {
 		$int = 1;
 		foreach ($jaringan as $data) {
 			if ($data->secure_id != $secureid){ //karena data pertama adalah dirinya sendiri
-				if ($data->secure_id != '1642'){
+				if ($data->secure_id == '1642'){
+					continue;
+				}else{
 					if ($int <= 3){
 						$this->db->where('bv_userid', $data->secure_id);
 						$bepe = $this->db->get('master_bv')->row();
