@@ -90,7 +90,7 @@ class Mainmodel extends CI_Model {
 
 	public function checkRegisterJaringan($value='')
 	{
-		$this->db->where('DATE(register_end)', date('Y-m-d', strtotime('-1 day')));
+		$this->db->where('DATE(register_end)', date('Y-m-d', strtotime('-30 day')));
 		$cek = $this->db->get('master_register');
 		
 		if ($cek->num_rows() > 0){
@@ -120,16 +120,15 @@ class Mainmodel extends CI_Model {
 						if ($cek->num_rows > 0){
 							$data_secure = $cek->row();
 							$this->db->where('member_id', $data_secure->secure_member_id);
-							$this->db->delete('master_member');
+							// $this->db->delete('master_member');
 
 							$this->db->where('bv_userid', $data_secure->secure_member_id);
-							$this->db->delete('master_bv');
+							// $this->db->delete('master_bv');
 						}
 						$this->db->where(['secure_posisi' => $data->register_posisi, 'secure_upline' => $data->register_upline,'secure_serial' => 'no_serial']);
-						$this->db->delete('master_secure');
+						// $this->db->delete('master_secure');
 
 						$this->db->where('pin_id', $pin->pin_id);
-						
 						$this->db->delete('master_pin');
 						$this->db->where('register_id', $data->register_id);
 						$this->db->delete('master_register');
