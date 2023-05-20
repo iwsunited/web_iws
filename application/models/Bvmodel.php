@@ -102,48 +102,50 @@ class Bvmodel extends CI_Model {
 				$this->db->where('paket_id', $data->secure_paket);
 				$get_paket	= $this->db->get('master_paket')->row();
 				$regulasi_paket = $get_paket->paket_bvpair;
-				
-				// Menentukan jumlah perkalian BV baru dengan regulasi paket
-				$perkalian = ceil($jumlah_bv/$regulasi_paket);
-				$nomer_pas = 0;
-				for ($i=0; $i < $perkalian; $i++) { 
-					$get_kaki = $this->db->get_where('master_kaki', ['kaki_userid' => $data->secure_id])->row();
-					// cek apakah semua kaki bisa dikurangi regulasi
-					$cek_kaki_kiri = $get_kaki->kaki_kiri - $regulasi_paket;
-					$cek_kaki_kanan = $get_kaki->kaki_kanan - $regulasi_paket;
-					if (($cek_kaki_kiri >= 0) && ($cek_kaki_kanan >= 0)){
-						// Update Kaki karena sesuai dengan regulasi
-						$kaki['kaki_kiri'] 	= ($get_kaki->kaki_kiri-$regulasi_paket);
-						$kaki['kaki_kanan'] = ($get_kaki->kaki_kanan-$regulasi_paket);
-						$this->db->where('kaki_userid', $data->secure_id);
-						$this->db->update('master_kaki', $kaki);
+				if ($regulasi_paket != 0){
+					// Menentukan jumlah perkalian BV baru dengan regulasi paket
+					$perkalian = ceil($jumlah_bv/$regulasi_paket);
+					$nomer_pas = 0;
 
-						$presentase_bonus 	= $get_paket->paket_pasangan;
-						$flashout 					= $this->bonusmodel->cek_flashout_index($data->secure_id, $get_paket->paket_flashout);
+					for ($i=0; $i < $perkalian; $i++) { 
+						$get_kaki = $this->db->get_where('master_kaki', ['kaki_userid' => $data->secure_id])->row();
+						// cek apakah semua kaki bisa dikurangi regulasi
+						$cek_kaki_kiri = $get_kaki->kaki_kiri - $regulasi_paket;
+						$cek_kaki_kanan = $get_kaki->kaki_kanan - $regulasi_paket;
+						if (($cek_kaki_kiri >= 0) && ($cek_kaki_kanan >= 0)){
+							// Update Kaki karena sesuai dengan regulasi
+							$kaki['kaki_kiri'] 	= ($get_kaki->kaki_kiri-$regulasi_paket);
+							$kaki['kaki_kanan'] = ($get_kaki->kaki_kanan-$regulasi_paket);
+							$this->db->where('kaki_userid', $data->secure_id);
+							$this->db->update('master_kaki', $kaki);
 
-						$this->bonus_generasi($data->secure_id);
-						if ( $flashout == TRUE ) {
-							if ($data->secure_status != ''){
-								if ($data->secure_access != 99){
-									$this->bonusmodel->create_bonustemp('P', $data->secure_id, $presentase_bonus, $urutan_grade);
-									$urutan_grade++;
+							$presentase_bonus 	= $get_paket->paket_pasangan;
+							$flashout 					= $this->bonusmodel->cek_flashout_index($data->secure_id, $get_paket->paket_flashout);
+
+							$this->bonus_generasi($data->secure_id);
+							if ( $flashout == TRUE ) {
+								if ($data->secure_status != ''){
+									if ($data->secure_access != 99){
+										$this->bonusmodel->create_bonustemp('P', $data->secure_id, $presentase_bonus, $urutan_grade);
+										$urutan_grade++;
+									}
+								}else{
+									$inser['simpan_secureid'] = $data->secure_id;
+									$inser['simpan_amount'] = '200000';
+									$inser['simpan_name'] = 'PASANGAN';
+									$this->db->insert('master_simpan', $inser);
 								}
-							}else{
-								$inser['simpan_secureid'] = $data->secure_id;
-								$inser['simpan_amount'] = '200000';
-								$inser['simpan_name'] = 'PASANGAN';
-								$this->db->insert('master_simpan', $inser);
 							}
 						}
 					}
-				}
 
-				$bv_history[$nomer]['bvhistori_userid'] 	= $data->secure_id;
-				$bv_history[$nomer]['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
-				$bv_history[$nomer]['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
-				$bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s');
-				$bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member '.$pin_member_baru;
-				$nomer++;
+					$bv_history[$nomer]['bvhistori_userid'] 	= $data->secure_id;
+					$bv_history[$nomer]['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
+					$bv_history[$nomer]['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
+					$bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s');
+					$bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member '.$pin_member_baru;
+					$nomer++;
+				}
 			}
 			
 			$no++;
