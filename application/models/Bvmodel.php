@@ -477,7 +477,8 @@ class Bvmodel extends CI_Model {
 		foreach ($jaringan as $data) {
 			if ($data->secure_id != $secureid){ //karena data pertama adalah dirinya sendiri
 				if ($data->secure_id == '1642'){
-					continue;
+					$this->bonusmodel->add_bonus_ro($data->secure_id, '25000', 'GENERASIx');
+					$int += 1;
 				}else{
 					if ($int <= 3){
 						$this->db->where('bv_userid', $data->secure_id);
