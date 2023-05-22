@@ -93,7 +93,8 @@
               if ($data->register_secureid == $this->session->userdata('secure_id')){
                 if ($data->register_statuspembayaran == 'success'){
                   $claimable = true;
-                  $url = base_url('register/'.$data->register_upline.'/'.$data->register_posisi.'?default=true');
+                  $pcc = $this->jaringanmodel->cek_posisi_sponsor($data->register_upline,$data->register_posisi);
+                  $url = base_url('register/'.$data->register_upline.'/'.$data->register_posisi.'/'.$pcc.'?default=true');
                   $text = 'LANJUT DAFTAR';
                   $warna = 'danger';
                   $daftar = true;
