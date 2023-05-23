@@ -1079,7 +1079,7 @@ class Admintable extends CI_Controller {
       if (get('status') == 'terkirim'){
         $row[] = date('d F Y H:i:s', strtotime($view->bonus_senddate));
       }
-
+      $hasil_potongan = $view->bonus_amount;
       $row[] = $view->secure_username;
       $row[] = $view->member_nama;
       $row[] = $view->bank_nama;
