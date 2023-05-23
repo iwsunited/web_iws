@@ -11,15 +11,15 @@ class Bonusmodel extends CI_Model {
 	
 	}
 
-	public function antrikan_bonus_generasi_titik($nama_bonus = 'GENERASI')
+	public function antrikan_bonus_generasi_titik($nama_bonus = 'TITIK')
 	{
 		// $bonus_secureid = array();
-		$this->db->order_by('bonus_id', 'asc');
-		$this->db->group_by('bonus_secureid');
-		$this->db->where('bonus_name', $nama_bonus);
-		$this->db->where('bonus_status', 'hide');
 		$this->db->select('*');
 		$this->db->select_sum('bonus_amount');
+		$this->db->order_by('bonus_id', 'asc');
+		$this->db->where('bonus_name', $nama_bonus);
+		$this->db->where('bonus_status', 'hide');
+		$this->db->group_by('bonus_secureid');
 		$bonus = $this->db->get('master_bonus')->result();
 		$i = 0;
 		foreach ($bonus as $data) {
@@ -34,26 +34,31 @@ class Bonusmodel extends CI_Model {
 				$i++;
 			}
 		}
-		if (isset($bonus_secureid)){
 
+		if (isset($bonus_secureid)){
 			foreach ($bonus_secureid as $kirim) {
 				$this->db->order_by('bonus_id', 'asc');
 				$this->db->where('bonus_secureid', $kirim['secureid']);
 				$this->db->where('bonus_name', $nama_bonus);
 				$this->db->where('bonus_status', 'hide');
-				$bonus2 = $this->db->get('master_bonus')->result();
+				$bonus2 = $this->db->get('master_bonus')->result_array();
 				$amount = 0;
 				foreach ($bonus2 as $data2) {
 					if ($amount < ($kirim['perkalian'] * 200000)){
-						$amount += $data2->bonus_amount;
-						$this->db->where('bonus_id', $data2->bonus_id);
-						$ubah['bonus_status'] = 'antri';
-						$this->db->update('master_bonus', $ubah);	
+						$amount += $data2['bonus_amount'];
+						$this->db->insert('master_bonus_pindahan_gen_tit', $data2);
+						$this->db->where('bonus_id', $data2['bonus_id']);
+						$this->db->delete('master_bonus');
 					}
 				}
+				$insrt['bonus_name'] = $nama_bonus;
+				$insrt['bonus_amount'] = '200000';
+				$insrt['bonus_secureid'] = $kirim['secureid'];
+				$insrt['bonus_status'] = 'antri';
+				$insrt['bonus_notes'] = 'KUMPULAN BONUS TITIK';
+				$this->db->insert('master_bonus', $insrt);
 			}
 		}
-
 	}
 
 	public function add_bonus_ro($userid='', $amount='0', $title='CASHBACK')
