@@ -794,8 +794,7 @@ class Admintablemodel extends CI_Model {
 			}
 
 	  	$this->db->group_by('secure_id,bonus_status,DATE(bonus_date)');
-	  	$this->db->select('bonus_secureid,bonus_notes,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id,bank_nama,member_nama_rekening,member_no_rekening,bank_id,member_bank,bonus_senddate,GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name, COUNT(bonus_name) as jml');
-	  	$this->db->select_sum('bonus_amount as bonus_amounts');
+	  	$this->db->select('bonus_secureid,bonus_notes,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id,bank_nama,member_nama_rekening,member_no_rekening,bank_id,member_bank,bonus_senddate,GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name, COUNT(bonus_name) as jml, SUM(bonus_amount)  as bonus_amounts');
 	  	switch ($_GET['order'][0]['column']) {
 	  		case '1':
 	  			$ordering = ($status == 'terkirim')? 'bonus_date' : '';
