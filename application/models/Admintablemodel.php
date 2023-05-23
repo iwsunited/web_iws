@@ -764,10 +764,8 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 	  	if ($khusus == 'khusus_bni'){
 	  		$this->db->where('bank_id >', '1');
-	  		// $this->db->where('bank_id >', '2');
 	  	}else if ($khusus == 'khusus_bri'){
 	  		$this->db->where('bank_id', '2');
-	  		// $this->db->where('bank_id >', '2');
 	  	}
 
 	  	if (($datemin != '') && ($status != 'antri') && ($status != 'hide')){
@@ -799,7 +797,6 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->group_by('bonus_status');
 	  	$this->db->group_by('date(bonus_date)');
 	  	$this->db->select('bonus_secureid,bonus_notes,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id,bank_nama,member_nama_rekening,member_no_rekening,bank_id,member_bank,bonus_senddate');
-
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
@@ -850,16 +847,14 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 	  	if ($khusus == 'khusus_bni'){
 	  		$this->db->where('bank_id >', '1');
-	  		// $this->db->where('bank_id >', '2');
 	  	}else if ($khusus == 'khusus_bri'){
 	  		$this->db->where('bank_id', '2');
-	  		// $this->db->where('bank_id >', '2');
 	  	}
 
-	  	if (($datemin != '') && ($status != 'antri')){
+	  	if (($datemin != '') && ($status != 'antri') && ($status != 'hide')){
 	  		$this->db->where('DATE(bonus_date) >= ', date('Y-m-d', strtotime($datemin)));
 	  	}
-	  	if (($datemax != '') && ($status != 'antri')){
+	  	if (($datemax != '') && ($status != 'antri') && ($status != 'hide')){
 	  		$this->db->where('DATE(bonus_date) <= ', date('Y-m-d', strtotime($datemax)));
 	  	}
 
@@ -885,7 +880,6 @@ class Admintablemodel extends CI_Model {
 	  	$this->db->group_by('bonus_status');
 	  	$this->db->group_by('date(bonus_date)');
 	  	$this->db->select('bonus_secureid,bonus_notes,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id,bank_nama,member_nama_rekening,member_no_rekening,bank_id,member_bank,bonus_senddate');
-
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
 	  	$this->db->select('COUNT(bonus_name) as jml');
 	  	$this->db->select_sum('bonus_amount');
