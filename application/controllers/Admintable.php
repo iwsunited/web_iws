@@ -446,7 +446,7 @@ class Admintable extends CI_Controller {
       $no++;
       $row = array();
       $row[] = $no;
-      $hasil_potongan = $view->bonus_amount;
+      $hasil_potongan = $view->bonus_amounts;
       if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Month')) ){
         $hasil_potongan -= (0.05 * $hasil_potongan);
       }
