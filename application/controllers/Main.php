@@ -26,9 +26,10 @@ class Main extends CI_Controller {
 			if ($_SERVER['HTTP_HOST'] != 'localhost'){
 				$this->cek_mutasi();
 			}
+			$this->bonusmodel->antrikan_bonus_kemarin();
+
 			$this->bonusmodel->antrikan_bonus_generasi_titik('GENERASI');
 			$this->bonusmodel->antrikan_bonus_generasi_titik('TITIK');
-			$this->bonusmodel->antrikan_bonus_kemarin();
 			option_update('running_modul', $date);
 		}
 	}
