@@ -796,8 +796,8 @@ class Admintablemodel extends CI_Model {
 			}
 
 	  	$this->db->group_by('secure_id');
-	  	$this->db->group_by('date(bonus_date)');
 	  	$this->db->group_by('bonus_status');
+	  	$this->db->group_by('date(bonus_date)');
 	  	$this->db->select('bonus_secureid,bonus_notes,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id,bank_nama,member_nama_rekening,member_no_rekening,bank_id,member_bank,bonus_senddate');
 
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
@@ -882,8 +882,8 @@ class Admintablemodel extends CI_Model {
 			}
 
 	  	$this->db->group_by('secure_id');
-	  	$this->db->group_by('date(bonus_date)');
 	  	$this->db->group_by('bonus_status');
+	  	$this->db->group_by('date(bonus_date)');
 	  	$this->db->select('bonus_secureid,bonus_notes,secure_username,member_nama,bonus_date,bonus_amount,bonus_status,bonus_id,bank_nama,member_nama_rekening,member_no_rekening,bank_id,member_bank,bonus_senddate');
 
 	  	$this->db->select('GROUP_CONCAT((bonus_name) SEPARATOR "," ) as bonus_name');
