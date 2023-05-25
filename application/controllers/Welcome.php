@@ -24,10 +24,10 @@ class Welcome extends CI_Controller {
 	// LIST TABLE YANG HARUS DIUBAH SAAT LAUNCHING
 	// TABLE PAKET BV 1000, bv pair diubah menjadi 2000 bukan 1000 lagi
 
-	public function get_tokens($a='20220101',$b='20221231')
+	public function get_tokens($a='GENERASI')
 	{
 		$this->load->library('bni');
-		$a = $this->bni->cek_mutasi($a,$b);
+		$a = $this->bni->get_balance();
 		echo "<pre>";
 		print_r ($a);
 		echo "</pre>";
