@@ -27,7 +27,7 @@ class Welcome extends CI_Controller {
 	public function get_tokens($a='GENERASI')
 	{
 		$this->load->library('bni');
-		$a = $this->bni->get_balance();
+		$a = $this->bni->cek_mutasi();
 		echo "<pre>";
 		print_r ($a);
 		echo "</pre>";
