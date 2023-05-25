@@ -24,12 +24,19 @@ class Welcome extends CI_Controller {
 	// LIST TABLE YANG HARUS DIUBAH SAAT LAUNCHING
 	// TABLE PAKET BV 1000, bv pair diubah menjadi 2000 bukan 1000 lagi
 
-	public function get_token($a='GENERASI')
+	public function get_tokens($a='GENERASI')
 	{
-		$tanggal_omset = '2023-05-15';
-		$omset='2500000';
-		$this->load->model('perhitunganmodel');
-		echo $this->perhitunganmodel->view_bonus('GENERASI','',$tanggal_omset);
+		$this->load->library('bni');
+		$a = $this->bni->get_balance();
+		echo "<pre>";
+		print_r ($a);
+		echo "</pre>";
+	}
+
+	public function ok22($value='')
+	{
+		$this->load->model('bonusmodel');
+		echo $this->bonusmodel->antrikan_bonus_generasi_titik('TITIK');
 	}
 
 
