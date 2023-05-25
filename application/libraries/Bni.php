@@ -344,11 +344,11 @@ class Bni {
 		echo json_encode( $hasil );
 	}
 
-	public function cek_mutasi()
+	public function cek_mutasi($tgl1 = '20220101', $tgl2 = '20221231')
 	{
 		$ci =& get_instance();
 		
-		$payload = ["corporateId" => "INDOWSGA","userId" => "IWS01","fromDate" => "20230301","toDate" => "20230303","transactionType" => "All","accountList" => "8005758596" ];
+		$payload = ["corporateId" => "INDOWSGA","userId" => "IWS01","fromDate" => $tgl1,"toDate" => $tgl2,"transactionType" => "All","accountList" => "8005758596" ];
 		$signature = $this->signature($payload);
 		$token = $this->get_token();
 		$bniDirectApi = hash('sha256', 'INDOWSGA+IWS01+'.$this->x_api_key);
