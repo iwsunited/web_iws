@@ -59,11 +59,11 @@
         "serverSide": true, 
         "orderMulti": false,
         "columnDefs": [{ 
-            "targets": [ 5 ], 
+            "targets": [ 0,5 ], 
             "orderable": false, 
             "searchable": false,
         }],
-        "order": [[1, 'desc']], 
+        "order": [[2, 'desc']], 
         "ordering" : true,
         "ajax": {
             "url": '<?php echo base_url('admintable/jurnalumum')?>',
