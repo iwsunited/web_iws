@@ -2810,23 +2810,23 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->where('DATE(keuanganjurnalumum_date) <= ', date('Y-m-d', strtotime($date_end)));
 	  	}
 	  	switch ($_GET['order'][0]['column']) {
-	  		case '1':
+	  		case '0':
 	  			$ordering = 'keuanganjurnalumum_id';
 	  			break;
-	  		case '2':
+	  		case '1':
 	  			$ordering = 'keuanganjurnalumum_status';
 	  			break;
-	  		case '3':
-	  			$ordering = 'keuanganjurnalumum_id';
+	  		case '2':
+	  			$ordering = 'keuanganjurnalumum_date';
 	  			break;
-	  		case '4':
+	  		case '3':
 	  			$ordering = 'keuanganjurnalumum_ket';
 	  			break;
-	  		case '5':
-	  			$ordering = 'keuanganjurnalumum_nominal';
+	  		case '4':
+	  			$ordering = 'cast(keuanganjurnalumum_nominal as unsigned)';
 	  			break;
 	  		default:
-	  			$ordering = 'keuanganjurnalumum_id';
+	  			$ordering = 'keuanganjurnalumum_date';
 	  			break;
 	  	}
 	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
