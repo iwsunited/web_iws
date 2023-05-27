@@ -2322,7 +2322,22 @@ class Adminmodel extends CI_Model {
   //   return $return;
 	// }
 
-
+	public function transfer_bkk($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		
+		if ($return['status']){
+			$upda['keuanganjurnalumum_status'] = strtolower(post('mybutton'));
+			$this->db->where('keuanganjurnalumum_id', post('id'));
+			$this->db->update('office_keuanganjurnalumum', $upda);
+			$return['type'] = 'success';
+			$return['message'] = 'Set Ke '. post('mybutton');	
+		}
+	
+		return $return;
+	}
 }
 
 /* End of file  */

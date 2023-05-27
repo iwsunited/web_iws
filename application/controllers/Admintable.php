@@ -2219,6 +2219,43 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   }  
 
+  function jurnalumum(){
+
+    $list = $this->admintablemodel->get_jurnalumum(get('mindate'), get('maxdate'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $kode_awal = json_decode($view->keuanganjurnalumum_data)[0]->kode;
+      $ref = strtoupper($view->keuanganjurnalumum_type.'-'.date('ymd')).'-'.$kode_awal;
+      $row[] = $ref;
+      $row[] = humanize($view->keuanganjurnalumum_status);
+      $row[] = date('d F Y', strtotime($view->keuanganjurnalumum_date));
+      $row[] = $view->keuanganjurnalumum_ket;
+      $row[] = uang($view->keuanganjurnalumum_nominal);
+      $edit = '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Lihat Detail" 
+          data-href="'.base_url('adminmodal/jurnalkasbank?id='.$view->keuanganjurnalumum_id).'" 
+          class="btn btn-sm btn-success ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-desktop"></i>
+        </button>';
+      $row[] = $edit; 
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_jurnalumum(get('mindate'), get('maxdate')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_jurnalumum(get('mindate'), get('maxdate')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
 }
 
 /* End of file  */

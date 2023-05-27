@@ -15,11 +15,11 @@
               <div>
                 <h3 class="text-white mb-0">
                 	<?php 
-                		echo 'Credit : '.angka($this->smsmodel->cekBalance()->credit);
+                		echo $this->smsmodel->cekBalance();
                 	?>
                 </h3>
                 <?php 
-                  $tnggal_habis = $this->smsmodel->cekBalance()->expired;
+                  $tnggal_habis = $this->smsmodel->cekExpired();
                   $kasiknotif = date('d-m-Y', strtotime($tnggal_habis.'-4 days'));
                   $blink = (date('d-m-Y', strtotime($kasiknotif)) <= date('d', strtotime("24"))) ? 'text-blink':'';?>
 
