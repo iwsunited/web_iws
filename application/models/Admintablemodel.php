@@ -2817,7 +2817,7 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'keuanganjurnalumum_status';
 	  			break;
 	  		case '3':
-	  			$ordering = 'keuanganjurnalumum_date';
+	  			$ordering = 'keuanganjurnalumum_id';
 	  			break;
 	  		case '4':
 	  			$ordering = 'keuanganjurnalumum_ket';
@@ -2826,7 +2826,7 @@ class Admintablemodel extends CI_Model {
 	  			$ordering = 'keuanganjurnalumum_nominal';
 	  			break;
 	  		default:
-	  			$ordering = 'keuanganjurnalumum_date';
+	  			$ordering = 'keuanganjurnalumum_id';
 	  			break;
 	  	}
 	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
