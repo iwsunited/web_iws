@@ -2796,6 +2796,62 @@ class Admintablemodel extends CI_Model {
 	  }
   ////////////////////////////////////////
 
+
+	////////////////////////////////////////
+	// ALL JURNAL UMUM
+	  function get_jurnalumum($date_start = '', $date_end = '')
+	  {
+	  	$this->db->where('keuanganjurnalumum_costcenter', 'H0');
+	  	$this->db->where('keuanganjurnalumum_type', 'BKK');
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(keuanganjurnalumum_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(keuanganjurnalumum_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'keuanganjurnalumum_id';
+	  			break;
+	  		case '2':
+	  			$ordering = 'keuanganjurnalumum_status';
+	  			break;
+	  		case '3':
+	  			$ordering = 'keuanganjurnalumum_date';
+	  			break;
+	  		case '4':
+	  			$ordering = 'keuanganjurnalumum_ket';
+	  			break;
+	  		case '5':
+	  			$ordering = 'keuanganjurnalumum_nominal';
+	  			break;
+	  		default:
+	  			$ordering = 'keuanganjurnalumum_date';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['office_keuanganjurnalumum']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_jurnalumum($date_start = '', $date_end = '')
+	  {
+	  	$this->db->where('keuanganjurnalumum_costcenter', 'H0');
+	  	$this->db->where('keuanganjurnalumum_type', 'BKK');
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(keuanganjurnalumum_date) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(keuanganjurnalumum_date) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
+	    $this->_get_datatables_query(['office_keuanganjurnalumum']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 

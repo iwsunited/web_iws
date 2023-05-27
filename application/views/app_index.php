@@ -24,6 +24,7 @@
   <script src="<?=base_url('assets/plugin/sweet-alert/sweetalert.min.js')?>"></script>
   <script src="<?=base_url('assets/plugin/jquery-loading/jquery.loading.js')?>"></script> 
   <script src="<?=base_url('assets/js/select2.min.js')?>"></script>
+  <script src="<?=base_url('assets')?>/plugin/autonumeric/autonumeric.js"></script>
 
   
   <style type="text/css">

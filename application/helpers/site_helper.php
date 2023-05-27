@@ -1,5 +1,17 @@
 <?php  if ( ! defined('BASEPATH')) exit('No direct script access allowed');
 
+	function is_connected($value='')
+	{
+    $connected = @fsockopen("google.com", 80); 
+    if ($connected){
+        $is_conn = true; //action when connected
+        fclose($connected);
+    }else{
+        $is_conn = false; //action in connection failure
+    }
+    return $is_conn;
+	}
+
 	function set_title($title) {
 	    $ci =& get_instance();
 	    $ci->header_title = $title;

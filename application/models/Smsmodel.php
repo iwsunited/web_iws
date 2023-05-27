@@ -18,7 +18,20 @@ class Smsmodel extends CI_Model {
 	public function cekBalance(){
 		ini_set("allow_url_fopen", 1);
 		// return json_decode(json_decode(json_encode(file_get_contents('https://gsm.zenziva.net/api/balance/?userkey=20t1ni&passkey=f506661d6e034134bf97b137'))));
-		return json_decode(json_decode(json_encode(file_get_contents($this->url.'balance/?userkey='.$this->userkey.'&passkey='.$this->passkey))));
+		if (is_connected()){
+			return 'Credit' .angka(json_decode(json_decode(json_encode(file_get_contents($this->url.'balance/?userkey='.$this->userkey.'&passkey='.$this->passkey))))->credit);
+		}else{
+			return 'ERROR';
+		}
+	}
+
+	public function cekExpired($value='')
+	{
+		if ($this->cekBalance() != 'ERROR'){
+			return $this->cekBalance()->expired;
+		}else{
+			return '#############';
+		}
 	}
 
 	public function send_wa($tel='', $message = '')
