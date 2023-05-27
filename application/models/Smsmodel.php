@@ -27,8 +27,8 @@ class Smsmodel extends CI_Model {
 
 	public function cekExpired($value='')
 	{
-		if ($this->cekBalance() != 'ERROR'){
-			return $this->cekBalance()->expired;
+		if (is_connected()){
+			return json_decode(json_decode(json_encode(file_get_contents($this->url.'balance/?userkey='.$this->userkey.'&passkey='.$this->passkey))))->expired;
 		}else{
 			return '#############';
 		}
