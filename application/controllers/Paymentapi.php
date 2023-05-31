@@ -185,7 +185,7 @@ class Paymentapi extends CI_Controller {
 		$text_wa = 'Silahkan lakukan pembayaran Anda melalui Portal pilihan Anda.';
 
 		// cek limit pembayaran
-		if (date('d-m-Y H:i:s') > $date_limit) {
+		if (strtotime(date('d-m-Y H:i:s')) > strtotime($date_limit)){
 			$data['status'] = false;
 			$data['message'] = 'Anda tidak memproses pembelian ini. Karena waktu pembayaran sudah habis, silahkan lakukan pembelian ulang';
 		}else{
@@ -260,7 +260,7 @@ class Paymentapi extends CI_Controller {
 		$text_wa = 'Silahkan lakukan pembayaran Anda melalui Portal pilihan Anda.';
 
 		// cek limit pembayaran
-		if (date('Y-m-d H:i:s') > $invite->themeundangan_limit) {
+		if (strtotime(date('d-m-Y H:i:s')) > strtotime($invite->themeundangan_limit)) {
 			$data['status'] = false;
 			$data['message'] = 'Anda tidak dapat mengikuti event tersebut karena tenggang waktu pembayaran telah habis';
 			$object_upd['undangan_status'] = 'skip';
