@@ -180,7 +180,7 @@ class Paymentapi extends CI_Controller {
 		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
 		$user = $this->db->get_where('master_secure', ['secure_id' => post('secureid')])->row();
 		
-		$date_limit = date('d-m-Y H:i:s', strtotime($user->secure_created."+24 Hours"));
+		$date_limit = date('d-m-Y H:i:s', strtotime($user->secure_created."+1 Day"));
 		$data['status'] = true;
 		$text_wa = 'Silahkan lakukan pembayaran Anda melalui Portal pilihan Anda.';
 
