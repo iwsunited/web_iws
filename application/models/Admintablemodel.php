@@ -208,13 +208,13 @@ class Admintablemodel extends CI_Model {
 	  		case '3':
 	  			$ordering = 'secure_sponsor';
 	  			break;
-	  		case '6':
+	  		case '7':
 	  			$ordering = 'secure_jmlkiri';
 	  			break;
-	  		case '7':
+	  		case '8':
 	  			$ordering = 'secure_jmlkanan';
 	  			break;
-	  		case '8':
+	  		case '9':
 	  			$ordering = 'secure_created';
 	  			break;
 	  		default:
