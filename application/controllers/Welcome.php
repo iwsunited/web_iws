@@ -26,11 +26,10 @@ class Welcome extends CI_Controller {
 		$this->db->where('bonus_name', 'TITIK');
 		$this->db->where('bonus_status', 'hide');
 		$a = $this->db->get('master_bonus');
-		echo $a->num_rows();
-		echo "<pre>";
-	 	print_r ($a->result());
-	 	echo "</pre>"; 
-
+		
+		foreach ($a->result() as $data) {
+			$this->isaldomodel->add_bonus($data->bonus_secureid, '10000', 'TITIK');
+		}
 	}
 
 	public function view_bonus($value='TITIK', $user = '', $tanggal='')
