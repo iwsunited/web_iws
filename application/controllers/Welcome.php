@@ -26,6 +26,7 @@ class Welcome extends CI_Controller {
 		$this->db->where('bonus_secureid >=', '64499');
 		$this->db->where('bonus_date >=', '2023-05-06 00:00:00');
 		$this->db->where('bonus_date <=', '2023-06-24 23:23:00');
+		$this->db->order_by('bonus_secureid', 'asc');
 		$a = $this->db->get('master_bonus');
 
 		echo "<pre>";
