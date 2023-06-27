@@ -29,15 +29,14 @@ class Welcome extends CI_Controller {
 		$this->db->order_by('bonus_secureid', 'asc');
 		$a = $this->db->get('master_bonus');
 
-		echo "<pre>";
-		print_r ($a->result());
-		echo "</pre>";
+		foreach ($a->result() as $data) {
+			$this->db->where('saldo_secureid', $data->bonus_secureid);
+			$saldo = $this->db->get('master_saldo')->row();
 
-		// foreach ($a->result() as $data) {
-		// 	echo "<pre>";
-		// 	print_r ($data);
-		// 	echo "</pre>";
-		// }
+			$updt['saldo_masuk'] = $saldo->saldo_masuk + 10000;
+			$this->db->where('saldo_secureid', $data->bonus_secureid);
+			$this->db->update('master_saldo', $updt);
+		}
 	}
 
 	public function isoTime($amount='200000')
