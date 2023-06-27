@@ -1,0 +1,113 @@
+
+  <div class="page-breadcrumb">
+    <div class="row">
+      <div class="col-5 align-self-center">
+        <h4 class="page-title"><i class="mdi mdi-credit-card"></i> BONUS GENERASI & TITIK</h4>
+        <div class="d-flex align-items-center">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="<?=base_url('')?>">Home</a></li>
+              <li class="breadcrumb-item"><a href="<?=base_url('')?>">Bonus</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Bonus Generasi & Titik</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+    
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+        <div class="card">
+          <div class="card-body">
+          Filter Tanggal 
+          <?php echo form_open('', array('class' => 'form-inline mb-2'), null); ?> 
+              <div class="form-group">
+                <input type="date" name="dari_tanggal" id="min" value="<?php echo date('Y-m-d', strtotime('-1 day')) ?>" class="form-control" placeholder="Dari tanggal" >
+              </div>&nbsp;<i class="mdi mdi-minus"></i>&nbsp;
+              <div class="form-group">
+                <input type="date" name="sampai_tanggal" id="max" value="<?php echo date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
+              </div>
+          <?= form_close(); ?>
+          
+          
+          
+          <div class="table-responsive ">
+            <table id="data_table" class="display" style="width:100%">
+              <thead>
+                <tr> 
+                  <th width="2%">NO.</th> 
+                  <th width="15%">NAMA BONUS</th> 
+                  <th width="25%">TANGGAL DIDAPAT </th>
+                  <th width="24%">JUMLAH</th> 
+                </tr>
+              </thead>
+              <tfoot>
+                <?php 
+                  $secureid = secureid();
+                  $ci =& get_instance();
+                  $ci->load->model('perhitunganmodel');
+                  $bonus_titik  = $ci->perhitunganmodel->show_bonus('TITIK', $secureid,'ALL');
+                  $bonus_generasi = $ci->perhitunganmodel->show_bonus('GENERASI', $secureid,'ALL');
+                ?>
+                <tr>
+                  <th colspan="3" style="border-top:1px solid #000;" class="text-right">BONUS GENERASI : </th>
+                  <th colspan="1" style="border-top:1px solid #000;"><?php echo uang($bonus_generasi) ;?></th>
+                </tr>
+                <tr>
+                  <th colspan="3" style="border-top:1px solid #000;" class="text-right">BONUS TITIK : </th>
+                  <th colspan="1" style="border-top:1px solid #000;"><?php echo uang($bonus_titik) ;?></th>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+ </div>
+  <script type="text/javascript">
+
+    var table;
+    $(document).ready(function() {
+      //datatables
+      table = $('#data_table').DataTable({ 
+          "processing": true, 
+          "serverSide": true, 
+          "order": [[2, 'desc']], 
+          "orderMulti": false,
+          "ajax": {
+              "url": "<?php echo base_url('usertable/get_bonus_gentit')?>",
+              "type": "GET",
+              "data": function(data){
+                data.mindate = $('#min').val();
+                data.maxdate = $('#max').val();
+              }
+          },
+          "columnDefs": [{ 
+              "targets": [ 0,3 ], 
+              "orderable": false, 
+              "searchable": false,
+          }],
+
+          "bFilter": true,
+          "dom": 'lBfrtip', //lBfrtip
+          "buttons": [
+            {
+              "text": '<i class="fa fa-retweet" title="Reload"></i>',
+              "className": 'btn btn-success float-right ml-1',
+              "action": function ( e, dt, node, config ) {
+                $('#data_table').DataTable().ajax.reload();  
+              }
+            }
+          ],
+            
+    });
+
+    table.buttons().container().appendTo( $('.placing', table.table().container() ) );
+
+    $('#min, #max').change( function() {
+        $('#data_table').DataTable().ajax.reload();  
+    } );
+
+    });
+  </script>

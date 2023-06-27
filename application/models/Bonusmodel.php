@@ -8,7 +8,7 @@ class Bonusmodel extends CI_Model {
 	{
 		parent::__construct();
 		$this->load->model('officemodel');
-	
+		$this->load->model('isaldomodel');
 	}
 
 	public function antrikan_bonus_generasi_titik($nama_bonus = 'TITIK')

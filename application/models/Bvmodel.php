@@ -8,6 +8,8 @@ class Bvmodel extends CI_Model {
 	{
 		parent::__construct();
 		$this->load->model('jaringanmodel');
+		$this->load->model('isaldomodel');
+		$this->load->model('officemodel');
 	}
 
 	public function insertRsp($jumlah_rsp, $member)
@@ -21,7 +23,6 @@ class Bvmodel extends CI_Model {
 
 	public function insertBv($jumlah_bv, $user, $cek_pangkat='yes')
 	{
-		$this->load->model('officemodel');
 		$member_baru = $user->secure_id;
 		$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv >=' => $jumlah_bv, 'paket_active' => 'T'])->row()->paket_sponsor; 
 		$this->bonusmodel->add_bonus($user, $nominal_bonus_sponsor);
@@ -158,7 +159,6 @@ class Bvmodel extends CI_Model {
 
 	public function insertBv_langsung_bonus_tanpa_index($jumlah_bv, $user, $cek_pangkat='yes')
 	{
-		$this->load->model('officemodel');
 		$member_baru = $user->secure_id;
 		$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv >=' => $jumlah_bv, 'paket_active' => 'T'])->row()->paket_sponsor; 
 		$this->bonusmodel->add_bonus($user, $nominal_bonus_sponsor);
@@ -315,7 +315,6 @@ class Bvmodel extends CI_Model {
 
 	public function insertBv_fix($jumlah_bv, $user, $cek_pangkat='yes')
 	{
-		$this->load->model('officemodel');
 		$member_baru = $user->secure_id;
 		
 		$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv >=' => $jumlah_bv, 'paket_active' => 'T'])->row()->paket_sponsor; 
@@ -484,7 +483,8 @@ class Bvmodel extends CI_Model {
 					$bepe = $this->db->get('master_bv')->row();
 					if ($bepe->bv_amount >= 2000 ){
 						if ($this->cek_passed($data->secure_id)){
-							$this->bonusmodel->add_bonus_ro($data->secure_id, '25000', 'GENERASI');
+							// $this->bonusmodel->add_bonus_ro($data->secure_id, '25000', 'GENERASI');
+							$this->isaldomodel->add_bonus($data->secure_id, '25000', 'GENERASI');
 							$int += 1;
 						}else{
 							$inser['simpan_secureid'] = $data->secure_id;
@@ -515,7 +515,8 @@ class Bvmodel extends CI_Model {
 					$this->db->where('bv_userid', $data->secure_id);
 					$bepe = $this->db->get('master_bv')->row();
 					if ($bepe->bv_amount >= 2000 ){
-						$this->bonusmodel->add_bonus_ro($data->secure_id, '10000', 'TITIK');
+						// $this->bonusmodel->add_bonus_ro($data->secure_id, '10000', 'TITIK');
+						$this->isaldomodel->add_bonus($data->secure_id, '10000', 'TITIK');
 						$int += 1;
 					}
 				}else{

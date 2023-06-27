@@ -2852,6 +2852,57 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// I-SALDO
+	  function get_isaldo($status = '')
+	  {
+	  	$this->db->join('master_secure', 'secure_id = withdrawl_secureid', 'left');
+	  	$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	$this->db->where('withdrawl_for', 'WITHDRAWL');
+	  	if ($status != ''){
+	  		$this->db->where('withdrawl_status', $status);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'withdrawl_date';
+	  			break;
+	  		case '1':
+	  			$ordering = 'withdrawl_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'withdrawl_for';
+	  			break;
+	  		case '3':
+	  			$ordering = 'withdrawl_amount';
+	  			break;
+	  		default:
+	  			$ordering = 'withdrawl_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_withdrawl', 'master_secure','master_member','master_bank']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_isaldo($status = '')
+	  {	
+	  	$this->db->join('master_secure', 'secure_id = withdrawl_secureid', 'left');
+	  	$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	$this->db->where('withdrawl_for', 'WITHDRAWL');
+	  	if ($status != ''){
+	  		$this->db->where('withdrawl_status', $status);
+	  	}
+	    $this->_get_datatables_query(['master_withdrawl', 'master_secure','master_member','master_bank']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 
