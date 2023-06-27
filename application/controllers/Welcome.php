@@ -26,9 +26,9 @@ class Welcome extends CI_Controller {
 		$this->db->where('bonus_status', 'hide');
 		$a = $this->db->get('master_bonus');
 		echo $a->num_rows();
-		echo "<pre>";
-	 	print_r ($a->result());
-	 	echo "</pre>"; 
+		// echo "<pre>";
+	 	// print_r ($a->result());
+	 	// echo "</pre>"; 
 	}
 
 	public function view_bonus($value='TITIK', $user = '', $tanggal='')
