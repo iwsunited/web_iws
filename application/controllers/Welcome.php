@@ -20,11 +20,10 @@ class Welcome extends CI_Controller {
 	 */
 
 
-	public function get_bonussss($tgl = '2023-05-6', $tgl2 = '2023-05-10', $value='')
+	public function get_bonussss($tgl = '2023-05-6', $tgl2 = '2023-05-10', $value='',$mode='hide')
 	{
-
-		$this->db->where('bonus_name', 'TITIK');
-		$this->db->where('bonus_status', 'arsip');
+		$this->db->where('bonus_name', 'GENERASI');
+		$this->db->where('bonus_status', $mode);
 		$this->db->where('date(bonus_date) >=', date('Y-m-d', strtotime($tgl)));
 		$this->db->where('date(bonus_date) <=', date('Y-m-d', strtotime($tgl2)));
 		$a = $this->db->get('master_bonus');
