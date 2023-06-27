@@ -87,7 +87,7 @@
         "serverSide": true, 
         "orderMulti": false,
         "columnDefs": [{ 
-            "targets": [ 10 ], 
+            "targets": [ 4,5,6,10 ], 
             "orderable": false, 
             "searchable": false,
         }],
