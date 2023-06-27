@@ -35,7 +35,7 @@ class Welcome extends CI_Controller {
 		if ($value == 'do'){
 		
 			foreach ($a->result() as $data) {
-				$this->isaldomodel->add_bonus($data->bonus_secureid, '10000', 'TITIK');
+				$this->isaldomodel->add_bonus($data->bonus_secureid, '25000', 'GENERASI');
 			}
 		}
 	}
