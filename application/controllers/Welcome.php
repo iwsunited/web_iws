@@ -25,11 +25,12 @@ class Welcome extends CI_Controller {
 
 		$this->db->where('bonus_name', 'TITIK');
 		$this->db->where('bonus_status', 'hide');
+		$this->db->where('date(bonus_date) <=', '2023-05-22 16:20:12');
 		$a = $this->db->get('master_bonus');
 		
-		foreach ($a->result() as $data) {
-			$this->isaldomodel->add_bonus($data->bonus_secureid, '10000', 'TITIK');
-		}
+		// foreach ($a->result() as $data) {
+		// 	$this->isaldomodel->add_bonus($data->bonus_secureid, '10000', 'TITIK');
+		// }
 	}
 
 	public function view_bonus($value='TITIK', $user = '', $tanggal='')
