@@ -82,6 +82,12 @@ class Isaldomodel extends CI_Model {
 			}
 		}
 
+		$saldo_member = $this->getSaldo($userid);
+		if ($amount > $saldo_member){
+			$return['message'] = 'Saldo tidak cukup!';	
+			$return['status'] = false;
+		}
+
 		if (post('serial') != $secure->secure_serial){
 			$return['message'] = 'Nomer Serial Tidak Sesuai!';	
 			$return['status'] = false;
