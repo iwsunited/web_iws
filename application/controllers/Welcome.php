@@ -23,7 +23,7 @@ class Welcome extends CI_Controller {
 	public function get_bonussss($value='')
 	{
 		$this->load->model('perhitunganmodel');
-		$tanggal_omset = '2023-06-27';
+		$tanggal_omset = '2023-06-26';
 		echo $this->view_bonus('TITIK','',$tanggal_omset);
 	}
 
