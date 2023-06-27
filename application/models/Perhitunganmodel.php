@@ -211,9 +211,9 @@ class Perhitunganmodel extends CI_Model {
 			$return['generasi_real'] = angka($generasi/100 * $omset);
 			$return['titik_real'] = angka($titik/100 * $omset);
 
-      $return['bonus_sponsor'] = angka($this->view_bonus('SPONSOR'),'',$tanggal_omset);
-      $return['bonus_generasi'] = angka($this->view_bonus('GENERASI'),'',$tanggal_omset);
-      $return['bonus_titik'] = angka($this->view_bonus('TITIK'),'',$tanggal_omset);
+      $return['bonus_sponsor'] = angka($this->view_bonus('SPONSOR','',$tanggal_omset));
+      $return['bonus_generasi'] = angka($this->view_bonus('GENERASI','',$tanggal_omset));
+      $return['bonus_titik'] = angka($this->view_bonus('TITIK','',$tanggal_omset));
 
       $persen_generasi = number_format(($this->view_bonus('GENERASI','',$tanggal_omset)/$omset)*100,2,'.',','); 
       $persen_titik = number_format(($this->view_bonus('TITIK','',$tanggal_omset)/$omset)*100,2,'.',',');
@@ -401,6 +401,16 @@ class Perhitunganmodel extends CI_Model {
 			$this->db->where('bonus_secureid', $user);
 		}else{
 			$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
+		}
+		$this->db->where('bonus_name', $value);
+		$this->db->select_sum('bonus_amount');
+		return $this->db->get('master_bonus')->row()->bonus_amount;
+	}
+
+	public function show_bonus($value='TITIK', $user = '')
+	{
+		if ($user != ''){
+			$this->db->where('bonus_secureid', $user);
 		}
 		$this->db->where('bonus_name', $value);
 		$this->db->select_sum('bonus_amount');
