@@ -24,7 +24,7 @@ class Welcome extends CI_Controller {
 	{
 
 		$this->db->where('bonus_name', 'TITIK');
-		$this->db->where('bonus_status', 'hide');
+		$this->db->where('bonus_status', 'arsip');
 		$this->db->where('date(bonus_date) >=', date('Y-m-d', strtotime($tgl)));
 		$this->db->where('date(bonus_date) <=', date('Y-m-d', strtotime($tgl2)));
 		$a = $this->db->get('master_bonus');
