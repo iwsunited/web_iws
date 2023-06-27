@@ -89,7 +89,6 @@ class Bcaapi {
     $output['token'] = $this->token;
     $output['timestamp'] = $this->timestamp;
     return $output;
-
 	}
 
 	public function get_balance($sourceAccountId = []) // AMAN dan SUKSES
