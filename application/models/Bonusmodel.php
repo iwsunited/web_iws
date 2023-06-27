@@ -55,7 +55,7 @@ class Bonusmodel extends CI_Model {
 				$insrt['bonus_amount'] = '200000';
 				$insrt['bonus_secureid'] = $kirim['secureid'];
 				$insrt['bonus_status'] = 'antri';
-				$insrt['bonus_notes'] = 'KUMPULAN BONUS TITIK';
+				$insrt['bonus_notes'] = 'KUMPULAN BONUS '.strtoupper($nama_bonus);
 				$this->db->insert('master_bonus', $insrt);
 			}
 		}

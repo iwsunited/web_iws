@@ -25,7 +25,7 @@ class Bvmodel extends CI_Model {
 		$member_baru = $user->secure_id;
 		$nominal_bonus_sponsor = $this->db->get_where('master_paket', ['paket_bv >=' => $jumlah_bv, 'paket_active' => 'T'])->row()->paket_sponsor; 
 		$this->bonusmodel->add_bonus($user, $nominal_bonus_sponsor);
-		$this->bonus_titik($user->secure_upline);
+		$this->bonus_titik($user->secure_id);
 
 		$sponsor['username'] = userdata(['secure_id' => $user->secure_sponsor])->secure_username;
 		$sponsor['nominal'] = $nominal_bonus_sponsor;
@@ -121,7 +121,7 @@ class Bvmodel extends CI_Model {
 
 							$presentase_bonus 	= $get_paket->paket_pasangan;
 							$flashout 					= $this->bonusmodel->cek_flashout_index($data->secure_id, $get_paket->paket_flashout);
-							if ($data->secure_id >= 64271){
+							if ($data->secure_id >= 66137){ //64271
 								$this->bonus_generasi($data->secure_id);
 							}
 							if ( $flashout == TRUE ) {
