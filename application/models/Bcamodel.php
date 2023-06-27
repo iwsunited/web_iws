@@ -18,6 +18,14 @@ class Bcamodel extends CI_Model {
 		return json_encode($data);
 	}
 
+	public function todo($function = '', $arrayData = [])
+	{
+		$this->load->library('bcaapi2');
+		$data 	= $this->bcaapi2->$function($arrayData);
+		$this->output->set_content_type('application/json');
+		return json_encode($data);
+	}
+
 }
 
 /* End of file  */

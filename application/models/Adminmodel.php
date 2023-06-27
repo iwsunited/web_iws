@@ -128,6 +128,7 @@ class Adminmodel extends CI_Model {
 			$this->db->where('year(sale_date)', date('Y', strtotime($tahun2)));
 		}
 		$this->db->where('sale_status', 'sukses');
+		$this->db->where('sale_type !=', 'RSP');
 		
 		foreach($this->db->get('master_sale')->result() as $data){
 			$omset += $data->sale_price;
@@ -870,6 +871,11 @@ class Adminmodel extends CI_Model {
 			//kirim cashback ke sponsor
 			$amount2 = $item->qty * $item->cashback_spo;
 			$this->rspmodel->add_rsp($sale->secure_sponsor, $amount2);
+
+			//Kalau ada point, maka berikan point ke upline, sekaligus berikan member point untuk dapat reward sesuai kelas
+			if ($item->point > 0){
+				$this->rspmodel->add_point($sale->secure_id, $sale->secure_posisi, $item->point);
+			}
 		}
 
 	}
