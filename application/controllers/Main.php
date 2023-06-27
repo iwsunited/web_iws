@@ -12,6 +12,9 @@ class Main extends CI_Controller {
 			if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('24:59:00')))){
 				$this->logout();
 			}
+			if ($date == '2023-06-28'){
+				$this->logout();
+			}
 		}
 		if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('24:59:00')))){
 			$this->mainmodel->hapus_semua_penjualan_yang_belum_terbayar();
