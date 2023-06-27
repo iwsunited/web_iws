@@ -28,7 +28,7 @@ class Welcome extends CI_Controller {
 		$a = $this->db->get('master_bonus');
 
 		echo "<pre>";
-		print_r ($a);
+		print_r ($a->result());
 		echo "</pre>";
 		
 		// foreach ($a->result() as $data) {
