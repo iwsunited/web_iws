@@ -24,7 +24,23 @@ class Welcome extends CI_Controller {
 	{
 		$this->load->model('perhitunganmodel');
 		$tanggal_omset = '2023-06-27';
-		echo $this->perhitunganmodel->view_bonus('TITIK','',$tanggal_omset);
+		echo $this->view_bonus('TITIK','',$tanggal_omset);
+	}
+
+	public function view_bonus($value='TITIK', $user = '', $tanggal='')
+	{
+		if ($tanggal == ''){
+			$tanggal = date('Y-m-d');
+		}
+		if ($user != ''){
+			$this->db->where('bonus_status', 'hide');
+			$this->db->where('bonus_secureid', $user);
+		}else{
+			$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
+		}
+		$this->db->where('bonus_name', $value);
+		
+		$a = $this->db->get('master_bonus')->row()->bonus_amount;
 	}
 
 	public function isoTime($amount='200000')
