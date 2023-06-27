@@ -20,19 +20,23 @@ class Welcome extends CI_Controller {
 	 */
 
 
-	public function get_bonussss($value='')
+	public function get_bonussss($tgl = '2023-05-6', $tgl2 = '2023-05-10', $value='')
 	{
 		$this->db->where('bonus_name', 'TITIK');
 		$this->db->where('bonus_status', 'hide');
-		$this->db->where('date(bonus_date) <=', '2023-05-15');
+		$this->db->where('date(bonus_date) >=', date('Y-m-d', strtotime($tgl)));
+		$this->db->where('date(bonus_date) <=', date('Y-m-d', strtotime($tgl2)));
 		$a = $this->db->get('master_bonus');
 
-		// echo "<pre>";
-		// print_r ($a->result());
-		// echo "</pre>";
+		echo "<pre>";
+		print_r ($a->result());
+		echo "</pre>";
+
+		if ($value == 'do'){
 		
-		foreach ($a->result() as $data) {
-			$this->isaldomodel->add_bonus($data->bonus_secureid, '10000', 'TITIK');
+			foreach ($a->result() as $data) {
+				$this->isaldomodel->add_bonus($data->bonus_secureid, '10000', 'TITIK');
+			}
 		}
 	}
 
