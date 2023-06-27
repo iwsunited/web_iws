@@ -24,7 +24,7 @@ class Welcome extends CI_Controller {
 	{
 		$this->db->where('bonus_name', 'TITIK');
 		$this->db->where('bonus_status', 'hide');
-		$this->db->where('date(bonus_date) <=', '2023-05-22 16:20:12');
+		$this->db->where('date(bonus_date) <=', '2023-05-15');
 		$a = $this->db->get('master_bonus');
 
 		echo "<pre>";
