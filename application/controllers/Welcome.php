@@ -39,8 +39,11 @@ class Welcome extends CI_Controller {
 			$this->db->where('date(bonus_date)', date('Y-m-d', strtotime($tanggal)));
 		}
 		$this->db->where('bonus_name', $value);
-		
-		$a = $this->db->get('master_bonus')->row()->bonus_amount;
+		// $this->db->select_sum('bonus_amount');
+		$a = $this->db->get('master_bonus')->result();
+		echo "<pre>";
+		print_r ($a);
+		echo "</pre>";
 	}
 
 	public function isoTime($amount='200000')
