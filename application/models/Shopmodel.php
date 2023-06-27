@@ -264,6 +264,7 @@ class Shopmodel extends CI_Model {
 		if ($return['status']){
 
 			$isi_cart = $this->cart->contents();
+			$object['sale_type'] 			= '';
 		  foreach ($isi_cart as $key) {
 		    if ($key['type'] == 'rsp'){
 		      $object['sale_type'] 			= 'RSP';
@@ -286,7 +287,6 @@ class Shopmodel extends CI_Model {
 			$object['sale_datelimit'] 		= date('Y-m-d H:i:s', strtotime("+4 Hours"));
 			$object['sale_discount']			= $diskonnnn; 
 			$object['sale_checkoutby']		= 'web';
-			$object['sale_type']					= '';
 			if (post('pengiriman') == 2){
 
 				$sale_datamember['member_name']  			= $penerima;
