@@ -20,24 +20,24 @@ class Welcome extends CI_Controller {
 	 */
 
 
-	public function get_bonussss($value='')
-	{
-		$this->db->where('bonus_name', 'SPONSOR');
-		$this->db->where('bonus_secureid >=', '64499');
-		$this->db->where('bonus_date >=', '2023-05-06 00:00:00');
-		$this->db->where('bonus_date <=', '2023-06-24 23:23:00');
-		$this->db->order_by('bonus_secureid', 'asc');
-		$a = $this->db->get('master_bonus');
+	// public function get_bonussss($value='')
+	// {
+	// 	$this->db->where('bonus_name', 'SPONSOR');
+	// 	$this->db->where('bonus_secureid >=', '64499');
+	// 	$this->db->where('bonus_date >=', '2023-05-06 00:00:00');
+	// 	$this->db->where('bonus_date <=', '2023-06-24 23:23:00');
+	// 	$this->db->order_by('bonus_secureid', 'asc');
+	// 	$a = $this->db->get('master_bonus');
 
-		foreach ($a->result() as $data) {
-			$this->db->where('saldo_secureid', $data->bonus_secureid);
-			$saldo = $this->db->get('master_saldo')->row();
+	// 	foreach ($a->result() as $data) {
+	// 		$this->db->where('saldo_secureid', $data->bonus_secureid);
+	// 		$saldo = $this->db->get('master_saldo')->row();
 
-			$updt['saldo_masuk'] = $saldo->saldo_masuk + 10000;
-			$this->db->where('saldo_secureid', $data->bonus_secureid);
-			$this->db->update('master_saldo', $updt);
-		}
-	}
+	// 		$updt['saldo_masuk'] = $saldo->saldo_masuk + 10000;
+	// 		$this->db->where('saldo_secureid', $data->bonus_secureid);
+	// 		$this->db->update('master_saldo', $updt);
+	// 	}
+	// }
 
 	public function isoTime($amount='200000')
 	{
