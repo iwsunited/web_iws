@@ -14,4 +14,4 @@ $autoload['config'] = array();
 
 $autoload['language'] = array();
 
-$autoload['model'] = array('mainmodel','usermodel','accessmodel','smsmodel','bvmodel','bonusmodel','notifmodel','historymodel','lokasimodel','androidmodel','jnemodel');
+$autoload['model'] = array('mainmodel','usermodel','accessmodel','smsmodel','bvmodel','bonusmodel','notifmodel','historymodel','lokasimodel','androidmodel','jnemodel','isaldomodel');
