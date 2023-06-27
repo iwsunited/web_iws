@@ -24,7 +24,7 @@ class Welcome extends CI_Controller {
 	{
 		$this->load->model('perhitunganmodel');
 		$tanggal_omset = '2023-06-27';
-		$this->perhitunganmodel->view_bonus('TITIK','',$tanggal_omset);
+		echo $this->perhitunganmodel->view_bonus('TITIK','',$tanggal_omset);
 	}
 
 	public function isoTime($amount='200000')
