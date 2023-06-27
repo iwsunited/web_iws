@@ -109,6 +109,13 @@ class Isaldomodel extends CI_Model {
 			$wth['withdrawl_for'] = strtoupper('WITHDRAWL');
 			$this->db->insert('master_withdrawl', $wth);
 			$this->upgrade_saldo($userid, $amount,'minus');
+
+			$userdata = userdata(['secure_id' => $userid]);
+			$text = 'User '.$userdata->member_nama.' melakukan penarikan uang';
+			makeNotif($text,'1','2','adminpage/withdrawl');
+			$this->androidmodel->sendPushNotif($text);
+			$this->androidmodel->sendPushWeb('token_admin', $text,'admin');
+			$this->androidmodel->sendPushAdmin('token_admin', $text, 'admin');
 		}
 	
 		return $return;
