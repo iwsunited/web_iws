@@ -2256,6 +2256,38 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function get_isaldo(){
+
+    $list = $this->admintablemodel->get_isaldo(get('status'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('d F Y H:i:s', strtotime($view->withdrawl_date));
+      $row[] = humanize($view->withdrawl_status);
+      $row[] = $view->secure_username.'<br>'.$view->bank_nama.' - '.$view->member_nama_rekening.' - '.$view->member_no_rekening;
+
+      $hasil_potongan = $view->withdrawl_amount - 1000; //Default Potongan WD
+      if (($view->member_bank > 3) || ($view->member_bank == '')){
+        $hasil_potongan -= 6500;
+      }
+      $row[] = uang($hasil_potongan);
+      $row[] = '<button type="button" class="btn btn-success btn-sm" onclick="trf_isaldo('.$view->withdrawl_id.','.$view->withdrawl_secureid.')">KIRIMKAN</button> <button type="button" class="btn btn-danger btn-sm" onclick="batalkan_isaldo('.$view->withdrawl_id.','.$view->withdrawl_secureid.')">BATALKAN</button>';
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_isaldo(get('status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_isaldo(get('status')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
 }
 
 /* End of file  */

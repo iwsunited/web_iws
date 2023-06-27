@@ -53,7 +53,9 @@
             animation-name: opacity;
     -webkit-animation-duration: .3s;
             animation-duration: .3s; }
-
+.cards{
+	display: none;
+}
 </style>
 
 <div class="container-fluid">
@@ -99,7 +101,7 @@
 								<select name="qty" id="qty" class="form-control" required>
 									<option selected disabled>PILIH JUMLAH PEMBELIAN</option>
 									<?php foreach( json_decode($produk->produkrsp_price) as $qty){ ?>
-										<option value="<?=$qty->qty?>"><?=$qty->qty?> Pcs - <?=uang($qty->price)?></option>
+										<option value="<?=$qty->qty?>"><?=$qty->name?> - <?=uang($qty->price)?></option>
 									<?php } ?>
 								</select>
 								<button type="submit" id="but" disabled class="btn btn-primary btn-rounded ml-2"> Tambah Ke Keranjang </button>
@@ -109,6 +111,9 @@
 								$('#qty').change(function(event) {
 									if ($(this).val() > 0){
 										$('#but').prop('disabled',false);
+										let x = document.getElementsByClassName("show");
+										if(x.length > 0) { x[0].classList.remove("show"); }
+										$('#collapse'+$(this).val()).addClass('show');
 									}
 								});
 							</script>
@@ -120,15 +125,16 @@
 									$i = 0;
 									foreach( json_decode($produk->produkrsp_price) as $pricedetail){
 										$bonusdetail = json_decode($produk->produkrsp_bonus)[$i];
+										$nomer = $pricedetail->qty;
 								?>
 								<div class="card">
 									<div class="card-header">
-										<a class="card-link text-dark" data-toggle="collapse" href="#collapse<?=$i?>">
+										<a class="card-link text-dark" data-toggle="collapse" href="#collapse<?=$nomer?>">
 											<span class="float-right"><i class="fa fa-arrow-down"></i></span>
-											<h6>Pembelian <?=$pricedetail->qty?> Pcs</h6>
+											<h6>Pembelian <?=$pricedetail->name?></h6>
 										</a>
 									</div>
-									<div id="collapse<?=$i?>" class="collapse <?=($i==0)?'show':''?>" data-parent="#accordion">
+									<div id="collapse<?=$nomer?>" class="collapse" data-parent="#accordion">
 										<div class="card-body">
 											<div class="table-responsive">
 												<table class="table">

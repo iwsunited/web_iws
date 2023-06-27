@@ -264,13 +264,14 @@
       <div class="card">
         <div class="card-body">
           <div class="d-flex flex-row">
-            <div class="round align-self-center round-warning display-7"><i class="ti-flickr"></i></div>
+            <div class="round align-self-center round-warning display-7"><a style="color:#fff" href="<?=base_url('page/isaldo')?>"><i class="mdi mdi-alpha-i fa-2x"></i></a></div>
             <div class="ml-3 p-10 align-self-center">
-              <h4 class="mb-0">Network Fee</h4>
-              <span>Bonus Titik</span>
+              <h4 class="mb-0"><a href="<?=base_url('page/isaldo')?>">i-Saldo</a></h4>
+              <span>Saldo Bonus Generasi & Titik</span>
             </div>
-            <div class="ml-auto align-self-center">
-              <h2 class="font-medium mb-0"><?=uang($ci->perhitunganmodel->view_bonus('TITIK', $userdata->secure_id));?></h2>
+            <div class="ml-auto align-self-center text-center"><a href="<?=base_url('page/isaldo')?>">
+              <h2 class="font-medium mb-0"><?=uang($ci->isaldomodel->getSaldo($userdata->secure_id));?></h2></a>
+              <br><span style="text-decoration: underline; cursor: pointer;" data-toggle="modal" data-title="Top Up Saldo" data-href="<?=base_url('user/modal/topup')?>" data-target="#ajax-modal" >Top Up</span>
             </div>
           </div>
         </div>
@@ -282,13 +283,13 @@
       <div class="card">
         <div class="card-body">
           <div class="d-flex flex-row">
-            <div class="round align-self-center round-info display-7"><i class="ti-split-v"></i></div>
+            <div class="round align-self-center round-info display-7"><i class="ti-calendar"></i></div>
             <div class="ml-3 p-10 align-self-center">
-              <h4 class="mb-0">Sponsor Generation</h4>
-              <span>Bonus Generasi</span>
+              <h4 class="mb-0">Join Date</h4>
+              <span>Tanggal Join IWS</span>
             </div>
             <div class="ml-auto align-self-center">
-              <h2 class="font-medium mb-0"><?=uang($ci->perhitunganmodel->view_bonus('GENERASI', $userdata->secure_id));?></h2>
+              <h2 class="font-medium mb-0"><?=date('d F Y', strtotime($userdata->secure_created))?></h2>
             </div>
           </div>
         </div>

@@ -63,11 +63,11 @@
                     <span style="color:orange;"><?php echo uang( $bonus_terbentuk - $bonus_ditransfer ) ;?></span>
                   </th>
                 </tr>
-            </tfoot>
-          </table>
+              </tfoot>
+            </table>
+          </div>
         </div>
       </div>
-    </div>
     </div>
  </div>
   <script type="text/javascript">

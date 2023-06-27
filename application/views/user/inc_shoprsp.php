@@ -68,21 +68,26 @@
 										
 									</div>
 									<div class="d-flex no-block align-items-center">
+										<?php 
+											$count = count(json_decode($list->produkrsp_price));
+											$Firstprice = json_decode($list->produkrsp_price)[0]->price;
+									  	$Lastprice = json_decode($list->produkrsp_price)[$count-1]->price;
+										?>
 										<a href="<?=base_url('page/shoprsp_detail/?id='.$list->produkrsp_id)?>">
 											<div class="ml-3 mt-3">
 												<h4 class="mb-0"><?=$list->produkrsp_name?></h4>
 												<span class="text-muted"><?=$list->produkrsp_tagline?></span><br>
-												<span class="text-danger"><?=uang('799000').' - '.uang('55999000')?></span>
+												<span class="text-danger"><?=uang($Firstprice).' - '.uang($Lastprice)?></span>
 											</div>
 										</a>
 									</div>
 								</div>
 							</div>
 						</div>
-					</div>
 					<?php
 				}
 			?>
+		</div>
 	</div>
 </div>
 

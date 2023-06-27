@@ -8,6 +8,59 @@ class Usertable extends CI_Controller {
 		$this->load->model('usertablemodel');
 	}
 
+  function get_isaldo(){
+
+    $list = $this->usertablemodel->get_isaldo(get('mindate'),get('maxdate'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('d F Y H:i:s', strtotime($view->withdrawl_date));
+      $row[] = humanize($view->withdrawl_status);
+      $row[] = $view->withdrawl_for;
+      $delimeter = ($view->withdrawl_for != 'TOPUP')? '-':'';
+      $warna = ($view->withdrawl_for != 'TOPUP')? 'danger':'success';
+      $row[] = '<span class="text-'.$warna.'">'.$delimeter.uang($view->withdrawl_amount).'</span>';
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->usertablemodel->count_filtered_isaldo(get('mindate'),get('maxdate')),
+      "recordsFiltered" => $this->usertablemodel->count_filtered_isaldo(get('mindate'),get('maxdate')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function get_bonus_gentit(){
+
+    $list = $this->usertablemodel->get_gentit(get('mindate'),get('maxdate'),get('memberid'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->bonus_name;
+      $row[] = date('d F Y H:i:s', strtotime($view->bonus_date));
+      $row[] = uang($view->bonus_amount);
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->usertablemodel->count_filtered_gentit(get('mindate'),get('maxdate'),get('memberid')),
+      "recordsFiltered" => $this->usertablemodel->count_filtered_gentit(get('mindate'),get('maxdate'),get('memberid')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
   function get_bonus_harian(){
 
     $list = $this->usertablemodel->get_daily_bonus(get('mindate'),get('maxdate'),get('memberid'));
