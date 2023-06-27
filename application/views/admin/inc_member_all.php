@@ -61,6 +61,7 @@
               <th width="10%">Nama</th>
               <th width="10%">SPONSOR</th>
               <th width="5%">BV</th>
+              <th width="5%">i-Saldo</th>
               <th width="5%">RSP</th>
               <th width="5%">KIRI</th>
               <th width="5%">KANAN</th>
@@ -86,7 +87,7 @@
         "serverSide": true, 
         "orderMulti": false,
         "columnDefs": [{ 
-            "targets": [ 9 ], 
+            "targets": [ 10 ], 
             "orderable": false, 
             "searchable": false,
         }],
