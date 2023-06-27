@@ -20,23 +20,78 @@ class Welcome extends CI_Controller {
 	 */
 
 
+	public function get_bonussss($value='')
+	{
+		$this->db->where('bonus_name', 'SPONSOR');
+		$this->db->where('bonus_secureid >=', '64499');
+		$this->db->where('bonus_date >=', '2023-05-06 00:00:00');
+		$this->db->where('bonus_date <=', '2023-06-24 23:23:00');
+		$a = $this->db->get('master_bonus');
+
+		echo "<pre>";
+		print_r ($a->result());
+		echo "</pre>";
+
+		// foreach ($a->result() as $data) {
+		// 	echo "<pre>";
+		// 	print_r ($data);
+		// 	echo "</pre>";
+		// }
+	}
+
+	public function isoTime($amount='200000')
+	{
+		if ($amount < 200000 ){
+echo 'Minimum withdrawl adalah Rp. 200.000';	
+		}else{
+			if ($amount % 10000 != 0 ){
+echo 'Hanya dapat mengambil dengan kelipatan Rp. 10.000';	
+			}
+		}
+	}
+
+	public function cek($value='')
+	{
+		$this->load->library('Snap');
+		echo "<pre>";
+		print_r ($this->snap->deleteVA());
+		echo "</pre>";
+	}
+
+
+	public function cek_date($value='')
+	{
+		$date_limit = date('d-m-Y H:i:s', strtotime('31-05-2023 15:31:01'."+1 Day"));
+		if (strtotime(date('d-m-Y H:i:s')) > strtotime($date_limit)){
+			echo 'Ya';
+		}else{
+			echo 'no';
+		}
+		echo $date_limit;
+	}
 
 	// LIST TABLE YANG HARUS DIUBAH SAAT LAUNCHING
 	// TABLE PAKET BV 1000, bv pair diubah menjadi 2000 bukan 1000 lagi
 
-	public function get_tokens($a='GENERASI')
+	public function add_points($a='1',$b='1',$c='1')
 	{
-		$this->load->library('bni');
-		$a = $this->bni->get_balance();
+		$this->load->model('rspmodel');
+		$this->rspmodel->add_point($a,$b,$c);
+	}
+
+	public function cek_jaringans($value='')
+	{
+		$this->load->model('jaringanmodel');
+		$a = $this->jaringanmodel->get_upline_keatas('48');
 		echo "<pre>";
 		print_r ($a);
 		echo "</pre>";
 	}
 
-	public function ok22($value='')
+	public function okok($secureid='6', $point='1')
 	{
-		$this->load->model('bonusmodel');
-		echo $this->bonusmodel->antrikan_bonus_generasi_titik('TITIK');
+		$this->load->model('rspmodel');
+		$this->rspmodel->cek_reward_list();
 	}
 
 
@@ -229,14 +284,14 @@ public function cekBonus($value='')
 			}
 	}
 
-	public function isoTime()
-	{
-		$date = date('Y-m-d\TH:i:s');
-    $ISO8601 = sprintf("$date.%s%s", substr(microtime(), 2, 3));
+	// public function isoTime()
+	// {
+	// 	$date = date('Y-m-d\TH:i:s');
+  //   $ISO8601 = sprintf("$date.%s%s", substr(microtime(), 2, 3));
 
-    echo $ISO8601.'<br>';
-    echo $date->toIso8601ZuluString('millisecond');
-	}
+  //   echo $ISO8601.'<br>';
+  //   echo $date->toIso8601ZuluString('millisecond');
+	// }
 
 	public function cek_resi($shop_id='10338')
 	{
