@@ -22,9 +22,13 @@ class Welcome extends CI_Controller {
 
 	public function get_bonussss($value='')
 	{
-		$this->load->model('perhitunganmodel');
-		$tanggal_omset = '2023-06-27';
-		echo $this->view_bonus('TITIK','',$tanggal_omset);
+		$this->db->where('bonus_name', 'TITIK');
+		$this->db->where('bonus_status', 'hide');
+		$a = $this->db->get('master_bonus');
+		echo $a->num_rows();
+		echo "<pre>";
+	 	print_r ($a->result());
+	 	echo "</pre>"; 
 	}
 
 	public function view_bonus($value='TITIK', $user = '', $tanggal='')
