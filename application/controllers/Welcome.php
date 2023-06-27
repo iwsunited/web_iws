@@ -20,6 +20,19 @@ class Welcome extends CI_Controller {
 	 */
 
 
+	public function selec($value='')
+	{
+		$a = $this->db->get('master_isaldo');
+		foreach($a->result() as $data){
+			$this->db->where('bonusgentit_secureid', $data->isaldo_userid);
+			$this->db->select_sum('bonusgentit_amount');
+			$ok = $this->db->get('master_bonusgentit')->row();
+			if ($ok->bonusgentit_amount != $data->isaldo_masuk){
+				echo '<br>'.$data->isaldo_userid.' - '.$ok->bonusgentit_amount.' : '.$data->isaldo_masuk;
+			}
+		}
+	}
+
 	// public function get_bonussss($tgl = '2023-05-6', $tgl2 = '2023-05-10', $value='',$mode='hide')
 	// {
 	// 	$this->db->where('bonus_name', 'GENERASI');
