@@ -149,6 +149,9 @@ class Admintable extends CI_Controller {
       $get_bv = $this->db->get_where('master_bv', ['bv_userid' => $view->secure_id]);
       $cek_dulu = ($get_bv->num_rows() == 0)? '0' : $get_bv->row()->bv_amount;
       $row[] = angka($cek_dulu);
+      $isaldo = $this->isaldomodel->getSaldo($view->secure_id);
+
+      $row[] = uang($isaldo);
       $cek_dulu2 = ($get_bv->num_rows() == 0)? '0' : $get_bv->row()->bv_rsp;
       $row[] = rsp($cek_dulu2);
       $this->db->where('bvjaringan_userid', $view->secure_id);
