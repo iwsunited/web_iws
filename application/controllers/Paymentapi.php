@@ -276,6 +276,7 @@ class Paymentapi extends CI_Controller {
 
 	public function choose_topup($value='')
 	{
+		$data['status'] = true;
 		$payment = post('payment');
 		$secureid = post('secureid');
 		$userdata = userdata(['secure_id' => $secureid]);
@@ -284,7 +285,6 @@ class Paymentapi extends CI_Controller {
 		$username = post('username');
 		$explod = str_replace('IWS', '98', $username);
 		$date_limit = date('Y-m-d H:i:s', strtotime('+3 Hours'));
-		$insert = false;
 
 		$this->db->where('payment_id', $payment);
 		$payment_method = $this->db->get('master_payment')->row();
@@ -308,7 +308,6 @@ class Paymentapi extends CI_Controller {
 			$data['date_limit'] = date('Y-m-d H:i:s', strtotime($datatopup->topup_limitdate));
 			$data['status'] = true;
 			$data['trx_id'] = $datatopup->topup_trxid;
-			$insert = false;
 			$this->db->where('topup_id', $datatopup->topup_id);
 			$updatepay['topup_paymentid'] = $payment;
 			$this->db->update('master_topup', $updatepay);
@@ -323,7 +322,6 @@ class Paymentapi extends CI_Controller {
 			$instu['topup_trxid'] = $trxID; 
 			$this->db->insert('master_topup', $instu);
 			$lastID = $this->db->insert_id();
-			$insert = true;
 			$data['trx_id'] = $trxID;
 		}
 
