@@ -463,7 +463,7 @@ class Bca extends CI_Controller {
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 		    	$ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
-				}else if (strlen($post->CustomerNumber) != 8){
+				}else if (strlen($post->CustomerNumber) >= 12){
 					$status = false;
 		    	$ret["PaymentFlagStatus"] = "01";
 		    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Customer Number Tidak Ditemkan';
@@ -568,10 +568,13 @@ class Bca extends CI_Controller {
 			if ($status){
 
 				if (substr($post->CustomerNumber, 0,1) == '9'){ //khusus skincare
-					$nomerID = substr($post->CustomerNumber, 1,7);
-					$this->db->join('sc_user', 'user_id = order_user', 'left');
-					$this->db->where('order_id', $nomerID);
-					$get = $this->db->get('sc_order');
+					if (substr($post->CustomerNumber, 0,3) == '999'){ //khusus topup
+					$nomerID = $post->CustomerNumber;
+					$namauser = substr($post->CustomerNumber, 3,7);
+					$this->db->order_by('topup_id', 'desc');
+					$this->db->where('topup_status', 'pending');
+					$this->db->where('topup_paymentdata', $nomerID);
+					$get = $this->db->get('master_topup');
 
 					$ret["CompanyCode"] = $post->CompanyCode;
 			    $ret["CustomerNumber"] = $post->CustomerNumber;
@@ -586,57 +589,121 @@ class Bca extends CI_Controller {
 
 					if ($get->num_rows() == 1){
 						// Return True
-						$data_sale = $get->row();
-						if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
-							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-						}else{
-							if ($data_sale->sale_status == 'unpaid'){
-								$harga_total = $data_sale->order_total;
-								$ret["CustomerName"] = substr($data_sale->user_name, 0, 30);
-						    $ret["CurrencyCode"] = "IDR";
-								if ($post->PaidAmount != $harga_total){
-									$ret["PaymentFlagStatus"] = "01";
-							    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembayaran Tidak Sesuai';
-							    $ret["PaymentFlagReason"]["English"] = 'Failed, Payment not match';
-							    $ret["PaidAmount"] = "";
-							    $ret["TotalAmount"] = "";
-								}else{
-									$ret["CompanyCode"] = $this->CompanyCode;
-							    $ret["PaymentFlagStatus"] = "00";
-							    $ret["PaymentFlagReason"]["Indonesian"] = 'Sukses';
-							    $ret["PaymentFlagReason"]["English"] = 'Success';
-							    $ret["PaidAmount"] = $harga_total.".00";
-							    $ret["TotalAmount"] = $harga_total.".00";
-							    // ADMIN MODEL PEMBAYARAN SUKSES
+						$data_topup = $get->row();
+						
+						if ($data_topup->topup_status == 'pending'){
+							$harga_total = $data_topup->topup_amount+1000;
+							$ret["CustomerName"] = 'IWS'.substr($namauser, 0, 30);
+					    $ret["CurrencyCode"] = "IDR";
+							if ($post->PaidAmount != $harga_total){
+								$ret["PaymentFlagStatus"] = "01";
+						    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembayaran Tidak Sesuai';
+						    $ret["PaymentFlagReason"]["English"] = 'Failed, Payment not match';
+						    $ret["PaidAmount"] = "";
+						    $ret["TotalAmount"] = "";
+							}else{
+								$ret["CompanyCode"] = $this->CompanyCode;
+						    $ret["PaymentFlagStatus"] = "00";
+						    $ret["PaymentFlagReason"]["Indonesian"] = 'Sukses';
+						    $ret["PaymentFlagReason"]["English"] = 'Success';
+						    $ret["PaidAmount"] = $harga_total.".00";
+						    $ret["TotalAmount"] = $harga_total.".00";
+						    // ADMIN MODEL PEMBAYARAN SUKSES
 
-							    // insert data asli ke db
-									$data_aslixx = array(
-										'bca_trx_id' => $post->CustomerNumber,
-										'bca_virtual_account' => $this->CompanyCode.''.$post->CustomerNumber,
-										'bca_customer_name' => $post->CustomerName,
-										'bca_trx_amount' => $harga_total,
-										'bca_payment_amount' => $harga_total,
-										'bca_cumulative_payment_amount' => '',
-										'bca_payment_ntb' => $post->FlagAdvice,
-										'bca_datetime_payment' => $post->TransactionDate
-									); 
+						    // insert data asli ke db
+								$data_aslixx = array(
+									'bca_trx_id' => $post->CustomerNumber,
+									'bca_virtual_account' => $this->CompanyCode.''.$post->CustomerNumber,
+									'bca_customer_name' => $post->CustomerName,
+									'bca_trx_amount' => $harga_total,
+									'bca_payment_amount' => $harga_total,
+									'bca_cumulative_payment_amount' => '',
+									'bca_payment_ntb' => $post->FlagAdvice,
+									'bca_datetime_payment' => $post->TransactionDate
+								); 
 
-									$this->load->model('adminmodel');
-									$object_updatesale['order_pamentdate'] = date('Y-m-d H:i:s');
-									$object_updatesale['order_tglbayar'] = date('Y-m-d H:i:s');
-									$object_updatesale['order_totalbayar'] = $harga_total;
-									$this->db->where('order_id', $data_sale->order_id);
-									$this->db->update('sc_order', $object_updatesale);
-									$this->adminmodel->konfirmasi_pembelian_skincare($data_sale->order_id, 'paid', 'callback');
-									$this->db->insert('master_callback_bca', $data_aslixx);
-							  }
-					    }else{
-					    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
-				    		$ret["PaymentFlagReason"]["English"] = 'Failed, Already Paid';
-					    }
+								$object_topup['topup_successdate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
+								$object_topup['topup_status'] = 'success';
+								$this->db->where('topup_id', $topup->topup_id);
+								$this->db->update('master_topup', $object_topup);
+
+								$this->load->model('isaldomodel');
+								$this->isaldomodel->upgrade_saldo($topup->topup_userid, $topup->topup_amount, 'plus');
+
+								$this->db->insert('master_callback_bca', $data_aslixx);
+						  }
 					  }
-				  }
+				  }else{
+						$nomerID = substr($post->CustomerNumber, 1,7);
+						$this->db->join('sc_user', 'user_id = order_user', 'left');
+						$this->db->where('order_id', $nomerID);
+						$get = $this->db->get('sc_order');
+
+						$ret["CompanyCode"] = $post->CompanyCode;
+				    $ret["CustomerNumber"] = $post->CustomerNumber;
+				    $ret["RequestID"] = $post->RequestID;
+				    $ret["PaymentFlagStatus"] = "01";
+				    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+				    $ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
+				    $ret["CustomerName"] = "";
+				    $ret["CurrencyCode"] = "IDR";
+				    $ret["PaidAmount"] = "0";
+				    $ret["TotalAmount"] = "0";
+
+						if ($get->num_rows() == 1){
+							// Return True
+							$data_sale = $get->row();
+							if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
+								$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+					    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+							}else{
+								if ($data_sale->sale_status == 'unpaid'){
+									$harga_total = $data_sale->order_total;
+									$ret["CustomerName"] = substr($data_sale->user_name, 0, 30);
+							    $ret["CurrencyCode"] = "IDR";
+									if ($post->PaidAmount != $harga_total){
+										$ret["PaymentFlagStatus"] = "01";
+								    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembayaran Tidak Sesuai';
+								    $ret["PaymentFlagReason"]["English"] = 'Failed, Payment not match';
+								    $ret["PaidAmount"] = "";
+								    $ret["TotalAmount"] = "";
+									}else{
+										$ret["CompanyCode"] = $this->CompanyCode;
+								    $ret["PaymentFlagStatus"] = "00";
+								    $ret["PaymentFlagReason"]["Indonesian"] = 'Sukses';
+								    $ret["PaymentFlagReason"]["English"] = 'Success';
+								    $ret["PaidAmount"] = $harga_total.".00";
+								    $ret["TotalAmount"] = $harga_total.".00";
+								    // ADMIN MODEL PEMBAYARAN SUKSES
+
+								    // insert data asli ke db
+										$data_aslixx = array(
+											'bca_trx_id' => $post->CustomerNumber,
+											'bca_virtual_account' => $this->CompanyCode.''.$post->CustomerNumber,
+											'bca_customer_name' => $post->CustomerName,
+											'bca_trx_amount' => $harga_total,
+											'bca_payment_amount' => $harga_total,
+											'bca_cumulative_payment_amount' => '',
+											'bca_payment_ntb' => $post->FlagAdvice,
+											'bca_datetime_payment' => $post->TransactionDate
+										); 
+
+										$this->load->model('adminmodel');
+										$object_updatesale['order_pamentdate'] = date('Y-m-d H:i:s');
+										$object_updatesale['order_tglbayar'] = date('Y-m-d H:i:s');
+										$object_updatesale['order_totalbayar'] = $harga_total;
+										$this->db->where('order_id', $data_sale->order_id);
+										$this->db->update('sc_order', $object_updatesale);
+										$this->adminmodel->konfirmasi_pembelian_skincare($data_sale->order_id, 'paid', 'callback');
+										$this->db->insert('master_callback_bca', $data_aslixx);
+								  }
+						    }else{
+						    	$ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
+					    		$ret["PaymentFlagReason"]["English"] = 'Failed, Already Paid';
+						    }
+						  }
+					  }
+					}
 				}else if (substr($post->CustomerNumber, 0,1) == '1'){ //khusus registrasi
 					$nomerID = substr($post->CustomerNumber, 1,7);
 					$this->db->where('formregis_secureid', $nomerID);
@@ -766,72 +833,6 @@ class Bca extends CI_Controller {
 								$object_updatesale['undangan_status'] = 'paid';
 								$this->db->where('undangan_id', $data_invite->undangan_id);
 								$this->db->update('master_undangan', $object_updatesale);
-
-								$this->db->insert('master_callback_bca', $data_aslixx);
-						  }
-					  }
-				  }
-				}else if (substr($post->CustomerNumber, 0,3) == '999'){ //khusus topup
-					$nomerID = $post->CustomerNumber;
-					$namauser = substr($post->CustomerNumber, 3,7);
-					$this->db->order_by('topup_id', 'desc');
-					$this->db->where('topup_status', 'pending');
-					$this->db->where('topup_paymentdata', $nomerID);
-					$get = $this->db->get('master_topup');
-
-					$ret["CompanyCode"] = $post->CompanyCode;
-			    $ret["CustomerNumber"] = $post->CustomerNumber;
-			    $ret["RequestID"] = $post->RequestID;
-			    $ret["PaymentFlagStatus"] = "01";
-			    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-			    $ret["PaymentFlagReason"]["English"] = 'Failed, Data Not Found';
-			    $ret["CustomerName"] = "";
-			    $ret["CurrencyCode"] = "IDR";
-			    $ret["PaidAmount"] = "0";
-			    $ret["TotalAmount"] = "0";
-
-					if ($get->num_rows() == 1){
-						// Return True
-						$data_topup = $get->row();
-						
-						if ($data_topup->topup_status == 'pending'){
-							$harga_total = $data_topup->topup_amount+1000;
-							$ret["CustomerName"] = 'IWS'.substr($namauser, 0, 30);
-					    $ret["CurrencyCode"] = "IDR";
-							if ($post->PaidAmount != $harga_total){
-								$ret["PaymentFlagStatus"] = "01";
-						    $ret["PaymentFlagReason"]["Indonesian"] = 'Gagal, Pembayaran Tidak Sesuai';
-						    $ret["PaymentFlagReason"]["English"] = 'Failed, Payment not match';
-						    $ret["PaidAmount"] = "";
-						    $ret["TotalAmount"] = "";
-							}else{
-								$ret["CompanyCode"] = $this->CompanyCode;
-						    $ret["PaymentFlagStatus"] = "00";
-						    $ret["PaymentFlagReason"]["Indonesian"] = 'Sukses';
-						    $ret["PaymentFlagReason"]["English"] = 'Success';
-						    $ret["PaidAmount"] = $harga_total.".00";
-						    $ret["TotalAmount"] = $harga_total.".00";
-						    // ADMIN MODEL PEMBAYARAN SUKSES
-
-						    // insert data asli ke db
-								$data_aslixx = array(
-									'bca_trx_id' => $post->CustomerNumber,
-									'bca_virtual_account' => $this->CompanyCode.''.$post->CustomerNumber,
-									'bca_customer_name' => $post->CustomerName,
-									'bca_trx_amount' => $harga_total,
-									'bca_payment_amount' => $harga_total,
-									'bca_cumulative_payment_amount' => '',
-									'bca_payment_ntb' => $post->FlagAdvice,
-									'bca_datetime_payment' => $post->TransactionDate
-								); 
-
-								$object_topup['topup_successdate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
-								$object_topup['topup_status'] = 'success';
-								$this->db->where('topup_id', $topup->topup_id);
-								$this->db->update('master_topup', $object_topup);
-
-								$this->load->model('isaldomodel');
-								$this->isaldomodel->upgrade_saldo($topup->topup_userid, $topup->topup_amount, 'plus');
 
 								$this->db->insert('master_callback_bca', $data_aslixx);
 						  }
