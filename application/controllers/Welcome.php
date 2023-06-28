@@ -19,35 +19,39 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-
-	public function selec($value='1',$value2='100', $do = '')
+	public function FunctionName($value='')
 	{
-		$this->db->where('isaldo_id >=', $value);
-		$this->db->where('isaldo_id <=', $value2);
-		$a = $this->db->get('master_isaldo');
-		foreach ($a->result() as $data) {
-			$this->db->where('saldo_secureid', $data->isaldo_userid);
-			$saldo = $this->db->get('master_saldo')->row();
+		echo substr('9990000002', 3,7);
+	}
+
+	// public function selec($value='1',$value2='100', $do = '')
+	// {
+	// 	$this->db->where('isaldo_id >=', $value);
+	// 	$this->db->where('isaldo_id <=', $value2);
+	// 	$a = $this->db->get('master_isaldo');
+	// 	foreach ($a->result() as $data) {
+	// 		$this->db->where('saldo_secureid', $data->isaldo_userid);
+	// 		$saldo = $this->db->get('master_saldo')->row();
 			
 
-			$this->db->select_sum('bonus_amount');
-			$this->db->where('bonus_secureid', $data->isaldo_userid);
-			$bonus = $this->db->get('master_bonus')->row();
-			// echo ' | Bonus = '.$bonus->bonus_amount;
-			// echo '<br>';
-			if ($saldo->saldo_masuk != $bonus->bonus_amount){
-				echo $data->isaldo_userid.' : '.$saldo->saldo_masuk.' - '.$data->isaldo_masuk.' = ';
-				echo 'BEDA';
-				echo '<br><br>';
-			}
+	// 		$this->db->select_sum('bonus_amount');
+	// 		$this->db->where('bonus_secureid', $data->isaldo_userid);
+	// 		$bonus = $this->db->get('master_bonus')->row();
+	// 		// echo ' | Bonus = '.$bonus->bonus_amount;
+	// 		// echo '<br>';
+	// 		if ($saldo->saldo_masuk != $bonus->bonus_amount){
+	// 			echo $data->isaldo_userid.' : '.$saldo->saldo_masuk.' - '.$data->isaldo_masuk.' = ';
+	// 			echo 'BEDA';
+	// 			echo '<br><br>';
+	// 		}
 
-			if ($do == 'do'){
-				$obj['saldo_masuk'] = $saldo->saldo_masuk - $data->isaldo_masuk;
-				$this->db->where('saldo_secureid', $data->isaldo_userid);
-				$this->db->update('master_saldo', $obj);
-			}
-		}
-	}
+	// 		if ($do == 'do'){
+	// 			$obj['saldo_masuk'] = $saldo->saldo_masuk - $data->isaldo_masuk;
+	// 			$this->db->where('saldo_secureid', $data->isaldo_userid);
+	// 			$this->db->update('master_saldo', $obj);
+	// 		}
+	// 	}
+	// }
 
 	// public function get_bonussss($tgl = '2023-05-6', $tgl2 = '2023-05-10', $value='',$mode='hide')
 	// {
@@ -188,12 +192,7 @@ echo 'Hanya dapat mengambil dengan kelipatan Rp. 10.000';
 		echo ($new_list[$jml]->secure_posisi == '1')? 'Kiri' : 'Kanan';
 	}
 
-public function FunctionName($value='')
-{
-	echo "<pre>";
-	print_r ($this->jaringanmodel->get_sponsor_keatas($value));
-	echo "</pre>";
-}
+
 
 public function cekBonus($value='')
 	{

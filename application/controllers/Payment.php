@@ -62,7 +62,7 @@ class Payment extends CI_Controller {
 						'bni_payment_ntb' => $data_asli['payment_ntb'],
 						'bni_datetime_payment' => $data_asli['datetime_payment']
 					); 
-					$nomer_pembayaran = substr($data_asli['virtual_account'], 8,9);;
+					$nomer_pembayaran = substr($data_asli['virtual_account'], 8,9);
 					if (substr($nomer_pembayaran, 0,1) == '9'){ //khusus skincare
 						$nomerID = $data_asli['trx_id'];
 						$this->db->join('sc_user', 'user_id = order_user', 'left');
@@ -92,6 +92,19 @@ class Payment extends CI_Controller {
 
 						$this->load->model('adminmodel');
 						$this->adminmodel->konfirmasi_bayar_regis($ordern->formregis_secureid, 'success', 'callback');
+					}else if (substr($nomer_pembayaran, 0,3) == '999'){ //khusus registrasi
+						$nomerID = $data_asli['trx_id'];
+						
+						$this->db->where('topup_trxid', $nomerID);
+						$topup = $this->db->get('master_topup')->row();
+
+						$object_topup['topup_successdate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
+						$object_topup['topup_status'] = 'success';
+						$this->db->where('topup_id', $topup->topup_id);
+						$this->db->update('master_topup', $object_topup);
+
+						$this->load->model('isaldomodel');
+						$this->isaldomodel->upgrade_saldo($topup->topup_userid, $topup->topup_amount, 'plus');
 
 					}else{
 						$this->db->where('sale_orderid', $data_asli['trx_id']);
