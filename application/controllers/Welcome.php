@@ -22,8 +22,8 @@ class Welcome extends CI_Controller {
 
 	public function selec($value='1',$value2='100', $do = '')
 	{
-		$this->db->where('isaldo_id >=', $Value);
-		$this->db->where('isaldo_id <=', $Value2);
+		$this->db->where('isaldo_id >=', $value);
+		$this->db->where('isaldo_id <=', $value2);
 		$a = $this->db->get('master_isaldo');
 		foreach ($a->result() as $data) {
 			$this->db->where('saldo_secureid', $data->isaldo_userid);
