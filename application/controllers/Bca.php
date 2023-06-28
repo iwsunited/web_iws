@@ -218,7 +218,7 @@ class Bca extends CI_Controller {
 
 				// 8 digit + nomer secure_id $num_padded = sprintf("%08s", $num);
 				if (substr($post->CustomerNumber, 0,1) == '9'){ //khusus skincare
-					if (substr($post->CustomerNumber, 0,3) == '999'){ //khusus topup
+					if (substr($post->CustomerNumber, 0,3) == '98'){ //khusus topup
 						$nomerID = $post->CustomerNumber;
 						$namauser = substr($post->CustomerNumber, 3,7);
 						$this->db->order_by('topup_id', 'desc');
@@ -568,7 +568,7 @@ class Bca extends CI_Controller {
 			if ($status){
 
 				if (substr($post->CustomerNumber, 0,1) == '9'){ //khusus skincare
-					if (substr($post->CustomerNumber, 0,3) == '999'){ //khusus topup
+					if (substr($post->CustomerNumber, 0,3) == '98'){ //khusus topup
 					$nomerID = $post->CustomerNumber;
 					$namauser = substr($post->CustomerNumber, 3,7);
 					$this->db->order_by('topup_id', 'desc');

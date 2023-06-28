@@ -53,7 +53,7 @@ class Paymentapi extends CI_Controller {
 			$this->db->join('master_secure', 'secure_id = topup_userid', 'left');
 			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 			$topup = $this->db->get_where('master_topup', ['topup_trxid' => $id])->row();
-			$explod = str_replace('IWS', '999', $topup->secure_username);
+			$explod = str_replace('IWS', '98', $topup->secure_username);
 			if ($topup->topup_paymentid == '1'){
 				$this->BNI_UPDATE_VA($id);
 			}
@@ -282,7 +282,7 @@ class Paymentapi extends CI_Controller {
 		$amount = post('amount')*1000 + 1000;
 		$amountDB = post('amount')*1000;
 		$username = post('username');
-		$explod = str_replace('IWS', '999', $username);
+		$explod = str_replace('IWS', '98', $username);
 		$date_limit = date('Y-m-d H:i:s', strtotime('+3 Hours'));
 		$insert = false;
 
@@ -320,7 +320,7 @@ class Paymentapi extends CI_Controller {
 			$instu['topup_paymentid'] = $payment;
 			$instu['topup_limitdate'] = $date_limit;
 			$instu['topup_paymentdata'] = $kodeVA;
-			$instu['topup_trxid'] = $trxID;
+			$instu['topup_trxid'] = $trxID; 
 			$this->db->insert('master_topup', $instu);
 			$lastID = $this->db->insert_id();
 			$insert = true;
