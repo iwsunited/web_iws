@@ -268,7 +268,7 @@ class Bca extends CI_Controller {
 			    $ret["CustomerNumber"] = $post->CustomerNumber;
 			    $ret["RequestID"] = $post->RequestID;
 			    $ret["InquiryStatus"] = "01";
-			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan 4';
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
@@ -306,7 +306,7 @@ class Bca extends CI_Controller {
 			    $ret["CustomerNumber"] = $post->CustomerNumber;
 			    $ret["RequestID"] = $post->RequestID;
 			    $ret["InquiryStatus"] = "01";
-			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan 3';
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
@@ -340,7 +340,7 @@ class Bca extends CI_Controller {
 			    $ret["CustomerNumber"] = $post->CustomerNumber;
 			    $ret["RequestID"] = $post->RequestID;
 			    $ret["InquiryStatus"] = "01";
-			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan '.$get->num_rows();
+			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan 2';
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
@@ -372,7 +372,7 @@ class Bca extends CI_Controller {
 			    $ret["CustomerNumber"] = $post->CustomerNumber;
 			    $ret["RequestID"] = $post->RequestID;
 			    $ret["InquiryStatus"] = "01";
-			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan 1';
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
