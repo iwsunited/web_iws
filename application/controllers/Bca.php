@@ -166,12 +166,12 @@ class Bca extends CI_Controller {
 				if ($post->CustomerNumber == ''){
 					$status = false; 
 					$ret['InquiryStatus'] = '01';
-					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
+					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap1';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
 				}else if (strlen($post->CustomerNumber) >= 7){
 					$status = false; 
 					$ret['InquiryStatus'] = '01';
-					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
+					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap2';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
 				}
 			}
@@ -179,7 +179,7 @@ class Bca extends CI_Controller {
 				if ($post->RequestID == ''){
 					$status = false;
 					$ret['InquiryStatus'] = '01'; 
-					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
+					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap3';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
 				}
 			}
@@ -187,7 +187,7 @@ class Bca extends CI_Controller {
 				if ($post->ChannelType == ''){
 					$status = false;
 					$ret['InquiryStatus'] = '01'; 
-					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
+					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap4';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
 				}
 			}
@@ -195,7 +195,7 @@ class Bca extends CI_Controller {
 				if ($post->TransactionDate == ''){
 					$status = false;
 					$ret['InquiryStatus'] = '01';
-					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
+					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap5';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
 				}else if ($this->validateDate($post->TransactionDate) == false) {
 					$status = false;
