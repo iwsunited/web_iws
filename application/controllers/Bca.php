@@ -168,7 +168,7 @@ class Bca extends CI_Controller {
 					$ret['InquiryStatus'] = '01';
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
 		    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Complete';
-				}else if (strlen($post->CustomerNumber) != 8){
+				}else if (strlen($post->CustomerNumber) >= 7){
 					$status = false; 
 					$ret['InquiryStatus'] = '01';
 					$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Kurang Lengkap';
