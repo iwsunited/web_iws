@@ -20,15 +20,21 @@ class Welcome extends CI_Controller {
 	 */
 
 
-	public function selec($value='')
+	public function selec($value='1',$value2='100', $do = '')
 	{
+		$this->db->where('isaldo_id >=', $Value);
+		$this->db->where('isaldo_id <=', $Value2);
 		$a = $this->db->get('master_isaldo');
-		foreach($a->result() as $data){
-			$this->db->where('bonusgentit_secureid', $data->isaldo_userid);
-			$this->db->select_sum('bonusgentit_amount');
-			$ok = $this->db->get('master_bonusgentit')->row();
-			if ($ok->bonusgentit_amount != $data->isaldo_masuk){
-				echo '<br>'.$data->isaldo_userid.' - '.$ok->bonusgentit_amount.' : '.$data->isaldo_masuk;
+		foreach ($a->result() as $data) {
+			$this->db->where('saldo_secureid', $data->isaldo_userid);
+			$saldo = $this->db->get('master_saldo')->row();
+			echo $data->isaldo_userid.' : '.$saldo->saldo_masuk.' - '.$data->isaldo_masuk.' = ';
+			echo $saldo->saldo_masuk - $data->isaldo_masuk;
+			echo '<br><br>';
+			if ($do == 'do'){
+				$obj['saldo_masuk'] = $saldo->saldo_masuk - $data->isaldo_masuk;
+				$this->db->where('saldo_secureid', $data->isaldo_userid);
+				$this->db->update('master_saldo', $obj);
 			}
 		}
 	}
