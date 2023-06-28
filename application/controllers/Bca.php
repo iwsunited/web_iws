@@ -340,13 +340,13 @@ class Bca extends CI_Controller {
 			    $ret["CustomerNumber"] = $post->CustomerNumber;
 			    $ret["RequestID"] = $post->RequestID;
 			    $ret["InquiryStatus"] = "01";
-			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan '.$get->num_rows();
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
 			    $ret["TotalAmount"] = "";
 
-					if ($get->num_rows() == 1){
+					if ($get->num_rows() > 0){
 						// Return True
 						$data_topup = $get->row();
 						if ($data_topup->topup_status == 'pending'){
