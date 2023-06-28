@@ -39,6 +39,32 @@ class Paymentapi extends CI_Controller {
 		echo json_encode($return);
 	}
 
+	public function change_method_topup($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+		$return['csrf_data'] = $this->security->get_csrf_hash();
+	
+		$id = (post('topup_id') == '')? post('trx_id') : post('topup_id');
+
+		if ($return['status']){
+			$return['type'] = 'success';
+			$this->db->join('master_secure', 'secure_id = topup_userid', 'left');
+			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+			$topup = $this->db->get_where('master_topup', ['topup_trxid' => $id])->row();
+			$explod = str_replace('IWS', '999', $topup->secure_username);
+			if ($topup->topup_paymentid == '1'){
+				$this->BNI_UPDATE_VA($id);
+			}
+			$this->db->where('topup_trxid', $id);
+			$this->db->update('master_topup', ['topup_paymentid' => '2']);
+			$return['amount'] = uang($topup->topup_amount+1000);
+		}
+	
+		echo json_encode($return);
+	}
+
 	public function change_method_invite($value='')
 	{
 		$return['status'] = true;
@@ -244,6 +270,78 @@ class Paymentapi extends CI_Controller {
 				}
 			}
 		}
+
+		echo json_encode($data);
+	}
+
+	public function choose_topup($value='')
+	{
+		$payment = post('payment');
+		$secureid = post('secureid');
+		$userdata = userdata(['secure_id' => $secureid]);
+		$amount = post('amount')*1000 + 1000;
+		$amountDB = post('amount')*1000;
+		$username = post('username');
+		$explod = str_replace('IWS', '999', $username);
+		$date_limit = date('Y-m-d H:i:s', strtotime('+3 Hours'));
+		$insert = false;
+
+		$this->db->where('payment_id', $payment);
+		$payment_method = $this->db->get('master_payment')->row();
+		$data['bank'] = base_url('assets/uploads/payment/'.$payment_method->payment_icon);
+		$text_wa = '';
+		// cek apakah ada pembayaran yang belum terbayar
+		$this->cek_topup_sebelumnya($secureid);
+		$this->db->order_by('topup_id', 'desc');
+		$this->db->where('topup_userid', $secureid);
+		$this->db->where('topup_status', 'pending');
+		$this->db->where('topup_limitdate >', date('Y-m-d H:i:s'));
+		$this->db->join('master_payment', 'payment_id = topup_paymentid', 'left');
+		$cek = $this->db->get('master_topup');
+		$kodeVA = '';
+		$lastID = '';
+		if ($cek->num_rows() > 0){
+			$datatopup = $cek->row();
+			$kodeVA = $datatopup->topup_paymentdata;
+			$trxID = $kodeVA.''.random_int(1000, 9999);
+			$data['nomer_va'] = $kodeVA;
+			$data['date_limit'] = date('Y-m-d H:i:s', strtotime($datatopup->topup_limitdate));
+			$data['status'] = true;
+			$data['trx_id'] = $datatopup->topup_trxid;
+			$insert = false;
+			$this->db->where('topup_id', $datatopup->topup_id);
+			$updatepay['topup_paymentid'] = $payment;
+			$this->db->update('master_topup', $updatepay);
+		}else{
+			$kodeVA = $explod;
+			$trxID = $kodeVA.''.random_int(1000, 9999);
+			$instu['topup_userid'] = $secureid;
+			$instu['topup_amount'] = $amountDB;
+			$instu['topup_paymentid'] = $payment;
+			$instu['topup_limitdate'] = $date_limit;
+			$instu['topup_paymentdata'] = $kodeVA;
+			$instu['topup_trxid'] = $trxID;
+			$this->db->insert('master_topup', $instu);
+			$lastID = $this->db->insert_id();
+			$insert = true;
+			$data['trx_id'] = $trxID;
+		}
+
+		
+		$decode = json_decode($payment_method->payment_code)->no;
+		$nomorva = $decode.''.$kodeVA;
+		if ($payment == '1'){ //BNI VA CREATE
+			if ($this->BNI_CREATE_VA($kodeVA, $username, $amount, $trxID)){
+				$data['nomer_va'] = $nomorva;
+				$data['date_limit'] = $date_limit;
+				$data['status'] = true;
+			}
+		}else if (post('payment') == '2'){
+			$data['nomer_va'] = $nomorva;
+			$data['date_limit'] = $date_limit;
+			$data['status'] = true;
+		}
+	
 
 		echo json_encode($data);
 	}
@@ -540,6 +638,22 @@ class Paymentapi extends CI_Controller {
 		}
 		curl_close($ch);
 		return $rs;
+	}
+
+	public function cek_topup_sebelumnya($secureid)
+	{
+		$this->db->where('topup_userid', $secureid);
+		$this->db->where('topup_status', 'pending');
+		$this->db->where('topup_limitdate <', date('Y-m-d H:i:s'));
+		$cek = $this->db->get('master_topup');
+		if ($cek->num_rows() > 0){
+			foreach ($cek->result() as $data) {
+				$objects['topup_status'] = 'failed';
+				$objects['topup_response'] = 'Waktu Habis';
+				$this->db->where('topup_id', $data->topup_id);
+				$this->db->update('master_topup', $objects);
+			}
+		}
 	}
 
 }

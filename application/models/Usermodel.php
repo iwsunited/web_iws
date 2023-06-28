@@ -209,6 +209,23 @@ class Usermodel extends CI_Model {
 		return $return;
 	}
 
+	public function cek_status_bayar_topup()
+	{
+		$return['status'] = false;
+
+		$this->db->order_by('topup_id', 'desc');
+		$this->db->where('topup_secureid', post('trx_id'));
+		$get = $this->db->get('master_topup')->row();
+
+		if ($get->topup_status == 'success'){
+			$return['status'] = true;
+			$return['message'] = 'Pembayaran Berhasil';
+			$return['type'] = 'success';
+		}
+
+		return $return;
+	}
+
 	public function save_token($value='')
 	{
 
