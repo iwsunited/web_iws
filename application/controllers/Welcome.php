@@ -35,7 +35,7 @@ class Welcome extends CI_Controller {
 			$bonus = $this->db->get('master_bonus')->row();
 			// echo ' | Bonus = '.$bonus->bonus_amount;
 			// echo '<br>';
-			if ($data->isaldo_userid != $bonus->bonus_amount){
+			if ($saldo->saldo_masuk != $bonus->bonus_amount){
 				echo $data->isaldo_userid.' : '.$saldo->saldo_masuk.' - '.$data->isaldo_masuk.' = ';
 				echo 'BEDA';
 				echo '<br><br>';
