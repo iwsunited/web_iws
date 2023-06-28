@@ -218,37 +218,33 @@ class Bca extends CI_Controller {
 
 				// 8 digit + nomer secure_id $num_padded = sprintf("%08s", $num);
 				if (substr($post->CustomerNumber, 0,1) == '9'){ //khusus skincare
-					$nomerID = substr($post->CustomerNumber, 1,7);
-					$this->db->join('sc_user', 'user_id = order_user', 'left');
-					$this->db->where('order_id', $nomerID);
-					$get = $this->db->get('sc_order');
+					if (substr($post->CustomerNumber, 0,3) == '999'){ //khusus topup
+						$nomerID = $post->CustomerNumber;
+						$namauser = substr($post->CustomerNumber, 3,7);
+						$this->db->order_by('topup_id', 'desc');
+						$this->db->where('topup_status', 'pending');
+						$this->db->where('topup_paymentdata', $nomerID);
+						$get = $this->db->get('master_topup');
 
-					$ret["CompanyCode"] = $this->CompanyCode;
-			    $ret["CustomerNumber"] = $post->CustomerNumber;
-			    $ret["RequestID"] = $post->RequestID;
-			    $ret["InquiryStatus"] = "01";
-			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-			    $ret["CustomerName"] = "";
-			    $ret["CurrencyCode"] = "IDR";
-			    $ret["TotalAmount"] = "";
+						$ret["CompanyCode"] = $this->CompanyCode;
+				    $ret["CustomerNumber"] = $post->CustomerNumber;
+				    $ret["RequestID"] = $post->RequestID;
+				    $ret["InquiryStatus"] = "01";
+				    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+				    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+				    $ret["CustomerName"] = "";
+				    $ret["CurrencyCode"] = "IDR";
+				    $ret["TotalAmount"] = "";
 
-					if ($get->num_rows() == 1){
-						// Return True
-						$data_sale = $get->row();
-						if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
-							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-						}else if ($data_sale->order_total < 10){
-							$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-				    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-						}else{
-							if ($data_sale->order_status == 'unpaid'){
-								$harga_total = $data_sale->order_total;
+						if ($get->num_rows() > 0){
+							// Return True
+							$data_topup = $get->row();
+							if ($data_topup->topup_status == 'pending'){
+								$harga_total = $data_topup->topup_amount+1000;
 						    $ret["InquiryStatus"] = "00";
 						    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
 						    $ret["InquiryReason"]["English"] = 'Success';
-						    $ret["CustomerName"] = substr($data_sale->user_name, 0, 30);
+						    $ret["CustomerName"] = 'IWS'.substr($namauser, 0, 30);
 						    $ret["CurrencyCode"] = "IDR";
 						    $ret["TotalAmount"] = $harga_total.".00";
 					    }else{
@@ -256,7 +252,47 @@ class Bca extends CI_Controller {
 				    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
 					    }
 					  }
-				  }
+					}else{
+						$nomerID = substr($post->CustomerNumber, 1,7);
+						$this->db->join('sc_user', 'user_id = order_user', 'left');
+						$this->db->where('order_id', $nomerID);
+						$get = $this->db->get('sc_order');
+
+						$ret["CompanyCode"] = $this->CompanyCode;
+				    $ret["CustomerNumber"] = $post->CustomerNumber;
+				    $ret["RequestID"] = $post->RequestID;
+				    $ret["InquiryStatus"] = "01";
+				    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+				    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+				    $ret["CustomerName"] = "";
+				    $ret["CurrencyCode"] = "IDR";
+				    $ret["TotalAmount"] = "";
+
+						if ($get->num_rows() == 1){
+							// Return True
+							$data_sale = $get->row();
+							if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
+								$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+					    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+							}else if ($data_sale->order_total < 10){
+								$ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
+					    	$ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
+							}else{
+								if ($data_sale->order_status == 'unpaid'){
+									$harga_total = $data_sale->order_total;
+							    $ret["InquiryStatus"] = "00";
+							    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
+							    $ret["InquiryReason"]["English"] = 'Success';
+							    $ret["CustomerName"] = substr($data_sale->user_name, 0, 30);
+							    $ret["CurrencyCode"] = "IDR";
+							    $ret["TotalAmount"] = $harga_total.".00";
+						    }else{
+						    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
+					    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
+						    }
+						  }
+					  }
+					}
 				}else if (substr($post->CustomerNumber, 0,1) == '1'){ //khusus registrasi
 					$nomerID = substr($post->CustomerNumber, 1,7);
 					$this->db->join('master_secure', 'secure_id = formregis_secureid', 'left');
@@ -268,7 +304,7 @@ class Bca extends CI_Controller {
 			    $ret["CustomerNumber"] = $post->CustomerNumber;
 			    $ret["RequestID"] = $post->RequestID;
 			    $ret["InquiryStatus"] = "01";
-			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan 4';
+			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
@@ -306,7 +342,7 @@ class Bca extends CI_Controller {
 			    $ret["CustomerNumber"] = $post->CustomerNumber;
 			    $ret["RequestID"] = $post->RequestID;
 			    $ret["InquiryStatus"] = "01";
-			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan 3';
+			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
@@ -328,40 +364,6 @@ class Bca extends CI_Controller {
 			    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
 				    }
 				  }
-				}else if (substr($post->CustomerNumber, 0,3) == '999'){ //khusus topup
-					$nomerID = $post->CustomerNumber;
-					$namauser = substr($post->CustomerNumber, 3,7);
-					$this->db->order_by('topup_id', 'desc');
-					$this->db->where('topup_status', 'pending');
-					$this->db->where('topup_paymentdata', $nomerID);
-					$get = $this->db->get('master_topup');
-
-					$ret["CompanyCode"] = $this->CompanyCode;
-			    $ret["CustomerNumber"] = $post->CustomerNumber;
-			    $ret["RequestID"] = $post->RequestID;
-			    $ret["InquiryStatus"] = "01";
-			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan 2';
-			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
-			    $ret["CustomerName"] = "";
-			    $ret["CurrencyCode"] = "IDR";
-			    $ret["TotalAmount"] = "";
-
-					if ($get->num_rows() > 0){
-						// Return True
-						$data_topup = $get->row();
-						if ($data_topup->topup_status == 'pending'){
-							$harga_total = $data_topup->topup_amount+1000;
-					    $ret["InquiryStatus"] = "00";
-					    $ret["InquiryReason"]["Indonesian"] = 'Sukses';
-					    $ret["InquiryReason"]["English"] = 'Success';
-					    $ret["CustomerName"] = 'IWS'.substr($namauser, 0, 30);
-					    $ret["CurrencyCode"] = "IDR";
-					    $ret["TotalAmount"] = $harga_total.".00";
-				    }else{
-				    	$ret["InquiryReason"]["Indonesian"] = 'Gagal, Pembelian Sudah Terbayar';
-			    		$ret["InquiryReason"]["English"] = 'Failed, Already Paid';
-				    }
-				  }
 				}else{
 					$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
 					$this->db->join('master_member', 'secure_member_id = member_id', 'left');
@@ -372,7 +374,7 @@ class Bca extends CI_Controller {
 			    $ret["CustomerNumber"] = $post->CustomerNumber;
 			    $ret["RequestID"] = $post->RequestID;
 			    $ret["InquiryStatus"] = "01";
-			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan 1';
+			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
 			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found';
 			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
