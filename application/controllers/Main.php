@@ -28,8 +28,8 @@ class Main extends CI_Controller {
 			}
 			$this->bonusmodel->antrikan_bonus_kemarin();
 
-			$this->bonusmodel->antrikan_bonus_generasi_titik('GENERASI');
-			$this->bonusmodel->antrikan_bonus_generasi_titik('TITIK');
+			// $this->bonusmodel->antrikan_bonus_generasi_titik('GENERASI');
+			// $this->bonusmodel->antrikan_bonus_generasi_titik('TITIK');
 			option_update('running_modul', $date);
 		}
 	}
