@@ -88,6 +88,30 @@
         </div>
 
         <script type="text/javascript">
+          function cek_bayar2(){
+            $.ajax({
+              url: '<?=base_url('userdata/cek_status_bayar_topup') ?>',
+              type: 'post',
+              dataType: 'json',
+              data: {trx_id : '<?=secureid()?>'},
+            })
+            .done(function( data ) {
+              if (data.status) {
+                $('body').loading();
+                Swal.fire({
+                  title: 'Status Pembayaran',
+                  html: data.message,
+                  icon: data.type
+                }).then(function(){
+                  location.reload();
+                })
+              }
+            })
+            .always(function(){
+              $('body').loading('stop');
+            });
+          }
+
           function click_payments(payment) {
             $('body').loading();
             secureid = '<?=secureid()?>';
@@ -109,36 +133,13 @@
                 $("#nav-show").show();
                 $("#nav-channel").hide();
                 $('#topup_id').val(data.trx_id);
+                theInterval = setInterval(cek_bayar2, 5000);
               }else{
                 Swal.fire({
                   title: 'TOP UP i-Saldo',
                   icon: data.type,
                   html:data.message+
                     '<input type="text" value="'+data.nomer_va+'" class="form-control text-center p-2">',
-                })
-              }
-            })
-            .always(function(){
-              $('body').loading('stop');
-            });
-          }
-
-          function cek_bayar2(){
-            $.ajax({
-              url: '<?=base_url('userdata/cek_status_bayar_topup') ?>',
-              type: 'post',
-              dataType: 'json',
-              data: {trx_id : '<?=secureid()?>'},
-            })
-            .done(function( data ) {
-              if (data.status) {
-                $('body').loading();
-                Swal.fire({
-                  title: 'Status Pembayaran',
-                  html: data.message,
-                  icon: data.type
-                }).then(function(){
-                  location.reload();
                 })
               }
             })
@@ -234,6 +235,7 @@
             $("#nav-channel").show();
             $("#payment_total_price").html(data.amount);
             <?php $no_va = ''; ?>
+            clearInterval(theInterval);
           }else{location.reload();}
         })
         .always(function(){
