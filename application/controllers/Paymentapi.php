@@ -341,7 +341,6 @@ class Paymentapi extends CI_Controller {
 			$data['date_limit'] = $date_limit;
 			$data['status'] = true;
 		}
-	
 
 		echo json_encode($data);
 	}
@@ -474,7 +473,6 @@ class Paymentapi extends CI_Controller {
 
 	public function BNI_CREATE_VA($va,$name,$price, $orderid)
 	{
-		echo $va.' - '.$name.' - '.$price.' - '.$orderid;
 		include_once APPPATH."/libraries/BniEnc.php";
 		$client_id = $this->cid_bni;
 		$secret_key = $this->secret_bni;
@@ -507,9 +505,6 @@ class Paymentapi extends CI_Controller {
 
 		if ($response_json['status'] !== '000') {
 			$data_response = $response_json;
-			echo "<pre>";
-			print_r ($data_response);
-			echo "</pre>";
 			return false;
 
 		}
