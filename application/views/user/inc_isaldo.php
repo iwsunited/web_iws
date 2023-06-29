@@ -177,6 +177,7 @@
               <div class="form-group">
                 <label>PIN Authentikasi :</label>
                 <input id="pin1" name="pin" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" class="form-control" placeholder="PIN">
+                <div class="text-right m-1"><a href="#" id="resetPIN">Reset PIN ?</a></div>
               </div>
               <input type="submit" class="btn btn-success" value="PROSES" name="proses">
             <?=form_close();?>
@@ -289,5 +290,56 @@
     .always(function(){
       $('body').loading('stop');
     });
+  });
+
+  $('#resetPIN').click(function(event) {
+    swal.fire({
+    showClass: {
+      popup: 'animate__animated animate__fadeInDown'
+    },
+    title: 'Reset PIN Autentikasi',
+    confirmButtonText: 'RESET',
+    html:
+      '<input id="pin" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" class="m-1 swal2-input" placeholder="PIN Lama Anda">',
+    preConfirm: function () {
+      ok = true;
+      if (($('#pin').val().length < 6)){
+        Swal.showValidationMessage(`Minimal 6 Karakter`); 
+        ok = false; 
+      }
+
+      if (ok){
+        return new Promise(function (resolve) {
+          resolve([
+            $('#pin').val(),
+          ])
+        })
+      }
+    },
+    onOpen: function () {
+      $('#pin').focus()
+    }
+  }).then(function (result) {
+    event.preventDefault();
+    $.ajax({
+      url: '<?=base_url('isaldodata/reset_pin') ?>',
+      type: 'post',
+      dataType: 'json',
+      data: result,
+    })
+    .done(function( data ) {
+      Swal.fire({
+        title: data.heading,
+        html: data.message,
+        icon: data.type,
+        hideClass: {
+          popup: 'animate__animated animate__fadeOutUp'
+        },
+        allowOutsideClick: false,
+      }).then(function(){
+        if (data.status){location.reload();}
+      });
+    })
+  });
   });
 </script>
