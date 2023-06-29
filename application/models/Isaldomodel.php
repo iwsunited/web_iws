@@ -33,30 +33,27 @@ class Isaldomodel extends CI_Model {
 		$return['type'] = 'error';
 		$return['message'] = '';
 	
-		$this->db->where('pinauth_status', 'active');
-		$this->db->where('pinauth_userid', secureid());
-		$get = $this->db->get('master_pinauth')->row();
-
-		if ($get->pinauth_pin != post('value')[0]){
-			$return['status'] = false;
-			// $nomer = 1;
-			// $nomer += ($this->session->userdata('salah_pin') != '')? $this->session->userdata('salah_pin') : 0;;
-			
-			// $array = array(
-			// 	'salah_pin' => $nomer
-			// );
-			
-			// $this->session->set_userdata( $array );
-			// $return['message'] = 'PIN Salah, Kesempatan'.10-$nomer.'x';
-			$return['message'] = 'PIN Salah';
-		}
-
-		if ($return['status']){
+		$value = (post('user') != '')? post('user') : secureid();
+		if (post('from_admin') == 'true'){
 			$object['pinauth_status'] = 'pasif';
-			$this->db->where('pinauth_id', $get->pinauth_id);
+			$this->db->where('pinauth_userid', $value);
 			$this->db->update('master_pinauth', $object);
-			$return['type'] = 'success';
-			$return['message'] = 'Silahkan buat pin baru Anda';
+		}else{
+			$this->db->where('pinauth_status', 'active');
+			$this->db->where('pinauth_userid', $value);
+			$get = $this->db->get('master_pinauth')->row();
+			if ($get->pinauth_pin != post('value')[0]){
+				$return['status'] = false;
+				$return['message'] = 'PIN Salah';
+			}
+
+			if ($return['status']){
+				$object['pinauth_status'] = 'pasif';
+				$this->db->where('pinauth_id', $get->pinauth_id);
+				$this->db->update('master_pinauth', $object);
+				$return['type'] = 'success';
+				$return['message'] = 'Silahkan buat pin baru Anda';
+			}
 		}
 
 		return $return;

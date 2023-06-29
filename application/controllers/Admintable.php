@@ -187,9 +187,34 @@ class Admintable extends CI_Controller {
 
       $rjaringan = "<button title='Report Jaringan' type='button' data-toggle='modal' data-title='Report Jaringan' data-href='".base_url('adminmodal/report_jaringan?pin=').$view->secure_id."' class='btn btn-sm btn-dark' data-target='#ajax-modal'> <i class='mdi mdi-network'></i></button>";	
 
+      $hapus_pin = "<button class='btn btn-sm bg-purple text-white reset_pin' data-id='".$view->secure_id."'> <i class='mdi mdi-lock-open-remove-outline'></i></button>"; 
+      $hapus_pin .= "<script>$('.reset_pin').click(function(event){
+            user = $(this).data('id');
+            from_admin = 'true';
+            $('body').loading();
+            event.preventDefault();
+            $.ajax({
+              url: '".base_url('isaldodata/reset_pin')."' ,
+              data: {user,from_admin},
+              type: 'post',
+              dataType: 'json',
+              success: function(data){
+                Swal.fire({
+                  position: 'top-end',
+                  icon: 'success',
+                  title: 'PIN Sukses Reset',
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload(null, false);
+                })
+                $('body').loading('stop');
+              }
+            }); 
+          })</script>";
       $cek_sponsorisasi = "<button title='Garis Sponsor' type='button' data-toggle='modal' data-title='Garis Sponsor' data-href='".base_url('adminmodal/report_sponsor?id=').$view->secure_id."' class='btn btn-sm btn-light' data-target='#ajax-modal'> <i class='mdi mdi-account-network'></i></button>"; 
 
-      $row[] = $edit.''.$jaringan.''.$cek_sponsorisasi.''.$rjaringan.''.$coba_notif.''.$blokir.''.$hapus;
+      $row[] = $edit.''.$jaringan.''.$cek_sponsorisasi.''.$rjaringan.''.$coba_notif.''.$blokir.''.$hapus_pin.''.$hapus;
 
       $data[] = $row;
     }
