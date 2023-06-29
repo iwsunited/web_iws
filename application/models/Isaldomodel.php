@@ -213,7 +213,7 @@ class Isaldomodel extends CI_Model {
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$this->db->join('master_bank', 'bank_id = member_bank', 'left');
 		$dataWD = $this->db->get('master_withdrawl')->row();
-		$pesan = 'Transfer Penarikan Uang i-Saldo';
+		$pesan = 'Penarikan i-Saldo';
 		if ($mode == 'transferbni'){
 			$cek = $this->bni->transfer_sesama($dataWD->member_no_rekening, $nominal, $pesan, 'admin_operating', 'ret');
 			if ($cek->responseCode == '0001'){
