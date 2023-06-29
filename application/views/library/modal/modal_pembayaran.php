@@ -7,6 +7,12 @@
     cursor: pointer;
     margin-top: -0.6rem;
   }
+  .paymentDisalowed{
+    cursor: not-allowed;
+    margin-top: -0.6rem;
+    opacity: 0.6;
+    background: antiquewhite;
+  }
   .text-actionable-bold{
     font-weight: 700;
     font-size: 1em;
@@ -91,10 +97,25 @@
   $mode_bayar_bca = '';
   $this->db->join('master_payment', 'payment_id = sale_payment', 'left');
   $sale = $this->db->get_where('master_sale', ['sale_id' => get('id')])->row();
+
+  $shopRSP = false;
+  foreach (json_decode($sale->sale_datapembelian) as $key) {
+    if ($key->type == 'rsp'){
+      $shopRSP = true;
+    } 
+  } 
   if ($sale->sale_payment != ''){
     $show_chanel = ($sale->sale_payment == '')? 'show active' : '';
     $show_pay = ($sale->sale_payment != '')? 'show active' : '';
     $mode_va = ($sale->payment_mode != 'o')? 'display : none' : '';
+    
+    if ($sale->payment_id != '10'){
+      $mode_pin = 'display : none';
+      $mode_va = '';
+    }else{
+      $mode_pin = '';
+      $mode_va = 'display : none';
+    }
 
     $mode_bayar_bni = ($sale->sale_payment == 1)? 'display : block' : 'display: none';
     $mode_bayar_bca = ($sale->sale_payment == 2)? 'display : block' : 'display: none';
@@ -157,19 +178,13 @@
     $show_chanel = 'show active';
     $show_pay = '';
     $mode_va = '';
+    $mode_pin = '';
     $mode_manual = '';
     $konfirmasi = 'display : none';
     $uang = '';
     $no_va = '';
     $no = '';
     $nama = '';
-  }
-
-  $isi_cart = json_decode($sale->sale_datapembelian);
-  foreach ($isi_cart as $key) {
-    if ($key->type == 'rsp'){
-      $active_rsp = true;
-    } 
   }
 ?>
 <div class="back">
@@ -195,8 +210,26 @@
                   $het = $this->db->get('master_payment');
                   if ($het->num_rows() == 0){ echo '<br><br><center>Belum Tersedia</center>'; }
                   foreach ($het->result() as $data) {
+                    $tampil = true;
+                    $disable = '';
+                    if ($data->payment_id == 10){ //i-Saldo
+                      if (!$shopRSP){
+                        $tampil = false;
+                      }else{
+                        //cek saldo member
+                        $ci =& get_instance();
+                        if ($ci->isaldomodel->getSaldo(secureid()) <= $sale->sale_price){
+                          $disable = '<a href="'.base_url('page/isaldo').'">Top Up</a>';
+                        }
+                      }
+                    }
+                    if ($tampil){
                 ?>
-                  <div class="payment" data-id='<?=$data->payment_id?>'>
+                  <?php if ($disable != ''){ ?>
+                    <div class="paymentDisalowed">
+                  <?php }else{ ?>
+                    <div class="payment" data-id='<?=$data->payment_id?>'>
+                  <?php } ?>
                     <div class="row row-1">
                       <div class="col-3">
                         <img class="img-fluid" src="<?=base_url('assets/uploads/payment/').$data->payment_icon?>" />
@@ -205,10 +238,12 @@
                         <span class="text-actionable-bold"><?=$data->payment_name?></span> <br>
                         <span class="text-actionable-caption"><?=$data->payment_desc?></span>
                       </div>
+                      <div class="col-12 text-right">
+                        <?=$disable?>
+                      </div>
                     </div>
-                    
                   </div>
-                <?php } ?>
+                <?php }} ?>
               </div>
               <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
                 <span class="header-title">Manual Payment </span><br>
@@ -262,6 +297,16 @@
                   <input type="text" id="nomer_va" class="nomer_va" value="<?=$no_va?>">
                   <br>
                   <span onclick="copy_text('nomer_va')" class="copy">COPY</span>
+                </div>
+              </div>
+
+              <div class="col-12 mode_pin" style="<?=$mode_pin?>">
+                <div class="text-center"> 
+                  <b><h4>Kode PIN</h4></b> <br>
+                  <input type="text" id="pinUser" style="-webkit-text-security:disc" class="nomer_va" minlength="6" maxlength="6">
+                  <input type="hidden" value="<?=$sale->sale_id?>" id="kode_sale">
+                  <br>
+                  <span onclick="validate('pinUser')" class="btn btn-success mt-1">BAYAR</span>
                 </div>
               </div>
 
@@ -408,6 +453,31 @@
     window.history.replaceState(null, null, "?type="+data);
   });
 
+  function validate(vall) {
+    inputpin = $('#'+vall).val();
+    saleid = '<?=$sale->sale_id?>';
+    event.preventDefault();
+    $('body').loading();
+    $.ajax({
+      url: '<?=base_url('isaldodata/pay') ?>',
+      type: 'post',
+      dataType: 'json',
+      data: {saleid,inputpin},
+    })
+    .done(function( data ) {
+      Swal.fire({
+        title: data.heading,
+        html: data.message,
+        icon: data.type
+      }).then(function(){
+        if (data.status) {location.reload();}
+      })
+    })
+    .always(function(){
+      $('body').loading('stop');
+    });
+  }
+
   function openTabs(evt, cityName) {
     var i, tabcontent, tablinks;
     tabcontent = document.getElementsByClassName("tabcontent");
@@ -497,19 +567,31 @@
         $('#payment_total_price').html(data.price);
         $('.image_bank').attr('src', data.bank);
         $('.date_limit').html(data.date_limit);
-        if (data.mode == 'mode_va'){
+        if ((data.mode == 'mode_va')){
           if (payment == 1){
             $('.mode_va_bni').show();
             $('.mode_va_bca').hide();
+            $('.mode_pin').hide();
           }else{
             $('.mode_va_bca').show();
             $('.mode_va_bni').hide();
+            $('.mode_pin').hide();
           }
+          $('.mode_va').show();
           $('.mode_manual').hide();
           $('#nomer_va').val(data.nomer_va);
           theInterval = setInterval(cek_bayar2, 5000);
+        }else if (data.mode == 'mode_pin'){
+          if (payment == 10){
+            $('.mode_pin').show();
+            $('#kode_sale').val(data.kode_sale);
+            $('.mode_va').hide();
+            $('.mode_va_bni').hide();
+            $('.mode_va_bca').hide();
+          }
         }else{
           $('.mode_va').hide();
+          $('.mode_pin').hide();
           $('.mode_manual').show();
           $('.nomer_rekening').html(data.nomer_rekening);
           $('.atas_nama').html(data.atas_nama);

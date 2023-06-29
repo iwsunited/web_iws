@@ -27,11 +27,11 @@
           title: 'Setting PIN Autentikasi',
           confirmButtonText: 'SIMPAN',
           html:
-            '<input id="pin1" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" minlength="6" class="m-1 swal2-input" placeholder="PIN">' +
-            '<input id="pin2" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" class="m-1 swal2-input" placeholder="Ulangi PIN">',
+            '<input id="pin1" type="text" maxlength="6" onkeydown="return /[a-z0-9]/i.test(event.key)" style="-webkit-text-security:disc" minlength="6" class="m-1 swal2-input" placeholder="PIN">' +
+            '<input id="pin2" type="text" maxlength="6" onkeydown="return /[a-z0-9]/i.test(event.key)" style="-webkit-text-security:disc" minlength="6" class="m-1 swal2-input" placeholder="Ulangi PIN">',
           preConfirm: function () {
             ok = true;
-            if ($('#pin1').val() != $('#pin2').val()){
+            if ($('#pin1').val().toLowerCase() != $('#pin2').val().toLowerCase()){
               Swal.showValidationMessage(`PIN tidak sama`);
               ok = false;
             }
@@ -301,7 +301,7 @@
     title: 'Reset PIN Autentikasi',
     confirmButtonText: 'RESET',
     html:
-      '<input id="pin" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" class="m-1 swal2-input" placeholder="PIN Lama Anda">',
+      '<input id="pin" type="text" maxlength="6" minlength="6" style="-webkit-text-security:disc" class="m-1 swal2-input" placeholder="PIN Lama Anda">',
     preConfirm: function () {
       ok = true;
       if (($('#pin').val().length < 6)){

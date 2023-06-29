@@ -168,7 +168,13 @@ class Paymentapi extends CI_Controller {
 							$data['message'] = 'Mohon selesaikan pembayaran Anda sebelumnya';
 						}
 					}
-				}if (post('payment') == '2'){
+				}
+				if (post('payment') == '10'){
+					$data['mode'] = 'mode_pin';
+					$data['kode_sale'] = $sale->sale_id;
+					$data['status'] = true;
+				}
+				if (post('payment') == '2'){
 					$pay = $this->db->get_where('master_payment', ['payment_id' => '2'])->row();
 					$nomer_va = json_decode($pay->payment_code)->no;
 					$num_padded = sprintf("%08d", $sale->sale_id);
@@ -312,6 +318,7 @@ class Paymentapi extends CI_Controller {
 			$data['trx_id'] = $datatopup->topup_trxid;
 			$this->db->where('topup_id', $datatopup->topup_id);
 			$updatepay['topup_paymentid'] = $payment;
+			$updatepay['topup_amount'] = $amount;
 			$this->db->update('master_topup', $updatepay);
 		}else{
 			$kodeVA = $decode.''.$explod;

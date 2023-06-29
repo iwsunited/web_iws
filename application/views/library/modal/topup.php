@@ -3,7 +3,7 @@
   $('.pilihan_amount').click(function(event) {
     $('.pilihan_amount').removeClass('active');
     amount = ($(this).data('id'));
-    $('#payment_total_price').html(uang(amount*1000+1000));
+    $('.payment_total_price').html(uang(amount*1000+1000));
     $('.card-view').show();
   });
   $('#ajax-modal').on('shown.bs.modal', function() {
@@ -23,7 +23,7 @@
     $cek = $this->db->get('master_topup');
     if ($cek->num_rows() > 0){
       $datatopup = $cek->row();
-      $amount = $datatopup->topup_amount+1000;
+      $amount = $datatopup->topup_amount;
       $icon = $datatopup->payment_icon;
       $topup_id=$datatopup->topup_trxid; 
       $no_va = json_decode($datatopup->payment_code)->no.''.$datatopup->topup_paymentdata;
@@ -61,7 +61,7 @@
         <h3 class="text-white p-3">TOP UP i-Saldo IWS</h3>  
       </div>
       <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-right">
-        <h3 class="text-white p-3" id="payment_total_price"></h3>  
+        <h3 class="text-white p-3 payment_total_price"></h3>  
       </div>
     </div>
     Silahkan Lakukan Pembayaran Menggunakan Pilihan Metode Pembayaran Dibawah Ini : </h6><hr>
@@ -72,6 +72,7 @@
           $this->db->where('payment_mode', 'o');
           $get = $this->db->get('master_payment');
           foreach ($get->result() as $data_payment) {
+            if ($data_payment->payment_id != 10){
         ?>
         <style type="text/css">
           .payment{
@@ -149,7 +150,7 @@
           }
           
         </script>
-      <?php } ?>
+      <?php }} ?>
       </div>
     </div>
   </div>
@@ -176,6 +177,7 @@
       <img class="img-fluid image_bank" src="<?=base_url('assets/uploads/payment/'.$icon)?>" /> 
     </div>
     <div class="col-12 mode_va">
+      <h2 class="text-center payment_total_price"><?=uang($amount)?></h2>
       <div class="text-center m-3"> 
         <b><h4>Nomer Virtual Akun</h4></b> <br>
         <input type="text" id="nomer_va" class="nomer_va" value="<?=$no_va?>">
@@ -218,7 +220,6 @@
     }).then((result) => {
       if (result.value) {
         event.preventDefault();
-        $('body').loading();
         $.ajax({
           url: '<?=base_url('paymentapi/change_method_topup') ?>',
           type: 'post',
@@ -231,9 +232,9 @@
             $('#nav-show').hide();
             $('#nav-channel').addClass('show active');
             $('.card-view').show();
-            $(".card_pilihan").hide();
+            $(".card_pilihan").show();
             $("#nav-channel").show();
-            $("#payment_total_price").html(data.amount);
+            $(".payment_total_price").html(data.amount);
             <?php $no_va = ''; ?>
             clearInterval(theInterval);
           }else{location.reload();}
