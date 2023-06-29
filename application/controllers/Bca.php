@@ -691,11 +691,11 @@ class Bca extends CI_Controller {
 
 								$object_topup['topup_successdate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
 								$object_topup['topup_status'] = 'success';
-								$this->db->where('topup_id', $topup->topup_id);
+								$this->db->where('topup_id', $data_topup->topup_id);
 								$this->db->update('master_topup', $object_topup);
 
 								$this->load->model('isaldomodel');
-								$this->isaldomodel->upgrade_saldo($topup->topup_userid, $topup->topup_amount, 'plus');
+								$this->isaldomodel->upgrade_saldo($data_topup->topup_userid, $data_topup->topup_amount, 'plus');
 
 								$this->db->insert('master_callback_bca', $data_aslixx);
 						  }
