@@ -239,7 +239,7 @@ class Isaldomodel extends CI_Model {
 				$insert_jurnal = true;
 			}else{
 				$return['type'] = 'error';
-				$return['message'] = json_decode($cek)->message;
+				$return['message'] = 'Bonus Gagal Transfer BCA, Mohon Cek Mutasi Rekening!';;
 				$kirim_wa = false;
 			}
 		}
