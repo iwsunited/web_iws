@@ -27,17 +27,18 @@
           title: 'Setting PIN Autentikasi',
           confirmButtonText: 'SIMPAN',
           html:
-            '<input id="pin1" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" class="m-1 swal2-input" placeholder="PIN">' +
+            '<input id="pin1" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" minlength="6" class="m-1 swal2-input" placeholder="PIN">' +
             '<input id="pin2" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" class="m-1 swal2-input" placeholder="Ulangi PIN">',
           preConfirm: function () {
             ok = true;
-            if ($('#pin1').val() != $('#pin2').val()){
+            if ($('#pin1').val() == $('#pin2').val()){
               Swal.showValidationMessage(`PIN tidak sama`);
               ok = false;
             }
+
             if ($('#pin1').val().length < 6){
-              Swal.showValidationMessage(`Minimal `+$('#pin1').val().length+` Karakter`); 
-              ok = false; 
+              Swal.showValidationMessage(`Minimal 6 Karakter`);
+              ok = false;
             }
 
             if (ok){
@@ -176,7 +177,7 @@
               </div>
               <div class="form-group">
                 <label>PIN Authentikasi :</label>
-                <input id="pin1" name="pin" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" class="form-control" placeholder="PIN">
+                <input name="pin" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" class="form-control" placeholder="PIN">
                 <div class="text-right m-1"><a href="#" id="resetPIN">Reset PIN ?</a></div>
               </div>
               <input type="submit" class="btn btn-success" value="PROSES" name="proses">
