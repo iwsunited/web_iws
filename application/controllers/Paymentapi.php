@@ -331,7 +331,7 @@ class Paymentapi extends CI_Controller {
 		$nomorva = $decode.''.$explod;
 		if ($payment == '1'){ //BNI VA CREATE
 			// $nomer_va_bni = sprintf("%08d", $sale->sale_id);
-			if ($this->BNI_CREATE_VA($kodeVA, $username, $amount, $trxID)){
+			if ($this->BNI_CREATE_VA($explod, $username, $amount, $trxID)){
 				$data['nomer_va'] = $nomorva;
 				$data['date_limit'] = $date_limit;
 				$data['status'] = true;
