@@ -288,6 +288,8 @@ class Paymentapi extends CI_Controller {
 
 		$this->db->where('payment_id', $payment);
 		$payment_method = $this->db->get('master_payment')->row();
+		$decode = json_decode($payment_method->payment_code)->no;
+
 		$data['bank'] = base_url('assets/uploads/payment/'.$payment_method->payment_icon);
 		$text_wa = '';
 		// cek apakah ada pembayaran yang belum terbayar
@@ -323,12 +325,12 @@ class Paymentapi extends CI_Controller {
 			$this->db->insert('master_topup', $instu);
 			$lastID = $this->db->insert_id();
 			$data['trx_id'] = $trxID;
+			$data['nomer_va'] = $decode.''.$nomorva;
 		}
-
 		
-		$decode = json_decode($payment_method->payment_code)->no;
 		$nomorva = $decode.''.$kodeVA;
 		if ($payment == '1'){ //BNI VA CREATE
+			// $nomer_va_bni = sprintf("%08d", $sale->sale_id);
 			if ($this->BNI_CREATE_VA($kodeVA, $username, $amount, $trxID)){
 				$data['nomer_va'] = $nomorva;
 				$data['date_limit'] = $date_limit;
