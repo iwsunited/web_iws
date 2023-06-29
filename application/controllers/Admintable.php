@@ -2285,7 +2285,7 @@ class Admintable extends CI_Controller {
             data-bank="bca"
             data-nominal="'.$hasil_potongan.'"
             data-id="'.$view->withdrawl_id.'"
-            data-user="'.$view->withdrawl_userid.'"
+            data-user="'.$view->withdrawl_secureid.'"
             class="btn btn-sm btn-info transfer'.$no.'">BCA TRANSFER</button>';
         }else if ($view->bank_nama == 'BNI'){
           $button .= '<button type="button" 
@@ -2293,7 +2293,7 @@ class Admintable extends CI_Controller {
               data-nominal="'.$hasil_potongan.'"
               data-bank="bni";
               data-id="'.$view->withdrawl_id.'"
-              data-user="'.$view->withdrawl_userid.'"
+              data-user="'.$view->withdrawl_secureid.'"
               class="btn btn-sm btn-warning transfer'.$no.'">BNI TRANSFER</button>';
         }
        // else{
@@ -2302,7 +2302,7 @@ class Admintable extends CI_Controller {
        //      data-bank="'.$view->bank_nama.'"
        //      data-nominal="'.$hasil_potongan.'"
        //      data-id="'.$view->withdrawl_id.'"
-       //      data-user="'.$view->withdrawl_userid.'"
+       //      data-user="'.$view->withdrawl_secureid.'"
        //      class="btn btn-sm btn-danger transfer'.$no.'">BCA TRANSFER BANK LAIN</button>'
        // }
       }
