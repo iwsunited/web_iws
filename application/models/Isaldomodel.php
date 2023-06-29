@@ -18,7 +18,7 @@ class Isaldomodel extends CI_Model {
 	
 		if ($return['status']){
 			$object['pinauth_userid'] = secureid();
-			$object['pinauth_pin'] = post('value')[0];
+			$object['pinauth_pin'] = strtolower(post('value')[0]);
 			$this->db->insert('master_pinauth', $object);
 			$return['type'] = 'success';
 			$return['message'] = 'PIN Terbentuk';
@@ -42,7 +42,7 @@ class Isaldomodel extends CI_Model {
 			$this->db->where('pinauth_status', 'active');
 			$this->db->where('pinauth_userid', $value);
 			$get = $this->db->get('master_pinauth')->row();
-			if ($get->pinauth_pin != post('value')[0]){
+			if ($get->pinauth_pin != strtolower(post('value')[0])){
 				$return['status'] = false;
 				$return['message'] = 'PIN Salah';
 			}
@@ -140,7 +140,7 @@ class Isaldomodel extends CI_Model {
 			$return['status'] = false;
 		}
 
-		if (post('pin') != $secure->pinauth_pin){
+		if (strtolower(post('pin')) != strtolower($secure->pinauth_pin)){
 			$return['message'] = 'Kode PIN Tidak Sesuai!';	
 			$return['status'] = false;
 		}
@@ -301,6 +301,42 @@ class Isaldomodel extends CI_Model {
 			$this->officemodel->jurnalBKKTotal(json_encode($jurnalbonus));
 		}
 
+		return $return;
+	}
+
+	public function pay($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+
+		//cek pin
+		$this->db->where('pinauth_status', 'active');
+		$this->db->where('pinauth_userid', secureid());
+		$pin = $this->db->get('master_pinauth')->row();
+		if (strtolower(post('inputpin')) != strtolower($pin->pinauth_pin)){
+			$return['status'] = false;
+			$return['message'] = 'PIN Salah';
+		}
+
+		//cek sale
+		$this->db->where('sale_id', post('saleid'));
+		$sale = $this->db->get('master_sale')->row();
+
+		$saldo = $this->getSaldo(secureid());
+		if ($saldo < $sale->sale_price){
+			$return['status'] = false;
+			$return['message'] = 'Saldo Tidak Mencukupi, silahkan pilih metode pembayaran lain';
+		}
+	
+		if ($return['status']){
+			$this->upgrade_saldo(secureid(), $sale->sale_price,'minus');
+			$this->load->model('adminmodel');
+			$this->adminmodel->konfirmasi_pembelian($sale->sale_id, 'sukses', 'callback');
+			$return['type'] = 'success';
+			$return['message'] = 'Pembelian Sukses';
+		}
+	
 		return $return;
 	}
 
