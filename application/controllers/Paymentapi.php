@@ -474,7 +474,7 @@ class Paymentapi extends CI_Controller {
 
 	public function BNI_CREATE_VA($va,$name,$price, $orderid)
 	{
-		
+		echo $va.' - '.$name.' - '.$price.' - '.$orderid;
 		include_once APPPATH."/libraries/BniEnc.php";
 		$client_id = $this->cid_bni;
 		$secret_key = $this->secret_bni;
