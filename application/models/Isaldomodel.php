@@ -224,6 +224,7 @@ class Isaldomodel extends CI_Model {
 			}
 		}else if ($mode == 'transferbca'){
 			$this->load->model('bcamodel');
+			$payload = ['no_rekening' => $dataWD->member_no_rekening, 'amount' => $nominal, 'pesan' => $pesan, 'secureid' => $dataWD->secure_id];
 			$cek = $this->bcamodel->do('transfer_sesama', $payload);
 
 			if (json_decode($cek)->Status == 'Success'){
