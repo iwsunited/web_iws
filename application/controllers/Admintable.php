@@ -2277,7 +2277,13 @@ class Admintable extends CI_Controller {
         $hasil_potongan -= 6500;
       }
       $row[] = uang($hasil_potongan);
-      $row[] = '<button type="button" class="btn btn-success btn-sm" onclick="trf_isaldo('.$view->withdrawl_id.','.$view->withdrawl_secureid.')">KIRIMKAN</button> <button type="button" class="btn btn-danger btn-sm" onclick="batalkan_isaldo('.$view->withdrawl_id.','.$view->withdrawl_secureid.')">BATALKAN</button>';
+      $button = '<button type="button" class="btn btn-success btn-sm" onclick="trf_isaldo('.$view->withdrawl_id.','.$view->withdrawl_secureid.')">KIRIMKAN</button>';
+      if ( $this->session->userdata('hak_access') == '1' ){
+        $button .= '<button type="button" class="btn btn-info btn-sm" onclick="trf_isaldo('.$view->withdrawl_id.','.$view->withdrawl_secureid.')">TRANSFER DENGAN BCA</button>';
+        $button .= '<button type="button" class="btn btn-info btn-sm" onclick="trf_isaldo('.$view->withdrawl_id.','.$view->withdrawl_secureid.')">TRANSFER DENGAN BRI</button>';
+      }
+      $button .= '<button type="button" class="btn btn-danger btn-sm" onclick="batalkan_isaldo('.$view->withdrawl_id.','.$view->withdrawl_secureid.')">BATALKAN</button>';
+      $row[] = $button;
 
       $data[] = $row;
     }
