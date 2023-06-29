@@ -328,14 +328,11 @@ class Paymentapi extends CI_Controller {
 			$data['nomer_va'] = $kodeVA;
 		}
 		
+		$nomorva = $decode.''.$explod;
 		if ($payment == '1'){ //BNI VA CREATE
 			// $nomer_va_bni = sprintf("%08d", $sale->sale_id);
 			if ($this->BNI_CREATE_VA($kodeVA, $username, $amount, $trxID)){
 				$data['nomer_va'] = $nomorva;
-				$data['date_limit'] = $date_limit;
-				$data['status'] = true;
-			}else{
-				$data['nomer_va'] = $nomorva.'xxx';
 				$data['date_limit'] = $date_limit;
 				$data['status'] = true;
 			}
@@ -510,7 +507,11 @@ class Paymentapi extends CI_Controller {
 
 		if ($response_json['status'] !== '000') {
 			$data_response = $response_json;
+			echo "<pre>";
+			print_r ($data_response);
+			echo "</pre>";
 			return false;
+
 		}
 		else {
 			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
