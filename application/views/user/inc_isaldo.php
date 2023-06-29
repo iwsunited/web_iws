@@ -1,3 +1,81 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<style type="text/css">
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Firefox */
+  input[type=number] {
+    -moz-appearance: textfield;
+  }
+</style>
+<?php 
+  $this->db->order_by('pinauth_id', 'desc');
+  $this->db->where('pinauth_status', 'active');
+  $this->db->where('pinauth_userid', secureid());
+  $cek_pin = $this->db->get('master_pinauth');
+  if ($cek_pin->num_rows() == 0){
+    ?>
+      <script type="text/javascript">
+        swal.fire({
+          showClass: {
+            popup: 'animate__animated animate__fadeInDown'
+          },
+          allowOutsideClick: false,
+          title: 'Setting PIN Autentikasi',
+          confirmButtonText: 'SIMPAN',
+          html:
+            '<input id="pin1" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" class="m-1 swal2-input" placeholder="PIN">' +
+            '<input id="pin2" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" class="m-1 swal2-input" placeholder="Ulangi PIN">',
+          preConfirm: function () {
+            ok = true;
+            if ($('#pin1').val() != $('#pin2').val()){
+              Swal.showValidationMessage(`PIN tidak sama`);
+              ok = false;
+            }
+            if ($('#pin1').val().length < 6){
+              Swal.showValidationMessage(`Minimal 6 Karakter`); 
+              ok = false; 
+            }
+
+            if (ok){
+              return new Promise(function (resolve) {
+                resolve([
+                  $('#pin1').val(),
+                  $('#pin2').val()
+                ])
+              })
+            }
+          },
+          onOpen: function () {
+            $('#pin1').focus()
+          }
+        }).then(function (result) {
+          event.preventDefault();
+          $.ajax({
+            url: '<?=base_url('isaldodata/setting_pin') ?>',
+            type: 'post',
+            dataType: 'json',
+            data: result,
+          })
+          .done(function( data ) {
+            Swal.fire({
+              title: data.heading,
+              html: data.message,
+              icon: data.type,
+              hideClass: {
+                popup: 'animate__animated animate__fadeOutUp'
+              },
+              allowOutsideClick: false,
+            });
+          })
+        });
+      </script>
+    <?php
+  }
+?>
 
 <?php $userdata = userdata(); $ci =& get_instance(); $ci->load->model('perhitunganmodel'); ?>
 <div class="card gredient-info-bg m-t-0 mb-0">
@@ -97,8 +175,8 @@
                 <input type="number" class="form-control" min="200000" name="amount" required="required" >
               </div>
               <div class="form-group">
-                <label>Nomor Serial Anda :</label>
-                <input type="password" class="form-control" name="serial" required="required" >
+                <label>PIN Authentikasi :</label>
+                <input id="pin1" name="pin" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" class="form-control" placeholder="PIN">
               </div>
               <input type="submit" class="btn btn-success" value="PROSES" name="proses">
             <?=form_close();?>
