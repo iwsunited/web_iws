@@ -10,6 +10,23 @@ class Isaldomodel extends CI_Model {
 		$this->load->model('officemodel');
 	}
 
+	public function setting_pin($value='')
+	{
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+	
+		if ($return['status']){
+			$object['pinauth_userid'] = secureid();
+			$object['pinauth_pin'] = post('value')[0];
+			$this->db->insert('master_pinauth', $object);
+			$return['type'] = 'success';
+			$return['message'] = 'PIN Terbentuk';
+		}
+
+		return $return;
+	}
+
 	public function getSaldo($user='1')
 	{
 		$this->db->where('isaldo_userid', $user);
@@ -65,8 +82,10 @@ class Isaldomodel extends CI_Model {
 		$userid = post('userid');
 		$amount = post('amount'); 
 		
+		$this->db->join('master_pinauth', 'pinauth_userid = secure_id', 'left');
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$this->db->where('secure_id', $userid);
+		$this->db->where('pinauth_status', 'active');
 		$secure = $this->db->get('master_secure')->row();
 		if ($secure->member_bank == '0'){
 			$return['message'] = 'Mohon Lengkapi Data Bank Anda Terlebih Dahulu';
@@ -89,8 +108,8 @@ class Isaldomodel extends CI_Model {
 			$return['status'] = false;
 		}
 
-		if (post('serial') != $secure->secure_serial){
-			$return['message'] = 'Nomer Serial Tidak Sesuai!';	
+		if (post('pin') != $secure->pinauth_pin){
+			$return['message'] = 'Kode PIN Tidak Sesuai!';	
 			$return['status'] = false;
 		}
 
