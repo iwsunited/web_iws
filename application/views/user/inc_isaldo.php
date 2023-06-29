@@ -31,7 +31,7 @@
             '<input id="pin2" type="number" style="-webkit-text-security:disc" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" maxlength="6" class="m-1 swal2-input" placeholder="Ulangi PIN">',
           preConfirm: function () {
             ok = true;
-            if ($('#pin1').val() == $('#pin2').val()){
+            if ($('#pin1').val() != $('#pin2').val()){
               Swal.showValidationMessage(`PIN tidak sama`);
               ok = false;
             }
