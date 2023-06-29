@@ -2354,6 +2354,32 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function get_topup(){
+
+    $list = $this->admintablemodel->get_topup(get('status'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('d F Y H:i:s', strtotime($view->topup_date));
+      $row[] = humanize($view->topup_status);
+      $row[] = $view->secure_username.' - '.$view->member_nama;
+      $row[] = uang($view->topup_amount);
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_topup(get('status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_topup(get('status')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
 }
 
 /* End of file  */

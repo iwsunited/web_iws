@@ -2903,6 +2903,57 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+
+	////////////////////////////////////////
+	// TOPUP
+	  function get_topup($status = '')
+	  {
+	  	$this->db->join('master_secure', 'secure_id = topup_userid', 'left');
+	  	$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	
+	  	if ($status != ''){
+	  		$this->db->where('topup_status', $status);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'topup_date';
+	  			break;
+	  		case '1':
+	  			$ordering = 'topup_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '3':
+	  			$ordering = 'topup_amount';
+	  			break;
+	  		default:
+	  			$ordering = 'topup_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_topup', 'master_secure','master_member','master_bank']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_topup($status = '')
+	  {	
+	  	$this->db->join('master_secure', 'secure_id = topup_userid', 'left');
+	  	$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+	  	
+	  	if ($status != ''){
+	  		$this->db->where('topup_status', $status);
+	  	}
+	    $this->_get_datatables_query(['master_topup', 'master_secure','master_member','master_bank']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 
