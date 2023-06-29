@@ -283,7 +283,7 @@ class Paymentapi extends CI_Controller {
 		$amount = post('amount')*1000 + 1000;
 		$amountDB = post('amount')*1000;
 		$username = post('username');
-		$explod = str_replace('IWS', '98', $username);
+		$explod = str_replace('IWS', '6', $username);
 		$date_limit = date('Y-m-d H:i:s', strtotime('+3 Hours'));
 
 		$this->db->where('payment_id', $payment);
@@ -332,6 +332,10 @@ class Paymentapi extends CI_Controller {
 			// $nomer_va_bni = sprintf("%08d", $sale->sale_id);
 			if ($this->BNI_CREATE_VA($kodeVA, $username, $amount, $trxID)){
 				$data['nomer_va'] = $nomorva;
+				$data['date_limit'] = $date_limit;
+				$data['status'] = true;
+			}else{
+				$data['nomer_va'] = $nomorva.'xxx';
 				$data['date_limit'] = $date_limit;
 				$data['status'] = true;
 			}
@@ -467,47 +471,6 @@ class Paymentapi extends CI_Controller {
 		}else{
 			echo "<pre>";
 			print_r ($ret);
-			echo "</pre>";
-		}
-	}
-
-	public function BNI_CEK_VA_sand($trx_id='shop-1838344142')
-	{	
-		include_once APPPATH."/libraries/BniEnc.php";
-		$client_id = $this->cid_bni;
-		$secret_key = $this->secret_bni;
-		$url = $this->url_bni;
-
-		$data_asli = array(
-			'type' => 'inquirybilling',
-			'client_id' => $client_id,
-			'trx_id' => $trx_id, 
-		);
-
-		$hashed_string = BniEnc::encrypt(
-			$data_asli,
-			$client_id,
-			$secret_key
-		);
-
-		$data = array(
-			'client_id' => $client_id,
-			'data' => $hashed_string,
-		);
-
-		$response = $this->BNI_CURL($url, json_encode($data));
-		$response_json = json_decode($response, true);
-
-		if ($response_json['status'] !== '000') {
-			echo "<pre>";
-			print_r ($response_json);
-			echo "</pre>";
-			
-		}
-		else {
-			$data_response = BniEnc::decrypt($response_json['data'], $client_id, $secret_key);
-			echo "<pre>";
-			print_r ($data_response);
 			echo "</pre>";
 		}
 	}
