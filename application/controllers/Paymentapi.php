@@ -306,7 +306,7 @@ class Paymentapi extends CI_Controller {
 			$datatopup = $cek->row();
 			$kodeVA = $datatopup->topup_paymentdata;
 			$trxID = $kodeVA.''.random_int(1000, 9999);
-			$data['nomer_va'] = $kodeVA;
+			$data['nomer_va'] = $decode.''.$kodeVA;
 			$data['date_limit'] = date('Y-m-d H:i:s', strtotime($datatopup->topup_limitdate));
 			$data['status'] = true;
 			$data['trx_id'] = $datatopup->topup_trxid;
@@ -314,21 +314,20 @@ class Paymentapi extends CI_Controller {
 			$updatepay['topup_paymentid'] = $payment;
 			$this->db->update('master_topup', $updatepay);
 		}else{
-			$kodeVA = $explod;
-			$trxID = $kodeVA.''.random_int(1000, 9999);
+			$kodeVA = $decode.''.$explod;
+			$trxID = $explod.''.random_int(1000, 9999);
 			$instu['topup_userid'] = $secureid;
 			$instu['topup_amount'] = $amountDB;
 			$instu['topup_paymentid'] = $payment;
 			$instu['topup_limitdate'] = $date_limit;
-			$instu['topup_paymentdata'] = $kodeVA;
+			$instu['topup_paymentdata'] = $explod;
 			$instu['topup_trxid'] = $trxID; 
 			$this->db->insert('master_topup', $instu);
 			$lastID = $this->db->insert_id();
 			$data['trx_id'] = $trxID;
-			$data['nomer_va'] = $decode.''.$nomorva;
+			$data['nomer_va'] = $kodeVA;
 		}
 		
-		$nomorva = $decode.''.$kodeVA;
 		if ($payment == '1'){ //BNI VA CREATE
 			// $nomer_va_bni = sprintf("%08d", $sale->sale_id);
 			if ($this->BNI_CREATE_VA($kodeVA, $username, $amount, $trxID)){
