@@ -7,6 +7,7 @@ class Isaldomodel extends CI_Model {
 	public function __construct()
 	{
 		parent::__construct();
+		$this->load->model('officemodel');
 	}
 
 	public function getSaldo($user='1')
@@ -168,8 +169,81 @@ class Isaldomodel extends CI_Model {
 			}
 			makeNotif($text, $secure->secure_id);
 			$return['type'] = 'success';
+
+			$jurnalbonus['username'] = $secure->secure_username;
+			$jurnalbonus['nominal'] = $nominal;
+			$this->officemodel->jurnalBKKTotal(json_encode($jurnalbonus));
 		}
 		return $return;
+	}
+
+	public function ubah_status_wd($id='',$secure='')
+	{
+		$upd['withdrawl_status'] = 'success';
+		$upd['withdrawl_adminid'] = '1';
+		$upd['withdrawl_successdate'] = date('Y-m-d H:i:s');
+		$text = "Penarikan i-Saldo telah dikonfirmasi oleh Admin, Silahkan cek mutasi rekening Anda";
+		$this->db->where('withdrawl_id', $id);
+		$this->db->update('master_withdrawl', $upd);
+
+		if ($secure->secure_tokenweb != ''){
+			$this->androidmodel->sendPushWeb($secure->secure_tokenweb, $text);
+		}
+		if ($secure->member_wa != ''){
+			$this->smsmodel->send_wa($secure->member_wa, $text);
+		}
+		makeNotif($text, $secure->secure_id);
+	}
+
+	public function transfer_wd($value='')
+	{
+		$id = post('id');
+		$user = post('user');
+		$mode = post('mode');
+		$bank = post('bank');
+		$nominal = post('nominal');
+		$insert_jurnal = false;
+
+		$this->db->where('withdrawl_id', $id);
+		$this->db->join('master_secure', 'secure_id = withdrawl_secureid', 'left');
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+		$this->db->join('master_bank', 'bank_id = member_bank', 'left');
+		$dataWD = $this->db->get('master_withdrawl')->row();
+		$pesan = 'Transfer Penarikan Uang i-Saldo';
+		if ($mode == 'transferbni'){
+			$cek = $this->bni->transfer_sesama($dataWD->member_no_rekening, $nominal, $pesan, 'admin_operating', 'ret');
+			if ($cek->responseCode == '0001'){
+				$return['type'] = 'success';
+				$return['message'] = 'Bonus Di Transfer Oleh BNI, Mohon Cek Mutasi Rekening!';
+				$this->ubah_status_wd($id,$dataWD);
+				$insert_jurnal = true;
+			}else{
+				$return['type'] = 'error';
+				$return['status'] = false;
+				$return['message'] = 'Bonus Gagal Transfer BNI, Mohon Cek Mutasi Rekening!';
+			}
+		}else if ($mode == 'transferbca'){
+			$this->load->model('bcamodel');
+			$cek = $this->bcamodel->do('transfer_sesama', $payload);
+
+			if (json_decode($cek)->Status == 'Success'){
+				$return['type'] = 'success';
+				$return['message'] = 'Bonus Di Transfer Oleh BCA, Mohon Cek Mutasi Rekening!';
+				// Ubah status semua bonus menjadi trf
+				$this->ubah_status_wd($id,$dataWD);
+				$insert_jurnal = true;
+			}else{
+				$return['type'] = 'error';
+				$return['message'] = 'Bonus Gagal Transfer, Mohon Cek Mutasi Rekening!';
+				$kirim_wa = false;
+			}
+		}
+
+		if ($insert_jurnal){
+			$jurnalbonus['username'] = $dataWD->secure_username;
+			$jurnalbonus['nominal'] = $nominal;
+			$this->officemodel->jurnalBKKTotal(json_encode($jurnalbonus));
+		}
 	}
 
 }

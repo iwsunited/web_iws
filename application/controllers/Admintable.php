@@ -2279,10 +2279,67 @@ class Admintable extends CI_Controller {
       $row[] = uang($hasil_potongan);
       $button = '<button type="button" class="btn btn-success btn-sm" onclick="trf_isaldo('.$view->withdrawl_id.','.$view->withdrawl_secureid.')">KIRIMKAN</button>';
       if ( $this->session->userdata('hak_access') == '1' ){
-        $button .= '<button type="button" class="btn btn-info btn-sm" onclick="trf_isaldo('.$view->withdrawl_id.','.$view->withdrawl_secureid.')">TRANSFER DENGAN BCA</button>';
-        $button .= '<button type="button" class="btn btn-info btn-sm" onclick="trf_isaldo('.$view->withdrawl_id.','.$view->withdrawl_secureid.')">TRANSFER DENGAN BRI</button>';
+        if ($view->bank_nama == 'BCA'){
+          $button .= '<button type="button" 
+            data-mode="transferbca"
+            data-bank="bca"
+            data-nominal="'.$hasil_potongan.'"
+            data-id="'.$view->withdrawl_id.'"
+            data-user="'.$view->withdrawl_userid.'"
+            class="btn btn-sm btn-info transfer'.$no.'">BCA TRANSFER</button>';
+        }else if ($view->bank_nama == 'BNI'){
+          $button .= '<button type="button" 
+              data-mode="transferbni";
+              data-nominal="'.$hasil_potongan.'"
+              data-bank="bni";
+              data-id="'.$view->withdrawl_id.'"
+              data-user="'.$view->withdrawl_userid.'"
+              class="btn btn-sm btn-warning transfer'.$no.'">BNI TRANSFER</button>';
+        }
+       // else{
+       //  $button .= '<button type="button" 
+       //      data-mode="transferbca"
+       //      data-bank="'.$view->bank_nama.'"
+       //      data-nominal="'.$hasil_potongan.'"
+       //      data-id="'.$view->withdrawl_id.'"
+       //      data-user="'.$view->withdrawl_userid.'"
+       //      class="btn btn-sm btn-danger transfer'.$no.'">BCA TRANSFER BANK LAIN</button>'
+       // }
       }
       $button .= '<button type="button" class="btn btn-danger btn-sm" onclick="batalkan_isaldo('.$view->withdrawl_id.','.$view->withdrawl_secureid.')">BATALKAN</button>';
+
+      $button .= "
+          <script>
+          $('.transfer".$no."').click(function(event){
+            user = $(this).data('user');
+            id = $(this).data('id');
+            mode = $(this).data('mode');
+            bank = $(this).data('bank');
+            nominal = $(this).data('nominal');
+
+            $('body').loading();
+            status = $(this).data('status');
+            event.preventDefault();
+            $.ajax({
+              url: '".base_url('isaldodata/transfer_wd')."' ,
+              data: {id,user,mode,bank,nominal},
+              type: 'post',
+              dataType: 'json',
+              success: function(data){
+                Swal.fire({
+                  position: 'top-end',
+                  type: data.type,
+                  icon: data.type,
+                  title: data.message,
+                  showConfirmButton: false,
+                  timer: 1500
+                }).then(function(){
+                  $('#data_table').DataTable().ajax.reload(null, false);
+                })
+                $('body').loading('stop');
+              }
+            }); 
+          })";
       $row[] = $button;
 
       $data[] = $row;
