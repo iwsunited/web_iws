@@ -204,6 +204,10 @@ class Isaldomodel extends CI_Model {
 		$nominal = post('nominal');
 		$insert_jurnal = false;
 
+		$return['status'] = true;
+		$return['type'] = 'error';
+		$return['message'] = '';
+
 		$this->db->where('withdrawl_id', $id);
 		$this->db->join('master_secure', 'secure_id = withdrawl_secureid', 'left');
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
@@ -245,6 +249,8 @@ class Isaldomodel extends CI_Model {
 			$jurnalbonus['nominal'] = $nominal;
 			$this->officemodel->jurnalBKKTotal(json_encode($jurnalbonus));
 		}
+
+		return $return;
 	}
 
 }
