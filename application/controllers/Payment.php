@@ -64,35 +64,33 @@ class Payment extends CI_Controller {
 					); 
 					$nomer_pembayaran = substr($data_asli['virtual_account'], 8,9);
 					if (substr($nomer_pembayaran, 0,1) == '9'){ //khusus skincare
-						if (substr($nomer_pembayaran, 0,3) == '98'){ //khusus registrasi
-							$nomerID = $data_asli['trx_id'];
-							
-							$this->db->where('topup_trxid', $nomerID);
-							$topup = $this->db->get('master_topup')->row();
+						
+						$nomerID = $data_asli['trx_id'];
+						$this->db->join('sc_user', 'user_id = order_user', 'left');
+						$this->db->where('order_id', $nomerID);
+						$ordern = $this->db->get('sc_order')->row();
 
-							$object_topup['topup_successdate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
-							$object_topup['topup_status'] = 'success';
-							$this->db->where('topup_id', $topup->topup_id);
-							$this->db->update('master_topup', $object_topup);
+						$object_updatesale['order_pamentdate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
+						$object_updatesale['order_tglbayar'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
+						$object_updatesale['order_totalbayar'] =  date('Y-m-d H:i:s');
+						$this->db->where('order_id', $ordern->order_id);
+						$this->db->update('sc_order', $object_updatesale);
 
-							$this->load->model('isaldomodel');
-							$this->isaldomodel->upgrade_saldo($topup->topup_userid, $topup->topup_amount, 'plus');
-						}else{
-							$nomerID = $data_asli['trx_id'];
-							$this->db->join('sc_user', 'user_id = order_user', 'left');
-							$this->db->where('order_id', $nomerID);
-							$ordern = $this->db->get('sc_order')->row();
+						$this->load->model('adminmodel');
+						$this->adminmodel->konfirmasi_pembelian_skincare($ordern->order_id, 'paid', 'callback');
+					}else if (substr($nomer_pembayaran, 0,1) == '6'){ //khusus topup
+						$nomerID = $data_asli['trx_id'];
+						
+						$this->db->where('topup_trxid', $nomerID);
+						$topup = $this->db->get('master_topup')->row();
 
-							$object_updatesale['order_pamentdate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
-							$object_updatesale['order_tglbayar'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
-							$object_updatesale['order_totalbayar'] =  date('Y-m-d H:i:s');
-							$this->db->where('order_id', $ordern->order_id);
-							$this->db->update('sc_order', $object_updatesale);
+						$object_topup['topup_successdate'] = date('Y-m-d H:i:s', strtotime($data_asli['datetime_payment']));
+						$object_topup['topup_status'] = 'success';
+						$this->db->where('topup_id', $topup->topup_id);
+						$this->db->update('master_topup', $object_topup);
 
-							$this->load->model('adminmodel');
-							$this->adminmodel->konfirmasi_pembelian_skincare($ordern->order_id, 'paid', 'callback');
-						}
-
+						$this->load->model('isaldomodel');
+						$this->isaldomodel->upgrade_saldo($topup->topup_userid, $topup->topup_amount, 'plus');
 					}else if (substr($nomer_pembayaran, 0,1) == '1'){ //khusus registrasi
 						$nomerID = $data_asli['trx_id'];
 						
