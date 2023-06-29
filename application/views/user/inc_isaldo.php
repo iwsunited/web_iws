@@ -36,7 +36,7 @@
               ok = false;
             }
             if ($('#pin1').val().length < 6){
-              Swal.showValidationMessage(`Minimal 6 Karakter`); 
+              Swal.showValidationMessage(`Minimal `+$('#pin1').val().length+` Karakter`); 
               ok = false; 
             }
 
