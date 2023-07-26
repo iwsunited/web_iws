@@ -93,6 +93,7 @@
   <!-- SLIDE -->
     <div class="col-12 mb-3 owl-carousel owl-carousel-lazy owl-theme owl-theme-light">
       <?php 
+        $this->db->order_by('slide_order', 'asc');
         $get_slide = $this->db->get_where('master_slide', ['slide_position' => 'produk', 'slide_show' => 'Y']);
         foreach ($get_slide->result() as $slide) {
           echo '<div><img src="'.base_url('assets/uploads/slide/'.$slide->slide_image).'"></div>';  
