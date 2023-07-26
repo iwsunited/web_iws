@@ -60,6 +60,7 @@
             <div class="swiper-container">
               <div class="swiper-wrapper">
                 <?php 
+                  $this->db->order_by('slide_order', 'asc');
                   $get_slide = $this->db->get_where('master_slide', ['slide_position' => 'login', 'slide_show' => 'Y']);
                   foreach ($get_slide->result() as $data_slide) {
                 ?>
