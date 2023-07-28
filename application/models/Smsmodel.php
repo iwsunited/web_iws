@@ -28,7 +28,12 @@ class Smsmodel extends CI_Model {
 	public function cekExpired($value='')
 	{
 		if (is_connected()){
-			stream_context_create($ourStuff, ['verify_peer' => false]);
+			$stream_default_opts = [
+				  'ssl' => [
+				    'verify_peer'=>false,
+				  ]
+				];
+				stream_context_set_default($stream_default_opts);
 			return json_decode(json_decode(json_encode(file_get_contents($this->url.'balance/?userkey='.$this->userkey.'&passkey='.$this->passkey)), false))->expired;
 		}else{
 			return '#############';
