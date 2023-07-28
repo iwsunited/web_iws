@@ -92,6 +92,28 @@
   .tab button:hover {background-color: #ddd;}
   .tab .active {background-color: #ccc;}
   .tabcontent {display: none; padding: 6px 12px;}
+  .corner-ribbon {
+    position: relative;
+  }
+  .corner-ribbon__inner {
+    left: 0px;
+    position: absolute;
+    top: 0px;
+    height: 4rem;
+    width: 4rem;
+    overflow: hidden;
+  }
+
+  .corner-ribbon__ribbon {
+    left: 1rem;
+    position: absolute;
+    top: 1rem;
+    height: 1.5rem;
+    width: 5.656rem;
+    transform: translate(-38px, -8px) rotate(-45deg);
+    background-color: #d1d5db;
+    text-align: center;
+  }
 </style>
 <?php
   $userdata = userdata();
@@ -345,22 +367,22 @@
                       ?>
                     </ol>
                     <div class="carousel-inner" role="listbox">
-                    <?php 
-                      $get_slide = $this->db->get_where('master_slide', ['slide_show' => 'Y', 'slide_position' => 'home']);
-                      $no = 1;
-                      foreach ($get_slide->result_array() as $data_slide) {
-                        $active = ($no == 1)? 'active' : '';
-                        echo '
-                            <div class="carousel-item '.$active.'">
-                              <img class="img-fluid" src="'.base_url('assets/uploads/slide/'.$data_slide['slide_image']).'" alt="Loading...">
-                              <div class="carousel-caption d-none d-md-block">
-                                <h3 class="text-white">'.$data_slide['slide_title'].'</h3>
+                      <?php 
+                        $get_slide = $this->db->get_where('master_slide', ['slide_show' => 'Y', 'slide_position' => 'home']);
+                        $no = 1;
+                        foreach ($get_slide->result_array() as $data_slide) {
+                          $active = ($no == 1)? 'active' : '';
+                          echo '
+                              <div class="carousel-item '.$active.'">
+                                <img class="img-fluid" src="'.base_url('assets/uploads/slide/'.$data_slide['slide_image']).'" alt="Loading...">
+                                <div class="carousel-caption d-none d-md-block">
+                                  <h3 class="text-white">'.$data_slide['slide_title'].'</h3>
+                                </div>
                               </div>
-                            </div>
-                        ';
-                        $no++;
-                      }
-                    ?>
+                          ';
+                          $no++;
+                        }
+                      ?>
                     </div>
                   </div>
                 </div>
@@ -403,47 +425,6 @@
                   </div>
                 <?php } ?>
                 </div>  
-
-                <style type="text/css">
-                  .corner-ribbon {
-                      position: relative;
-                  }
-
-                  .corner-ribbon__inner {
-                      /* Displayed at the top left corner */
-                      left: 0px;
-                      position: absolute;
-                      top: 0px;
-
-                      /* Size */
-                      height: 4rem;
-                      width: 4rem;
-
-                      /* Hide the part of its children which is displayed outside */
-                      overflow: hidden;
-                  }
-
-                  .corner-ribbon__ribbon {
-                      /* Position */
-                      left: 1rem;
-                      position: absolute;
-                      top: 1rem;
-
-                      /* Size */
-                      height: 1.5rem;
-                      width: 5.656rem;
-
-                      /* Displayed diagonally */
-                      transform: translate(-38px, -8px) rotate(-45deg);
-
-                      /* Background color */
-                      background-color: #d1d5db;
-
-                      /* Centerize the text content */
-                      text-align: center;
-                  }
-                </style>
-
                 <div>
                   <!-- <hr>
                   <div class="card-header bg-transparent text-center font-weight-bold"><h5>Panduan</h5></div>
@@ -460,7 +441,7 @@
                       <div class="card">
                         <div class="card-body">
                           <h3 class="text-blink text-white p-3">Pembayaran Formulir Pendaftaran IWS United</h3>
-                          <h6 style="font-weight: normal;">Batas akhir permbayaran Anda : <b><?=date('d-m-Y H:i:s', strtotime($userdata->secure_created."+24 Hours"));?> </b><br>
+                          <h6 style="font-weight: normal;">Batas akhir permbayaran Anda : <?=date('d-m-Y H:i:s', strtotime($userdata->secure_created."+24 Hours"));?> <br>
                           Silahkan Lakukan Pembayaran Menggunakan Pilihan Metode Pembayaran Dibawah Ini : </h6><hr>
                           <div id="nav-channel" class="faded <?=$show_chanel?>" style="margin-top: 20px;">
                             <?php 
@@ -552,7 +533,7 @@
                               
                               <div class="col-12 mode_va" style="<?=$mode_va?>">
                                 <div class="text-center"> 
-                                  <b><h4>Nomer Virtual Akun</h4></b> <br>
+                                  <h4>Nomer Virtual Akun</h4><br>
                                   <input type="text" id="nomer_va" class="nomer_va" value="<?=$no_va?>">
                                   <br>
                                   <span onclick="copy_text('nomer_va')" class="copy">COPY</span>
