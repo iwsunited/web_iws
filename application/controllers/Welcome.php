@@ -26,6 +26,7 @@ class Welcome extends CI_Controller {
 		foreach ($get->result() as $ok) {
 			$upd['secure_paket'] = 0;
 			$upd['secure_paket_sebelum_evi'] = $ok->secure_paket;
+			$this->db->where('secure_id', $ok->secure_id);
 			$this->db->update('master_secure', $upd);
 		}
 	}
