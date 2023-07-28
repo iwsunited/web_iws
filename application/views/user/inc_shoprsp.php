@@ -19,8 +19,8 @@
         </div>
       </div>
       <div class="col-6 align-self-center text-right">
-      	<h4 class="page-title"><i class="mdi mdi-rug"></i> MY RSP</h4>
-      	<h4 class="page-title"><?=rsp($userdata->bv_rsp)?></h4>
+      	<h4 class="page-title"> i-Saldo</h4>
+      	<h4 class="page-title"><?=uang($this->isaldomodel->getSaldo(userid()))?></h4>
       </div>
     </div>
   </div>

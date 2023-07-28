@@ -22,6 +22,7 @@ $route['hitungdata/(:any)']					= 'admin/postdata/perhitunganmodel/$1';
 $route['persentase']								= 'admin/postdata/adminmodel/persen_index_bonus';
 $route['cek_upline/(:any)']					= 'user/getmodel/jaringanmodel/get_upline_keatas/$1';
 $route['isaldodata/(:any)']					= 'user/getmodel/isaldomodel/$1';
+$route['evidata/(:any)']						= 'user/getmodel/evimodel/$1';
 
 $route['paymentdata/(:any)'] 				= 'payment/apis/paymentsmodel/$1';
 $route['adminmodal/(:any)'] 				= 'admin/modal/$1';

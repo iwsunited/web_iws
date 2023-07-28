@@ -17,12 +17,11 @@ class Usertable extends CI_Controller {
       $no++;
       $row = array();
       $row[] = $no;
-      $row[] = date('d F Y H:i:s', strtotime($view->withdrawl_date));
-      $row[] = humanize($view->withdrawl_status);
-      $row[] = $view->withdrawl_for;
-      $delimeter = ($view->withdrawl_for != 'TOPUP')? '-':'';
-      $warna = ($view->withdrawl_for != 'TOPUP')? 'danger':'success';
-      $row[] = '<span class="text-'.$warna.'">'.$delimeter.uang($view->withdrawl_amount).'</span>';
+      $row[] = date('d F Y H:i:s', strtotime($view->isaldohistory_date));
+      $row[] = $view->isaldohistory_name;
+      $delimeter = ($view->isaldohistory_mode == 'out')? '-':'';
+      $warna = ($view->isaldohistory_mode == 'out')? 'danger':'success';
+      $row[] = '<span class="text-'.$warna.'">'.$delimeter.uang($view->isaldohistory_amount).'</span>';
 
       $data[] = $row;
     }

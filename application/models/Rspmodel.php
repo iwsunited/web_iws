@@ -108,6 +108,7 @@ class Rspmodel extends CI_Model {
 	{
 		$this->db->where('bv_userid', $secureid);
 		$rsp = $this->db->get('master_bv')->row();
+		
 
 		$upd['bv_rsp'] = $rsp->bv_rsp + $amount;
 		$this->db->where('bv_id', $rsp->bv_id);

@@ -279,11 +279,9 @@ class Bonusmodel extends CI_Model {
 
 	public function insert_pasangan($secure_id='', $nominal='')
 	{
-		
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$this->db->where('secure_id', $secure_id);
 		$secure = $this->db->get('master_secure');
-
 		$this->upgrade_saldo($secure_id, $nominal);
 		
 		if ($secure->num_rows() != 0){
@@ -342,8 +340,6 @@ class Bonusmodel extends CI_Model {
 					$this->db->insert('master_evi', $insert);
 					$thereward = $insert; 
 				}
-				
-				
 			}else if ($reward->reward_name == 'free_ongkir'){
 				$insert['voucher_userid'] = $secureid;
 				$insert['voucher_amount'] = $reward->reward_amount;
@@ -359,9 +355,7 @@ class Bonusmodel extends CI_Model {
 		}
 	}
 
-
 	// Untuk bonus Lama
-
 	function bonus_terbentuk($userid='', $tanggal = 'all') {
 		
 		$total_bonus = 0;
@@ -400,7 +394,6 @@ class Bonusmodel extends CI_Model {
 	{
 		
 		$user_id 	= ( $userid == null )? secureid() : $userid;
-
 		$this->db->select('*, SUM(saldo_last) as jumlah_pending');
 		$this->db->where('id', $user_id);
 		$this->db->where('status', 2);

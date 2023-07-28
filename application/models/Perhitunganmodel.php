@@ -167,12 +167,18 @@ class Perhitunganmodel extends CI_Model {
 	public function retriveAll()
 	{
 		$proses = false;
-		if (post('index') != ''){
-			option_update('index_bonus', post('index'));
+		if (post('index200') != ''){
+			option_update('persen_bonus_200', post('index200'));
 			$proses = false;
-		}else if (post('fixed') != ''){
-			$proses = true;			
 		}
+		if (post('index100') != ''){
+			option_update('persen_bonus_100', post('index100'));
+			$proses = false;
+		}
+
+		$persen200 = option('persen_bonus_200');
+		$persen100 = option('persen_bonus_100');
+
 		$is_run = post('is_run');
 
 		$this->db->order_by('bonustemp_id', 'desc');
@@ -193,116 +199,128 @@ class Perhitunganmodel extends CI_Model {
 			
 			$return['total_omset']= angka($omset);
 
-      $total_bonus = 0 + (post('pass') * 200000);
+      $total_pasangan = 0; // + (post('pass') * 200000)
       $sisa_bonus = 0;
-      $penerima_bonus_200 = 0 + post('pass');
+      $penerima_bonus_200 = 0; // + post('pass');
+      $penerima_bonus_100 = 0;
       foreach ($data_bonus as $bonustemp) {
         if ($bonustemp->bonustemp_type == 'P'){
-          $total_bonus += $bonustemp->bonustemp_amount;
+          $total_pasangan += $bonustemp->bonustemp_amount;
         }
         if ($bonustemp->bonustemp_amount == '200000'){
         	$penerima_bonus_200++;
         }
+        if ($bonustemp->bonustemp_amount == '100000'){
+        	$penerima_bonus_100++;
+        }
       }
 
-      $titik = 4.6;
 			$generasi = 8.4;
+      $titik = 4.6;
 
 			$return['generasi_real'] = angka($generasi/100 * $omset);
 			$return['titik_real'] = angka($titik/100 * $omset);
 
-      $return['bonus_sponsor'] = angka($this->view_bonus('SPONSOR','',$tanggal_omset));
-      $return['bonus_generasi'] = angka($this->view_bonus('GENERASI','',$tanggal_omset));
-      $return['bonus_titik'] = angka($this->view_bonus('TITIK','',$tanggal_omset));
+			$bonus_sponsor = $this->view_bonus('SPONSOR','',$tanggal_omset);
+      $bonus_generasi = $this->view_bonus('GENERASI','',$tanggal_omset);
+      $bonus_titik = $this->view_bonus('TITIK','',$tanggal_omset);
 
-      $persen_generasi = number_format(($this->view_bonus('GENERASI','',$tanggal_omset)/$omset)*100,2,'.',','); 
-      $persen_titik = number_format(($this->view_bonus('TITIK','',$tanggal_omset)/$omset)*100,2,'.',',');
+      $return['bonus_sponsor'] = angka($bonus_sponsor);
+      $return['bonus_generasi'] = angka($bonus_generasi);
+      $return['bonus_titik'] = angka($bonus_titik);
+
+      $persen_generasi = number_format(($bonus_generasi/$omset)*100,2,'.',','); 
+      $persen_titik = number_format(($bonus_titik/$omset)*100,2,'.',',');
 
       $return['persen_generasi'] = $persen_generasi;
       $return['persen_titik'] = $persen_titik;
       
-      $return['bonus_pasangan_bentuk'] = $penerima_bonus_200;
-      
+      $return['bonus_pasangan_bentuk'] = $penerima_bonus_200 + $penerima_bonus_100;
+
       $simpanan_bonussss = $this->view_bonus_simpanan('GENERASI',$tanggal_omset)+$this->view_bonus_simpanan('TITIK',$tanggal_omset);
       $return['simpanan_bonus'] = angka($simpanan_bonussss);
 
-      $total_bonus_asli = $total_bonus + $this->view_bonus('SPONSOR','',$tanggal_omset)+$this->view_bonus('GENERASI','',$tanggal_omset)+$this->view_bonus('TITIK','',$tanggal_omset);
+      $total_bonus_asli = $total_pasangan + $bonus_sponsor + $bonus_generasi + $bonus_titik;
 
-      $return['total_bonus']= angka($total_bonus_asli);
+      $return['total_bonus200'] = $penerima_bonus_200.' Pasang | '.uang($penerima_bonus_200*200000);
+      $return['total_bonus100'] = $penerima_bonus_100.' Pasang | '.uang($penerima_bonus_100*100000);
+      $return['total_bonus_sponsor'] = angka($bonus_sponsor);
+      $return['total_bonus_generasi'] = angka($bonus_generasi);
+      $return['total_bonus_titik'] = angka($bonus_titik);
+      $return['total_bonus'] = angka($total_bonus_asli);
       $return['total_sisa'] = angka($omset-$total_bonus_asli);
 
-      // Cek apakah bonus lebih dari perkiraan index bonus
-      if ($proses){
-        // Semua member mendapatkan bonus pasangan sesuai dengan amount awal
+      $index200 = $penerima_bonus_200*(200000*($persen200/100));
+			$index100 = $penerima_bonus_100*(100000*($persen100/100));
+      $total_pasangan_index = $index200 + $index100;
+      
+      $return['index_bonuspass'] = angka(200000*($persen200/100)).' | '.angka(100000*($persen100/100));
+      
+      $return['index_bonus200'] = $penerima_bonus_200.' Pasang | '.uang($index200);
+      $return['index_bonus100'] = $penerima_bonus_100.' Pasang | '.uang($index100);
 
-        $total_ficed = post('fixed')*$penerima_bonus_200;
-        $indexnya = ($total_ficed/$omset)*100;
-        option_update('index_bonus', $indexnya);
+      
+      $total_bonus_index = $total_pasangan_index + $bonus_sponsor + $bonus_generasi + $bonus_titik;
+      $total_persen_index = ($total_pasangan_index/$omset)*100;
+      $return['index_bonus'] = angka($total_bonus_index);
+      $return['index_sisa'] = angka($omset-$total_bonus_index);
 
-        $return['bonus_pasangan'] = post('fixed');
-        $return['bonus_pasangan_all'] = angka($total_ficed);
-      	
-      	$total_sisa_index = $total_ficed + $this->view_bonus('SPONSOR','',$tanggal_omset)+$this->view_bonus('GENERASI','',$tanggal_omset)+$this->view_bonus('TITIK','',$tanggal_omset);
+      
+      $pasangan_terbentuk=0+post('pass');
+      $totalbonus200400 = 0;
 
-      	$return['total_bonus_index'] = angka($total_sisa_index);
-      	$return['total_sisa_index'] = angka($omset-$total_sisa_index);
+      foreach ($data_bonus as $bonus) {
+        $pasangan_terbentuk++;
+      }
 
-      }else{
-	      if ($total_bonus <= $indexbonus){
-	        // Semua member mendapatkan bonus pasangan sesuai dengan amount awal
-	        $return['bonus_pasangan'] = 200000;
-	        $return['bonus_pasangan_all'] = angka($total_bonus);
+      $nominal_bonus = floor($indexbonus/$pasangan_terbentuk);
 
-	        $indexnya = ($total_bonus/$omset)*100;
-	        option_update('index_bonus', $indexnya);
+      $totalharga = ceil($nominal_bonus);
+      $minus_amiunt = substr($totalharga,-3);
+      $bonus_pasangan_yang_didapat = $nominal_bonus - $minus_amiunt;
+      
+      $totalbonus200400 = $bonus_pasangan_yang_didapat * $pasangan_terbentuk;
 
-	        $return['total_bonus_index'] = angka($total_bonus_asli);
-	      	$return['total_sisa_index'] = angka($omset-$total_bonus_asli);
-	      }else{
-	        $pasangan_terbentuk=0+post('pass');
-	        $totalbonus200400 = 0;
+      $sisa_bonus = $minus_amiunt * $pasangan_terbentuk;
+      
+      $return['bonus_pasangan_all'] = angka($totalbonus200400);
+      $return['bonus_pasangan'] = $bonus_pasangan_yang_didapat;
+    	$total_sisa_index = $totalbonus200400 + $this->view_bonus('SPONSOR','',$tanggal_omset)+$this->view_bonus('GENERASI','',$tanggal_omset)+$this->view_bonus('TITIK','',$tanggal_omset);
 
-	        foreach ($data_bonus as $bonus) {
-	          $pasangan_terbentuk++;
-	        }
-
-	        $nominal_bonus = floor($indexbonus/$pasangan_terbentuk);
-
-	        $totalharga = ceil($nominal_bonus);
-	        $minus_amiunt = substr($totalharga,-3);
-	        $bonus_pasangan_yang_didapat = $nominal_bonus - $minus_amiunt;
-	        
-	        $totalbonus200400 = $bonus_pasangan_yang_didapat * $pasangan_terbentuk;
-
-	        $sisa_bonus = $minus_amiunt * $pasangan_terbentuk;
-	        
-	        $return['bonus_pasangan_all'] = angka($totalbonus200400);
-	        $return['bonus_pasangan'] = $bonus_pasangan_yang_didapat;
-	      	$total_sisa_index = $totalbonus200400 + $this->view_bonus('SPONSOR','',$tanggal_omset)+$this->view_bonus('GENERASI','',$tanggal_omset)+$this->view_bonus('TITIK','',$tanggal_omset);
-
-	      	$return['total_bonus_index'] = angka($total_sisa_index);
-	      	$return['total_sisa_index'] = angka($omset-$total_sisa_index+$sisa_bonus);
-	      }
-	    }
+    	$return['total_bonus_index'] = angka($total_sisa_index);
+    	$return['total_sisa_index'] = angka($omset-$total_sisa_index+$sisa_bonus);
+      
+	    
       $return['index_payout']= number_format($indexnya,'2','.',',');
       $return['simpanan_bonus2'] = angka($sisa_bonus);
       $return['simpanan_bonusx'] = $sisa_bonus;
      
     }
+
     $total_pers = 16+$persen_generasi+$persen_titik+number_format($indexnya,'2','.',',');
-    $return['total_persen'] = '16% + '.$persen_generasi.'% + '.$persen_titik.'% + '.number_format($indexnya,'2','.',',').'% = '.$total_pers.'%';
+    // $return['total_persen'] = '16% + '.$persen_generasi.'% + '.$persen_titik.'% + '.number_format($indexnya,'2','.',',').'% = '.$total_pers.'%';
+    $total_pers2 = 16+$persen_generasi+$persen_titik+number_format($total_persen_index,'2','.',',');
+    // $return['total_persen_index'] = '16% + '.$persen_generasi.'% + '.$persen_titik.'% + '.number_format($total_persen_index,'2','.',',').'% = '.$total_pers2.'%';
+
+    $return['total_persen'] = number_format($indexnya,'2','.',',').'%';
+    $return['total_persen_index'] = number_format($total_persen_index,'2','.',',').'%';
+    $return['payout_fix'] = number_format($total_pers,'2','.',',').'%';
+    $return['payout_index'] = number_format($total_pers2,'2','.',',').'%';
 
     if ($is_run){
-    	$bonus_pasangan_fix = $return['bonus_pasangan'];
-    	$jumlah_pasangan_fix = $return['bonus_pasangan_bentuk'];
+    	$bonus_fix_200 = 200000*($persen200/100);
+    	$bonus_fix_100 = 100000*($persen100/100);
 
     	foreach ($data_bonus as $bonustemp) {
         if ($bonustemp->bonustemp_type == 'P'){
-        	$this->bonusmodel->insert_pasangan( $bonustemp->bonustemp_secureid, $bonus_pasangan_fix);
+        	if ($bonustemp->bonustemp_amount == '200000'){
+	        	$this->bonusmodel->insert_pasangan( $bonustemp->bonustemp_secureid, $bonus_fix_200);
+	        }
+	        if ($bonustemp->bonustemp_amount == '100000'){
+	        	$this->bonusmodel->insert_pasangan( $bonustemp->bonustemp_secureid, $bonus_fix_100);
+	        }
+        	
         }
-      }
-      if (post('pass') > 0){
-      	$get_cheater = $this->penerima_cheat(post('pass'), $bonus_pasangan_fix);
       }
 
       // hapus semua bonus_temp

@@ -53,6 +53,13 @@ class Shopmodel extends CI_Model {
 				}
 			}
 
+			foreach ($this->cart->contents() as $caripaket){
+				if ($caripaket['paket'] != ''){
+					$return['status'] = false;
+					$return['message'] = 'Hanya bisa membeli 1 jenis paket join saja.';
+				}
+			}
+
 			$getStock = $produk->produk_stock;
 	    
 	    if ($getStock < 1){
@@ -80,6 +87,7 @@ class Shopmodel extends CI_Model {
         'weight' 				=> $produk->produk_weight,
         'tanggal_acara' => $produk->produk_date_acara,
         'bv'						=> $produk->produk_bv,
+        'paket'					=> $produk->produk_paket,
         'rsp'						=> $produk->produk_rsp,
         'shipping'      => $produk->produk_shipping,
         'join_amount' 	=> $produk->produk_join_amount,
@@ -482,7 +490,7 @@ class Shopmodel extends CI_Model {
 	    $sale_ongkir = $getShop->sale_ongkir;
 	    $sale_discount = $getShop->sale_discount;
 	    $sale_biayalain = $getShop->sale_biayalain;
-			$shop_total = $sale_price + $sale_ongkir + $sale_discount + $sale_biayalain ;
+			$shop_total = $sale_price + $sale_ongkir + $sale_biayalain - $sale_discount ;
 			
 			$data_email['content'] = 'confirm';
 			$data_email['additional']['confirm_image'] = $image;

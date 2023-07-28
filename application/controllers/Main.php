@@ -9,9 +9,12 @@ class Main extends CI_Controller {
 		$date = date('Y-m-d');
 		$jam = date('H:i:s');
 		if ($this->session->userdata('type') == 'member'){
-			if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('24:30:00')))){
+			// if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('24:30:00')))){
+			// 	$this->logout();
+			// }
+			// if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('24:30:00')))){
 				$this->logout();
-			}
+			// }
 		}
 		if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('24:30:00')))){
 			$this->mainmodel->hapus_semua_penjualan_yang_belum_terbayar();
@@ -20,6 +23,7 @@ class Main extends CI_Controller {
 		if ($date != option('running_modul')){
 			$this->mainmodel->checkRegisterJaringan();
 			$this->mainmodel->checkFormRegister90Days();
+			$this->mainmodel->clearTemporaryEvi();
 			// Proses arsip bonus kemarin
 			$this->bonusmodel->antrikan_bonus_kemarin();
 			$this->mainmodel->checkPengirimanProduk();
@@ -137,7 +141,7 @@ class Main extends CI_Controller {
 				$filenames = ($filename == 'index')? '' : $filename ;
 				$this->db->where('menu_link', $page.''.$filenames);
 				$cekmenu = $this->db->get('master_menu');
-				$include_uri = array('shopcart','edit_user','kode_etik','ilearn','shoprsp_detail');
+				$include_uri = array('shopcart','edit_user','kode_etik','ilearn','shoprsp_detail','evi_detail');
 				$menu = 0;
 
 				if ($filename != 'index'){

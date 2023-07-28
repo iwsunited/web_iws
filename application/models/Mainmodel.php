@@ -10,6 +10,11 @@ class Mainmodel extends CI_Model {
 		
 	}
 
+	public function clearTemporaryEvi($value='')
+	{
+		$this->db->truncate('master_evitemp');
+	}
+
 	public function hapus_notif_serial($value='')
 	{
 		$this->db->like('notif_text', 'INFO : Selamat User Anda Telah Aktif, berikut data nomer serial Anda', 'BOTH');

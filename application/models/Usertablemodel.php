@@ -46,32 +46,29 @@ class Usertablemodel extends CI_Model {
 	// I-SALDO
 	  function get_isaldo($datemin = '', $datemax = '')
 	  {
-	  	$this->db->where('withdrawl_secureid', secureid());
+	  	$this->db->where('isaldohistory_userid', secureid());
 	  	if ($datemin != ''){
-	  		$this->db->where('DATE(withdrawl_date) >= ', date('Y-m-d', strtotime($datemin)));
+	  		$this->db->where('DATE(isaldohistory_date) >= ', date('Y-m-d', strtotime($datemin)));
 	  	}
 	  	if ($datemax != ''){
-	  		$this->db->where('DATE(withdrawl_date) <= ', date('Y-m-d', strtotime($datemax)));
+	  		$this->db->where('DATE(isaldohistory_date) <= ', date('Y-m-d', strtotime($datemax)));
 	  	}
 	  	switch ($_GET['order'][0]['column']) {
-	  		case '0':
-	  			$ordering = 'withdrawl_date';
-	  			break;
 	  		case '1':
-	  			$ordering = 'withdrawl_status';
+	  			$ordering = 'isaldohistory_date';
 	  			break;
 	  		case '2':
-	  			$ordering = 'withdrawl_for';
+	  			$ordering = 'isaldohistory_name';
 	  			break;
 	  		case '3':
-	  			$ordering = 'withdrawl_amount';
+	  			$ordering = 'isaldohistory_amount';
 	  			break;
 	  		default:
-	  			$ordering = 'withdrawl_id';
+	  			$ordering = 'isaldohistory_id';
 	  			break;
 	  	}
 	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
-	    $this->_get_datatables_query(['master_withdrawl']);
+	    $this->_get_datatables_query(['master_isaldohistory']);
 	    if($_GET['length'] != -1)
 	    $this->db->limit($_GET['length'], $_GET['start']);
 	    $query = $this->db->get();
@@ -80,14 +77,14 @@ class Usertablemodel extends CI_Model {
 
 	  function count_filtered_isaldo($datemin = '', $datemax = '')
 	  {	
-	  	$this->db->where('withdrawl_secureid', secureid());
+	  	$this->db->where('isaldohistory_userid', secureid());
 	  	if ($datemin != ''){
-	  		$this->db->where('DATE(withdrawl_date) >= ', date('Y-m-d', strtotime($datemin)));
+	  		$this->db->where('DATE(isaldohistory_date) >= ', date('Y-m-d', strtotime($datemin)));
 	  	}
 	  	if ($datemax != ''){
-	  		$this->db->where('DATE(withdrawl_date) <= ', date('Y-m-d', strtotime($datemax)));
+	  		$this->db->where('DATE(isaldohistory_date) <= ', date('Y-m-d', strtotime($datemax)));
 	  	}
-	    $this->_get_datatables_query(['master_withdrawl']);
+	    $this->_get_datatables_query(['master_isaldohistory']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }

@@ -11,7 +11,7 @@
   <title><?php echo 'Member Area - ' .CNF_APPNAME; ?></title>
   <link rel="shortcut icon" href="<?=base_url('assets/img/logo-only.png')?>">
 
-  <link rel="stylesheet" href="<?=base_url()?>assets/dist/css/style.min.css?v=3.2">
+  <link rel="stylesheet" href="<?=base_url()?>assets/dist/css/style.min.css?v=3.3">
   <link rel="stylesheet" href="<?=base_url()?>assets/extra-libs/c3/c3.min.css">
   <link rel="stylesheet" href="<?=base_url()?>assets/dist/css/bootstrap-spacing.css">
   
@@ -386,13 +386,13 @@
     
     <div class="page-wrapper">
       <div class="container-fluid"> <!-- background-tematik -->
-        <div class="background-opaciti"> 
+        <div class="background-opaciti" style="margin-bottom:20px"> 
         <?php echo $content ?>
         <?php echo $footer ?> 
         </div>
       </div>
 
-      <footer class="footer text-center text-white">
+      <footer class="footer text-center text-white" style="z-index:10;position: fixed;bottom: 0px; width: 100%;box-shadow: 0 0 7px 1px #999">
         All Rights Reserved by <a style="color:red !important" href="<?=base_url()?>"><?=CNF_APPNAME?></a>. Designed and Developed by <a style="color:red !important" href="<?=base_url()?>"><?=CNF_APPNAME?></a>.
       </footer>
     </div>
@@ -934,6 +934,43 @@
         $('.viewPass').removeClass('fa-eye-slash');
       }
     }
+
+    $('.redeem').click(function(event) {
+      eviId = $(this).data('id');
+      event.preventDefault();
+      Swal.fire({
+        title: 'Yakin untuk mengambil ini ?',
+        text: "Barang yang sudah dipilih tidak dapat dibatalkan,ataupun di-UANG-kan",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Ya !',
+        cancelButtonText: 'Tidak'
+      }).then((result) => {
+        if (result.value) {
+          $('body').loading();
+          $.ajax({
+            url: '<?=base_url('evidata/redeem') ?>',
+            type: 'post',
+            dataType: 'json',
+            data: {eviId},
+          })
+          .done(function( data ) {
+            Swal.fire({
+              title: data.heading,
+              html: data.message,
+              icon: data.type
+            }).then(function(){
+              if (data.status) {location.reload();}
+            })
+          })
+          .always(function(){
+            $('body').loading('stop');
+          });
+        }
+      })
+    });
 
   </script>
 </body>
