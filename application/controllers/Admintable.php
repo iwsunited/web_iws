@@ -1879,7 +1879,7 @@ class Admintable extends CI_Controller {
       if (($view->member_bank != '0') && ($view->member_bank != '') && ($view->member_no_rekening != '')){
         // $norek = preg_replace('/(\s|-)+/', '', $view->member_no_rekening);
         $norek = $view->member_no_rekening;
-        $norek2 = (substr($norek, 0, 1) == '0')? "'".$norek : $norek;
+        $norek2 = (substr($norek, 0, 1) == '0')? $norek : $norek;
         $warna = ($view->secure_bank_check == 'ok')? 'btn-success' : 'btn-default';
         $bank = $view->bank_nama.', <br>'."\n".$view->member_nama_rekening.', <br>'.$norek2;
         $is_button = true;
