@@ -283,13 +283,14 @@
       <div class="card">
         <div class="card-body">
           <div class="d-flex flex-row">
-            <div class="round align-self-center round-info display-7"><i class="ti-calendar"></i></div>
+            <div class="round align-self-center round-info display-7"><i class="mdi mdi-alpha-e fa-2x"></i></div>
             <div class="ml-3 p-10 align-self-center">
-              <h4 class="mb-0">Join Date</h4>
-              <span>Tanggal Join IWS</span>
+              <h4 class="mb-0">e-Vi </h4>
+              <span>Electronic Voucher IWS</span>
             </div>
             <div class="ml-auto align-self-center">
-              <h2 class="font-medium mb-0"><?=date('d F Y', strtotime($userdata->secure_created))?></h2>
+              <h2 class="font-medium mb-0"><?=angka($ci->evimodel->getSaldo($userdata->secure_id))?></h2>
+              <br><a style="text-decoration: underline; cursor: pointer;" href="<?=base_url('page/evi')?>">Redeem</a>
             </div>
           </div>
         </div>
@@ -465,6 +466,7 @@
                             <?php 
                               $this->db->where('payment_status', 'T');
                               $this->db->where('payment_mode', 'o');
+                              $this->db->where('payment_id !=', '10');
                               $get = $this->db->get('master_payment');
 
                               foreach ($get->result() as $data_payment) {
@@ -525,32 +527,6 @@
                                     $('body').loading('stop');
                                   });
                                 }
-
-                                function cek_bayar2(){
-                                  $.ajax({
-                                    url: '<?=base_url('userdata/cek_status_bayar') ?>',
-                                    type: 'post',
-                                    dataType: 'json',
-                                    data: {trx_id : '<?=$userdata->secure_id?>'},
-                                  })
-                                  .done(function( data ) {
-                                    if (data.status) {
-                                      // clearInterval(theInterval);
-                                      $('body').loading();
-                                      Swal.fire({
-                                        title: 'Status Pembayaran',
-                                        html: data.message,
-                                        icon: data.type
-                                      }).then(function(){
-                                        location.reload();
-                                      })
-                                    }
-                                  })
-                                  .always(function(){
-                                    $('body').loading('stop');
-                                  });
-                                }
-                                
                               </script>
                             <?php } ?>
                           </div>

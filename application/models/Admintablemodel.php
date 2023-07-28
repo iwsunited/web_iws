@@ -1159,7 +1159,7 @@ class Admintablemodel extends CI_Model {
   ////////////////////////////////////////
 
 	////////////////////////////////////////
-	// REPORT BONUS PENDING
+	// GET ALL PRODUK
 	  function get_produk()
 	  {
 	  	switch ($_GET['order'][0]['column']) {
@@ -1195,30 +1195,6 @@ class Admintablemodel extends CI_Model {
 
 	  function count_filtered_produk()
 	  {	
-	  	switch ($_GET['order'][0]['column']) {
-	  		case '1':
-	  			$ordering = 'produk_status';
-	  			break;
-	  		case '2':
-	  			$ordering = 'produk_name';
-	  			break;
-	  		case '3':
-	  			$ordering = 'produk_cat';
-	  			break;
-	  		case '4':
-	  			$ordering = 'produk_stock';
-	  			break;
-	  		case '5':
-	  			$ordering = 'produk_bv';
-	  			break;
-	  		case '6':
-	  			$ordering = 'produk_created';
-	  			break;
-	  		default:
-	  			$ordering = 'produk_created';
-	  			break;
-	  	}
-	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	  	$this->_get_datatables_query(['master_produk']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
@@ -2950,6 +2926,92 @@ class Admintablemodel extends CI_Model {
 	  		$this->db->where('topup_status', $status);
 	  	}
 	    $this->_get_datatables_query(['master_topup', 'master_secure','master_member','master_bank']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+  
+  ////////////////////////////////////////
+	// GET ALL PRODUK EVI
+	  function get_produkevi()
+	  {
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'produkevi_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'produkevi_name';
+	  			break;
+	  		case '3':
+	  			$ordering = 'produkevi_price';
+	  			break;
+	  		case '4':
+	  			$ordering = 'produkevi_date';
+	  			break;
+	  		default:
+	  			$ordering = 'produkevi_price';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_produkevi']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_produkevi()
+	  {	
+	  	$this->_get_datatables_query(['master_produkevi']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
+  
+  ////////////////////////////////////////
+	// EVI
+	  function get_evi($status = '')
+	  {
+	  	$this->db->join('master_secure', 'secure_id = redeem_userid', 'left');
+	  	$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+	  	$this->db->join('master_produkevi', 'produkevi_id = redeem_produkid', 'left');
+	  	if ($status != ''){
+	  		$this->db->where('redeem_status', $status);
+	  	}
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '1':
+	  			$ordering = 'redeem_date';
+	  			break;
+	  		case '2':
+	  			$ordering = 'redeem_status';
+	  			break;
+	  		case '3':
+	  			$ordering = 'secure_id';
+	  			break;
+	  		case '4':
+	  			$ordering = 'redeem_produkid';
+	  			break;
+	  		default:
+	  			$ordering = 'redeem_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_redeem', 'master_secure','master_member','master_produkevi']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_evi($status = '')
+	  {	
+	  	$this->db->join('master_secure', 'secure_id = redeem_userid', 'left');
+	  	$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+	  	$this->db->join('master_produkevi', 'produkevi_id = redeem_produkid', 'left');
+	  	if ($status != ''){
+	  		$this->db->where('redeem_status', $status);
+	  	}
+	    $this->_get_datatables_query(['master_redeem', 'master_secure','master_member','master_produkevi']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
 	  }

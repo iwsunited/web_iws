@@ -2405,6 +2405,100 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function produkevi(){
+    $list = $this->admintablemodel->get_produkevi();
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $status = ($view->produkevi_status == 'T')? 'checked' : '';
+      $switch = '<div class="material-switch">
+                    <input id="access_view'.$view->produkevi_id.'" name="access_view" '.$status.' type="checkbox"/>
+                    <label for="access_view'.$view->produkevi_id.'" title="'.humanize($view->produkevi_status).'" data-status="'.$view->produkevi_status.'" data-id="'.$view->produkevi_id.'" class="label-success access_view'.$view->produkevi_id.'"></label>
+                </div>';
+      
+      $script = "
+        <script>
+        $('.access_view".$view->produkevi_id."').click(function(event){
+          id = $(this).data('id');
+          status = $(this).data('status');
+          event.preventDefault();
+          $.ajax({
+            url: '".base_url('admindata/update_status')."' ,
+            data: 'table=produkevi&status=' + status +'&id=' + id,
+            type: 'get',
+            dataType: 'json',
+            success: function(data){
+              $('#data_table').DataTable().ajax.reload(null, false);
+            }
+          }); 
+        })  
+        </script>
+      ";
+      $row[] = $switch.' '.$script;
+      $row[] = $view->produkevi_name;
+      $row[] = angka($view->produkevi_price).'<i class="mdi mdi-alpha-e-box" style="font-size:16px"></i>';
+      $row[] = '<label>'.angka($view->produkevi_stock).'</label>';
+      $row[] = date('d F Y', strtotime($view->produkevi_date));
+
+      $this->allow_update = $this->accessmodel->CheckHakAccess('edit');
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Edit produkevi" 
+          data-href="'.base_url('adminmodal/produkevi?id='.$view->produkevi_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>' : '';
+
+
+      $this->allow_delete = $this->accessmodel->CheckHakAccess('delete');
+      $hapus = ($this->allow_delete)? '<a href="javascript:void(0);" onclick="hapus_data('.$view->produkevi_id.', \'produkevi\' )" title="Hapus" class="btn btn-danger btn-sm ml-1" data-id="'.$view->produkevi_id.'"><i class="fas fa-trash"></i></a>' : '';
+      $row[] = $edit.' '.$hapus;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_produkevi(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_produkevi(),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+  function get_evi(){
+
+    $list = $this->admintablemodel->get_evi(get('status'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('d F Y H:i:s', strtotime($view->redeem_date));
+      $row[] = humanize($view->redeem_status);
+      $row[] = $view->secure_username.' - '.$view->member_nama;
+      $row[] = $view->produkevi_name.' ('.angka($view->produkevi_price).'<i class="mdi mdi-alpha-e-box" style="font-size:16px"></i>)';
+      $button = '<button type="button" class="btn btn-success btn-sm" onclick="trf_evi('.$view->redeem_id.','.$view->redeem_id.')">KIRIMKAN</button>';
+      $button .= '<button type="button" class="btn btn-danger btn-sm" onclick="batalkan_evi('.$view->redeem_id.','.$view->redeem_id.')">BATALKAN</button>';
+      $row[] = $button;
+
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_evi(get('status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_evi(get('status')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
 }
 
 /* End of file  */

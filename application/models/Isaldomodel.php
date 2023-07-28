@@ -41,10 +41,15 @@ class Isaldomodel extends CI_Model {
 		}else{
 			$this->db->where('pinauth_status', 'active');
 			$this->db->where('pinauth_userid', $value);
+			$this->db->join('master_secure', 'secure_id = pinauth_userid', 'left');
 			$get = $this->db->get('master_pinauth')->row();
 			if ($get->pinauth_pin != strtolower(post('value')[0])){
 				$return['status'] = false;
 				$return['message'] = 'PIN Salah';
+			}
+			if (strtolower($get->secure_serial) != strtolower(post('value')[1])){
+				$return['status'] = false;
+				$return['message'] = 'Nomor Serial Salah';
 			}
 
 			if ($return['status']){
@@ -70,6 +75,15 @@ class Isaldomodel extends CI_Model {
 		}
 
 		return $isaldo;
+	}
+
+	public function create_history($userid,$amount,$name,$inout)
+	{
+		$wth['isaldohistory_userid'] = $userid;
+		$wth['isaldohistory_amount'] = $amount;
+		$wth['isaldohistory_name'] = $name;
+		$wth['isaldohistory_mode'] = $inout;
+		$this->db->insert('master_isaldohistory', $wth);
 	}
 
 	public function upgrade_saldo($userid='', $amount='',$operator='plus')
@@ -99,6 +113,7 @@ class Isaldomodel extends CI_Model {
 		$bns['bonusgentit_name'] = $title;
 		$this->db->insert('master_bonusgentit', $bns);
 		$this->upgrade_saldo($userid, $amount);
+		$this->isaldomodel->create_history($userid,$amount,'Penambahan dari Bonus Generasi atau Titik','in');
 		
 		$bonus_ro['username']	= userdata(['secure_id' => $userid])->secure_username;
 		$bonus_ro['nominal'] = $amount;
@@ -159,6 +174,7 @@ class Isaldomodel extends CI_Model {
 			$wth['withdrawl_secureid'] = $userid;
 			$wth['withdrawl_amount'] = $amount;
 			$wth['withdrawl_for'] = strtoupper('WITHDRAWL');
+			$wth['withdrawl_shopid'] = '';
 			$this->db->insert('master_withdrawl', $wth);
 			$this->upgrade_saldo($userid, $amount,'minus');
 
@@ -198,6 +214,7 @@ class Isaldomodel extends CI_Model {
 				$upd['withdrawl_successdate'] = date('Y-m-d H:i:s');
 				$text = "Penarikan i-Saldo telah dikonfirmasi oleh Admin, Silahkan cek mutasi rekening Anda";
 				$return['message'] = 'Sukses kirim withdrawl';
+				$this->isaldomodel->create_history($wd->withdrawl_secureid,$wd->withdrawl_amount,'Withdrawl i-Saldo','out');
 			}else{
 				$this->db->where('isaldo_userid', post('userid'));
 				$data_saldo = $this->db->get('master_isaldo')->row();
@@ -222,13 +239,13 @@ class Isaldomodel extends CI_Model {
 			$return['type'] = 'success';
 
 			$jurnalbonus['username'] = $secure->secure_username;
-			$jurnalbonus['nominal'] = $nominal;
+			$jurnalbonus['nominal'] = $wd->withdrawl_amount;
 			$this->officemodel->jurnalBKKTotal(json_encode($jurnalbonus));
 		}
 		return $return;
 	}
 
-	public function ubah_status_wd($id='',$secure='')
+	public function ubah_status_wd($id='',$amount='',$secure='')
 	{
 		$upd['withdrawl_status'] = 'success';
 		$upd['withdrawl_adminid'] = '1';
@@ -236,6 +253,8 @@ class Isaldomodel extends CI_Model {
 		$text = "Penarikan i-Saldo telah dikonfirmasi oleh Admin, Silahkan cek mutasi rekening Anda";
 		$this->db->where('withdrawl_id', $id);
 		$this->db->update('master_withdrawl', $upd);
+
+		$this->isaldomodel->create_history($secure->secure_id,$amount,'Withdrawl i-Saldo','out');
 
 		if ($secure->secure_tokenweb != ''){
 			$this->androidmodel->sendPushWeb($secure->secure_tokenweb, $text);
@@ -270,7 +289,7 @@ class Isaldomodel extends CI_Model {
 			if ($cek->responseCode == '0001'){
 				$return['type'] = 'success';
 				$return['message'] = 'Bonus Di Transfer Oleh BNI, Mohon Cek Mutasi Rekening!';
-				$this->ubah_status_wd($id,$dataWD);
+				$this->ubah_status_wd($id, $nominal,$dataWD);
 				$insert_jurnal = true;
 			}else{
 				$return['type'] = 'error';
@@ -286,7 +305,7 @@ class Isaldomodel extends CI_Model {
 				$return['type'] = 'success';
 				$return['message'] = 'Bonus Di Transfer Oleh BCA, Mohon Cek Mutasi Rekening!';
 				// Ubah status semua bonus menjadi trf
-				$this->ubah_status_wd($id,$dataWD);
+				$this->ubah_status_wd($id, $nominal,$dataWD);
 				$insert_jurnal = true;
 			}else{
 				$return['type'] = 'error';
@@ -324,13 +343,15 @@ class Isaldomodel extends CI_Model {
 		$sale = $this->db->get('master_sale')->row();
 
 		$saldo = $this->getSaldo(secureid());
-		if ($saldo < $sale->sale_price){
+		$shop_total = $sale->sale_price + $sale->sale_ongkir + $sale->sale_biayalain - $sale->sale_discount;
+		if ($saldo < $shop_total){
 			$return['status'] = false;
 			$return['message'] = 'Saldo Tidak Mencukupi, silahkan pilih metode pembayaran lain';
 		}
 	
 		if ($return['status']){
-			$this->upgrade_saldo(secureid(), $sale->sale_price,'minus');
+			$this->isaldomodel->create_history(secureid(),$shop_total,'Pembelian Produk RSP','out');
+			$this->upgrade_saldo(secureid(), $shop_total,'minus');
 			$this->load->model('adminmodel');
 			$this->adminmodel->konfirmasi_pembelian($sale->sale_id, 'sukses', 'callback');
 			$return['type'] = 'success';

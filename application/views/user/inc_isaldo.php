@@ -140,7 +140,7 @@
                 Notes : <br><ol>
                 <li>Minimum Withdraw adalah 200.000</li>
                 <li>Dan withdraw hanya bisa di kelipatan Rp. 10.000 saja, misal (<?=uang(210000)?>,<?=uang(220000)?> / <?=uang(380000)?> Dst.)</li>
-                <li>Masukkan Nomor Serial Anda sebagai authentikasi Penarikan Uang</li>
+                <li>Masukkan Kode PIN Anda sebagai authentikasi Penarikan Uang</li>
                 <li>Withdraw akan di transfer pada jam kerja IWS Yaitu Senin-Sabtu 08.00 - 16.00</li>
                 <li>Apabila Anda withdraw di luar jam kerja maka akan diproses di hari berikutnya.</li>
                 <li>Terdapat potongan biaya layanan sebesar Rp.1.000 untuk setiap withdraw</li>
@@ -210,8 +210,7 @@
               <tr> 
                 <th width="2%">NO.</th> 
                 <th width="25%">TANGGAL</th>
-                <th width="10%">STATUS</th> 
-                <th width="15%">TUJUAN</th> 
+                <th width="15%">NAMA</th> 
                 <th width="28%">JUMLAH</th> 
               </tr>
             </thead>
@@ -230,7 +229,7 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true, 
-        "order": [[2, 'desc']], 
+        "order": [[1, 'desc']], 
         "orderMulti": false,
         "ajax": {
             "url": "<?php echo base_url('usertable/get_isaldo')?>",
@@ -301,7 +300,8 @@
     title: 'Reset PIN Autentikasi',
     confirmButtonText: 'RESET',
     html:
-      '<input id="pin" type="text" maxlength="6" minlength="6" style="-webkit-text-security:disc" class="m-1 swal2-input" placeholder="PIN Lama Anda">',
+      '<input id="pin" type="text" maxlength="6" minlength="6" style="-webkit-text-security:disc" class="m-1 swal2-input" placeholder="PIN Lama Anda">'+''+
+      '<input id="serial" type="text" class="m-1 swal2-input" placeholder="Nomor Serial Anda">',
     preConfirm: function () {
       ok = true;
       if (($('#pin').val().length < 6)){
@@ -313,6 +313,7 @@
         return new Promise(function (resolve) {
           resolve([
             $('#pin').val(),
+            $('#serial').val(),
           ])
         })
       }

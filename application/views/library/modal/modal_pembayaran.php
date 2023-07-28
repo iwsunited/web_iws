@@ -95,6 +95,7 @@
 <?php
   $mode_bayar_bni = '';
   $mode_bayar_bca = '';
+  $mode_manual = 'display : none';
   $this->db->join('master_payment', 'payment_id = sale_payment', 'left');
   $sale = $this->db->get_where('master_sale', ['sale_id' => get('id')])->row();
 
@@ -115,6 +116,7 @@
     }else{
       $mode_pin = '';
       $mode_va = 'display : none';
+      $mode_manual = 'display : none';
     }
 
     $mode_bayar_bni = ($sale->sale_payment == 1)? 'display : block' : 'display: none';

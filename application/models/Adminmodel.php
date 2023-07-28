@@ -654,6 +654,7 @@ class Adminmodel extends CI_Model {
 		$return['type'] = 'error';
 		$return['message'] = '';
 		$return['csrf_data'] = $this->security->get_csrf_hash();
+		$total_bayar = '';
 
 		if ($from != 'callback'){
 			$total_bayar = post('total_bayar');
@@ -695,6 +696,9 @@ class Adminmodel extends CI_Model {
 					$total_bayar = $user->sale_price+$user->sale_ongkir+$user->sale_biayalain;;
 				}
 				$tgl_trf = (post('tgl_trf') == '')? $user->sale_datetrf : post('tgl_trf');
+				if ($from == 'callback'){
+					$tgl_trf = date('Y-m-d H:i:s');
+				}
 
 				if ($status == 'sukses'){
 					$object['sale_datesuccess'] = date('Y-m-d H:i:s');
@@ -718,12 +722,16 @@ class Adminmodel extends CI_Model {
 					}
 
 					$get_bv = 0;
+					$get_paket = '';
 					$get_jml_join = 1;
 					$is_upgrade = false;
 					$total_amount = 0;
 
 					foreach (json_decode($user->sale_datapembelian) as $item) {
 						$get_bv += $item->bv * $item->qty;
+						if (isset($item->paket)){
+							$get_paket = $item->paket;
+						}
 						$total_amount += $item->price;
 						if (isset($item->type)){
 							$is_upgrade = ($item->type == 'upgrade')? true : false; 
@@ -760,7 +768,7 @@ class Adminmodel extends CI_Model {
 					// check apabila member baru
 					if ($user->secure_serial == 'no_serial'){
 						// aktifkan serial member
-						$this->aktifkan_member($user, $get_bv);
+						$this->aktifkan_member($user, $get_paket);
 						$bv_insert['bvjaringan_left'] = 0;
 						$bv_insert['bvjaringan_right'] = 0;
 						$bv_insert['bvjaringan_userid'] = $user->secure_id;
@@ -783,8 +791,8 @@ class Adminmodel extends CI_Model {
 								$insert_kaki['kaki_kanan'] = '0';
 								$insert_kaki['kaki_userid'] = $user->secure_id;
 								$this->db->insert('master_kaki', $insert_kaki);
-								$this->bvmodel->insertBv($get_bv, $user,'no');
-								$this->register_2($user->secure_id, $secure_data, $get_bv);
+								$this->bvmodel->insertBv($get_paket,$get_bv, $user,'no');
+								$this->register_2($user->secure_id, $secure_data, $get_bv, $get_paket);
 								// add bonus cashback 
 								// $this->bonusmodel->add_bonus_ro($user->secure_id, '300000','CASHBACK'); //Pakek model ini saja karena intinya sama
 							}else if ($get_jml_join == 7){
@@ -792,8 +800,8 @@ class Adminmodel extends CI_Model {
 								$insert_kaki['kaki_kanan'] = '0';
 								$insert_kaki['kaki_userid'] = $user->secure_id;
 								$this->db->insert('master_kaki', $insert_kaki);
-								$this->bvmodel->insertBv($get_bv, $user,'no');
-								$this->register_6($user->secure_id, $secure_data, $get_bv);
+								$this->bvmodel->insertBv($get_paket,$get_bv, $user,'no');
+								$this->register_6($user->secure_id, $secure_data, $get_bv, $get_paket);
 								// add bonus cashback 
 								// $this->bonusmodel->add_bonus_ro($user->secure_id, '1500000','CASHBACK'); //Pakek model ini saja karena intinya sama
 							}
@@ -804,7 +812,7 @@ class Adminmodel extends CI_Model {
 							$insert_kaki['kaki_userid'] = $user->secure_id;
 							$this->db->insert('master_kaki', $insert_kaki);
 							// Insert BV sekaligus Bonus Pasangan, dan Sponsor
-							$this->bvmodel->insertBv($get_bv, $user,'no');
+							$this->bvmodel->insertBv($get_paket, $get_bv, $user,'no');
 						}
 						$object['sale_type'] = 'Aktivasi';
 
@@ -815,7 +823,7 @@ class Adminmodel extends CI_Model {
 						}else{
 							if ($is_upgrade){
 								$object['sale_type'] = 'Upgrade';
-								$this->bvmodel->insertBv($get_bv, $user,'no');
+								$this->bvmodel->insertBv($get_paket, $get_bv, $user,'no');
 							}else{
 								// Kirim RSP
 								$this->bvmodel->bonusRO($user->secure_id, $total_amount);
@@ -866,12 +874,17 @@ class Adminmodel extends CI_Model {
 		foreach ($cart as $item) {
 			//kirim cashback ke pembeli
 			$amount = $item->qty * $item->cashback_rsp;
-			$this->rspmodel->add_rsp($sale->secure_id, $amount);
+			if ($amount > 0){
+				$this->isaldomodel->create_history($sale->secure_id,($amount*1000),'Cashback Pembelian RSP','in');
+				$this->isaldomodel->upgrade_saldo($sale->secure_id, ($amount*1000),'plus');
+			}
 
 			//kirim cashback ke sponsor
 			$amount2 = $item->qty * $item->cashback_spo;
-			$this->rspmodel->add_rsp($sale->secure_sponsor, $amount2);
-
+			if ($amount2 > 0){
+				$this->isaldomodel->create_history($sale->secure_sponsor,($amount2*1000),'Bonus Sponsor Pembelian RSP','in');
+				$this->isaldomodel->upgrade_saldo($sale->secure_sponsor, ($amount2*1000),'plus');
+			}
 			//Kalau ada point, maka berikan point ke upline, sekaligus berikan member point untuk dapat reward sesuai kelas
 			if ($item->point > 0){
 				$this->rspmodel->add_point($sale->secure_id, $sale->secure_posisi, $item->point);
@@ -1118,7 +1131,7 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
-	public function aktifkan_member($user, $bv)
+	public function aktifkan_member($user, $paket)
 	{
 
 		$pin_tanpa_iws = explode('IWS', $user->secure_username)[1];
@@ -1129,14 +1142,6 @@ class Adminmodel extends CI_Model {
 		$update_pin['pin_jenis'] = 'Perusahaan';
 		$this->db->where('pin_id', $pin_tanpa_iws);
 		$this->db->update('master_pin', $update_pin);
-		
-		if ($bv < 1000){
-			$paket = 0;
-		}else if ($bv < 2000){ //ok
-			$paket = 8; //paket baru 8
-		}else{
-			$paket = 6;
-		}
 
 		$this->passed_sponsor($user->secure_sponsor,$user->secure_pcc);
 
@@ -1990,7 +1995,7 @@ class Adminmodel extends CI_Model {
 
 
 	// Untuk register model baru
-	public function register_2($secureid='', $secure_data='', $get_bv='')
+	public function register_2($secureid='', $secure_data='', $get_bv='', $get_paket='')
 	{
 		// create 2 pin dan serial dulu
 		$pin_1 = $this->paymentsmodel->createPinOnly($secureid,$secureid,'1','system','no_serial_active');
@@ -2012,12 +2017,12 @@ class Adminmodel extends CI_Model {
 		$this->db->insert('master_kaki', $insert_kaki);
 
 		$last_user1 = $this->db->get_where('master_secure', ['secure_id' => $lastId1])->row();
-		$this->aktifkan_member($last_user1, $get_bv);
+		$this->aktifkan_member($last_user1, $get_paket);
 		$bv_insert['bvjaringan_left'] = 0;
 		$bv_insert['bvjaringan_right'] = 0;
 		$bv_insert['bvjaringan_userid'] = $lastId1;
 		$this->db->insert('master_bvjaringan', $bv_insert);
-		$this->bvmodel->insertBv($get_bv, $last_user1,'no');
+		$this->bvmodel->insertBv($get_paket, $get_bv, $last_user1,'no');
 
 		$secure_data['secure_upline'] = $secureid;
 		$secure_data['secure_sponsor'] = $secureid;
@@ -2034,17 +2039,17 @@ class Adminmodel extends CI_Model {
 		$insert_kaki['kaki_userid'] = $lastId2;
 		$this->db->insert('master_kaki', $insert_kaki);
 		$last_user2 = $this->db->get_where('master_secure', ['secure_id' => $lastId2])->row();
-		$this->aktifkan_member($last_user2, $get_bv);
+		$this->aktifkan_member($last_user2, $get_paket);
 		$bv_insert['bvjaringan_left'] = 0;
 		$bv_insert['bvjaringan_right'] = 0;
 		$bv_insert['bvjaringan_userid'] = $lastId2;
 		$this->db->insert('master_bvjaringan', $bv_insert);
-		$this->bvmodel->insertBv($get_bv, $last_user2,'no');
+		$this->bvmodel->insertBv($get_paket, $get_bv, $last_user2,'no');
 	
 		return true;
 	}
 
-	public function register_6($secureid='', $secure_data='', $get_bv='')
+	public function register_6($secureid='', $secure_data='', $get_bv='', $get_paket='')
 	{
 
 		$pin_1 = $this->paymentsmodel->createPinOnly($secureid,$secureid,'1','system','no_serial_active'); // anak kiri
@@ -2065,12 +2070,12 @@ class Adminmodel extends CI_Model {
 		$this->db->insert('master_kaki', $insert_kaki);
 
 		$last_user1 = $this->db->get_where('master_secure', ['secure_id' => $id_upline1])->row();
-		$this->aktifkan_member($last_user1, $get_bv);
+		$this->aktifkan_member($last_user1, $get_paket);
 		$bv_insert['bvjaringan_left'] = 0;
 		$bv_insert['bvjaringan_right'] = 0;
 		$bv_insert['bvjaringan_userid'] = $id_upline1;
 		$this->db->insert('master_bvjaringan', $bv_insert);
-		$this->bvmodel->insertBv($get_bv, $last_user1,'no');
+		$this->bvmodel->insertBv($get_paket, $get_bv, $last_user1,'no');
 
 		$this->register_2($id_upline1, $secure_data, $get_bv);
 		// 
@@ -2094,12 +2099,12 @@ class Adminmodel extends CI_Model {
 
 
 		$last_user2 = $this->db->get_where('master_secure', ['secure_id' => $id_upline2])->row();
-		$this->aktifkan_member($last_user2, $get_bv);
+		$this->aktifkan_member($last_user2, $get_paket);
 		$bv_insert['bvjaringan_left'] = 0;
 		$bv_insert['bvjaringan_right'] = 0;
 		$bv_insert['bvjaringan_userid'] = $id_upline2;
 		$this->db->insert('master_bvjaringan', $bv_insert);
-		$this->bvmodel->insertBv($get_bv, $last_user2,'no');
+		$this->bvmodel->insertBv($get_paket, $get_bv, $last_user2,'no');
 
 		$this->register_2($id_upline2,$secure_data, $get_bv);
 	

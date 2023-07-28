@@ -221,6 +221,7 @@ class Usermodel extends CI_Model {
 			$return['status'] = true;
 			$return['message'] = 'Pembayaran Berhasil';
 			$return['type'] = 'success';
+			$this->isaldomodel->create_history($get->topup_userid,$get->topup_amount,'TOPUP','in');
 		}
 
 		return $return;
