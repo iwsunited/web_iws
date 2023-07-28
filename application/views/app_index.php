@@ -392,7 +392,7 @@
         </div>
       </div>
 
-      <footer class="footer text-center text-white" style="z-index:10;position: fixed;bottom: 0px; width: 100%;box-shadow: 0 0 7px 1px #999">
+      <footer class="footer text-center text-white" style="z-index:3;position: fixed;bottom: 0px; width: 100%;box-shadow: 0 0 7px 1px #999">
         All Rights Reserved by <a style="color:red !important" href="<?=base_url()?>"><?=CNF_APPNAME?></a>. Designed and Developed by <a style="color:red !important" href="<?=base_url()?>"><?=CNF_APPNAME?></a>.
       </footer>
     </div>
