@@ -2365,7 +2365,8 @@ class Admintable extends CI_Controller {
               }
             }); 
           })";
-      $row[] = $button;
+		$btns = ($view->withdrawl_status == 'success')?'-': $button;
+      $row[] = $btns;
 
       $data[] = $row;
     }
