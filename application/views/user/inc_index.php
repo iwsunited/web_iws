@@ -441,7 +441,7 @@
                       <div class="card">
                         <div class="card-body">
                           <h3 class="text-blink text-white p-3">Pembayaran Formulir Pendaftaran IWS United</h3>
-                          <h6 style="font-weight: normal;">Batas akhir permbayaran Anda : <?=date('d-m-Y H:i:s', strtotime($userdata->secure_created."+24 Hours"));?> <br>
+                          <h6 style="font-weight: normal;">Batas akhir permbayaran Anda : <b><?=date('d-m-Y H:i:s', strtotime($userdata->secure_created."+24 Hours"));?> </b><br>
                           Silahkan Lakukan Pembayaran Menggunakan Pilihan Metode Pembayaran Dibawah Ini : </h6><hr>
                           <div id="nav-channel" class="faded <?=$show_chanel?>" style="margin-top: 20px;">
                             <?php 
@@ -533,7 +533,7 @@
                               
                               <div class="col-12 mode_va" style="<?=$mode_va?>">
                                 <div class="text-center"> 
-                                  <h4>Nomer Virtual Akun</h4><br>
+                                  <b><h4>Nomer Virtual Akun</h4></b> <br>
                                   <input type="text" id="nomer_va" class="nomer_va" value="<?=$no_va?>">
                                   <br>
                                   <span onclick="copy_text('nomer_va')" class="copy">COPY</span>
@@ -678,6 +678,9 @@
     </div>
   </div>
 
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/v/dt/jszip-2.5.0/dt-1.10.20/b-1.6.1/b-flash-1.6.1/b-html5-1.6.1/b-print-1.6.1/datatables.min.js"></script>
 
 <script type="text/javascript">
   var table;
