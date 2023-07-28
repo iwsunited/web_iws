@@ -650,7 +650,7 @@
                     <h3>Bonus Hari Ini</h3>
                     <div class="table-responsive">
                       <table id="zero_config2" class="table table-hover table-sm" style="margin-bottom: 20px">
-                        <thead>
+                        <thead> 
                           <tr>
                             <th class="text-uppercase"><strong>Bonus</strong></th>
                             <th class="text-uppercase"><strong>Jumlah</strong></th>
