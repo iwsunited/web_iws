@@ -314,10 +314,10 @@ class Perhitunganmodel extends CI_Model {
     	foreach ($data_bonus as $bonustemp) {
         if ($bonustemp->bonustemp_type == 'P'){
         	if ($bonustemp->bonustemp_amount == '200000'){
-	        	$this->bonusmodel->insert_pasangan( $bonustemp->bonustemp_secureid, $bonus_fix_200);
+	        	$this->bonusmodel->insert_pasangan( $bonustemp->bonustemp_secureid, $bonus_fix_200, $bonustemp->bonustemp_created);
 	        }
 	        if ($bonustemp->bonustemp_amount == '100000'){
-	        	$this->bonusmodel->insert_pasangan( $bonustemp->bonustemp_secureid, $bonus_fix_100);
+	        	$this->bonusmodel->insert_pasangan( $bonustemp->bonustemp_secureid, $bonus_fix_100, $bonustemp->bonustemp_created);
 	        }
         	
         }

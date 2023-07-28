@@ -277,8 +277,9 @@ class Bonusmodel extends CI_Model {
 		return $sisa_flashout;
 	}
 
-	public function insert_pasangan($secure_id='', $nominal='')
+	public function insert_pasangan($secure_id='', $nominal='', $tanggalan='')
 	{
+		$tanggal = if ($tanggalan == '')? date('Y-m-d H:i:s') : $tanggalan;
 		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$this->db->where('secure_id', $secure_id);
 		$secure = $this->db->get('master_secure');
@@ -291,6 +292,7 @@ class Bonusmodel extends CI_Model {
 			}
 		}
 		$data_bonus['bonus_name'] = 'PASANGAN';
+		$data_bonus['bonus_date'] = date('Y-m-d H:i:s', strtotime($tanggal));
 		$data_bonus['bonus_secureid'] = $secure_id;
 		$data_bonus['bonus_amount'] = $nominal;
 		$this->db->insert('master_bonus', $data_bonus);
