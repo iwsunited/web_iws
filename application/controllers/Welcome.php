@@ -19,9 +19,15 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function FunctionName($value='')
+	public function okokok($value='')
 	{
-		echo substr('9990000002', 3,7);
+		$this->db->where('secure_paket', '0');
+		$get = $this->db->get('master_secure');
+		foreach ($get->result() as $ok) {
+			$upd['secure_paket'] = 0;
+			$upd['secure_paket_sebelum_evi'] = $ok->secure_paket;
+			$this->db->update('master_secure', $upd);
+		}
 	}
 
 	// public function selec($value='1',$value2='100', $do = '')
