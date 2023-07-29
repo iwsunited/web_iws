@@ -174,7 +174,6 @@ class Isaldomodel extends CI_Model {
 			$wth['withdrawl_secureid'] = $userid;
 			$wth['withdrawl_amount'] = $amount;
 			$wth['withdrawl_for'] = strtoupper('WITHDRAWL');
-			$wth['withdrawl_shopid'] = '';
 			$this->db->insert('master_withdrawl', $wth);
 			$this->upgrade_saldo($userid, $amount,'minus');
 
