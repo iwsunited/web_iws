@@ -19,6 +19,12 @@ class Smsmodel extends CI_Model {
 		ini_set("allow_url_fopen", 1);
 		// return json_decode(json_decode(json_encode(file_get_contents('https://gsm.zenziva.net/api/balance/?userkey=20t1ni&passkey=f506661d6e034134bf97b137'))));
 		if (is_connected()){
+			$stream_default_opts = [
+			  'ssl' => [
+			    'verify_peer'=>false,
+			  ]
+			];
+			stream_context_set_default($stream_default_opts);
 			return 'Credit : ' .angka(json_decode(json_decode(json_encode(file_get_contents($this->url.'balance/?userkey='.$this->userkey.'&passkey='.$this->passkey))))->credit);
 		}else{
 			return 'ERROR';
@@ -29,11 +35,11 @@ class Smsmodel extends CI_Model {
 	{
 		if (is_connected()){
 			$stream_default_opts = [
-				  'ssl' => [
-				    'verify_peer'=>false,
-				  ]
-				];
-				stream_context_set_default($stream_default_opts);
+			  'ssl' => [
+			    'verify_peer'=>false,
+			  ]
+			];
+			stream_context_set_default($stream_default_opts);
 			return json_decode(json_decode(json_encode(file_get_contents($this->url.'balance/?userkey='.$this->userkey.'&passkey='.$this->passkey)), false))->expired;
 		}else{
 			return '#############';
