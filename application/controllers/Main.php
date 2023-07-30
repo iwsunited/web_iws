@@ -17,12 +17,12 @@ class Main extends CI_Controller {
 			}
 		}
 		if ($date != option('running_modul')){
-			$this->mainmodel->checkRegisterJaringan();
-			$this->mainmodel->checkFormRegister90Days();
-			$this->mainmodel->clearTemporaryEvi();
-			// Proses arsip bonus kemarin
 			$this->bonusmodel->antrikan_bonus_kemarin();
 			$this->mainmodel->checkPengirimanProduk();
+			$this->mainmodel->clearTemporaryEvi();
+			$this->mainmodel->checkRegisterJaringan();
+			$this->mainmodel->checkFormRegister90Days();
+			// Proses arsip bonus kemarin
 			if ($_SERVER['HTTP_HOST'] != 'localhost'){
 				$this->cek_mutasi();
 			}
