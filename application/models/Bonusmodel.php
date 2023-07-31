@@ -118,7 +118,7 @@ class Bonusmodel extends CI_Model {
 	public function antrikan_bonus_kemarin($value='')
 	{
 		$this->db->where('bonus_status', 'pending');
-		$this->db->where('date(bonus_date)', date('Y-m-d', strtotime('-1 Day')));
+		// $this->db->where('date(bonus_date)', date('Y-m-d', strtotime('-1 Day')));
 		$get = $this->db->get('master_bonus');
 		if ($get->num_rows() > 0){
 			foreach ($get->result() as $data_trf) {
