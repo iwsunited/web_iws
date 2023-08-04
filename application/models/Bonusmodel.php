@@ -318,42 +318,24 @@ class Bonusmodel extends CI_Model {
 	{
 		$reward = json_decode($get_paket);
 
-		$this->db->where('date(reward_created)', date('Y-m-d'));
-		$this->db->where('reward_userid', $secureid);
-		$cek_reward = $this->db->get('master_reward');
-		if ($cek_reward->num_rows() == 0){
-			$insert_reward['reward_userid'] = $secureid; 
-			$insert_reward['reward_created'] = date('Y-m-d H:i:s'); 
-			if ($reward->reward_name == 'evi'){
+		if ($reward->reward_name == 'evi'){
+			$this->db->where('evi_userid', $secureid);
+			$cek = $this->db->get('master_evi');
+			if ($cek->num_rows() > 0){
+				$data = $cek->row();
 				$this->db->where('evi_userid', $secureid);
-				$cek = $this->db->get('master_evi');
-				if ($cek->num_rows() > 0){
-					$data = $cek->row();
-					$this->db->where('evi_userid', $secureid);
-					$update['evi_amount'] = $data->evi_amount + $reward->reward_amount;
-					$this->db->update('master_evi', $update);
-					$thereward = $update; 
-					
-					$thereward['evi_amount'] = $reward->reward_amount;
-					$thereward['evi_userid'] = $secureid;
-				}else{
-					$insert['evi_amount'] = $reward->reward_amount;
-					$insert['evi_userid'] = $secureid;
-					$this->db->insert('master_evi', $insert);
-					$thereward = $insert; 
-				}
-			}else if ($reward->reward_name == 'free_ongkir'){
-				$insert['voucher_userid'] = $secureid;
-				$insert['voucher_amount'] = $reward->reward_amount;
-				$insert['voucher_value'] = $reward->reward_value;
-				$insert['voucher_code'] = random_code(15);
-				$insert['voucher_type'] = 'free_ongkir';
-				$insert['voucher_datelimit'] = date('Y-m-d H:i:s', strtotime('+1 Year'));
+				$update['evi_amount'] = $data->evi_amount + $reward->reward_amount;
+				$this->db->update('master_evi', $update);
+				$thereward = $update; 
+				
+				$thereward['evi_amount'] = $reward->reward_amount;
+				$thereward['evi_userid'] = $secureid;
+			}else{
+				$insert['evi_amount'] = $reward->reward_amount;
+				$insert['evi_userid'] = $secureid;
+				$this->db->insert('master_evi', $insert);
 				$thereward = $insert; 
-				$this->db->insert('master_voucher', $insert);
 			}
-			$insert_reward['reward_data'] = json_encode($thereward); 
-			$this->db->insert('master_reward', $insert_reward);
 		}
 	}
 
