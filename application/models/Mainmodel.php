@@ -13,8 +13,10 @@ class Mainmodel extends CI_Model {
 	public function clearTemporaryEvi($value='')
 	{
 		$data_temp = $this->db->get('master_evitemp')->result_array();
-      	$this->db->insert_batch('master_evitemp_histori', $data_temp);	
-		$this->db->truncate('master_evitemp');
+		if ($this->db->get('master_evitemp')->num_rows() > 0){
+	      	$this->db->insert_batch('master_evitemp_histori', $data_temp);	
+			$this->db->truncate('master_evitemp');
+		}
 	}
 
 	public function hapus_notif_serial($value='')
