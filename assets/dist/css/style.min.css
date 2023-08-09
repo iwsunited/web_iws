@@ -22,9 +22,9 @@
 @import "icons/crypto-icons/cryptocoins.css";
 
 :root {
-  --WARNA_UTAMA: #23a2e9; /* MERAH IMLEK */ /*23a2e9 DEFAULT BIRU*/ 
-  --table-header: #23a2e9;
-  --blue: #23a2e9;
+  --WARNA_UTAMA: #f05659; /* MERAH IMLEK */ /*23a2e9 DEFAULT BIRU*/ 
+  --table-header: #f05659;
+  --blue: #f05659;
   --blue-dark: var(--green-hover);
   --orange: #fb8c00;
   --yellow: #fdb531; 
@@ -51,10 +51,10 @@
   --danger: var(--red);
   --dark: var(--gray-dark);
   --footer: var(--WARNA_UTAMA);
-  --gradient-bg : linear-gradient(to right,#41a6f6 0,#425be0 100%); 
+/*  --gradient-bg : linear-gradient(to right,#41a6f6 0,#425be0 100%); */
 /*  --gradient-bg : linear-gradient(to right,#23a2e9 0%,#71a9d5 100%);*/
 /*  --gradient-bg : linear-gradient(to right,#426D54 0%,#82B068 100%); HIJAU*/
-  /*--gradient-bg : linear-gradient(to right,#f05659 0%,#ec242c 100%); /* MERAH IMLEK */*/
+  --gradient-bg : linear-gradient(to right,#f05659 0%,#ec242c 100%); /* MERAH IMLEK */
   --font-family-sans-serif: "Nunito Sans", sans-serif;
   --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
