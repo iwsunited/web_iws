@@ -201,12 +201,12 @@
           <a class="nav-toggler waves-effect waves-light d-block d-md-none" href="javascript:void(0)"><i class=" ti-menu ti-close"></i></a>
           <a class="navbar-brand" href="<?=base_url()?>">
             <b class="logo-icon">
-              <img src="<?=base_url('assets/logos/logo_baru.gif')?>" height="50px" alt="logo" class="dark-logo" />
-              <img src="<?=base_url('assets/logos/logo_baru.gif')?>" height="50px" alt="logo" class="light-logo" />
+              <img src="<?=base_url('assets/img/logo_only_red1.gif')?>" height="50px" alt="logo" class="dark-logo" />
+              <img src="<?=base_url('assets/img/logo_only_red1.gif')?>" height="50px" alt="logo" class="light-logo" />
             </b>
             <span class="logo-text">
-              <img src="<?=base_url('assets/logos/logo_baru2.gif')?>" height="50px" alt="logo" class="dark-logo" />
-              <img src="<?=base_url('assets/logos/logo_baru2.gif')?>" height="50px" class="light-logo" alt="logo" />
+              <img src="<?=base_url('assets/img/logo_only_red2.gif')?>" height="50px" alt="logo" class="dark-logo" />
+              <img src="<?=base_url('assets/img/logo_only_red2.gif')?>" height="50px" class="light-logo" alt="logo" />
             </span>
           </a>
           <a class="topbartoggler d-block d-md-none waves-effect waves-light" href="javascript:void(0)" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><i class="ti-more"></i></a>
