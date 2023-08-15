@@ -296,10 +296,10 @@ class Bonusmodel extends CI_Model {
 		$data_bonus['bonus_secureid'] = $secure_id;
 		$data_bonus['bonus_amount'] = $nominal;
 		$this->db->insert('master_bonus', $data_bonus);
-		// $nomer_acak = random_int(1, 100);
-		// $pasangan[$secure_id.'-'.$nomer_acak]['username'] = userdata(['secure_id' => $secure_id])->secure_username;
-		// $pasangan[$secure_id.'-'.$nomer_acak]['nominal'] = $nominal;
-		// $this->officemodel->jurnalBKK('',json_encode($pasangan),'');
+		$nomer_acak = random_int(1, 100);
+		$pasangan[$secure_id.'-'.$nomer_acak]['username'] = userdata(['secure_id' => $secure_id])->secure_username;
+		$pasangan[$secure_id.'-'.$nomer_acak]['nominal'] = $nominal;
+		$this->officemodel->jurnalBKK('',json_encode($pasangan),'');
 	}
 
 	public function get_bonus($type='',$secureid='')
