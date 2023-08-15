@@ -153,6 +153,14 @@ class Adminmodel extends CI_Model {
 				 $produk_serum += $produk->qty; 
 				}else if ($produk->name == 'Skincare Premium Series'){ 
 				 $produk_skincare += $produk->qty; 
+				}else if ($produk->name == 'Energy Pendant + 3 Box Additive'){ 
+				 $produk_ep1_icleanner += $produk->qty; 
+				}else if ($produk->name == 'Energy Pendant 2 + 3 Box Additive'){ 
+				 $produk_ep2_icleanner += $produk->qty; 
+				}else if ($produk->name == '1 Paket I-Cleaner Additive '){ 
+				 $produk_1icleanner += $produk->qty; 
+				}else if ($produk->name == '2 Paket I-Cleaner Additive '){ 
+				 $produk_2icleanner += $produk->qty; 
 				}else if ($produk->name == '[PROMO] Energy Pendant 1 + Energy Pendant 2'){ 
 				 // tidak dihitung
 				}else{
@@ -173,6 +181,10 @@ class Adminmodel extends CI_Model {
 		$return['produk_ep2'] = $produk_ep2;
 		$return['produk_combo'] = $produk_combo;
 		$return['produk_skincare'] = $produk_skincare;
+		$return['produk_ep1_icleanner'] = $produk_ep1_icleanner;
+		$return['produk_ep2_icleanner'] = $produk_ep2_icleanner;
+		$return['produk_1icleanner'] = $produk_1icleanner;
+		$return['produk_2icleanner'] = $produk_2icleanner;
 		$return['produk_serum'] = $produk_serum;
 		$return['produk_lain'] = $produk_lain;
 		$return['diambil'] = $diambil;

@@ -92,6 +92,22 @@
                 Qty : <span id="produk_ep2"></span>
               </div>
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Combo EP 1 dan 3 Box Additive <br>
+                Qty : <span id="produk_ep1_icleanner"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Combo EP 2 dan 3 Box Additive <br>
+                Qty : <span id="produk_ep2_icleanner"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                1 Paket I-Cleaner Additive  <br>
+                Qty : <span id="produk_1icleanner"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                2 Paket I-Cleaner Additive  <br>
+                Qty : <span id="produk_2icleanner"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                 Combo Energy Pendant 1 + Energy Pendant 2 <br>
                 Qty : <span id="produk_combo"></span>
               </div>
@@ -189,6 +205,10 @@
       $('#produk_skincare').html(data.produk_skincare);
       $('#produk_serum').html(data.produk_serum);
       $('#produk_lain').html(data.produk_lain);
+      $('#produk_ep1_icleanner').html(data.produk_ep1_icleanner);
+      $('#produk_ep2_icleanner').html(data.produk_ep2_icleanner);
+      $('#produk_1icleanner').html(data.produk_1icleanner);
+      $('#produk_2icleanner').html(data.produk_2icleanner);
       $('#bonus_sponsor').html(data.bonus_sponsor);
       $('#bonus_pasangan').html(data.bonus_pasangan);
       $('#ongkir').html(data.ongkir);
