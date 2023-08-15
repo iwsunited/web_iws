@@ -87,6 +87,10 @@ class Adminmodel extends CI_Model {
 		$produk_ep2 = 0;
 		$produk_combo = 0;
 		$produk_skincare = 0;
+		$produk_ep1_icleanner = 0;
+		$produk_ep2_icleanner = 0;
+		$produk_1icleanner = 0;
+		$produk_2icleanner = 0;
 		$produk_serum = 0;
 		$produk_lain = 0;
 		$the_prod_is = [];
