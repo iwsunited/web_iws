@@ -850,7 +850,7 @@ class Adminmodel extends CI_Model {
 					}
 
 					// Create Jurnal Penjualan berdasarkan sale ID
-					$this->officemodel->jurnalBKM($sale_id, $admin_id);
+					// $this->officemodel->jurnalBKM($sale_id, $admin_id);
 					if ($user->secure_token != ''){
 						$this->androidmodel->sendPushNotification($token, 'Pembayaran Anda Berhasil', 'false', 'VA');	
 					}
