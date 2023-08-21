@@ -2867,24 +2867,6 @@ class Admintablemodel extends CI_Model {
 
 	  function count_filtered_isaldo($status = '')
 	  {	
-	  	switch ($_GET['order'][0]['column']) {
-	  		case '0':
-	  			$ordering = 'withdrawl_id';
-	  			break;
-	  		case '1':
-	  			$ordering = 'withdrawl_status';
-	  			break;
-	  		case '2':
-	  			$ordering = 'withdrawl_for';
-	  			break;
-	  		case '3':
-	  			$ordering = 'withdrawl_amount';
-	  			break;
-	  		default:
-	  			$ordering = 'withdrawl_id';
-	  			break;
-	  	}
-	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
 	  	$this->db->join('master_secure', 'secure_id = withdrawl_secureid', 'left');
 	  	$this->db->join('master_member', 'secure_member_id = member_id', 'left');
 	  	$this->db->join('master_bank', 'bank_id = member_bank', 'left');
