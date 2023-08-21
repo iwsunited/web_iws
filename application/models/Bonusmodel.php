@@ -83,7 +83,7 @@ class Bonusmodel extends CI_Model {
 		$this->db->insert('master_bonus', $bns);
 		$bonus_ro['username']	= userdata(['secure_id' => $userid])->secure_username;
 		$bonus_ro['nominal'] = $amount;
-		$this->officemodel->jurnalBKK('','',json_encode($bonus_ro));
+		// $this->officemodel->jurnalBKK('','',json_encode($bonus_ro));
 		$this->upgrade_saldo($userid, $amount);
 	}
 
@@ -95,7 +95,7 @@ class Bonusmodel extends CI_Model {
 		$this->db->insert('master_bonus', $bns);
 		$bonus_ro['username']	= userdata(['secure_id' => $userid])->secure_username;
 		$bonus_ro['nominal'] = $amount;
-		$this->officemodel->jurnalBKK('','',json_encode($bonus_ro));
+		// $this->officemodel->jurnalBKK('','',json_encode($bonus_ro));
 		$this->upgrade_saldo($userid, $amount);
 	}
 
@@ -299,7 +299,7 @@ class Bonusmodel extends CI_Model {
 		$nomer_acak = random_int(1, 100);
 		$pasangan[$secure_id.'-'.$nomer_acak]['username'] = userdata(['secure_id' => $secure_id])->secure_username;
 		$pasangan[$secure_id.'-'.$nomer_acak]['nominal'] = $nominal;
-		$this->officemodel->jurnalBKK('',json_encode($pasangan),'');
+		// $this->officemodel->jurnalBKK('',json_encode($pasangan),'');
 	}
 
 	public function get_bonus($type='',$secureid='')
