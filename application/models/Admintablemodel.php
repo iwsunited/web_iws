@@ -2842,7 +2842,7 @@ class Admintablemodel extends CI_Model {
 	  	}
 	  	switch ($_GET['order'][0]['column']) {
 	  		case '0':
-	  			$ordering = 'withdrawl_date';
+	  			$ordering = 'withdrawl_id';
 	  			break;
 	  		case '1':
 	  			$ordering = 'withdrawl_status';
