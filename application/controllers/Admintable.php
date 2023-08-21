@@ -2500,6 +2500,32 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function report_isaldo(){
+
+    $list = $this->admintablemodel->get_report_isaldo();
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = $view->secure_username;
+      $row[] = humanize($view->member_nama);
+      $row[] = angka($view->isaldo_masuk);
+      $row[] = angka($view->isaldo_keluar);
+      $row[] = angka($view->total);
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_report_isaldo(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_report_isaldo(),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
 }
 
 /* End of file  */

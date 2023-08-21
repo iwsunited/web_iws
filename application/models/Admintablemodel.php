@@ -3016,6 +3016,55 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+  
+  ////////////////////////////////////////
+	// REPORT I SALDO
+	  function get_report_isaldo()
+	  {
+	  	$this->db->join('master_secure', 'secure_id = isaldo_userid', 'left');
+	  	$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+	  	$this->db->select('*,(isaldo_masuk-isaldo_keluar) AS total');
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'isaldo_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '2':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '3':
+	  			$ordering = 'isaldo_masuk';
+	  			break;
+	  		case '4':
+	  			$ordering = 'isaldo_keluar';
+	  			break;
+	  		case '5':
+	  			$ordering = 'total';
+	  			break;
+	  		default:
+	  			$ordering = 'redeem_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_isaldo', 'master_secure','master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_report_isaldo()
+	  {	
+	  	$this->db->join('master_secure', 'secure_id = isaldo_userid', 'left');
+	  	$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+	  	
+	    $this->_get_datatables_query(['master_isaldo', 'master_secure','master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 
