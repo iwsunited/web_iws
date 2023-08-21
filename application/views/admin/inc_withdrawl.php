@@ -131,7 +131,7 @@
     table = $('#data_table').DataTable({ 
         "processing": true, 
         "serverSide": true, 
-        "order": [[1, 'desc']], 
+        "order": [[1, 'asc']], 
         "orderMulti": false,
         "ajax": {
             "url": "<?php echo base_url('admintable/get_isaldo')?>",
