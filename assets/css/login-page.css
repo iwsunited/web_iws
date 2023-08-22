@@ -1,7 +1,7 @@
 :root{
-/*  --gradient-bg-login : linear-gradient(145deg, rgba(2,0,36,1) 0%, rgba(9,73,121,1) 0%, rgba(0,194,255,1) 49%, rgba(0,212,255,0.8438725832129726) 96%);*/
+  --gradient-bg-login : linear-gradient(145deg, rgba(2,0,36,1) 0%, rgba(9,73,121,1) 0%, rgba(0,194,255,1) 49%, rgba(0,212,255,0.8438725832129726) 96%);
 /*  --gradient-bg-login : linear-gradient(145deg, rgba(66, 109, 84,1) 0%, rgb(90, 133, 89) 0%, rgba(113, 154, 94,1) 49%, rgba(130, 176, 104,1) 96%)*/
-  --gradient-bg-login : linear-gradient(145deg, rgba(2,0,36,1) 0%, rgb(229 47 51) 0%, rgb(240 86 89) 49%, rgb(240 86 89) 96%);
+/*  --gradient-bg-login : linear-gradient(145deg, rgba(2,0,36,1) 0%, rgb(229 47 51) 0%, rgb(240 86 89) 49%, rgb(240 86 89) 96%);*/
 }
 @import url("//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css");
 .login-block{background: rgb(2,0,36);background: var(--gradient-bg-login); float:left;width:100%;padding : 50px 0;height: 100vh;}
