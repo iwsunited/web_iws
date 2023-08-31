@@ -148,7 +148,7 @@ class Bvmodel extends CI_Model {
 								$this->db->where('bv_userid', $data->secure_id);
 								$bv_user_ini = $this->db->get('master_bv')->row()->bv_amount;
 								$limit = ($bv_user_ini >= 2000)? 7 : 5;
-								$this->evimodel->give_evi($data->secure_id,$limit, $get_paket->paket_reward);
+								// $this->evimodel->give_evi($data->secure_id,$limit, $get_paket->paket_reward);
 							}
 						}
 					}
