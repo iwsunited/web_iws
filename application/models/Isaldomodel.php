@@ -108,16 +108,32 @@ class Isaldomodel extends CI_Model {
 
 	public function add_bonus($userid='', $amount='0', $title='GENERASI')
 	{
-		$bns['bonusgentit_secureid'] = $userid;
-		$bns['bonusgentit_amount'] = $amount;
-		$bns['bonusgentit_name'] = $title;
-		$this->db->insert('master_bonusgentit', $bns);
-		$this->upgrade_saldo($userid, $amount);
-		$this->isaldomodel->create_history($userid,$amount,'Penambahan dari Bonus Generasi atau Titik','in');
-		
-		$bonus_ro['username']	= userdata(['secure_id' => $userid])->secure_username;
-		$bonus_ro['nominal'] = $amount;
-		$this->officemodel->jurnalBKK('','',json_encode($bonus_ro));
+		$give_bonus = true;
+		//cek flashout generasi
+		if ($title == 'GENERASI'){
+			$this->db->where('DATE(bonusgentit_date)', date('Y-m-d'));
+			$this->db->where('bonusgentit_secureid', $userid);
+			$this->db->where('bonusgentit_name', 'GENERASI');
+			$cek = $this->db->get('master_bonusgentit')->num_rows();
+			if ($cek > 8){
+				$give_bonus = false;
+			}else{
+				$give_bonus = true;
+			}
+		}
+
+		if ($give_bonus){
+			$bns['bonusgentit_secureid'] = $userid;
+			$bns['bonusgentit_amount'] = $amount;
+			$bns['bonusgentit_name'] = $title;
+			$this->db->insert('master_bonusgentit', $bns);
+			$this->upgrade_saldo($userid, $amount);
+			$this->isaldomodel->create_history($userid,$amount,'Penambahan dari Bonus Generasi atau Titik','in');
+			
+			$bonus_ro['username']	= userdata(['secure_id' => $userid])->secure_username;
+			$bonus_ro['nominal'] = $amount;
+			$this->officemodel->jurnalBKK('','',json_encode($bonus_ro));
+		}
 	}
 
 	public function withdrawl()

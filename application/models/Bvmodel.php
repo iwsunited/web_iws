@@ -148,6 +148,7 @@ class Bvmodel extends CI_Model {
 								$this->db->where('bv_userid', $data->secure_id);
 								$bv_user_ini = $this->db->get('master_bv')->row()->bv_amount;
 								$limit = ($bv_user_ini >= 2000)? 7 : 5;
+								// harus ada perimbangan 16 orang kiri dan 16 orang kanan,, bukan penambahan di jalur pendek sebanyak 16 orang baru.
 								// $this->evimodel->give_evi($data->secure_id,$limit, $get_paket->paket_reward);
 							}
 						}
