@@ -79,6 +79,8 @@
             &nbsp;&nbsp;&nbsp;Terkirim : Rp.<span id="rincian_terkirim"></span><br>
             &nbsp;&nbsp;&nbsp;Arsip : Rp.<span id="rincian_arsip"></span><br>
             &nbsp;&nbsp;&nbsp;Pending/Antri : Rp.<span id="rincian_pending"></span><br>
+            &nbsp;&nbsp;&nbsp;Pindahan : Rp.<span id="rincian_pindahan"></span><br>
+            &nbsp;&nbsp;&nbsp;Rsp : Rp.<span id="rincian_rsp"></span><br>
             <hr>
             Total Sisa : Rp.<span id="total_sisa"></span><br><br>
             <?php //}else{ ?>
@@ -205,6 +207,8 @@
       $('#rincian_terkirim').html(data.rincian_terkirim);
       $('#rincian_arsip').html(data.rincian_arsip);
       $('#rincian_pending').html(data.rincian_pending);
+      $('#rincian_pindahan').html(data.rincian_pindahan);
+      $('#rincian_rsp').html(data.rincian_rsp);
       $('#payout_data').html(data.payout);
       $('#produk_ep1').html(data.produk_ep1);
       $('#produk_ep2').html(data.produk_ep2);
