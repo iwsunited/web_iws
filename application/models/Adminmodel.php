@@ -86,6 +86,8 @@ class Adminmodel extends CI_Model {
 		$rincian_terkirim = 0;
 		$rincian_arsip = 0;
 		$rincian_pending = 0;
+		$rincian_pindahan = 0;
+		$rincian_rsp = 0;
 		$produk_ep1 = 0;
 		$produk_ep2 = 0;
 		$produk_combo = 0;
@@ -208,10 +210,10 @@ class Adminmodel extends CI_Model {
 		$return['rincian_terkirim'] = angka($rincian_terkirim);
 		$return['rincian_pending'] = angka($rincian_pending);
 		$return['rincian_arsip'] = angka($rincian_arsip);
-		$return['bonus_sponsor'] = angka($bonus_sponsor);
-		$return['bonus_pasangan'] = angka($bonus_pasangan);
 		$return['rincian_pindahan'] = angka($rincian_pindahan);
 		$return['rincian_rsp'] = angka($rincian_rsp);
+		$return['bonus_sponsor'] = angka($bonus_sponsor);
+		$return['bonus_pasangan'] = angka($bonus_pasangan);
 		$return['produk_ep1'] = $produk_ep1;
 		$return['produk_ep2'] = $produk_ep2;
 		$return['produk_combo'] = $produk_combo;
