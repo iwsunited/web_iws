@@ -98,13 +98,13 @@ class Adminmodel extends CI_Model {
 		$produk_lain = 0;
 		$the_prod_is = [];
 		if ($pilihan == 'tanggal'){
-			$this->db->where('date(bonus_date) >=', date('Y-m-d', strtotime($tanggal1)));
-			$this->db->where('date(bonus_date) <=', date('Y-m-d', strtotime($tanggal2)));
+			$this->db->where('DATE(bonus_date) >=', date('Y-m-d', strtotime($tanggal1)));
+			$this->db->where('DATE(bonus_date) <=', date('Y-m-d', strtotime($tanggal2)));
 		}else if ($pilihan == 'bulan'){
-			$this->db->where('month(bonus_date)', $bulan);
-			$this->db->where('year(bonus_date)', $tahun1);
+			$this->db->where('MONTH(bonus_date)', $bulan);
+			$this->db->where('YEAR(bonus_date)', $tahun1);
 		}else if ($pilihan == 'tahun'){
-			$this->db->where('year(bonus_date)', date('Y', strtotime($tahun2)));
+			$this->db->where('YEAR(bonus_date)', date('Y', strtotime($tahun2)));
 		}
 		foreach($this->db->get('master_bonus')->result() as $data){
 			if ($data->bonus_name == 'PASANGAN'){
@@ -131,13 +131,13 @@ class Adminmodel extends CI_Model {
 		}
 
 		if ($pilihan == 'tanggal'){
-			$this->db->where('date(bonustemp_created) >=', date('Y-m-d', strtotime($tanggal1)));
-			$this->db->where('date(bonustemp_created) <=', date('Y-m-d', strtotime($tanggal2)));
+			$this->db->where('DATE(bonustemp_created) >=', date('Y-m-d', strtotime($tanggal1)));
+			$this->db->where('DATE(bonustemp_created) <=', date('Y-m-d', strtotime($tanggal2)));
 		}else if ($pilihan == 'bulan'){
-			$this->db->where('month(bonustemp_created)', $bulan);
-			$this->db->where('year(bonustemp_created)', $tahun1);
+			$this->db->where('MONTH(bonustemp_created)', $bulan);
+			$this->db->where('YEAR(bonustemp_created)', $tahun1);
 		}else if ($pilihan == 'tahun'){
-			$this->db->where('year(bonustemp_created)', date('Y', strtotime($tahun2)));
+			$this->db->where('YEAR(bonustemp_created)', date('Y', strtotime($tahun2)));
 		}	
 		foreach($this->db->get('master_bonustemp')->result() as $datax){
 			$bonus_pasangan += $datax->bonustemp_amount;
@@ -147,13 +147,13 @@ class Adminmodel extends CI_Model {
 		$all_bonus = $bonus_sponsor + $bonus_pasangan + $bonus_generasi +$bonus_titik;
 
 		if ($pilihan == 'tanggal'){
-			$this->db->where('date(sale_date) >=', date('Y-m-d', strtotime($tanggal1)));
-			$this->db->where('date(sale_date) <=', date('Y-m-d', strtotime($tanggal2)));
+			$this->db->where('DATE(sale_date) >=', date('Y-m-d', strtotime($tanggal1)));
+			$this->db->where('DATE(sale_date) <=', date('Y-m-d', strtotime($tanggal2)));
 		}else if ($pilihan == 'bulan'){
 			$this->db->where('YEAR(sale_date)', $tahun1);
 			$this->db->where('MONTH(sale_date)', $bulan);
 		}else if ($pilihan == 'tahun'){
-			$this->db->where('year(sale_date)', date('Y', strtotime($tahun2)));
+			$this->db->where('YEAR(sale_date)', date('Y', strtotime($tahun2)));
 		}
 		$this->db->where('sale_status', 'sukses');
 		$this->db->where('sale_type !=', 'RSP');
