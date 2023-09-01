@@ -117,14 +117,18 @@ class Adminmodel extends CI_Model {
 				$bonus_titik += $data->bonus_amount;
 			}
 
-			if ($data->bonus_status == 'terkirim'){
+			if (strtolower($data->bonus_status) == 'terkirim'){
 				$rincian_terkirim += $data->bonus_amount;
-			}else if ($data->bonus_status == 'pending'){
+			}else if (strtolower($data->bonus_status) == 'pending'){
 				$rincian_pending += $data->bonus_amount;
-			}else if ($data->bonus_status == 'antri'){
+			}else if (strtolower($data->bonus_status) == 'antri'){
 				$rincian_pending += $data->bonus_amount;
-			}else if ($data->bonus_status == 'arsip'){
+			}else if (strtolower($data->bonus_status) == 'arsip'){
 				$rincian_arsip += $data->bonus_amount;
+			}else if (strtolower($data->bonus_status) == 'pindahan'){
+				$rincian_pindahan += $data->bonus_amount;
+			}else if (strtolower($data->bonus_status) == 'rsp'){
+				$rincian_rsp += $data->bonus_amount;
 			}
 		}
 
@@ -206,6 +210,8 @@ class Adminmodel extends CI_Model {
 		$return['rincian_arsip'] = angka($rincian_arsip);
 		$return['bonus_sponsor'] = angka($bonus_sponsor);
 		$return['bonus_pasangan'] = angka($bonus_pasangan);
+		$return['rincian_pindahan'] = angka($rincian_pindahan);
+		$return['rincian_rsp'] = angka($rincian_rsp);
 		$return['produk_ep1'] = $produk_ep1;
 		$return['produk_ep2'] = $produk_ep2;
 		$return['produk_combo'] = $produk_combo;
