@@ -213,6 +213,8 @@ class Adminmodel extends CI_Model {
 		$return['rincian_terkirim'] = angka($rincian_terkirim);
 		$return['rincian_pending'] = angka($rincian_pending);
 		$return['rincian_arsip'] = angka($rincian_arsip);
+		$return['bonus_pindahan'] = angka($bonus_rsp);
+		$return['bonus_rsp'] = angka($bonus_pindahan);
 		$return['bonus_sponsor'] = angka($bonus_sponsor);
 		$return['bonus_pasangan'] = angka($bonus_pasangan);
 		$return['produk_ep1'] = $produk_ep1;
