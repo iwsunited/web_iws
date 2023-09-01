@@ -130,10 +130,18 @@ class Adminmodel extends CI_Model {
 			}
 		}
 
-		$pasa = $this->db->get('master_bonustemp');
-		if ($pasa->num_rows() > 0){
-			$bonus_pasangan += $pasa->num_rows() * 200000; // biar cepet
-			$rincian_pending += $pasa->num_rows() * 200000;
+		if ($pilihan == 'tanggal'){
+			$this->db->where('date(bonustemp_created) >=', date('Y-m-d', strtotime($tanggal1)));
+			$this->db->where('date(bonustemp_created) <=', date('Y-m-d', strtotime($tanggal2)));
+		}else if ($pilihan == 'bulan'){
+			$this->db->where('month(bonustemp_created)', $bulan);
+			$this->db->where('year(bonustemp_created)', $tahun1);
+		}else{
+			$this->db->where('year(bonustemp_created)', date('Y', strtotime($tahun2)));
+		}	
+		foreach($this->db->get('master_bonustemp')->result() as $datax){
+			$bonus_pasangan += $datax->bonustemp_amount;
+			$rincian_pending += $datax->bonustemp_amount;
 		}
 		
 		$all_bonus = $bonus_sponsor + $bonus_pasangan + $bonus_generasi +$bonus_titik;
