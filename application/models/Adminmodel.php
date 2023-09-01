@@ -133,10 +133,6 @@ class Adminmodel extends CI_Model {
 				$rincian_pending += $data->bonus_amount;
 			}else if (strtolower($data->bonus_status) == 'arsip'){
 				$rincian_arsip += $data->bonus_amount;
-			}else if (strtolower($data->bonus_status) == 'pindahan'){
-				$rincian_pindahan += $data->bonus_amount;
-			}else if (strtolower($data->bonus_status) == 'rsp'){
-				$rincian_rsp += $data->bonus_amount;
 			}
 		}
 
@@ -217,8 +213,6 @@ class Adminmodel extends CI_Model {
 		$return['rincian_terkirim'] = angka($rincian_terkirim);
 		$return['rincian_pending'] = angka($rincian_pending);
 		$return['rincian_arsip'] = angka($rincian_arsip);
-		$return['rincian_pindahan'] = angka($rincian_pindahan);
-		$return['rincian_rsp'] = angka($rincian_rsp);
 		$return['bonus_sponsor'] = angka($bonus_sponsor);
 		$return['bonus_pasangan'] = angka($bonus_pasangan);
 		$return['produk_ep1'] = $produk_ep1;
