@@ -83,6 +83,9 @@ class Adminmodel extends CI_Model {
 		$ongkir = 0;
 		$diambil = 0;
 		$dikirim = 0;
+		$rincian_terkirim = 0;
+		$rincian_arsip = 0;
+		$rincian_pending = 0;
 		$produk_ep1 = 0;
 		$produk_ep2 = 0;
 		$produk_combo = 0;
@@ -112,6 +115,18 @@ class Adminmodel extends CI_Model {
 				$bonus_generasi += $data->bonus_amount;
 			}else if($data->bonus_name == 'TITIK'){
 				$bonus_titik += $data->bonus_amount;
+			}
+
+			if ($data->bonus_status == 'terkirim'){
+				$rincian_terkirim += $data->bonus_amount;
+			}else if ($data->bonus_status == 'pending'){
+				$rincian_pending += $data->bonus_amount;
+			}else if ($data->bonus_status == 'hide'){
+				$rincian_pending += $data->bonus_amount;
+			}else if ($data->bonus_status == 'antri'){
+				$rincian_pending += $data->bonus_amount;
+			}else if ($data->bonus_status == 'arsip'){
+				$rincian_arsip += $data->bonus_amount;
 			}
 		}
 
@@ -179,6 +194,9 @@ class Adminmodel extends CI_Model {
 		$return['total_bonus'] = angka($all_bonus);
 		$return['total_sisa'] = angka($omset - $all_bonus);
 		$return['ongkir'] = angka($ongkir);
+		$return['rincian_terkirim'] = angka($rincian_terkirim);
+		$return['rincian_pending'] = angka($rincian_pending);
+		$return['rincian_arsip'] = angka($rincian_arsip);
 		$return['bonus_sponsor'] = angka($bonus_sponsor);
 		$return['bonus_pasangan'] = angka($bonus_pasangan);
 		$return['produk_ep1'] = $produk_ep1;
