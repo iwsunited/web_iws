@@ -133,6 +133,7 @@ class Adminmodel extends CI_Model {
 		$pasa = $this->db->get('master_bonustemp');
 		if ($pasa->num_rows() > 0){
 			$bonus_pasangan = $pasa->num_rows() * 200000; // biar cepet
+			$rincian_pending += $pasa->num_rows() * 200000;
 		}
 		
 		$all_bonus = $bonus_sponsor + $bonus_pasangan + $bonus_generasi +$bonus_titik;
