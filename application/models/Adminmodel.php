@@ -121,8 +121,6 @@ class Adminmodel extends CI_Model {
 				$rincian_terkirim += $data->bonus_amount;
 			}else if ($data->bonus_status == 'pending'){
 				$rincian_pending += $data->bonus_amount;
-			}else if ($data->bonus_status == 'hide'){
-				$rincian_pending += $data->bonus_amount;
 			}else if ($data->bonus_status == 'antri'){
 				$rincian_pending += $data->bonus_amount;
 			}else if ($data->bonus_status == 'arsip'){
