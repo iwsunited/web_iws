@@ -74,7 +74,11 @@
           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
             <?php //if ($this->session->userdata('member_id') > 2){ ?>
             Total Omset : Rp.<span id="total_omset"></span><br><br>
-            Total Bonus : Rp.<span id="total_bonus"></span><br>
+            Total Bonus : Rp.<span id="total_bonus"></span><br><br>
+            Rincian : <br>
+            &nbsp;&nbsp;&nbsp;Terkirim : Rp.<span id="rincian_terkirim"></span><br>
+            &nbsp;&nbsp;&nbsp;Arsip : Rp.<span id="rincian_arsip"></span><br>
+            &nbsp;&nbsp;&nbsp;Pending/Antri : Rp.<span id="rincian_pending"></span><br>
             <hr>
             Total Sisa : Rp.<span id="total_sisa"></span><br><br>
             <?php //}else{ ?>
@@ -198,6 +202,9 @@
       $('#total_omset').html(data.total_omset);
       $('#total_bonus').html(data.total_bonus);
       $('#total_sisa').html(data.total_sisa);
+      $('#rincian_terkirim').html(data.rincian_terkirim);
+      $('#rincian_arsip').html(data.rincian_arsip);
+      $('#rincian_pending').html(data.rincian_pending);
       $('#payout_data').html(data.payout);
       $('#produk_ep1').html(data.produk_ep1);
       $('#produk_ep2').html(data.produk_ep2);
