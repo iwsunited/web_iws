@@ -104,7 +104,7 @@ class Adminmodel extends CI_Model {
 			$this->db->where('MONTH(bonus_date)', $bulan);
 			$this->db->where('YEAR(bonus_date)', $tahun1);
 		}else if ($pilihan == 'tahun'){
-			$this->db->where('YEAR(bonus_date)', date('Y', strtotime($tahun2)));
+			$this->db->where('YEAR(bonus_date)', $tahun2);
 		}
 		foreach($this->db->get('master_bonus')->result() as $data){
 			if ($data->bonus_name == 'PASANGAN'){
@@ -137,7 +137,7 @@ class Adminmodel extends CI_Model {
 			$this->db->where('MONTH(bonustemp_created)', $bulan);
 			$this->db->where('YEAR(bonustemp_created)', $tahun1);
 		}else if ($pilihan == 'tahun'){
-			$this->db->where('YEAR(bonustemp_created)', date('Y', strtotime($tahun2)));
+			$this->db->where('YEAR(bonustemp_created)', $tahun2);
 		}	
 		foreach($this->db->get('master_bonustemp')->result() as $datax){
 			$bonus_pasangan += $datax->bonustemp_amount;
@@ -153,7 +153,7 @@ class Adminmodel extends CI_Model {
 			$this->db->where('YEAR(sale_date)', $tahun1);
 			$this->db->where('MONTH(sale_date)', $bulan);
 		}else if ($pilihan == 'tahun'){
-			$this->db->where('YEAR(sale_date)', date('Y', strtotime($tahun2)));
+			$this->db->where('YEAR(sale_date)', $tahun2);
 		}
 		$this->db->where('sale_status', 'sukses');
 		$this->db->where('sale_type !=', 'RSP');
