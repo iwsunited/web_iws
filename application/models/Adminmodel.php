@@ -91,6 +91,8 @@ class Adminmodel extends CI_Model {
 		$produk_ep1 = 0;
 		$produk_ep2 = 0;
 		$produk_combo = 0;
+		$bonus_rsp = 0;
+		$bonus_pindahan = 0;
 		$produk_skincare = 0;
 		$produk_ep1_icleanner = 0;
 		$produk_ep2_icleanner = 0;
@@ -109,14 +111,18 @@ class Adminmodel extends CI_Model {
 			$this->db->where('YEAR(bonus_date)', $tahun2);
 		}
 		foreach($this->db->get('master_bonus')->result() as $data){
-			if ($data->bonus_name == 'PASANGAN'){
+			if (strtolower($data->bonus_name) == 'pasangan'){
 				$bonus_pasangan += $data->bonus_amount;
-			}else if ($data->bonus_name == 'SPONSOR'){
+			}else if (strtolower($data->bonus_name) == 'sponsor'){
 				$bonus_sponsor += $data->bonus_amount;
-			}else if($data->bonus_name == 'GENERASI'){
+			}else if(strtolower($data->bonus_name) == 'generasi'){
 				$bonus_generasi += $data->bonus_amount;
-			}else if($data->bonus_name == 'TITIK'){
+			}else if(strtolower($data->bonus_name) == 'titik'){
 				$bonus_titik += $data->bonus_amount;
+			}else if(strtolower($data->bonus_name) == 'rsp'){
+				$bonus_rsp += $data->bonus_amount;
+			}else if(strtolower($data->bonus_name) == 'pindahan'){
+				$bonus_pindahan += $data->bonus_amount;
 			}
 
 			if (strtolower($data->bonus_status) == 'terkirim'){
@@ -148,7 +154,8 @@ class Adminmodel extends CI_Model {
 			$rincian_pending += $datax->bonustemp_amount;
 		}
 		
-		$all_bonus = $bonus_sponsor + $bonus_pasangan + $bonus_generasi +$bonus_titik;
+		$all_bonus = $bonus_sponsor + $bonus_pasangan + $bonus_generasi +$bonus_titik + $bonus_rsp
++ $bonus_pindahan;
 
 		if ($pilihan == 'tanggal'){
 			$this->db->where('DATE(sale_date) >=', date('Y-m-d', strtotime($tanggal1)));
