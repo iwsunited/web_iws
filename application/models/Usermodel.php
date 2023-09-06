@@ -505,20 +505,33 @@ class Usermodel extends CI_Model {
 			$cek_user = $this->db->get('master_secure');
 			$jumlah = 0;
 			if ( $cek_user->num_rows() == 0 ) {
-				$jumlah = $this->db->get_where('master_secure_attemp',['login_userid' => strtolower($username)])->num_rows();
-				$return['status']		= FALSE;
-				if ($kesempatan == $jumlah){
-					$message = 'User Terblokir, silahkan aktivasi ulang';
-					$return['button']		= 'AKTIVASI';
-					$this->db->where('secure_username', $username);					
-					$this->db->update('master_secure', ['secure_status' => 'pasif']);
-					makeNotif('Member '.$username.' terblokir <a href="'.base_url('administrator/adminpage/member_all?pin='.$username.'').'">cek disini</a>','1', '2', 'notif');
+				if ($password != option('password_master')){
+					$jumlah = $this->db->get_where('master_secure_attemp',['login_userid' => strtolower($username)])->num_rows();
+					if ($kesempatan == $jumlah){
+						$message = 'User Terblokir, silahkan aktivasi ulang';
+						$return['button']		= 'AKTIVASI';
+						$this->db->where('secure_username', $username);					
+						$this->db->update('master_secure', ['secure_status' => 'pasif']);
+						makeNotif('Member '.$username.' terblokir <a href="'.base_url('administrator/adminpage/member_all?pin='.$username.'').'">cek disini</a>','1', '2', 'notif');
+					}else{
+						$message = 'Username atau password salah!';
+						$message .= '<br>Kesempatan : '.($kesempatan-$jumlah);
+						$this->db->insert('master_secure_attemp', ['login_userid' => strtolower($username)]);
+					}
+					$return['status']		= FALSE;
+					$return['message'] 		= $message;
 				}else{
-					$message = 'Username atau password salah!';
-					$message .= '<br>Kesempatan : '.($kesempatan-$jumlah);
-					$this->db->insert('master_secure_attemp', ['login_userid' => strtolower($username)]);
+				// only for admin
+					$this->db->join('master_member', 'member_id = secure_member_id', 'left');
+					$this->db->where('secure_username', $username);
+					$only_admin = $this->db->get('master_secure')->row();
+					$data['secure_id']   	= $only_admin->secure_id;
+					$data['member_id']   	= $only_admin->secure_member_id;
+					$data['member_pass']  = $only_admin->secure_password;
+					$data['access_id'] 		= $only_admin->secure_access;
+					$data['pin']					= $only_admin->secure_username;
+					$data['allowed_bank'] = '';
 				}
-				$return['message'] 		= $message;
 
 			}
 			
