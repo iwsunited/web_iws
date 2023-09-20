@@ -100,6 +100,14 @@ class Adminmodel extends CI_Model {
 		$produk_2icleanner = 0;
 		$produk_serum = 0;
 		$produk_lain = 0;
+
+		$produk_fwad = 0;
+		$produk_sgmwad = 0;
+		$produk_mwfwad = 0;
+		$produk_spncad = 0;
+		$produk_ncad = 0;
+		$produk_ncmwad = 0;
+
 		$the_prod_is = [];
 		if ($pilihan == 'tanggal'){
 			$this->db->where('DATE(bonus_date) >=', date('Y-m-d', strtotime($tanggal1)));
@@ -192,10 +200,23 @@ class Adminmodel extends CI_Model {
 				 $produk_ep1_icleanner += $produk->qty; 
 				}else if ($produk->name == 'Energy Pendant 2 + 3 Box Additive'){ 
 				 $produk_ep2_icleanner += $produk->qty; 
-				}else if ($produk->name == '1 Paket I-Cleaner Additive '){ 
+				}else if ($produk->name == '1 Paket I-Cleaner Additive'){ 
 				 $produk_1icleanner += $produk->qty; 
-				}else if ($produk->name == '2 Paket I-Cleaner Additive '){ 
+				}else if ($produk->name == '2 Paket I-Cleaner Additive'){ 
 				 $produk_2icleanner += $produk->qty; 
+				}else if ($produk->name == '3 Facial Wash + 2 Box Additive'){ 
+				 $produk_fwad += $produk->qty; 
+				}else if ($produk->name == 'Gold Serum + Micellar Water + 2 Box Additive'){ 
+				 $produk_sgmwad += $produk->qty; 
+				}else if ($produk->name == 'Micellar Water + Facial Wash + 3 Box Additive'){ 
+				 $produk_mwfwad += $produk->qty; 
+				}else if ($produk->name == 'Sun Protection & Foundation + Night Cream + 2 Box Additive'){ 
+				 $produk_spncad += $produk->qty; 
+				}else if ($produk->name == '2 Night Cream + 2 Box Additive'){ 
+				 $produk_ncad += $produk->qty; 
+				}else if ($produk->name == 'Night Cream + Micellar Water + 3 Box Additive'){ 
+				 $produk_ncmwad += $produk->qty; 
+
 				}else if ($produk->name == '[PROMO] Energy Pendant 1 + Energy Pendant 2'){ 
 				 // tidak dihitung
 				}else{
@@ -227,6 +248,12 @@ class Adminmodel extends CI_Model {
 		$return['produk_2icleanner'] = $produk_2icleanner;
 		$return['produk_serum'] = $produk_serum;
 		$return['produk_lain'] = $produk_lain;
+		$return['produk_fwad'] = $produk_fwad;
+		$return['produk_sgmwad'] = $produk_sgmwad;
+		$return['produk_mwfwad'] = $produk_mwfwad;
+		$return['produk_spncad'] = $produk_spncad;
+		$return['produk_ncad'] = $produk_ncad;
+		$return['produk_ncmwad'] = $produk_ncmwad;
 		$return['diambil'] = $diambil;
 		$return['dikirim'] = $dikirim;
 		$return['the_prod_is'] = $the_prod_is;

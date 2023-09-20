@@ -117,6 +117,32 @@
                 Combo Energy Pendant 1 + Energy Pendant 2 <br>
                 Qty : <span id="produk_combo"></span>
               </div>
+
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                3 Facial Wash + 2 Box Additive <br>
+                Qty : <span id="produk_fwad"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Gold Serum + Micellar Water + 2 Box Additive <br>
+                Qty : <span id="produk_sgmwad"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Micellar Water + Facial Wash + 3 Box Additive <br>
+                Qty : <span id="produk_mwfwad"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Sun Protection & Foundation + Night Cream + 2 Box Additive <br>
+                Qty : <span id="produk_spncad"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                2 Night Cream + 2 Box Additive <br>
+                Qty : <span id="produk_ncad"></span>
+              </div>
+              <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                Night Cream + Micellar Water + 3 Box Additive <br>
+                Qty : <span id="produk_ncmwad"></span>
+              </div>
+
               <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                 Skincare Premium Series <br>
                 Qty : <span id="produk_skincare"></span>
@@ -215,6 +241,14 @@
       $('#produk_combo').html(data.produk_combo);
       $('#produk_skincare').html(data.produk_skincare);
       $('#produk_serum').html(data.produk_serum);
+      
+      $('#produk_fwad').html(data.produk_fwad);
+      $('#produk_sgmwad').html(data.produk_sgmwad);
+      $('#produk_mwfwad').html(data.produk_mwfwad);
+      $('#produk_spncad').html(data.produk_spncad);
+      $('#produk_ncad').html(data.produk_ncad);
+      $('#produk_ncmwad').html(data.produk_ncmwad);
+      
       $('#produk_lain').html(data.produk_lain);
       $('#produk_ep1_icleanner').html(data.produk_ep1_icleanner);
       $('#produk_ep2_icleanner').html(data.produk_ep2_icleanner);
