@@ -18,7 +18,7 @@
           </nav>
         </div>
       </div>
-      <div class="col-6 align-self-center text-right">
+      <div class="col-6 align-self-center text-right" style="display:none">
       	<h4 class="page-title"> i-Saldo</h4>
       	<h4 class="page-title"><?=uang($this->isaldomodel->getSaldo(userid()))?></h4>
       </div>
