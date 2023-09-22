@@ -621,6 +621,12 @@ class Bvmodel extends CI_Model {
 		return ($user == 'T')? true : false;
 	}
 
+	public function cek_fake_sponsor($secureid='')
+	{
+		$sponsor = ($secureid <= 66133)? 8 : $secureid;
+		return $sponsor;
+	}
+
 	public function bonus_generasi($secureid = '')
 	{
 		$jaringan = $this->jaringanmodel->get_sponsor_keatas($secureid);
@@ -632,8 +638,8 @@ class Bvmodel extends CI_Model {
 					$bepe = $this->db->get('master_bv')->row();
 					if ($bepe->bv_amount >= 2000 ){
 						if ($this->cek_passed($data->secure_id)){
-							// $this->bonusmodel->add_bonus_ro($data->secure_id, '25000', 'GENERASI');
-							$this->isaldomodel->add_bonus($data->secure_id, '25000', 'GENERASI');
+							$sponsor = $this->cek_fake_sponsor($data->secure_id);
+							$this->isaldomodel->add_bonus($sponsor, '25000', 'GENERASI');
 						}else{
 							$inser['simpan_secureid'] = $data->secure_id;
 							$inser['simpan_amount'] = '25000';
