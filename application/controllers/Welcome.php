@@ -19,7 +19,7 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function kurangi_bv_keatas($value='67000', $nominal = '12000')
+	public function kurangi_bv_keatas($value='67000', $nominal = '0')
 	{
 		$this->load->model('jaringanmodel');
 		$a = $this->jaringanmodel->get_upline_keatas($value);
@@ -30,8 +30,8 @@ class Welcome extends CI_Controller {
 					$this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
 					$this->db->where('secure_id', $data->secure_id);
 					$user = $this->db->get('master_secure')->row();
-					$update['bvjaringan_left'] = ($posisi_sebelumnya == '1')? $user->bvjaringan_left - 12000 : $user->bvjaringan_left;
-					$update['bvjaringan_right'] = ($posisi_sebelumnya == '2')? $user->bvjaringan_right - 12000 : $user->bvjaringan_right;
+					$update['bvjaringan_left'] = ($posisi_sebelumnya == '1')? $user->bvjaringan_left - $nominal : $user->bvjaringan_left;
+					$update['bvjaringan_right'] = ($posisi_sebelumnya == '2')? $user->bvjaringan_right - $nominal : $user->bvjaringan_right;
 
 					$this->db->where('bvjaringan_userid', $user->secure_id);
 					$this->db->update('master_bvjaringan', $update);
