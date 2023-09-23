@@ -106,7 +106,7 @@ class Isaldomodel extends CI_Model {
 		}
 	}
 
-	public function add_bonus($userid='', $amount='0', $title='GENERASI')
+	public function add_bonus($userid='', $amount='0', $title='GENERASI', $fromiws = '')
 	{
 		$give_bonus = true;
 		//cek flashout generasi
@@ -128,7 +128,7 @@ class Isaldomodel extends CI_Model {
 			$bns['bonusgentit_name'] = $title;
 			$this->db->insert('master_bonusgentit', $bns);
 			$this->upgrade_saldo($userid, $amount);
-			$this->isaldomodel->create_history($userid,$amount,'Penambahan dari Bonus Generasi atau Titik','in');
+			$this->isaldomodel->create_history( $userid, $amount, 'Penambahan dari Bonus Generasi atau Titik dari '.$fromiws, 'in');
 			
 			$bonus_ro['username']	= userdata(['secure_id' => $userid])->secure_username;
 			$bonus_ro['nominal'] = $amount;

@@ -639,7 +639,8 @@ class Bvmodel extends CI_Model {
 					if ($bepe->bv_amount >= 2000 ){
 						if ($this->cek_passed($data->secure_id)){
 							$sponsor = $this->cek_fake_sponsor($data->secure_id);
-							$this->isaldomodel->add_bonus($sponsor, '25000', 'GENERASI');
+							$fromiws = userdata(['secure_id' => $secureid])->secure_username;
+							$this->isaldomodel->add_bonus($sponsor, '25000', 'GENERASI',$fromiws);
 						}else{
 							$inser['simpan_secureid'] = $data->secure_id;
 							$inser['simpan_amount'] = '25000';
@@ -670,10 +671,10 @@ class Bvmodel extends CI_Model {
 					$this->db->where('bv_userid', $data->secure_id);
 					$bepe = $this->db->get('master_bv')->row();
 					if ($bepe->bv_amount >= 2000 ){
-						// $this->bonusmodel->add_bonus_ro($data->secure_id, '10000', 'TITIK');
-						$this->isaldomodel->add_bonus($data->secure_id, '10000', 'TITIK');
+						$fromiws = userdata(['secure_id' => $secureid])->secure_username;
+						$this->isaldomodel->add_bonus($data->secure_id, '10000', 'TITIK',$fromiws);
 					}
-					$int += 1;  // meskipun bv 1000 dia dihitung masuk tapi gak dapat bonus titik
+					$int += 1; // meskipun bv 1000 dia dihitung masuk tapi gak dapat bonus titik
 				}else{
 					break;
 				}
