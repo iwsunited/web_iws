@@ -19,59 +19,32 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function okokok($value='')
+	public function kurangi_bv_keatas($value='67000', $nominal = '12000')
 	{
-		
+		$this->load->model('jaringanmodel');
+		$a = $this->jaringanmodel->get_upline_keatas($value);
+		$posisi_sebelumnya = '2';
+		foreach($a as $data){
+			if ($data->secure_id != $value){
+				if ($data->secure_id >= 1){
+					$this->db->join('master_bvjaringan', 'bvjaringan_userid = secure_id', 'left');
+					$this->db->where('secure_id', $data->secure_id);
+					$user = $this->db->get('master_secure')->row();
+					$update['bvjaringan_left'] = ($posisi_sebelumnya == '1')? $user->bvjaringan_left - 12000 : $user->bvjaringan_left;
+					$update['bvjaringan_right'] = ($posisi_sebelumnya == '2')? $user->bvjaringan_right - 12000 : $user->bvjaringan_right;
+
+					$this->db->where('bvjaringan_userid', $user->secure_id);
+					$this->db->update('master_bvjaringan', $update);
+					$posisi_sebelumnya = $user->secure_posisi;
+				}
+			}
+		}
 	}
 
-	// public function selec($value='1',$value2='100', $do = '')
-	// {
-	// 	$this->db->where('isaldo_id >=', $value);
-	// 	$this->db->where('isaldo_id <=', $value2);
-	// 	$a = $this->db->get('master_isaldo');
-	// 	foreach ($a->result() as $data) {
-	// 		$this->db->where('saldo_secureid', $data->isaldo_userid);
-	// 		$saldo = $this->db->get('master_saldo')->row();
-			
-
-	// 		$this->db->select_sum('bonus_amount');
-	// 		$this->db->where('bonus_secureid', $data->isaldo_userid);
-	// 		$bonus = $this->db->get('master_bonus')->row();
-	// 		// echo ' | Bonus = '.$bonus->bonus_amount;
-	// 		// echo '<br>';
-	// 		if ($saldo->saldo_masuk != $bonus->bonus_amount){
-	// 			echo $data->isaldo_userid.' : '.$saldo->saldo_masuk.' - '.$data->isaldo_masuk.' = ';
-	// 			echo 'BEDA';
-	// 			echo '<br><br>';
-	// 		}
-
-	// 		if ($do == 'do'){
-	// 			$obj['saldo_masuk'] = $saldo->saldo_masuk - $data->isaldo_masuk;
-	// 			$this->db->where('saldo_secureid', $data->isaldo_userid);
-	// 			$this->db->update('master_saldo', $obj);
-	// 		}
-	// 	}
-	// }
-
-	// public function get_bonussss($tgl = '2023-05-6', $tgl2 = '2023-05-10', $value='',$mode='hide')
-	// {
-	// 	$this->db->where('bonus_name', 'GENERASI');
-	// 	$this->db->where('bonus_status', $mode);
-	// 	$this->db->where('date(bonus_date) >=', date('Y-m-d', strtotime($tgl)));
-	// 	$this->db->where('date(bonus_date) <=', date('Y-m-d', strtotime($tgl2)));
-	// 	$a = $this->db->get('master_bonus');
-
-	// 	echo "<pre>";
-	// 	print_r ($a->result());
-	// 	echo "</pre>";
-
-	// 	if ($value == 'do'){
-		
-	// 		foreach ($a->result() as $data) {
-	// 			$this->isaldomodel->add_bonus($data->bonus_secureid, '25000', 'GENERASI');
-	// 		}
-	// 	}
-	// }
+	public function hilangkan_history($value='')
+	{
+		// code...
+	}
 
 	public function view_bonus($value='TITIK', $user = '', $tanggal='')
 	{
