@@ -115,7 +115,7 @@ class Isaldomodel extends CI_Model {
 			$this->db->where('bonusgentit_secureid', $userid);
 			$this->db->where('bonusgentit_name', 'GENERASI');
 			$cek = $this->db->get('master_bonusgentit')->num_rows();
-			if ($cek >= 45){
+			if ($cek >= 120){
 				$give_bonus = false;
 			}else{
 				$give_bonus = true;
