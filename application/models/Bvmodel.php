@@ -621,26 +621,26 @@ class Bvmodel extends CI_Model {
 		return ($user == 'T')? true : false;
 	}
 
-	public function cek_fake_sponsor($secureid='')
-	{
-		$sponsor = ($secureid <= 66133)? 8 : $secureid;
-		return $sponsor;
-	}
-
 	public function bonus_generasi($secureid = '')
 	{
 		$jaringan = $this->jaringanmodel->get_sponsor_keatas($secureid);
 		$int = 1;
+		$nomer = 0;
 		foreach ($jaringan as $data) {
+			$urutan[$nomer++] = $data->secure_id;
 			if ($data->secure_id != $secureid){ //karena data pertama adalah dirinya sendiri
 				if ($int <= 3){
 					$this->db->where('bv_userid', $data->secure_id);
 					$bepe = $this->db->get('master_bv')->row();
 					if ($bepe->bv_amount >= 2000 ){
 						if ($this->cek_passed($data->secure_id)){
-							$sponsor = $this->cek_fake_sponsor($data->secure_id);
-							$fromiws = userdata(['secure_id' => $secureid])->secure_username;
-							$this->isaldomodel->add_bonus($sponsor, '25000', 'GENERASI',$fromiws);
+							if ($nomer >= 2){
+								$idnya = $urutan[$nomer-2];
+								if ($idnya >= 66133 ){ // karena awal mula adanya bonus generasi di bulan 5 tgl 4
+									$fromiws = userdata(['secure_id' => $secureid])->secure_username;
+									$this->isaldomodel->add_bonus($data->secure_id, '25000', 'GENERASI',$fromiws);		
+								}
+							}
 						}else{
 							$inser['simpan_secureid'] = $data->secure_id;
 							$inser['simpan_amount'] = '25000';
