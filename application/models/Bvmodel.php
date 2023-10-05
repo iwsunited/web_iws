@@ -153,7 +153,7 @@ class Bvmodel extends CI_Model {
 							}
 						}
 					}
-
+					
 					$bv_history[$nomer]['bvhistori_userid'] 	= $data->secure_id;
 					$bv_history[$nomer]['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
 					$bv_history[$nomer]['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
@@ -633,7 +633,7 @@ class Bvmodel extends CI_Model {
 		$int = 1;
 		foreach ($jaringan as $data) {
 			if ($data->secure_id != $secureid){ //karena data pertama adalah dirinya sendiri
-				if ($int <= 3){
+				for ($i=1; $i <= 3; $i++){ 
 					$this->db->where('bv_userid', $data->secure_id);
 					$bepe = $this->db->get('master_bv')->row();
 					if ($bepe->bv_amount >= 2000 ){
@@ -653,9 +653,6 @@ class Bvmodel extends CI_Model {
 						$inser['simpan_name'] = 'GENERASI';
 						$this->db->insert('master_simpan', $inser);
 					}
-					$int += 1; // meskipun bv 1000 dia dihitung masuk tapi gak dapat bonus generasi
-				}else{
-					break;
 				}
 			}
 		}
@@ -667,16 +664,13 @@ class Bvmodel extends CI_Model {
 		$int = 1;
 		foreach ($jaringan as $data) {
 			if ($data->secure_id != $secureid){
-				if ($int <= 20){
+				for ($i=1; $i <= 20; $i++){ 
 					$this->db->where('bv_userid', $data->secure_id);
 					$bepe = $this->db->get('master_bv')->row();
 					if ($bepe->bv_amount >= 2000 ){
 						$fromiws = userdata(['secure_id' => $secureid])->secure_username;
 						$this->isaldomodel->add_bonus($data->secure_id, '10000', 'TITIK',$fromiws);
 					}
-					$int += 1; // meskipun bv 1000 dia dihitung masuk tapi gak dapat bonus titik
-				}else{
-					break;
 				}
 			}
 		}
