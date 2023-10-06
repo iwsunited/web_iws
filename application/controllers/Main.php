@@ -34,6 +34,11 @@ class Main extends CI_Controller {
 		}
 	}
 
+	public function callback_wa($value='')
+	{
+		return true;
+	}
+
 	public function cek_mutasi($value='')
 	{
 		$this->load->model('bcamodel');
