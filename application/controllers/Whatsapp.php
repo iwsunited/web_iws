@@ -20,48 +20,32 @@ class Whatsapp extends CI_Controller {
 		$ch = curl_init();
 		$header = ["Content-Type: application/x-www-form-urlencoded"];
 		$complete_url = $this->URL . '' . $url;
-		curl_setopt($ch, CURLOPT_URL, $complete_url);
-		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
-		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-		curl_setopt($ch, CURLOPT_HEADER, false);
-		curl_setopt($ch, CURLOPT_VERBOSE, false);
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-		curl_setopt($ch, CURLOPT_ENCODING, true);
-		curl_setopt($ch, CURLOPT_AUTOREFERER, true);
-		curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
-		curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2062.120 Safari/537.36");
-		curl_setopt($ch, CURLOPT_POST, true);
-		curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
-	
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-		echo "<pre>";
-		print_r ($post);
-		echo "</pre>";
-		$return = curl_exec($ch);
-		curl_close($ch);
+		
+		$curl = curl_init();
+    curl_setopt($curl, CURLOPT_URL, $complete_url);
+    curl_setopt($curl, CURLOPT_HEADER, false);
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 2);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    curl_setopt($curl, CURLOPT_TIMEOUT,30);
+    curl_setopt($curl, CURLOPT_POST, 1);
+    curl_setopt($curl, CURLOPT_POSTFIELDS, json_decode($post));
 
-		return json_decode($return);
+		$response = curl_exec($curl); 
+		curl_close($curl);
+
+		return json_decode($response);
 	}
 
 	public function info()
 	{
-		$data = [
-			'token' => $this->TOKEN,
-			'username' => $this->USERNAME,
-		];
 		
 		$payload["token"] = $this->TOKEN;
 		$payload["username"] = $this->USERNAME;
 
-		$response = $this->CURL('info', json_encode($data));
-		$response2 = $this->CURL('info', json_encode($payload));
-		
+		$response = $this->CURL('info', json_encode($payload));
 		echo "<pre>";
 		print_r ($response);
-		echo "</pre>";echo "<pre>";
-		print_r ($response2);
 		echo "</pre>";
 		
 
