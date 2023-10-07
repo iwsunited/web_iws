@@ -170,7 +170,7 @@
 
     table.buttons().container().appendTo( $('.placing', table.table().container() ) );
 
-    $('#min, #max').change( function() {
+    $('#min, #max, #status').change( function() {
         $('#data_table').DataTable().ajax.reload();   
     } );
 
