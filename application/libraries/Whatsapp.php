@@ -73,7 +73,7 @@ class Whatsapp
 		$response = $this->CURL('send_express', json_encode($payload));
 		$id = '';
 		$status = '';
-		$message = '';
+		$message = ''; 
 		if (isset($response->id)){
 			$id = $response->id;
 			$status = $response->status;
