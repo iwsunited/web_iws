@@ -31,7 +31,7 @@
                 <?php 
                   $CI =& get_instance();
                   $CI->load->library('whatsapp');
-                  $CI->whatsapp->info();
+                  $wa = $CI->whatsapp->info();
                 ?>
                 <div>
                   <span class="text-white op-5">Masa Aktif Hingga</span> <br>
