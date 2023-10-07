@@ -29,6 +29,7 @@
                   <span class="text-big"><i class="mdi mdi-whatsapp fa-4x text-white"></i></span>
                 </div>
                 <?php 
+                  $this->load->library('whatsapp');
                   $wa = $this->whatsapp->info();
                 ?>
                 <div>
