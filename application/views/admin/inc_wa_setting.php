@@ -70,6 +70,14 @@
             <div class="form-group">
                 <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
             </div>
+            <i class="mdi mdi-minus"></i>
+            <div class="form-group">
+              <select id="status" class="form-control">
+                <option value="">SEMUA</option>
+                <option value='terkirim'>Terkirim</option>
+                <option value='gagal'>GAGAL</option>
+              </select>
+            </div>
           <?php echo form_close(); ?> 
             <table id="data_table" class="display" style="width:100%" data-url="<?=base_url('admintable/whatsapp')?>">
               <thead>
@@ -114,6 +122,7 @@
             "data": function(data){
               data.date_start      = $('#min').val();
               data.date_end      = $('#max').val();
+              data.status      = $('#status').val();
             }
         },
 

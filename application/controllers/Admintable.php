@@ -2528,7 +2528,7 @@ class Admintable extends CI_Controller {
 
   function whatsapp(){
 
-    $list = $this->admintablemodel->get_whatsapp();
+    $list = $this->admintablemodel->get_whatsapp(get('status'),get('date_start'),get('date_end'));
     $data = array();
     $no = get('start');
     foreach ($list as $view) {
@@ -2580,8 +2580,8 @@ class Admintable extends CI_Controller {
 
     $output = array(
       "draw" => get('draw'),
-      "recordsTotal" => $this->admintablemodel->count_filtered_whatsapp(),
-      "recordsFiltered" => $this->admintablemodel->count_filtered_whatsapp(),
+      "recordsTotal" => $this->admintablemodel->count_filtered_whatsapp(get('status'),get('date_start'),get('date_end')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_whatsapp(get('status'),get('date_start'),get('date_end')),
       "data" => $data,
     );
     echo json_encode($output);
