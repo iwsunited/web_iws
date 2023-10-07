@@ -29,8 +29,8 @@
                   <span class="text-big"><i class="mdi mdi-whatsapp fa-4x text-white"></i></span>
                 </div>
                 <?php 
-                  $this->load->library('whatsapp');
-                  $wa = $this->whatsapp->info();
+                  $ci =& get_instance();
+                  $wa = $ci->whatsapp->info();
                 ?>
                 <div>
                   <span class="text-white op-5">Masa Aktif Hingga</span> <br>
