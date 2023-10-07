@@ -531,7 +531,7 @@ class Shopmodel extends CI_Model {
       	$wa_mess .= ' '.strtoupper($kurir->kirim_kurir);
 			}
 
-			$this->smsmodel->send_wa(option('wa_server'), $wa_mess);
+			$this->whatsapp->send(option('wa_server'), $wa_mess);
 
 			$text = 'User '.$userdata->secure_username.' Melakukan konfirmasi Pembayaran dengan sale id : '.$getShop->sale_orderid;
 			$this->androidmodel->sendPushNotif($text);

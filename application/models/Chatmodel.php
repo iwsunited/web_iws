@@ -77,7 +77,8 @@ class Chatmodel extends CI_Model {
 			$return['id'] = $this->db->insert_id();
 			$username = userdata()->secure_username;
 			$text = 'User '.$username.' Membuat tiket baru dengan judul : "'.post('judul').'"';
-			$this->smsmodel->send_wa(option('wa_server'),'User *'.$username.'* Membuat tiket baru, LINK : '.base_url('adminpage/tiketadmin?todo=show_detail&detail_id='.$nomer));
+			$this->whatsapp->send(option('wa_server'),'User *'.$username.'* Membuat tiket baru, LINK : '.base_url('adminpage/tiketadmin?todo=show_detail&detail_id='.$nomer));
+			
 			makeNotif($text,'1','2','adminpage/tiketadmin'); // Notif Ke admin
 			$this->androidmodel->sendPushNotif($text);
 			$this->androidmodel->sendPushWeb('token_admin', $text);
@@ -142,7 +143,7 @@ class Chatmodel extends CI_Model {
 			$return['id'] = $this->db->insert_id();
 			$theMember = userdata(['secure_id' => post('id')]);
 			$text = 'Hallo, '.$theMember->member_nama.' - '.$theMember->secure_username.' Admin Membuat tiket baru dengan judul : "'.post('judul').'", LINK : '.base_url('page/tiket?todo=show_detail&detail_id='.$nomer);
-			$this->smsmodel->send_wa($theMember->member_wa, $text);
+			$this->whatsapp->send($theMember->member_wa,$text);
 			$return['message'] = 'Tiket Terbentuk : ';
 		}
 	

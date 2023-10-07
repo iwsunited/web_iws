@@ -84,7 +84,7 @@ class Bca extends CI_Controller {
 			} 
 			echo json_encode($return, JSON_PRETTY_PRINT);
 		}else{
-			$this->smsmodel->send_wa('628517511818', 'BCA error, gak bisa get Token');
+			$this->whatsapp->send('85157511818','BCA Error, gak bisa get token');
 		}
 	}
 
@@ -973,7 +973,7 @@ class Bca extends CI_Controller {
     	$wa_mess .= ' '.strtoupper($kurir->kirim_kurir);
 		}
 
-		$this->smsmodel->send_wa(option('wa_server'), $wa_mess);
+		$this->whatsapp->send(option('wa_server'),$wa_mess);
 	}
 
 }

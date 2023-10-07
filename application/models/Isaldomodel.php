@@ -248,7 +248,7 @@ class Isaldomodel extends CI_Model {
 				$this->androidmodel->sendPushWeb($secure->secure_tokenweb, $text);
 			}
 			if ($secure->member_wa != ''){
-				$this->smsmodel->send_wa($secure->member_wa, $text);
+				$this->whatsapp->send($secure->member_wa,$text);
 			}
 			makeNotif($text, $secure->secure_id);
 			$return['type'] = 'success';
@@ -275,7 +275,7 @@ class Isaldomodel extends CI_Model {
 			$this->androidmodel->sendPushWeb($secure->secure_tokenweb, $text);
 		}
 		if ($secure->member_wa != ''){
-			$this->smsmodel->send_wa($secure->member_wa, $text);
+			$this->whatsapp->send($secure->member_wa,$text);
 		}
 		makeNotif($text, $secure->secure_id);
 	}

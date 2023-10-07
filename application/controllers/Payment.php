@@ -162,7 +162,7 @@ class Payment extends CI_Controller {
     	$wa_mess .= ' '.strtoupper($kurir->kirim_kurir);
 		}
 
-		$this->smsmodel->send_wa(option('wa_server'), $wa_mess);
+		$this->whatsapp->send(option('wa_server'),$wa_mess);
 	}
 	
 
