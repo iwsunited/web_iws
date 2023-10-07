@@ -2525,6 +2525,67 @@ class Admintable extends CI_Controller {
     echo json_encode($output);
   } 
 
+  function whatsapp(){
+
+    $list = $this->admintablemodel->get_whatsapp();
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = date('d-m-Y H:i:s',strtotime($view->wa_created));
+      $row[] = ($view->wa_status == ' - ')? 'error - Kirim pesan error!' : $view->wa_status;
+      $row[] = '62'.($view->wa_nomer);
+      $row[] = $view->wa_text;
+      $script = "<script>
+        $('.sendd".$no."').click(function(event){
+          $(this).prop('disabled' , true);
+          $('body').loading();
+          id = '".$view->wa_id."';
+          nomer = '".$view->wa_nomer."';
+          pesan = '".$view->wa_text."';
+          code = '".$view->wa_code."';
+          event.preventDefault();
+          $.ajax({
+            url: '".base_url('admindata/kirim_ulang_wa')."' ,
+            data: {nomer,pesan,code},
+            type: 'get',
+            dataType: 'json',
+            success: function(data){
+              Swal.fire({
+                position: 'top-end',
+                type: 'success',
+                icon: 'success',
+                title: 'Sukses Kirim Ulang',
+                showConfirmButton: false,
+                timer: 1500
+              }).then(function(){
+                $('#data_table').DataTable().ajax.reload(null, false);
+                $(this).prop('disabled' , false);
+              })
+              $('body').loading('stop');
+            }
+          }); 
+        })
+        </script>";
+      $button = '';
+      if ($view->wa_nomorid == ''){
+        $button = '<button class="btn btn-info sendd'.$no.'">KIRIM ULANG</button>'.$script;
+      }
+      $row[] = $button;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_whatsapp(),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_whatsapp(),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
 }
 
 /* End of file  */

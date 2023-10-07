@@ -3065,6 +3065,49 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+  
+  ////////////////////////////////////////
+	// WHATSAPP
+	  function get_whatsapp()
+	  {
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'wa_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'wa_created';
+	  			break;
+	  		case '2':
+	  			$ordering = 'wa_status';
+	  			break;
+	  		case '3':
+	  			$ordering = 'wa_nomer';
+	  			break;
+	  		case '4':
+	  			$ordering = 'wa_text';
+	  			break;
+	  		case '5':
+	  			$ordering = 'wa_id';
+	  			break;
+	  		default:
+	  			$ordering = 'wa_id';
+	  			break;
+	  	}
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_wa']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_whatsapp()
+	  {	
+	  	$this->_get_datatables_query(['master_wa']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 
