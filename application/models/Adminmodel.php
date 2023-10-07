@@ -13,6 +13,12 @@ class Adminmodel extends CI_Model {
 		$this->load->model('paymentsmodel');
 	}
 
+	public function kirim_ulang_wa($value='')
+	{
+		$this->whatsapp->send(get('nomer'),get('pesan'),get('code'));
+		return true;
+	}
+
 	public function save_galery($value='')
 	{
 		$return['status'] = true;
