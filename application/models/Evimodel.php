@@ -74,7 +74,7 @@ class Evimodel extends CI_Model {
 			$return['message'] = 'Mohon menunggu konfirmasi Admin, Anda akan dihubungi mengenai proses pengiriman melalui WhatsApp';
 
 			$wa_mess = "*MEMBER REDEEM* \n".', User melakukan redeem EVI, mohon segera ditindaklanjuti';
-			$this->smsmodel->send_wa(option('wa_server'), $wa_mess);
+			$this->whatsapp->send(option('wa_server'),$wa_mess);
 
 			$text = 'Member melakukan redeem EVI, mohon segera ditindaklanjuti';
 			$this->androidmodel->sendPushNotif($text);
@@ -121,7 +121,7 @@ class Evimodel extends CI_Model {
 				$this->androidmodel->sendPushWeb($secure->secure_tokenweb, $text);
 			}
 			if ($secure->member_wa != ''){
-				$this->smsmodel->send_wa($secure->member_wa, $text);
+				$this->whatsapp->send($secure->member_wa,$text);
 			}
 			makeNotif($text, $secure->secure_id);
 			$return['type'] = 'success';

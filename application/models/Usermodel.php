@@ -733,7 +733,7 @@ class Usermodel extends CI_Model {
 			$secure_data['secure_last_login'] = date('Y-m-d H:i:s');
 			$secure_data['secure_pcc'] = post('pcc');
 			$this->db->insert('master_secure', $secure_data);
-			$this->smsmodel->add_contact(post('name'), post('wa'));
+			// $this->smsmodel->add_contact(post('name'), post('wa'));
 			$return['type'] = 'success';
 			$return['username'] = 'IWS'.post('pin');
 			$return['message'] = 'Pendaftaran Berhasil!'."\n".'Silahkan login dan lengkapi info profil Anda';
@@ -814,7 +814,7 @@ class Usermodel extends CI_Model {
 			$this->historymodel->insert($perubahan);
 			$this->db->where('member_id', post('user_id'));
 			$this->db->update('master_member', $member_data);
-			$this->smsmodel->add_contact(post('nama'), post('wa'));
+			// $this->smsmodel->add_contact(post('nama'), post('wa'));
 
 			if ($userdata->secure_nickname != post('nickname')){
 				$secure_data['secure_nickname'] = post('nickname');
@@ -913,7 +913,8 @@ class Usermodel extends CI_Model {
 			$this->androidmodel->sendPushNotif($text);
 			$this->androidmodel->sendPushWeb('token_admin', $text,'admin');
 			$this->androidmodel->sendPushAdmin('token_admin', $text, 'admin');
-			$this->smsmodel->send_wa(option('wa_server'),'User *'.$username.'* Melakukan Perubahan nomer rekening');
+			// $this->smsmodel->send_wa(option('wa_server'),'User *'.$username.'* Melakukan Perubahan nomer rekening');
+			$this->whatsapp->send(option('wa_server'),'User *'.$username.'* Melakukan Perubahan nomer rekening');
 		}
 	
 		return $return;
@@ -969,7 +970,7 @@ class Usermodel extends CI_Model {
 			// $this->mainmodel->send_email($userdata->member_email, 'Forget Password', $this->load->view('app_email', $data_email, TRUE));
 			$text = "Hallo, ". $userdata->member_nama." Anda baru saja melupakan password IWS Anda, tenang saja kami akan membantu Anda \nUntuk memastikan akun ini adalah milikmu, silahkan masukkan kode ini di halaman reset password IWS : \n *".$pin."*\nJika informasi ini dirasa tidak tepat, silakan hubungi kami dalam waktu 48 jam (sejak pesan ini dikirimkan) untuk meluruskan kesalahan atau mengakses platform yang diberikan untuk meluruskan data pribadi anda. Jika kami tidak menerima informasi dari anda setelah 48 jam, perubahan data kontak akan diproses seperti biasa.\n\nSalam hangat,\nTim IWS";
 			if ($userdata->member_wa != ''){
-				$this->smsmodel->send_wa($userdata->member_wa, $text);
+				$this->whatsapp->send($userdata->member_wa,$text);
 			}
 
 			$return['message'] = 'Mohon menunggu, kami telah mengirimkan E-Mail dan WA apabila Anda sudah mengisi nomer WA di profil Anda, silahkan cek inbox E-Mail Anda dan juga WA Anda, Terima Kasih';
@@ -1255,7 +1256,7 @@ class Usermodel extends CI_Model {
 			$this->androidmodel->sendPushNotif($text);
 			$this->androidmodel->sendPushWeb('token_admin', $text,'admin');
 			$this->androidmodel->sendPushAdmin('token_admin', $text, 'admin');
-			$this->smsmodel->send_wa(option('wa_server'),'User *'.$userdata->member_nama.'* Melakukan Perubahan Data KTP');
+			$this->whatsapp->send(option('wa_server'),'User *'.$userdata->member_nama.'* Melakukan Perubahan Data KTP');
 		}
 		
 		return $return;

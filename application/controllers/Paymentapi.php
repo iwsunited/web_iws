@@ -199,7 +199,7 @@ class Paymentapi extends CI_Controller {
 				$object['sale_method'] = ($payment->payment_mode == 'o')? 'otomatis' : 'manual';
 				$this->db->update('master_sale', $object);
 				if ($sale->member_wa != ''){
-					$this->smsmodel->send_wa($sale->member_wa, $text_wa);
+					$this->whatsapp->send($sale->member_wa,$text_wa);
 				}
 			}
 		}
@@ -272,7 +272,7 @@ class Paymentapi extends CI_Controller {
 				$this->db->insert('master_formregis', $object);
 				
 				if ($user->member_wa != ''){
-					$this->smsmodel->send_wa($user->member_wa, $text_wa);
+					$this->whatsapp->send($sale->member_wa,$text_wa);
 				}
 			}
 		}
