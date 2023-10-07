@@ -803,7 +803,8 @@ class Adminmodel extends CI_Model {
 						$this->androidmodel->sendPushNotification($token2, $text_wa, 'false', 'VA');	
 					}
 					if ($user->member_wa != ''){
-						$this->smsmodel->send_wa($user->member_wa, $text_wa);
+						// $this->smsmodel->send_wa($user->member_wa, $text_wa);
+						$this->whatsapp->send($user->member_wa, $text_wa);
 					}
 
 					$get_bv = 0;
@@ -917,20 +918,12 @@ class Adminmodel extends CI_Model {
 							}
 						}
 					}
-
-					// Create Jurnal Penjualan berdasarkan sale ID
-					// $this->officemodel->jurnalBKM($sale_id, $admin_id);
-					if ($user->secure_token != ''){
-						$this->androidmodel->sendPushNotification($token, 'Pembayaran Anda Berhasil', 'false', 'VA');	
-					}
-					if ($user->member_wa != ''){
-						$this->smsmodel->send_wa($user->member_wa, 'Pembayaran Anda Berhasil');
-					}
 						
 				}else{
 					$object['sale_datefailed'] = date('Y-m-d H:i:s');
 					if ($user->member_wa != ''){
-						$this->smsmodel->send_wa($user->member_wa, 'Pembelian Anda Gagal, mohon cek kembali di virtual office Anda');
+						// $this->smsmodel->send_wa($user->member_wa, 'Pembelian Anda Gagal, mohon cek kembali di virtual office Anda');
+						$this->whatsapp->send($user->member_wa, 'Pembelian Anda Gagal, mohon cek kembali di virtual office Anda');
 					}
 				}
 				$this->db->where('sale_id', $sale_id);
@@ -1092,7 +1085,8 @@ class Adminmodel extends CI_Model {
 						$this->androidmodel->sendPushNotification($token2, $text_wa, 'false', 'VA');	
 					}
 					if ($user->member_wa != ''){
-						$this->smsmodel->send_wa($user->member_wa, $text_wa);
+						// $this->smsmodel->send_wa($user->member_wa, $text_wa);
+						$this->whatsapp->send($user->member_wa, $text_wa);
 					}
 
 					$get_bv = 0;
@@ -1113,7 +1107,8 @@ class Adminmodel extends CI_Model {
 						$this->db->update('master_produk', $stok);
 						if ($stok['produk_stock'] <= option('produk_min_stock')){
 							$text_wa = 'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock');
-							$this->smsmodel->send_wa(option('wa_server'), $text_wa);
+							// $this->smsmodel->send_wa(option('wa_server'), $text_wa);
+							$this->whatsapp->send(option('wa_server'), $text_wa);
 							$token = 'token_admin';
 							$this->androidmodel->sendPushNotif($text_wa,'admin');
 							$this->androidmodel->sendPushWeb($token, $text_wa,'admin');
@@ -1193,13 +1188,15 @@ class Adminmodel extends CI_Model {
 						$this->androidmodel->sendPushNotification($token, 'Pembayaran Anda Berhasil', 'false', 'VA');	
 					}
 					if ($user->member_wa != ''){
-						$this->smsmodel->send_wa($user->member_wa, 'Pembayaran Anda Berhasil');
+						// $this->smsmodel->send_wa($user->member_wa, 'Pembayaran Anda Berhasil');
+						// $this->whatsapp->send($user->member_wa, 'Pembayaran Anda Berhasil');
 					}
 						
 				}else{
 					$object['sale_datefailed'] = date('Y-m-d H:i:s');
 					if ($user->member_wa != ''){
-						$this->smsmodel->send_wa($user->member_wa, 'Pembelian Anda Gagal, mohon cek kembali di virtual office Anda');
+						// $this->smsmodel->send_wa($user->member_wa, 'Pembelian Anda Gagal, mohon cek kembali di virtual office Anda');
+						$this->whatsapp->send($user->member_wa, 'Pembelian Anda Gagal, mohon cek kembali di virtual office Anda');
 					}
 				}
 				$this->db->where('sale_id', $sale_id);
@@ -2069,7 +2066,8 @@ class Adminmodel extends CI_Model {
 					$this->androidmodel->sendPushNotification($token2, $text_wa, 'false', 'VA');	
 				}
 				if ($user->member_wa != ''){
-					$this->smsmodel->send_wa($user->member_wa, $text_wa);
+					// $this->smsmodel->send_wa($user->member_wa, $text_wa);
+					$this->whatsapp->send($user->member_wa, $text_wa);
 				}
 				$return['message'] = 'KTP Gagal di verifikasi.';
 			}
