@@ -3068,8 +3068,21 @@ class Admintablemodel extends CI_Model {
   
   ////////////////////////////////////////
 	// WHATSAPP
-	  function get_whatsapp()
+	  function get_whatsapp($status = '',$date_start = '',$date_end='')
 	  {
+	  	if ($status != ''){
+	  		if ($status == 'terkirim'){
+	  			$this->db->where('wa_nomorid !=', '');
+	  		}else{
+	  			$this->db->where('wa_nomorid', '');
+	  		}
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(wa_created) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(wa_created) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
 	  	switch ($_GET['order'][0]['column']) {
 	  		case '0':
 	  			$ordering = 'wa_id';
@@ -3101,8 +3114,21 @@ class Admintablemodel extends CI_Model {
 	    return $query->result();
 	  }
 
-	  function count_filtered_whatsapp()
+	  function count_filtered_whatsapp($status = '',$date_start = '',$date_end='')
 	  {	
+	  	if ($status != ''){
+	  		if ($status == 'terkirim'){
+	  			$this->db->where('wa_nomorid !=', '');
+	  		}else{
+	  			$this->db->where('wa_nomorid', '');
+	  		}
+	  	}
+	  	if ($date_start != ''){
+	  		$this->db->where('DATE(wa_created) >= ', date('Y-m-d', strtotime($date_start)));
+	  	}
+	  	if ($date_end != ''){
+	  		$this->db->where('DATE(wa_created) <= ', date('Y-m-d', strtotime($date_end)));
+	  	}
 	  	$this->_get_datatables_query(['master_wa']);
 	    $query = $this->db->get();
 	    return $query->num_rows();
