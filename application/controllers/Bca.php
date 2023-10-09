@@ -303,12 +303,12 @@ class Bca extends CI_Controller {
 			    $ret["RequestID"] = $post->RequestID;
 			    $ret["InquiryStatus"] = "01";
 			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found 1'.$nomerID;
-			    $ret["CustomerName"] = $get->num_rows();
+			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found 1';
+			    $ret["CustomerName"] = "";
 			    $ret["CurrencyCode"] = "IDR";
 			    $ret["TotalAmount"] = "";
 
-			    if ($get->num_rows() == 1){
+			    if ($get->num_rows() > 0){
 						// Return True
 						$data_regis = $get->row();
 						if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
@@ -346,7 +346,7 @@ class Bca extends CI_Controller {
 			    $ret["CurrencyCode"] = "IDR";
 			    $ret["TotalAmount"] = "";
 
-					if ($get->num_rows() == 1){
+					if ($get->num_rows() > 0){
 						// Return True
 						$data_invite = $get->row();
 						if ($data_invite->undangan_status == 'unpaid'){
@@ -378,7 +378,7 @@ class Bca extends CI_Controller {
 			    $ret["CurrencyCode"] = "IDR";
 			    $ret["TotalAmount"] = "";
 
-					if ($get->num_rows() == 1){
+					if ($get->num_rows() > 0){
 						// Return True
 						$data_sale = $get->row();
 						if (date('Y-m-d', strtotime($data_sale->sale_date)) != date('Y-m-d')){
