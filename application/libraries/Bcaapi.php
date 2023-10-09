@@ -104,7 +104,7 @@ class Bcaapi {
 		$header = ["Authorization: Bearer ".$generate_signature['token'], "X-BCA-Timestamp: ".$generate_signature['timestamp'], "X-BCA-Key: ".$this->api_key, "X-BCA-Signature: ".$generate_signature['signature'], "Content-Type: application/json"];
 
 		$rs = $this->bca_curl('GET',$header, $url, json_encode($payload) );
-
+		return $rs;
 		$ci =& get_instance();
 		$out = json_encode($rs->AccountDetailDataSuccess);
 

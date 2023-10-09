@@ -19,6 +19,13 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function cek_koneksi_bca($value='')
+	{
+		echo "<pre>";
+		print_r ($this->bcaapi->get_balance());
+		echo "</pre>";
+	}
+
 	public function kurangi_bv_keatas($value='67000', $nominal = '0')
 	{
 		$this->load->model('jaringanmodel');
