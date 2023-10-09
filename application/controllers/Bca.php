@@ -303,8 +303,8 @@ class Bca extends CI_Controller {
 			    $ret["RequestID"] = $post->RequestID;
 			    $ret["InquiryStatus"] = "01";
 			    $ret["InquiryReason"]["Indonesian"] = 'Gagal, Data Tidak Ditemukan';
-			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found 1';
-			    $ret["CustomerName"] = "";
+			    $ret["InquiryReason"]["English"] = 'Failed, Data Not Found 1'.$nomerID;
+			    $ret["CustomerName"] = $get->num_rows();
 			    $ret["CurrencyCode"] = "IDR";
 			    $ret["TotalAmount"] = "";
 
