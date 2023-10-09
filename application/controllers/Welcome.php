@@ -18,6 +18,15 @@ class Welcome extends CI_Controller {
 	 * map to /index.php/welcome/<method_name>
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
+	
+	public function ok2(){
+		$this->db->order_by('pin_id','desc');
+		$pinakhir = $this->db->get('master_pin')->row()->pin_id;
+		$randomm = random_int(10,15);
+		echo $hasilpin = $pinakhir + $randomm;
+		
+		
+	}
 
 	public function kurangi_bv_keatas($value='67000', $nominal = '0')
 	{
