@@ -11,6 +11,7 @@ class Adminmodel extends CI_Model {
 		// 	redirect('main/empatkosongempat','refresh');
 		// }
 		$this->load->model('paymentsmodel');
+		$this->load->library('whatsapp');
 	}
 
 	public function kirim_ulang_wa($value='')
