@@ -233,7 +233,7 @@ class Bca extends CI_Controller {
 			    $ret["CurrencyCode"] = "IDR";
 			    $ret["TotalAmount"] = "";
 
-					if ($get->num_rows() == 1){
+					if ($get->num_rows() > 0){
 						// Return True
 						$data_sale = $get->row();
 						if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
@@ -582,7 +582,7 @@ class Bca extends CI_Controller {
 			    $ret["PaidAmount"] = "0";
 			    $ret["TotalAmount"] = "0";
 
-					if ($get->num_rows() == 1){
+					if ($get->num_rows() > 0){
 						// Return True
 						$data_sale = $get->row();
 						if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
@@ -654,7 +654,7 @@ class Bca extends CI_Controller {
 			    $ret["PaidAmount"] = "0";
 			    $ret["TotalAmount"] = "0";
 
-					if ($get->num_rows() == 1){
+					if ($get->num_rows() > 0){
 						// Return True
 						$data_topup = $get->row();
 						
@@ -719,7 +719,7 @@ class Bca extends CI_Controller {
 			    $ret["PaidAmount"] = "0";
 			    $ret["TotalAmount"] = "0";
 
-			    if ($get->num_rows() == 1){
+			    if ($get->num_rows() > 0){
 						// Return True
 						$data_regis = $get->row();
 						if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
@@ -790,7 +790,7 @@ class Bca extends CI_Controller {
 			    $ret["PaidAmount"] = "0";
 			    $ret["TotalAmount"] = "0";
 
-					if ($get->num_rows() == 1){
+					if ($get->num_rows() > 0){
 						// Return True
 						$data_invite = $get->row();
 						
@@ -853,7 +853,7 @@ class Bca extends CI_Controller {
 			    $ret["PaidAmount"] = "0";
 			    $ret["TotalAmount"] = "0";
 
-					if ($get->num_rows() == 1){
+					if ($get->num_rows() > 0){
 						// Return True
 						$data_sale = $get->row();
 						if (date('Y-m-d', strtotime($data_sale->sale_date)) != date('Y-m-d')){
