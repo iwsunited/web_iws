@@ -273,7 +273,7 @@ class Paymentapi extends CI_Controller {
 				$this->db->insert('master_formregis', $object);
 				
 				if ($user->member_wa != ''){
-					$this->whatsapp->send($sale->member_wa,$text_wa);
+					$this->whatsapp->send($user->member_wa,$text_wa);
 				}
 			}
 		}
