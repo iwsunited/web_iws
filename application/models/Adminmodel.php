@@ -1396,7 +1396,7 @@ class Adminmodel extends CI_Model {
 
 			if ($kirim_wa){
 				if ($nomer_wa != ''){
-					$this->smsmodel->send_wa($nomer_wa, "Selamat ".$pinmember." bonus Anda sudah ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda");
+					$this->whatsapp->send($nomer_wa, "Selamat ".$pinmember." bonus Anda sudah ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda");
 				}
 			}
 		}

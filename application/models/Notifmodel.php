@@ -47,7 +47,6 @@ class Notifmodel extends CI_Model {
 			$this->androidmodel->sendPushWeb($token, 'Nomer Rekening Anda Salah, silahkan lakukan perubahan data Rekening');
 		}
 		if ($nomer_wa != ''){
-			$this->smsmodel->send_wa($nomer_wa, "Nomer Rekening Anda Salah, silahkan lakukan perubahan data Rekening");
 			$this->whatsapp->send($nomer_wa, "Nomer Rekening Anda Salah, silahkan lakukan perubahan data Rekening");
 		}
 	}
