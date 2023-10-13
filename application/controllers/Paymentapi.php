@@ -112,7 +112,8 @@ class Paymentapi extends CI_Controller {
 		$sale = $this->db->get_where('master_sale', ['sale_orderid' => post('orderid')])->row();
 		$date_limit = date('H:i:s', strtotime("+3 Hours"));
 		$data['status'] = true;
-		$text_wa = 'Silahkan lakukan pembayaran Anda melalui Portal pilihan Anda.';
+		$text_wa = 'Hallo, *'.$sale->member_nama.'* ('.$sale->secure_username.')';
+		$text_wa .= "\nSilahkan lakukan pembayaran Anda melalui Portal pilihan Anda untuk menyelesaikan pembelian dengan Shop Order *".$sale->sale_orderid."*.\n";
 
 		// cek limit pembayaran
 		if (date('Y-m-d H:i:s') > $sale->sale_datelimit) {
@@ -191,7 +192,7 @@ class Paymentapi extends CI_Controller {
 				$data['nomer_rekening'] = $decode->no;
 				$data['atas_nama'] = $decode->nama;
 				$data['status'] = true;
-				$text_wa .= "\nBank : *".$payment->payment_name."* \nNomer Rekening : *".$decode->no.'*.'."\nAtas Nama : *".$decode->nama."*\n".'Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\n*Terima Kasih*";
+				$text_wa .= "\nBank : *".$payment->payment_name."* \nNomer Rekening : *".$decode->no.'*.'."\nAtas Nama : *".$decode->nama."*\n\n".'Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($sale->sale_datelimit)). "\n*Terima Kasih*";
 			}
 
 			if ($data['status']){
@@ -215,7 +216,8 @@ class Paymentapi extends CI_Controller {
 		
 		$date_limit = date('d-m-Y H:i:s', strtotime($user->secure_created."+1 Day"));
 		$data['status'] = true;
-		$text_wa = 'Silahkan lakukan pembayaran Anda melalui Portal pilihan Anda.';
+		$text_wa = 'Hallo, *'.$user->member_nama.'* ('.$user->secure_username.')';
+		$text_wa .= "\nSilahkan lakukan pembayaran Anda melalui Portal pilihan Anda untuk menyelesaikan proses registrasi.\n";
 
 		// cek limit pembayaran
 		if (strtotime(date('d-m-Y H:i:s')) > strtotime($date_limit)){
