@@ -221,13 +221,15 @@ class Isaldomodel extends CI_Model {
 
 		if ($return['status']){
 			$this->db->where('withdrawl_id', post('id'));
+			$this->db->join('master_secure', 'secure_id = withdrawl_secureid', 'left');
+			$this->db->join('master_member', 'secure_member_id = member_id', 'left');
 			$wd = $this->db->get('master_withdrawl')->row();
 
 			$upd['withdrawl_status'] = post('status');
 			$upd['withdrawl_adminid'] = $this->session->userdata('member_id');
 			if (post('status') == 'success'){
 				$upd['withdrawl_successdate'] = date('Y-m-d H:i:s');
-				$text = "Penarikan i-Saldo telah dikonfirmasi oleh Admin, Silahkan cek mutasi rekening Anda";
+				$text = "Hallo, *".$wd->member_nama."* (".$wd->secure_username.") \nPenarikan i-Saldo telah dikonfirmasi oleh Admin, Silahkan cek mutasi rekening Anda";
 				$return['message'] = 'Sukses kirim withdrawl';
 				$this->isaldomodel->create_history($wd->withdrawl_secureid,$wd->withdrawl_amount,'Withdrawl i-Saldo','out');
 			}else{
@@ -238,7 +240,7 @@ class Isaldomodel extends CI_Model {
 				$this->db->update('master_isaldo', $update);
 
 				$upd['withdrawl_faileddate'] = date('Y-m-d H:i:s');
-				$text = 'Penarikan i-Saldo GAGAL, mohon cek Virtual Office Anda';
+				$text = "Hallo, *".$wd->member_nama."* (".$wd->secure_username.") \nPenarikan i-Saldo *GAGAL*, mohon cek Virtual Office Anda";
 				$return['message'] = 'Withdrawl dibatalkan';
 			}
 			$this->db->where('withdrawl_id', post('id'));

@@ -118,6 +118,41 @@ class Whatsapp
 		return $response;
 	}
 
+	public function create_group($value='')
+	{
+		$code = random_int(100000,999999);
+		$payload["token"] = $this->TOKEN;
+		$payload["groupname"] = 'Group System IWS';
+		$payload["numbers"] = '6281331254447';
+		$payload["message"] = 'Test Group';
+
+		$response = $this->CURL('create_group', json_encode($payload));
+		echo "<pre>";
+		print_r ($response);
+		echo "</pre>";
+	}
+
+	public function add_number_group($value='')
+	{
+		$payload["token"] = $this->TOKEN;
+		echo $this->TOKEN;
+		$payload["groupid"] = '120363171291689645@g.us';
+		$payload["numbers"] = '6285157511818';
+
+		$response = $this->CURL('add_number_group', json_encode($payload));
+		return $response;
+	}
+
+	public function send_message_group($pesan='')
+	{
+		$payload["token"] = $this->TOKEN;
+		$payload["number"] = '120363171291689645@g.us';
+		$payload["message"] = $pesan;
+
+		$response = $this->CURL('send_message', json_encode($payload));
+		return $response;
+	}
+
 }
 
 /* End of file whatsapp.php */

@@ -795,7 +795,7 @@ class Adminmodel extends CI_Model {
 
 					$token = $user->secure_tokenweb;
 					$token2 = $user->secure_token;
-					$text_wa = 'Selamat '.$user->member_nama.' dengan ID '.$user->secure_username.' Pembelian Anda telah dikonfirmasi Oleh Admin';
+					$text_wa = "Selamat *".$user->member_nama."* dengan ID : ".$user->secure_username."\nPembelian Anda ".$user->sale_orderid."* \ntelah berhasil dikonfirmasi Oleh Admin. Silahkan login https://login.iwsunited.net/ \n\n Semoga Sukses Bersama IWS.";
 					$this->load->model('androidmodel');
 					if ($token != ''){
 						$this->androidmodel->sendPushWeb($token, $text_wa);	
@@ -1013,192 +1013,6 @@ class Adminmodel extends CI_Model {
 		return $passed;
 	}
 
-	public function konfirmasi_pembelian_xxxx($get_saleid='', $get_status = '', $from = '')
-	{
-		$this->load->model('officemodel');
-		$return['status'] = true;
-		$return['type'] = 'error';
-		$return['message'] = '';
-		$return['csrf_data'] = $this->security->get_csrf_hash();
-
-		if ($from != 'callback'){
-			$total_bayar = post('total_bayar');
-			if (post('status_pembelian') == ''){
-				$return['message'] = 'Silahkan Pilih Status Pembayaran';
-				$return['status'] = false;
-			}
-
-			if ((post('status_pembelian') == 'sukses') && (post('total_bayar') == '')){
-				$return['message'] = 'Masukkan Jumlah Total Pembayaran Member, Sesuai Bukti Transfer';
-				$return['status'] = false;
-			}
-			if ((post('status_pembelian') == 'sukses') && (post('tgl_trf') == '')){
-				$return['message'] = 'Masukkan Tanggal Pembayaran Member, Sesuai Bukti Transfer';
-				$return['status'] = false;
-			}
-		}
-
-		$admin_id = ($from == 'callback')? '1' : $this->session->userdata('member_id');
-		$status = ($get_status != '')? $get_status : post('status_pembelian');
-	
-		if ($return['status']){
-
-			$sale_id = ($get_saleid != '')? $get_saleid : post('sale_id');
-
-			$this->db->where('sale_id', $sale_id);
-			$cek_statusnya = $this->db->get('master_sale');
-
-			if ($cek_statusnya->row()->sale_status != 'sukses'){
-				// $objectz['sale_status'] = $status;
-				// $this->db->where('sale_id', $sale_id);
-				// $this->db->update('master_sale', $objectz);
-
-				$object['sale_status'] = $status;
-				$object['sale_adminid'] = $admin_id;
-
-				$this->db->where('sale_id', $sale_id);
-				$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
-				$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-				$user = $this->db->get('master_sale')->row();
-
-				if ($total_bayar == ''){
-					$total_bayar = $user->sale_price+$user->sale_ongkir+$user->sale_biayalain;;
-				}
-				$tgl_trf = (post('tgl_trf') == '')? $user->sale_datetrf : post('tgl_trf');
-
-				if ($status == 'sukses'){
-					$object['sale_datesuccess'] = date('Y-m-d H:i:s');
-					$object['sale_faktur'] = option('no_faktur');
-					$object['sale_totalbayar'] = $total_bayar;
-					$object['sale_tanggalbayar'] = $tgl_trf;
-					option_update('no_faktur', option('no_faktur') + 1);
-
-					$token = $user->secure_tokenweb;
-					$token2 = $user->secure_token;
-					$text_wa = 'Selamat '.$user->member_nama.' dengan ID '.$user->secure_username.' Pembelian Anda telah dikonfirmasi Oleh Admin';
-					$this->load->model('androidmodel');
-					if ($token != ''){
-						$this->androidmodel->sendPushWeb($token, $text_wa);	
-					}
-					if ($token2 != ''){
-						$this->androidmodel->sendPushNotification($token2, $text_wa, 'false', 'VA');	
-					}
-					if ($user->member_wa != ''){
-						$this->whatsapp->send($user->member_wa, $text_wa);
-					}
-
-					$get_bv = 0;
-					$get_jml_join = 1;
-					$is_upgrade = false;
-					$total_amount = 0;
-					foreach (json_decode($user->sale_datapembelian) as $item) {
-						$get_bv += $item->bv * $item->qty;
-						$total_amount += $item->price;
-						if (isset($item->type)){
-							$is_upgrade = ($item->type == 'upgrade')? true : false; 
-						}
-						$get_jml_join = $item->join_amount;
-						// kurangi stok produk
-						$produk = $this->db->get_where('master_produk', ['produk_id' => $item->id])->row();
-						$stok['produk_stock'] = $produk->produk_stock - $item->qty;
-						$this->db->where('produk_id', $item->id);
-						$this->db->update('master_produk', $stok);
-						if ($stok['produk_stock'] <= option('produk_min_stock')){
-							$text_wa = 'Stock Produk '.$item->name.' kurang dari '.option('produk_min_stock');
-							$this->whatsapp->send(option('wa_server'), $text_wa);
-							$token = 'token_admin';
-							$this->androidmodel->sendPushNotif($text_wa,'admin');
-							$this->androidmodel->sendPushWeb($token, $text_wa,'admin');
-						}
-					}
-					// check apabila member baru
-					if ($user->secure_serial == 'no_serial'){
-						// aktifkan serial member
-						$this->aktifkan_member($user, $get_bv);
-						$bv_insert['bvjaringan_left'] = 0;
-						$bv_insert['bvjaringan_right'] = 0;
-						$bv_insert['bvjaringan_userid'] = $user->secure_id;
-						$this->db->insert('master_bvjaringan', $bv_insert);
-
-						if ($get_jml_join > 1){
-
-							// buat member sebanyak join member
-							// create PIN asdasd
-							$secure_data['secure_sponsor'] = $user->secure_id;
-							$secure_data['secure_password'] 	= $user->secure_password;
-							$secure_data['secure_member_id'] 	= $user->secure_member_id;
-							$secure_data['secure_status'] = 'aktif';
-							$secure_data['secure_serial'] = 'no_serial';
-							$secure_data['secure_paket'] = '0';
-							$secure_data['secure_paket_old'] = '0';
-							$secure_data['secure_last_login'] = date('Y-m-d H:i:s');
-							if ($get_jml_join == 3){
-								$insert_kaki['kaki_kiri'] = '0';
-								$insert_kaki['kaki_kanan'] = '0';
-								$insert_kaki['kaki_userid'] = $user->secure_id;
-								$this->db->insert('master_kaki', $insert_kaki);
-								$this->bvmodel->insertBv($get_bv, $user,'no');
-								$this->register_2($user->secure_id, $secure_data, $get_bv);
-								// add bonus cashback 
-								// $this->bonusmodel->add_bonus_ro($user->secure_id, '300000'); //Pakek model ini saja karena intinya sama
-							}else if ($get_jml_join == 7){
-								$insert_kaki['kaki_kiri'] = '0';
-								$insert_kaki['kaki_kanan'] = '0';
-								$insert_kaki['kaki_userid'] = $user->secure_id;
-								$this->db->insert('master_kaki', $insert_kaki);
-								$this->bvmodel->insertBv($get_bv, $user,'no');
-								$this->register_6($user->secure_id, $secure_data, $get_bv);
-								// add bonus cashback 
-								// $this->bonusmodel->add_bonus_ro($user->secure_id, '1500000'); //Pakek model ini saja karena intinya sama
-							}
-						}else{
-							// khusus daftar 1 PIN
-							$insert_kaki['kaki_kiri'] = '0';
-							$insert_kaki['kaki_kanan'] = '0';
-							$insert_kaki['kaki_userid'] = $user->secure_id;
-							$this->db->insert('master_kaki', $insert_kaki);
-							// Insert BV sekaligus Bonus Pasangan, dan Sponsor
-							$this->bvmodel->insertBv($get_bv, $user,'no');
-						}
-						$object['sale_type'] = 'Aktivasi';
-
-					}else{
-						// cek apakah upgrade ke level gold
-						if ($user->sale_type == 'RSP'){
-							$this->penjualan_rsp($user->sale_id);
-						}else{
-							if ($is_upgrade){
-								$object['sale_type'] = 'Upgrade';
-								$this->bvmodel->insertBv($get_bv, $user,'no');
-							}else{
-								// Kirim RSP
-								$this->bvmodel->bonusRO($user->secure_id, $total_amount);
-								$object['sale_type'] = 'Repeat Order';
-								// ubah master_sale kalau ini adalah Repeat Order
-							}
-						}
-					}
-						
-				}else{
-					$object['sale_datefailed'] = date('Y-m-d H:i:s');
-					if ($user->member_wa != ''){
-						$this->whatsapp->send($user->member_wa, 'Pembelian Anda Gagal, mohon cek kembali di virtual office Anda');
-					}
-				}
-				$this->db->where('sale_id', $sale_id);
-				$this->db->update('master_sale', $object);
-
-				$return['type'] = 'success';
-				$return['message'] = 'Status Berubah '.humanize($status);
-			}else{
-				$return['type'] = 'error';
-				$return['message'] = 'Pembelian telah di konfirmasi sukses sebelumnya';
-			}
-		}
-	
-		return $return;
-	}
-
 	public function aktifkan_member($user, $paket)
 	{
 
@@ -1244,12 +1058,14 @@ class Adminmodel extends CI_Model {
 			$get = $this->db->get('master_bonus');
 			$nomer_wa = '';
 			$pinmember = '';
+			$namamember = '';
 			$kirim_wa = false;
 
 			if ($mode == 'transferbni'){
 				$data_trf_bni = $get->row();
 				$nomer_wa = $data_trf_bni->member_wa;
 				$pinmember = $data_trf_bni->secure_username;
+				$namamember = $data_trf_bni->member_nama;
 				$kirim_wa = true;
 
 				$pesan = $pinmember.' - Bonus Tgl : '.date('Y-m-d', strtotime($data_trf_bni->bonus_date));
@@ -1265,6 +1081,7 @@ class Adminmodel extends CI_Model {
 								$this->bonusmodel->transfer($ubah_status->bonus_id,$ubah_status->bonus_secureid, $ubah_status->bonus_amount);
 							}
 							$nomer_wa = $data_trf_bni->member_wa;
+							$namamember = $data_trf_bni->member_nama;
 							$pinmember = $data_trf_bni->secure_username;
 							$kirim_wa = true;
 						}else{
@@ -1284,6 +1101,7 @@ class Adminmodel extends CI_Model {
 							}
 							$nomer_wa = $data_trf_bni->member_wa; 
 							$pinmember = $data_trf_bni->secure_username;
+							$namamember = $data_trf_bni->member_nama;
 							$kirim_wa = true;
 						}else{
 							$kirim_wa = false;
@@ -1306,6 +1124,7 @@ class Adminmodel extends CI_Model {
 				$data_trf_bca = $get->row();
 				$nomer_wa = $data_trf_bca->member_wa;
 				$pinmember = $data_trf_bca->secure_username;
+				$namamember = $data_trf_bca->member_nama;
 				$kirim_wa = true;
 
 				$pesan = $pinmember;
@@ -1323,6 +1142,7 @@ class Adminmodel extends CI_Model {
 							}
 							$nomer_wa = $data_trf_bca->member_wa;
 							$pinmember = $data_trf_bca->secure_username;
+							$namamember = $data_trf_bca->member_nama;
 							$kirim_wa = true;
 						}else{
 							$return['type'] = 'error';
@@ -1351,6 +1171,7 @@ class Adminmodel extends CI_Model {
 						$return['message'] = 'Sukses Transfer';
 						$nomer_wa = $data_trf->member_wa;
 						$pinmember = $data_trf->secure_username;
+						$namamember = $data_trf->member_nama;
 						$kirim_wa = true;
 						$nominal += $data_trf->bonus_amount;
 					}else{
@@ -1396,7 +1217,7 @@ class Adminmodel extends CI_Model {
 
 			if ($kirim_wa){
 				if ($nomer_wa != ''){
-					$this->whatsapp->send($nomer_wa, "Selamat ".$pinmember." bonus Anda sudah ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda");
+					$this->whatsapp->send($nomer_wa, "Selamat *".$namamember."* (".$pinmember.") bonus Anda *BERHASIL* ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda.\n\nSemoga Sukses Bersama IWS");
 				}
 			}
 		}

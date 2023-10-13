@@ -2539,13 +2539,17 @@ class Admintable extends CI_Controller {
       $row[] = ($view->wa_status == ' - ')? 'error - Kirim pesan error!' : $view->wa_status;
       $row[] = '62'.($view->wa_nomer);
       $row[] = $view->wa_text;
+      $textnya = str_replace(' 
+', '',$view->wa_text);
+      $textnya = str_replace('
+', '',$view->wa_text);
       $script = "<script>
         $('.sendd".$no."').click(function(event){
           $(this).prop('disabled' , true);
           $('body').loading();
           id = '".$view->wa_id."';
           nomer = '".$view->wa_nomer."';
-          pesan = '".$view->wa_text."';
+          pesan = '".$textnya."';
           code = '".$view->wa_code."';
           event.preventDefault();
           $.ajax({
