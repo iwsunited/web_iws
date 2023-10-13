@@ -425,7 +425,7 @@ class Bvmodel extends CI_Model {
 									$this->db->where('member_id', $data->secure_member_id);
 									$data_phone = $this->db->get('master_member')->row();
 									if ($data_phone->member_wa != ''){
-										$this->smsmodel->send_wa($data_phone->member_wa, $text);
+										$this->whatsapp->send($data_phone->member_wa,$text);
 									}
 								}
 							}
@@ -578,7 +578,8 @@ class Bvmodel extends CI_Model {
 									$this->db->where('member_id', $data->secure_member_id);
 									$data_phone = $this->db->get('master_member')->row();
 									if ($data_phone->member_wa != ''){
-										$this->smsmodel->send_wa($data_phone->member_wa, $text);
+										$this->whatsapp->send($data_phone->member_wa,$text);
+										
 									}
 								}
 							}
@@ -706,7 +707,7 @@ class Bvmodel extends CI_Model {
 		// 	$this->androidmodel->sendPushWeb($member_naik->secure_tokenweb, $text);
 		// }
 		// if ($member_naik->member_wa != ''){
-		// 	$this->smsmodel->send_wa($member_naik->member_wa, $text);
+		// $this->whatsapp->send($member_naik->member_wa,$text);
 		// }
 		// makeNotif($text, $memberid);
 	}
