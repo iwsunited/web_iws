@@ -84,7 +84,7 @@ class Snap
 	{
 		$this->generateIsoTime();
 		$header = ["X-TIMESTAMP: ".$this->waktu, "X-CLIENT-KEY: ".$this->clientId, "Private_Key: ".$this->privateKey, "Content-Type: application/json"];
-		$url = '/api/v1.0/utilities/signature-auth';
+		$url = '/api/v1/utilities/signature-auth';
 		$post = "";
 		$rs = $this->snap_curl('POST',$header,$url,$post,'nohit');
 		return $rs->signature;
@@ -99,7 +99,7 @@ class Snap
 		echo 'Signature Token : '.$signature;
 		echo '<br>';
 		$header = ["X-TIMESTAMP: ".$this->waktu, "X-CLIENT-KEY: ".$this->clientId, "X-SIGNATURE: ".$signature, "Content-Type: application/json"];
-		$url = '/api/v1.0/access-token/b2b';
+		$url = '/api/v1/access-token/b2b';
 		$post = "{'grantType':'client_credentials'}";
 		$rs = $this->snap_curl('POST',$header,$url,$post,'nohit');
 		if (isset($rs->accessToken)){
@@ -113,10 +113,8 @@ class Snap
 	public function get_signature_service($method='', $TheUrl='',$content='')
 	{
 		$this->generateToken();
-		echo 'Token : '.$this->token;
-		echo '<br>';
 		$header = ["X-TIMESTAMP: ".$this->waktu, "X-CLIENT-SECRET: ".$this->secret, "HttpMethod: ".$method, "EndpoinUrl: ".$TheUrl,"AccessToken: ". $this->token, "Content-Type: application/json"];
-		$url = '/api/v1.0/utilities/signature-service';
+		$url = '/api/v1/utilities/signature-service';
 		$post = $content;
 		$rs = $this->snap_curl('POST',$header,$url,$post,'nohit');
 		return $rs->signature;
@@ -126,7 +124,7 @@ class Snap
 	{
 		$signature = $this->get_signature_access_token();
 		$header = ["X-TIMESTAMP: ".$this->waktu, "X-CLIENT-KEY: ".$this->clientId, "X-SIGNATURE: ".$signature, "Content-Type: application/json"];
-		$url = '/api/v1.0/access-token/b2b2c';
+		$url = '/api/v1/access-token/b2b2c';
 		$post = "{'grantType':'authorization_code','authCode':'a6975f82-d00a-4ddc-9633-087fefb6275e','refreshToken':'83a58570-6795-11ec-90d6-0242ac120003'}";
 		$rs = $this->snap_curl('POST',$header,$url,$post,'nohit');
 		return $rs;
@@ -134,7 +132,7 @@ class Snap
 
 	public function setNewCard($value='') /// masih menjadi pertanyaan
 	{
-		$url = '/api/v1.0/registration-card-bind';
+		$url = '/api/v1/registration-card-bind';
 
 		$cardData = [
 			'bankCardType' => 'D',
@@ -171,7 +169,7 @@ class Snap
 
 	public function ListCard($value='')
 	{
-		$url = '/api/v1.0/registration-card-inquiry';
+		$url = '/api/v1/registration-card-inquiry';
 		$url .= '?custIdMerchant='.$this->customerMerchantId;
 		$post = "{}";
 		$signature = $this->get_signature_service('GET',$url, $post);
@@ -191,7 +189,7 @@ class Snap
 
 	public function getBalance($value='')
 	{
-		$url = '/api/v1.0/balance-inquiry';
+		$url = '/api/v1/balance-inquiry';
 		$payload = [
 			'bankCardToken' => '6d7963617264746f6b656e',
 			'accountNo' => '2000100101'
@@ -215,7 +213,7 @@ class Snap
 
 	public function getMutasi($value='')
 	{
-		$url = '/api/v1.0/bank-statement';
+		$url = '/api/v1/bank-statement';
 		$payload = [
 			'partnerReferenceNo' => $this->partnerReferenceNo,
 			'bankCardToken' => '6d7963617264746f6b656e',
@@ -242,7 +240,7 @@ class Snap
 
 	public function cekRekening($value='')
 	{
-		$url = '/api/v1.0/account-inquiry-internal';
+		$url = '/api/v1/account-inquiry-internal';
 		$payload = [
 			'partnerReferenceNo' => $this->partnerReferenceNo,
 			'beneficiaryAccountNo' => '2000100101'
@@ -266,7 +264,7 @@ class Snap
 
 	public function cekRekeningLain($value='')
 	{
-		$url = '/api/v1.0/account-inquiry-external';
+		$url = '/api/v1/account-inquiry-external';
 		$payload = [
 			'beneficiaryBankCode' => '008',
 			'beneficiaryAccountNo' => '8000800808'
@@ -291,7 +289,7 @@ class Snap
 	public function transferSesama($value='')
 	{
 		$amount = '10000';
-		$url = '/api/v1.0/transfer-intrabank';
+		$url = '/api/v1/transfer-intrabank';
 		$payload = [
 			"partnerReferenceNo" => $this->partnerReferenceNo, 
 			"amount" => [
@@ -323,7 +321,7 @@ class Snap
 	public function transferKeluar($value='')
 	{
 		$amount = '100000';
-		$url = '/api/v1.0/transfer-intrabank';
+		$url = '/api/v1/transfer-intrabank';
 		$payload = [
 			"partnerReferenceNo" => $this->partnerReferenceNo, 
 			"amount" => [
@@ -358,7 +356,7 @@ class Snap
 	public function createVA($value='')
 	{
 		$amount = '100000';
-		$url = '/api/v1.0/transfer-va/create-va';
+		$url = '/api/v1/transfer-va/create-va';
 		$payload = [
 			"partnerServiceId" => $this->CompanyCode, 
 			"customerNo" => 'IWS0000001', 
@@ -391,7 +389,7 @@ class Snap
 	public function cekVA($value='')
 	{
 		$amount = '100000';
-		$url = '/api/v1.0/transfer-va/inquiry';
+		$url = '/api/v1/transfer-va/inquiry';
 		$payload = [
 			"partnerServiceId" => $this->CompanyCode, 
 			"customerNo" => 'IWS0000001', 
@@ -419,7 +417,7 @@ class Snap
 	public function payVA($value='')
 	{
 		$amount = '100000';
-		$url = '/api/v1.0/transfer-va/payment';
+		$url = '/api/v1/transfer-va/payment';
 		$payload = [
 			"partnerServiceId" => $this->CompanyCode, 
 			"customerNo" => 'IWS0000001', 
@@ -451,7 +449,7 @@ class Snap
 	public function statusVA($value='')
 	{
 		$amount = '100000';
-		$url = '/api/v1.0/transfer-va/status';
+		$url = '/api/v1/transfer-va/status';
 		$payload = [
 			"partnerServiceId" => $this->CompanyCode, 
 			"customerNo" => 'IWS0000001', 
@@ -481,7 +479,7 @@ class Snap
 	public function deleteVA($value='')
 	{
 		$amount = '100000';
-		$url = '/api/v1.0/transfer-va/delete';
+		$url = '/api/v1/transfer-va/delete';
 		$payload = [
 			"partnerServiceId" => $this->CompanyCode, 
 			"customerNo" => 'IWS0000001', 
