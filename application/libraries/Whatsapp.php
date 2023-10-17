@@ -13,7 +13,7 @@ class Whatsapp
 
 	public function __construct()
 	{
-    $this->ci =& get_instance();
+    $ci =& get_instance();
 	}
 
 	public function info($value='')
