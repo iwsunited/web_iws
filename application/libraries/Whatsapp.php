@@ -67,8 +67,8 @@ class Whatsapp
 	public function send($tel='', $message = '',$code='')
 	{
 		// if ($_SERVER['HTTP_HOST'] != 'localhost'){
-			$this->db->where('wa_text', $message);
-			$cek_wa = $this->db->get('master_wa');
+			$ci->db->where('wa_text', $message);
+			$cek_wa = $ci->db->get('master_wa');
 			if ($cek_wa->num_rows() == 0){
 				if ($tel[0] == '0'){
 					$telepon = $tel;
