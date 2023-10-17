@@ -22,7 +22,7 @@ class Whatsapp
 		// $payload["username"] = $this->USERNAME;
 
 		// $response = $this->CURL('info', json_encode($payload));
-		return 'ok';
+		return true;
 	}
 
 	public function device($value='')
@@ -30,7 +30,7 @@ class Whatsapp
 		// $payload["token"] = $this->TOKEN;
 
 		// $response = $this->CURL('device', json_encode($payload));
-		return 'ok';
+		return true;
 	}
 
 	public function cekBalance(){

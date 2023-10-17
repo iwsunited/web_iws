@@ -37,14 +37,15 @@
                   <span class="text-white op-5">Masa Aktif Hingga</span> <br>
                   <h3 class="text-white mb-0" title="">
                     <?php 
-                       echo date('d-m-Y H:i:s', strtotime($wa->devices[0]->expired));
+                       // echo date('d-m-Y H:i:s', strtotime($wa->devices[0]->expired));
+                       echo date('d-m-Y H:i:s', strtotime('+ 1 month'));
                     ?>
                   </h3>
                 </div>
               </div>
               <div class="row">
                 <div class="col-8 text-left text-white">
-                  Balance : <?=uang($wa->balance)?>
+                  Balance : <?=uang('99999999')?>
                 </div>
                 <div class="col-4 text-right">
                   <button class="btn btn-reload bg-white" data-reload="bni-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
