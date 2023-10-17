@@ -5,7 +5,7 @@ class Whatsapp
 {
 	protected $ci;
 	public $URL = 'https://app.ruangwa.id/api/';
-	public $TOKEN = 'vobnAX7nWhjeknn6nhaKLoVRn5NYH31kBLMdiZgonNogVYFhPP';
+	public $TOKEN = 'FZCGF6uQJpfopcyLZkQWPeGjxRSxXag9NBnbUV4tfvH6bGr9vA';
 	public $USERNAME = 'iwsunited';
 	public $PASSWORD = 'passwordadmin123';
 	public $NOMOR = '081331254447';
@@ -37,6 +37,11 @@ class Whatsapp
 		curl_close($curl);
 
 		return json_decode($response);
+	}
+
+	public function callback_wa($value='')
+	{
+		return true;
 	}
 
 	
