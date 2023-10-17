@@ -2559,7 +2559,6 @@ class Admintable extends CI_Controller {
             success: function(data){
               Swal.fire({
                 position: 'top-end',
-                type: 'success',
                 icon: 'success',
                 title: 'Sukses Kirim Ulang',
                 showConfirmButton: false,
