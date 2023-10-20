@@ -4,113 +4,159 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Whatsapp
 {
 	protected $ci;
-
-	public $userkey = '7v7922egcy4zko6zisgg';
-	public $passkey = 'vzw371iyvhew1up5hdjq';
-	public $telepon = '+6281331254440';
-	public $instance = '231887';
-	public $url = 'http://iwsunited.zenziva.co.id/api/';
+	public $URL = 'https://app.ruangwa.id/api/';
+	public $TOKEN = 'auRS13L3rbgTFuRhXGyUWEKFtV5jqTd8DWPXC8chfPjZPAD6xW';
+	public $USERNAME = 'iwsunited';
+	public $PASSWORD = 'passwordadmin123';
+	public $NOMOR = '081331254447';
+	public $URL_WEBHOOK = 'https://login.iwsunited.net/whatsapp/callback_wa';
+	public $SENDER = 'IWS UNITED';
+	public $PAKET = '2';
 
 	public function __construct()
 	{
-    $this->ci =& get_instance();
+    $ci =& get_instance();
 	}
 
+	function CURL($url, $post = '') {
+		$ch = curl_init();
+		$header = ["Content-Type: application/x-www-form-urlencoded"];
+		$complete_url = $this->URL . '' . $url;
+		
+		$curl = curl_init();
+    curl_setopt($curl, CURLOPT_URL, $complete_url);
+    curl_setopt($curl, CURLOPT_HEADER, false);
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 2);
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    curl_setopt($curl, CURLOPT_TIMEOUT,30);
+    curl_setopt($curl, CURLOPT_POST, 1);
+    curl_setopt($curl, CURLOPT_POSTFIELDS, json_decode($post));
+
+		$response = curl_exec($curl); 
+		curl_close($curl);
+
+		return json_decode($response);
+	}
+
+	public function callback_wa($value='')
+	{
+		return true;
+	}
+
+	
 	public function info($value='')
 	{
-		// $payload["token"] = $this->TOKEN;
-		// $payload["username"] = $this->USERNAME;
+		$payload["token"] = $this->TOKEN;
+		$payload["username"] = $this->USERNAME;
 
-		// $response = $this->CURL('info', json_encode($payload));
-		return true;
+		$response = $this->CURL('info', json_encode($payload));
+		return $response;
 	}
 
 	public function device($value='')
 	{
-		// $payload["token"] = $this->TOKEN;
+		$payload["token"] = $this->TOKEN;
 
-		// $response = $this->CURL('device', json_encode($payload));
-		return true;
+		$response = $this->CURL('device', json_encode($payload));
+		return $response;
 	}
 
-	public function cekBalance(){
-		ini_set("allow_url_fopen", 1);
-		// return json_decode(json_decode(json_encode(file_get_contents('https://gsm.zenziva.net/api/balance/?userkey=20t1ni&passkey=f506661d6e034134bf97b137'))));
-		if (is_connected()){
-			$stream_default_opts = [
-			  'ssl' => [
-			    'verify_peer'=>false,
-			  ]
-			];
-			stream_context_set_default($stream_default_opts);
-			return 'Credit : ' .angka(json_decode(json_decode(json_encode(file_get_contents($this->url.'balance/?userkey='.$this->userkey.'&passkey='.$this->passkey))))->credit);
-		}else{
-			return 'ERROR';
-		}
-	}
-
-	public function cekExpired($value='')
-	{
-		if (is_connected()){
-			$stream_default_opts = [
-			  'ssl' => [
-			    'verify_peer'=>false,
-			  ]
-			];
-			stream_context_set_default($stream_default_opts);
-			return json_decode(json_decode(json_encode(file_get_contents($this->url.'balance/?userkey='.$this->userkey.'&passkey='.$this->passkey)), false))->expired;
-		}else{
-			return '#############';
-		}
-	}
-
-	public function send($tel='', $message = '',$code='')
+	public function send($nomor='',$pesan='',$code='')
 	{
 		$ci =& get_instance();
-		// if ($_SERVER['HTTP_HOST'] != 'localhost'){
+		if ($code != ''){
+			$ci->db->where('wa_code', $code);
+			$ci->db->delete('master_wa');
+		}
+		$code = random_int(100000,999999);
+		$payload["token"] = $this->TOKEN;
+		$payload["number"] = '62'.$nomor;
+		$payload["message"] = $pesan;
+		$payload["messageid"] = $code;
 
-			$ci->db->where('wa_text', $message);
-			$cek_wa = $ci->db->get('master_wa');
-			if ($cek_wa->num_rows() == 0){
-				if ($tel[0] == '0'){
-					$telepon = $tel;
-				}else if ($tel[0] == '+'){
-					$telepon = substr($tel, 1);
-				}else{
-					$telepon = '0'.$tel;
-				}
+		$response = $this->CURL('send_express', json_encode($payload));
+		$id = '';
+		$status = '';
+		$message = ''; 
+		if (isset($response->id)){
+			$id = $response->id;
+			$status = $response->status;
+			$message = $response->message;
+		}
+		$object['wa_status'] = $status.' - '.$message;
+		$object['wa_nomer'] = $nomor;
+		$object['wa_text'] = $pesan;
+		$object['wa_nomorid'] = $id;
+		$object['wa_code'] = $code;
+		$ci->db->insert('master_wa', $object);
+		return $response;
+	}
 
-				$url = 	$this->url.'WAsendMsg/';
-				$this->the_curl($url,['userkey' => $this->userkey,'passkey' => $this->passkey,'instance' => $this->instance,'nohp' => $telepon,'pesan' => $message]);
+	public function send_message($nomor='',$pesan='')
+	{
+		$code = random_int(100000,999999);
+		$payload["token"] = $this->TOKEN;
+		$payload["number"] = '62'.$nomor;
+		$payload["message"] = $pesan;
+		// // $payload["date"] = date('Y-m-d');
+		// // $payload["time"] = date('H:i-d');
+		// $payload["date"] = '';
+		// $payload["time"] = '';
 
-				$isi_wa['wa_nomer'] = $telepon;
-				$isi_wa['wa_text'] = $message;
-				$isi_wa['wa_created'] = date('Y-m-d H:i:s');
-				$ci->db->insert('master_wa', $isi_wa);
-			}
-		// }
-  }
+		$response = $this->CURL('send_message', json_encode($payload));
+		$id = '';
+		$status = '';
+		$message = '';
+		if (isset($response->id)){
+			$id = $response->id;
+			$status = $response->status;
+			$message = $response->message;
+		}
+		$object['wa_status'] = $status.' - '.$message;
+		$object['wa_nomer'] = '62'.$nomor;
+		$object['wa_text'] = $pesan;
+		$object['wa_nomorid'] = $id;
+		$object['wa_code'] = $code;
+		$ci =& get_instance();
+		$ci->db->insert('master_wa', $object);
+		return $response;
+	}
 
-  public function add_contact($nama='', $noHp='')
-  {
-		$url = 	$this->url.'addkontak/';
-		$this->the_curl($url,['userkey' => $this->userkey,'passkey' => $this->passkey,'nama' => $nama,'nohp' => $noHp]);
-  }
+	public function create_group($value='')
+	{
+		$code = random_int(100000,999999);
+		$payload["token"] = $this->TOKEN;
+		$payload["groupname"] = 'Group System IWS';
+		$payload["numbers"] = '6281331254447';
+		$payload["message"] = 'Test Group';
 
-  public function the_curl($url,$payloads)
-  {
-  	$curlHandle = curl_init();
-		curl_setopt($curlHandle, CURLOPT_URL, $url);
-		curl_setopt($curlHandle, CURLOPT_HEADER, 0);
-		curl_setopt($curlHandle, CURLOPT_RETURNTRANSFER, 1);
-		curl_setopt($curlHandle, CURLOPT_SSL_VERIFYHOST, 2);
-		curl_setopt($curlHandle, CURLOPT_SSL_VERIFYPEER, 0);
-		curl_setopt($curlHandle, CURLOPT_TIMEOUT,30);
-		curl_setopt($curlHandle, CURLOPT_POST, 1);
-		curl_setopt($curlHandle, CURLOPT_POSTFIELDS, $payloads);
-		$results = json_decode(curl_exec($curlHandle), true);
-		curl_close($curlHandle);
-  }
+		$response = $this->CURL('create_group', json_encode($payload));
+		echo "<pre>";
+		print_r ($response);
+		echo "</pre>";
+	}
+
+	public function add_number_group($value='')
+	{
+		$payload["token"] = $this->TOKEN;
+		echo $this->TOKEN;
+		$payload["groupid"] = '120363171291689645@g.us';
+		$payload["numbers"] = '6285157511818';
+
+		$response = $this->CURL('add_number_group', json_encode($payload));
+		return $response;
+	}
+
+	public function send_message_group($pesan='')
+	{
+		$payload["token"] = $this->TOKEN;
+		$payload["number"] = '120363171291689645@g.us';
+		$payload["message"] = $pesan;
+
+		$response = $this->CURL('send_message', json_encode($payload));
+		return $response;
+	}
 
 }
 
