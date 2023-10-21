@@ -55,7 +55,7 @@
     <div id='features'>
         <?php for ($i=1; $i <= 24; $i++) { ?>
 	        <div class='feature'>
-	        	<img src="<?=base_url('assets/flipbook/BC-'.sprintf("%02s", $i).'.jpg')?>" width="100%" height="100%">
+	        	<img src="<?=base_url('assets/flipbook/bf'.sprintf("%02s", $i).'.jpg')?>" width="100%" height="100%">
 	        </div>
 	      <?php } ?>
 
@@ -81,8 +81,8 @@
 <script type="text/javascript">
     $(document).ready(function() {
         $('#features').wowBook({
-            height : 600
-            ,width  : 1500
+            height : 900
+            ,width  : 1200
             ,centeredWhenClosed : true
             ,hardcovers : true
             ,turnPageDuration : 1000
