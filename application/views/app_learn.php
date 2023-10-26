@@ -55,7 +55,7 @@
     <div id='features'>
         <?php for ($i=1; $i <= 24; $i++) { ?>
 	        <div class='feature'>
-	        	<img src="<?=base_url('assets/flipbook/bf'.sprintf("%02s", $i).'.jpg')?>" width="100%" height="100%">
+	        	<img src="<?=base_url('assets/flipbook/b'.sprintf("%02s", $i).'.jpg')?>" width="100%" height="100%">
 	        </div>
 	      <?php } ?>
 
