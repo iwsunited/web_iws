@@ -712,7 +712,7 @@ class Bvmodel extends CI_Model {
 		// makeNotif($text, $memberid);
 	}
 
-	public function bonusRO($userid='', $amount='')
+	public function bonusRO_model_old($userid='', $amount='') // pemberian cashback model lama
 	{
 		// Bonus upline 10%
 		// cashback ke member itu sendiri 40%
@@ -723,6 +723,63 @@ class Bvmodel extends CI_Model {
 		$this->db->insert('master_bonusro', $object);
 		// $this->bonusmodel->add_bonus_ro($userid, ($persen_cashback * $amount));
 		// $this->bonusmodel->add_bonus_ro_upline(userdata(['secure_id' => $userid])->secure_upline, ($persen_cashback_upline * $amount));
+	}
+
+	public function bonusRO($userid='', $amount='')
+	{
+		//ubah user ini valid untuk mendapatkan bonus RO hingga 1 bulan kedepan
+		$this->db->where('ropoint_userid', $userid);
+		$cek_awal = $this->db->get('master_ropoint');
+		if ($cek_awal->num_rows() > 0){
+			$data_awal = $cek_awal->row();
+			$updated_user['ropoint_expired'] = date('Y-m-d H:i:s');
+			$updated_user['ropoint_amount'] = $data_awal->ropoint_amount + $amount;
+			$this->db->where('ropoint_userid', $userid);
+			$this->db->update('master_ropoint', $updated_user);
+		}else{
+			$insert_user['ropoint_userid'] = $userid;
+			$insert_user['ropoint_amount'] = $amount;
+			$insert_user['ropoint_expired'] = date('Y-m-d H:i:s');
+			$insert_user['ropoint_created'] = date('Y-m-d H:i:s');
+			$this->db->insert('master_ropoint', $insert_user);
+		}
+
+		$jaringan = $this->jaringanmodel->get_upline_keatas($userid);
+		$count = 1;
+		foreach ($jaringan as $user) {
+			if ($count <= 6 ){
+				if ($userid != $user->secure_id){
+					$this->db->where('YEAR(ropoint_expired)', date('Y'));
+					$this->db->where('MONTH(ropoint_expired)', date('m'));
+					$this->db->where('ropoint_userid', $user->secure_id);
+					$cek_ro = $this->db->get('master_ropoint');
+					$include_uri = array('8','32','4');
+					if (($cek_ro->num_rows() > 0) || in_array($user->secure_id, $include_uri)){
+						if ($cek_ro->num_rows() == 0){
+							$user_roz = $this->db->get_where('master_ropoint', ['ropoint_userid' => $user->secure_id]);
+							if ($user_roz->num_rows() == 0){
+								$insert_user['ropoint_userid'] = $user->secure_id;
+								$insert_user['ropoint_amount'] = $amount;
+								$insert_user['ropoint_expired'] = date('Y-m-d H:i:s');
+								$insert_user['ropoint_created'] = date('Y-m-d H:i:s');
+								$this->db->insert('master_ropoint', $insert_user);
+							}
+							$user_ro = $user_roz->row();
+						}else{
+							$user_ro = $cek_ro->row();
+							$update_user['ropoint_amount'] = $user_ro->ropoint_amount + $amount;
+							$this->db->where('ropoint_userid', $user->secure_id);
+							$this->db->update('master_ropoint', $update_user);
+						}
+						$count++;
+						$histori['ropointhistory_userid'] = $user->secure_id;
+						$histori['ropointhistory_from'] = $userid;
+						$histori['ropointhistory_amount'] = $amount;
+						$this->db->insert('master_ropointhistory', $histori);
+					}
+				}
+			}
+		}
 	}
 }
 

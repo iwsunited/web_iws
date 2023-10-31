@@ -252,6 +252,13 @@
                 $boleh_beli = false;
               }
             }
+            $bepe = '';
+            $pion = '';
+            if ($produk->produk_bv != 0){
+              $bepe = 'BV '.bv_number($produk->produk_bv);
+            }else{
+              $bepe = $produk->produk_point.' POINT';
+            }
             if ($boleh_beli == true){
           ?>
           <div class="col-md-4 col-sm-6">
@@ -275,7 +282,7 @@
                 <span class="discount"><?=uang($produk->produk_price + ($produk->produk_price *$produk->produk_discount /100))?></span>
                 <?php } ?>
                 <span class="price"><?=uang($produk->produk_price)?></span> <br>
-                <span class="sub-title"><?='BV '.bv_number($produk->produk_bv)?></span>
+                <span class="sub-title"><?=$bepe.''.$pion?></span>
               </div>
             </div>
           </div>

@@ -1,22 +1,18 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css">
 <style type="text/css">
-  .bg-image {
+  .bg-images {
     filter: blur(50px);
     -webkit-filter: blur(50px);
-
-    /* Full height */
     height: 100%;
-
-    /* Center and scale the image nicely */
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
   }
 
   /* Position text in the middle of the page/image */
-  .bg-text {
-    background-color: rgb(0,0,0); /* Fallback color */
-    background-color: rgba(0,0,0, 0.4); /* Black w/opacity/see-through */
+  .bg-texts {
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0, 0.4);
     color: white;
     font-weight: bold;
     border: 3px solid #f1f1f1;
@@ -32,49 +28,26 @@
 </style>
 <div class="card gredient-info-bg m-t-0 mb-0">
   <div class="card-body card-reload" >
-    <h4 class="card-title text-white" style="width: 50%">My RSP</h4>
+    <h4 class="card-title text-white" style="width: 50%">My Point RSP</h4>
     <div class="row m-t-30 m-b-20 reload-div" id="reload-div"> 
       <div class="col-sm-12 col-lg-12">
         <div class="row"> 
-          <div class="col-sm-12 col-md-4">
-	          <div class="info d-flex align-items-center">
+          <div class="col-sm-6 col-md-6">
+            <div class="info d-flex align-items-center">
               <div class="mr-2">
-                <i class="mdi mdi-credit-card-plus text-white display-6"></i>
+                <i class="mdi mdi-credit-card-check text-white display-6"></i>
               </div>
               <div>
-                <h3 class="text-white mb-0">
-                	<?php 
-                    $get = $this->db->get_where('master_bv', ['bv_userid' => secureid()])->row();
-                    echo angka($get->bv_rsp).' RSP';
-                	?>
-                </h3>
-                <span class="text-white op-5">Credit</span>
+                <?php 
+                  $this->db->where('ropoint_userid', secureid());
+                  $ok = $this->db->get('master_ropoint');
+                  $point = ($ok->num_rows() > 0)? $ok->row()->ropoint_amount : 0;
+                ?>
+                <h3 class="text-white mb-0"><?=angka($point)?> RSP</h3>
+                <span class="text-white op-5">Total Point RSP</span>
               </div>
             </div>
           </div> 
-          <div class="col-sm-12 col-md-4">
-            <div class="info d-flex align-items-center">
-              <div class="mr-2">
-                <i class="mdi mdi-credit-card-minus text-white display-6"></i>
-              </div>
-              <div>
-                <h3 class="text-white mb-0">0 RSP</h3>
-                <span class="text-white op-5">Debit</span>
-              </div>
-            </div>
-          </div> 
-          <div class="col-sm-12 col-md-4">
-            <div class="info d-flex align-items-center">
-              <div class="mr-2">
-                <i class="mdi mdi-basket text-white display-6 "></i>
-              </div>
-              <div>
-                <h3 class="text-white mb-0">
-                1 RSP = <?=uang('3000')?></h3>
-                <span class="text-white op-5">Nilai Tukar</span>
-              </div>
-            </div>
-          </div>  
         </div>
       </div>
     </div>
@@ -100,36 +73,61 @@
       <div class="card-body">
         <div class="card-deck">
           <div class="card" style="border:1px solid #ebebeb">
-            <img src="<?=base_url('assets/uploads/rsp/bali.jpg')?>" class="card-img-top bg-image" alt="...">
+            <img src="<?=base_url('assets/uploads/rsp/rsp_phone.jpg')?>" class="card-img-top bg-image" alt="...">
             <div class="card-body bg-text">
-              <h5 class="card-title">Comming Soon</h5>
-              <!-- <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p> -->
-              <!-- <p class="card-text"><span class="text-muted">1.000.000 RSP</span></p> -->
-              <!-- <p class="text-right"> -->
-                <!-- <button class="btn btn-primary">Tukarkan</button> -->
-              <!-- </p> -->
+              <p class="card-text">Android / iPhone / Windows Phone</p>
+              <p class="card-text"><span class="text-muted">60 RSP</span></p>
             </div>
           </div>
           <div class="card" style="border:1px solid #ebebeb">
-            <img src="<?=base_url('assets/uploads/rsp/disney.jpg')?>" class="card-img-top bg-image" alt="...">
+            <img src="<?=base_url('assets/uploads/rsp/rsp_laptop.jpg')?>" class="card-img-top bg-image" alt="...">
             <div class="card-body bg-text">
-              <h5 class="card-title">Comming Soon</h5>
-              <!-- <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p> -->
-              <!-- <p class="card-text"><span class="text-muted">1.000.000 RSP</span></p> -->
-              <!-- <p class="text-right"> -->
-                <!-- <button class="btn btn-primary">Tukarkan</button> -->
-              <!-- </p> -->
+              <p class="card-text">NetBook / NoteBook</p>
+              <p class="card-text"><span class="text-muted">150 RSP</span></p>
             </div>
           </div>
           <div class="card" style="border:1px solid #ebebeb">
-            <img src="<?=base_url('assets/uploads/rsp/rajaampat.jpg')?>" class="card-img-top bg-image" alt="...">
+            <img src="<?=base_url('assets/uploads/rsp/rsp_motor.jpg')?>" class="card-img-top bg-image" alt="...">
             <div class="card-body bg-text">
-              <h5 class="card-title">Comming Soon</h5>
-              <!-- <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p> -->
-              <!-- <p class="card-text"><span class="text-muted">1.000.000 RSP</span></p> -->
-              <!-- <p class="text-right"> -->
-                <!-- <button class="btn btn-primary">Tukarkan</button> -->
-              <!-- </p> -->
+              <p class="card-text">Motor Matic / Manual</p>
+              <p class="card-text"><span class="text-muted">490 RSP</span></p>
+            </div>
+          </div>
+          <div class="card" style="border:1px solid #ebebeb">
+            <img src="<?=base_url('assets/uploads/rsp/rsp_umroh.jpg')?>" class="card-img-top bg-image" alt="...">
+            <div class="card-body bg-text">
+              <p class="card-text">Perjalanan Umroh</p>
+              <p class="card-text"><span class="text-muted">900 RSP</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="card-deck">
+          <div class="card" style="border:1px solid #ebebeb">
+            <img src="<?=base_url('assets/uploads/rsp/rsp_motorsport.jpg')?>" class="card-img-top bg-image" alt="...">
+            <div class="card-body bg-text">
+              <p class="card-text">Motor Sport</p>
+              <p class="card-text"><span class="text-muted">1.500 RSP</span></p>
+            </div>
+          </div>
+          <div class="card" style="border:1px solid #ebebeb">
+            <img src="<?=base_url('assets/uploads/rsp/rsp_brio.jpg')?>" class="card-img-top bg-image" alt="...">
+            <div class="card-body bg-text">
+              <p class="card-text">LCGC Car</p>
+              <p class="card-text"><span class="text-muted">6.000 RSP</span></p>
+            </div>
+          </div>
+          <div class="card" style="border:1px solid #ebebeb">
+            <img src="<?=base_url('assets/uploads/rsp/rsp_zenix.jpg')?>" class="card-img-top bg-image" alt="...">
+            <div class="card-body bg-text">
+              <p class="card-text">Innova Zenix</p>
+              <p class="card-text"><span class="text-muted">10.000 RSP</span></p>
+            </div>
+          </div>
+          <div class="card" style="border:1px solid #ebebeb">
+            <img src="<?=base_url('assets/uploads/rsp/rsp_pajfor.jpg')?>" class="card-img-top bg-image" alt="...">
+            <div class="card-body bg-text">
+              <p class="card-text">Mitsubishi Pajero / Toyota Fortuner</p>
+              <p class="card-text"><span class="text-muted">15.000 RSP</span></p>
             </div>
           </div>
         </div>
