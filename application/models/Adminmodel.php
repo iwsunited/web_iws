@@ -812,9 +812,11 @@ class Adminmodel extends CI_Model {
 					$get_jml_join = 1;
 					$is_upgrade = false;
 					$total_amount = 0;
+					$total_point = 0;
 
 					foreach (json_decode($user->sale_datapembelian) as $item) {
 						$get_bv += $item->bv * $item->qty;
+						$total_point += $item->ro_point * $item->qty;
 						if (isset($item->paket)){
 							$get_paket = $item->paket;
 						}
@@ -912,7 +914,7 @@ class Adminmodel extends CI_Model {
 								$this->bvmodel->insertBv($get_paket, $get_bv, $user,'no');
 							}else{
 								// Kirim RSP
-								$this->bvmodel->bonusRO($user->secure_id, $total_amount);
+								$this->bvmodel->bonusRO($user->secure_id, $total_point);
 								$object['sale_type'] = 'Repeat Order';
 								// ubah master_sale kalau ini adalah Repeat Order
 							}
