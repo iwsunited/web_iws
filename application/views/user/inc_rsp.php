@@ -75,7 +75,7 @@
           <div class="card" style="border:1px solid #ebebeb">
             <img src="<?=base_url('assets/uploads/rsp/rsp_phone.jpg')?>" class="card-img-top bg-image" alt="...">
             <div class="card-body bg-text">
-              <p class="card-text">Android / iPhone / Windows Phone</p>
+              <p class="card-text">Android Phone</p>
               <p class="card-text"><span class="text-muted">60 RSP</span></p>
             </div>
           </div>
