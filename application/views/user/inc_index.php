@@ -368,6 +368,7 @@
                     </ol>
                     <div class="carousel-inner" role="listbox">
                       <?php 
+                        $this->db->order_by('slide_order', 'asc');
                         $get_slide = $this->db->get_where('master_slide', ['slide_show' => 'Y', 'slide_position' => 'home']);
                         $no = 1;
                         foreach ($get_slide->result_array() as $data_slide) {
