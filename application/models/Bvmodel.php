@@ -747,7 +747,7 @@ class Bvmodel extends CI_Model {
 		$jaringan = $this->jaringanmodel->get_upline_keatas($userid);
 		$count = 1;
 		foreach ($jaringan as $user) {
-			if ($count <= 6 ){
+			if ($count <= 5 ){
 				if ($userid != $user->secure_id){
 					$this->db->where('YEAR(ropoint_expired)', date('Y'));
 					$this->db->where('MONTH(ropoint_expired)', date('m'));
