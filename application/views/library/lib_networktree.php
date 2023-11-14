@@ -211,9 +211,18 @@
             $search_data         = $get_search->row();
 
             if( $search_data->secure_id < $this->session->userdata('secure_id')  ){
-                $search_message     = alert('error', 'Member tidak ditemukan !');
+              $search_message     = alert('error', 'Member tidak ditemukan !');
             }else{
+              $ceks = $this->jaringanmodel->get_upline_keatas($search_data->secure_id);
+              $isine[] = '';
+              foreach($ceks as $nomer){
+                $isine[] = $nomer->secure_id;
+              }
+              if (in_array(secureid(), $isine)){
                 redirect('networktree/' . $search_data->secure_id, 'refresh');
+              }else{
+                $search_message     = alert('error', 'Member tidak ditemukan !');
+              }
             }
 
         }
