@@ -115,7 +115,7 @@ echo 'Hanya dapat mengambil dengan kelipatan Rp. 10.000';
 	public function cek_jaringans($value='')
 	{
 		$this->load->model('jaringanmodel');
-		$a = $this->jaringanmodel->get_upline_keatas('48');
+		$a = $this->jaringanmodel->get_upline_keatas($value);
 		echo "<pre>";
 		print_r ($a);
 		echo "</pre>";
