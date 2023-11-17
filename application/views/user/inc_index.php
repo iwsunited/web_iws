@@ -152,37 +152,34 @@
 
     $no = json_decode($formregis->payment_code)->no;
     $nama = json_decode($formregis->payment_code)->nama;
-  ?>
-      <script type="text/javascript">
-        function cek_bayar(){
-          $.ajax({
-            url: '<?=base_url('userdata/cek_status_bayar_regis') ?>',
-            type: 'post',
-            dataType: 'json',
-            data: {trx_id : '<?=$formregis->formregis_secureid?>'},
-          })
-          .done(function( data ) {
-            if (data.status) {
-              // clearInterval(theInterval);
-              $('body').loading();
-              Swal.fire({
-                title: 'Status Pembayaran',
-                html: data.message,
-                icon: data.type
-              }).then(function(){
-                location.reload();
-              })
-            }
-          })
-          .always(function(){
-            $('body').loading('stop');
-          });
-        }
-      </script>
-      
-    <?php
   }
 ?>
+<script type="text/javascript">
+  function cek_bayar(){
+    $.ajax({
+      url: '<?=base_url('userdata/cek_status_bayar_regis') ?>',
+      type: 'post',
+      dataType: 'json',
+      data: {trx_id : '<?=$formregis->formregis_secureid?>'},
+    })
+    .done(function( data ) {
+      if (data.status) {
+        // clearInterval(theInterval);
+        $('body').loading();
+        Swal.fire({
+          title: 'Status Pembayaran',
+          html: data.message,
+          icon: data.type
+        }).then(function(){
+          location.reload();
+        })
+      }
+    })
+    .always(function(){
+      $('body').loading('stop');
+    });
+  }
+</script>
 <?php $this->load->model('perhitunganmodel'); $ci =& get_instance(); ?>
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css">
   <div class="row background-opaciti">
