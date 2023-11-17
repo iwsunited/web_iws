@@ -136,10 +136,15 @@ class Bvmodel extends CI_Model {
 									if ($data->secure_access != 99){
 										$this->bonusmodel->create_bonustemp('P', $data->secure_id, $presentase_bonus, $urutan_grade);
 										$urutan_grade++;
+									}else{
+										$inser['simpan_secureid'] = $data->secure_id;
+										$inser['simpan_amount'] = $presentase_bonus;
+										$inser['simpan_name'] = 'PASANGAN';
+										$this->db->insert('master_simpan', $inser);
 									}
 								}else{
 									$inser['simpan_secureid'] = $data->secure_id;
-									$inser['simpan_amount'] = '200000';
+									$inser['simpan_amount'] = $presentase_bonus;
 									$inser['simpan_name'] = 'PASANGAN';
 									$this->db->insert('master_simpan', $inser);
 								}
