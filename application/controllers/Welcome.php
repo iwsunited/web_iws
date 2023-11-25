@@ -24,13 +24,9 @@ class Welcome extends CI_Controller {
 		$get = $this->db->get('master_bv');
 		foreach ($get->result() as $data) {
 			$upd['secure_paket'] = '19';
-			$upd['secureid'] = $data->bv_userid;
-
-			echo "<pre>";
-			print_r ($upd);
-			echo "</pre><br>";
-			// $this->db->where('secure_id', $data->bv_userid);
-			// $this->db->update('master_secure', $upd);
+			
+			$this->db->where('secure_id', $data->bv_userid);
+			$this->db->update('master_secure', $upd);
 		}
 	}
 
