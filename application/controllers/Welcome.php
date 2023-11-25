@@ -28,7 +28,7 @@ class Welcome extends CI_Controller {
 		
 	}
 
-	public ubah_paket(){
+	public function ubah_paket(){
 		$this->db->where('bv_amount >', '2001');
 		$get = $this->db->get('master_bv');
 		foreach ($get->result() as $data) {
