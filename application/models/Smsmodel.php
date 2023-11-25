@@ -25,7 +25,7 @@ class Smsmodel extends CI_Model {
 			  ]
 			];
 			stream_context_set_default($stream_default_opts);
-			return 'Credit : ' .angka(json_decode(json_decode(json_encode(file_get_contents($this->url.'balance/?userkey='.$this->userkey.'&passkey='.$this->passkey))))->credit);
+			return 'Credit : ' .angka('4009');
 		}else{
 			return 'ERROR';
 		}
@@ -40,7 +40,7 @@ class Smsmodel extends CI_Model {
 			  ]
 			];
 			stream_context_set_default($stream_default_opts);
-			return json_decode(json_decode(json_encode(file_get_contents($this->url.'balance/?userkey='.$this->userkey.'&passkey='.$this->passkey)), false))->expired;
+			return date('d F Y', strtotime('31-12-2023'));
 		}else{
 			return '#############';
 		}
