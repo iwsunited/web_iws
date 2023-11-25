@@ -135,8 +135,17 @@
                   if ($userdata->secure_serial == 'no_serial'){
                     $this->db->where('produk_type', 'join');
                   }else{
+                    // if ($userdata->bv_amount < 2000){
+                    //   $this->db->where('produk_type !=', 'join');
+                    // }else{
+                    //   $this->db->where('produk_type', 'ro');
+                    // }
                     if ($userdata->bv_amount < 2000){
                       $this->db->where('produk_type !=', 'join');
+                      $this->db->where('produk_bv <=', '1000');
+                    }else if ($userdata->bv_amount < 4000){
+                      $this->db->where('produk_type !=', 'join');
+                      $this->db->where('produk_bv !=', '1000');
                     }else{
                       $this->db->where('produk_type', 'ro');
                     }
@@ -198,7 +207,13 @@
               $this->db->where('produk_type', 'join');
             }else{
               if ($userdata->bv_amount < 2000){
-                $this->db->where('produk_type !=', 'join');  
+                $this->db->order_by('produk_type', 'desc');
+                $this->db->where('produk_type !=', 'join');
+                $this->db->where('produk_bv <=', '1000');
+              }else if ($userdata->bv_amount < 4000){
+                $this->db->order_by('produk_type', 'desc');
+                $this->db->where('produk_type !=', 'join');
+                $this->db->where('produk_bv !=', '1000');
               }else{
                 $this->db->where('produk_type', 'ro');
               }

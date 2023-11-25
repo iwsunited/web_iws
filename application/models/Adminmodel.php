@@ -911,7 +911,7 @@ class Adminmodel extends CI_Model {
 						}else{
 							if ($is_upgrade){
 								$object['sale_type'] = 'Upgrade';
-								$this->bvmodel->insertBv($get_paket, $get_bv, $user,'no');
+								$this->bvmodel->insertBv($get_paket, $get_bv, $user,'yes'); //kene
 							}else{
 								// Kirim RSP
 								$this->bvmodel->bonusRO($user->secure_id, $total_point);
