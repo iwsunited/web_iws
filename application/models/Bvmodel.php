@@ -25,11 +25,15 @@ class Bvmodel extends CI_Model {
 	{
 		$member_baru = $user->secure_id;
 		$the_paket = $this->db->get_where('master_paket', ['paket_id >=' => $paket_user, 'paket_active' => 'T'])->row(); 
-		$this->bonusmodel->add_bonus($user, $the_paket->paket_sponsor);
-		$cek_titik = $the_paket->paket_titik;
-		$cek_generasi = $the_paket->paket_generasi;
-		if ($cek_titik > 0){
-			$this->bonus_titik($user->secure_id);
+		if ($cek_pangkat == 'no'){ //khusus selain upgrade pangkat pokoknya
+			$this->bonusmodel->add_bonus($user, $the_paket->paket_sponsor);
+		}
+		if ($jumlah_bv == 2000){
+			$cek_titik = $the_paket->paket_titik;
+			$cek_generasi = $the_paket->paket_generasi;
+			if ($cek_titik > 0){
+				$this->bonus_titik($user->secure_id);
+			}
 		}
 
 		$sponsor['username'] = userdata(['secure_id' => $user->secure_sponsor])->secure_username;
@@ -56,11 +60,10 @@ class Bvmodel extends CI_Model {
 			$this->db->where('bv_userid', $member_baru);
 			$this->db->update('master_bv', $update);
 			$bvvvvv = $update['bv_amount'];
-			$cek_pangkat = 'yes';
-		}
-		// Cek Naik Pangkat paket atau tidak
-		if ($cek_pangkat == 'yes'){
-			$this->cek_kenaikan_pangkat($member_baru, $bvvvvv);
+			// Naik pangkat 
+			$update_member['secure_paket'] = $paket_user;
+			$this->db->where('secure_id', $member_baru);
+			$this->db->update('master_secure', $update_member);
 		}
 		
 		$no = 0;
@@ -676,7 +679,7 @@ class Bvmodel extends CI_Model {
 				if ($int <= 20){
 					$this->db->where('bv_userid', $data->secure_id);
 					$bepe = $this->db->get('master_bv')->row();
-					if ($bepe->bv_amount >= 2000 ){
+					if ($bepe->bv_amount == 2000 ){
 						$fromiws = userdata(['secure_id' => $secureid])->secure_username;
 						$this->isaldomodel->add_bonus($data->secure_id, '10000', 'TITIK',$fromiws);
 					}
@@ -688,21 +691,8 @@ class Bvmodel extends CI_Model {
 		}
 	}
 
-	public function cek_kenaikan_pangkat($memberid='', $nilai_bv='')
+	public function cek_kenaikan_pangkat($memberid='', $paket_user='')
 	{
-		$this->db->order_by('CAST(paket_bv AS int)', 'asc');
-		$this->db->where('paket_active', 'T');
-		$paket = $this->db->get('master_paket');
-		foreach ($paket->result() as $data) {
-			if ($nilai_bv >= $data->paket_bv){
-				$paket = $data->paket_id;
-			}
-		}
-		$this->db->where('secure_id', $memberid);
-		$update_member['secure_paket'] = $paket;
-		// $update_member['secure_paket_old'] = $paket;
-		$this->db->update('master_secure', $update_member);
-
 
 		// $this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		// $member_naik = $this->db->get_where('master_secure', ['secure_id' => $memberid])->row();
