@@ -28,6 +28,21 @@ class Welcome extends CI_Controller {
 		
 	}
 
+	public ubah_paket(){
+		$this->db->where('bv_amount >', '2001');
+		$get = $this->db->get('master_bv');
+		foreach ($get->result() as $data) {
+			$upd['secure_paket'] = '19';
+			$upd['secureid'] = $data->bv_userid;
+
+			echo "<pre>";
+			print_r ($upd);
+			echo "</pre><br>";
+			// $this->db->where('secure_id', $data->bv_userid);
+			// $this->db->update('master_secure', $upd);
+		}
+	}
+
 	public function cek_koneksi_bca($value='')
 	{
 		echo "<pre>";
