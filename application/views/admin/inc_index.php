@@ -15,11 +15,15 @@
               <div>
                 <h3 class="text-white mb-0">
                 	<?php 
-                		echo $this->smsmodel->cekBalance();
+                    $CI =& get_instance();
+                    $CI->load->library('whatsapp');
+                    $wa = $CI->whatsapp->info();
+
+                		echo uang($wa->balance);
                 	?>
                 </h3>
                 <?php 
-                  $tnggal_habis = $this->smsmodel->cekExpired();
+                  $tnggal_habis = date('d F Y', strtotime($wa->devices[0]->expired));;
                   $kasiknotif = date('d-m-Y', strtotime($tnggal_habis.'-4 days'));
                   $blink = (date('d-m-Y', strtotime($kasiknotif)) <= date('d', strtotime("24"))) ? 'text-blink':'';?>
 
