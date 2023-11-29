@@ -31,7 +31,7 @@ class Welcome extends CI_Controller {
 	public function ubah_paket(){
 		$this->load->library('bcaapi');
 		echo "<pre>";
-		print_r ($this->bcaapi->get_token());
+		print_r ($this->bcaapi->get_balance());
 		echo "</pre>";
 	}
 
