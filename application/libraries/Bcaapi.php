@@ -70,7 +70,7 @@ class Bcaapi {
 		$url = '/api/oauth/token';
 		$post = "grant_type=client_credentials";
 		$rs = $this->bca_curl('POST',$header,$url,$post,'nohit');
-		return $rs;
+		return $rs->access_token;
 		
 	}
 
