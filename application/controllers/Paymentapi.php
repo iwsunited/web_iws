@@ -285,6 +285,15 @@ class Paymentapi extends CI_Controller {
 
 	public function skip_pay($value='')
 	{
+
+		$this->db->where('formregis_secureid', post('secureid'));
+		$cek_regis = $this->db->get('master_formregis');
+
+		if ($cek_regis->num_rows()){
+			$this->db->where('formregis_secureid', post('secureid'));
+			$this->db->delete('master_formregis');
+		}
+
 		$object['formregis_secureid'] = post('secureid');
 		$object['formregis_payment'] = '0';
 		$object['formregis_datelimit'] = date('Y-m-d H:i:s', strtotime("+24 Hours"));
