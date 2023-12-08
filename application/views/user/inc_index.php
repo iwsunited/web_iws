@@ -522,7 +522,7 @@
                             <?php } ?>
                               <div class="row pays" style="cursor:pointer;" onclick="bayar_nanti()">
                                 <div class="col-3">
-                                  <img class="img-fluid" src="<?=base_url('assets/uploads/payment/paylater.jpg')?>" /></div>
+                                  <img class="img-fluid" width="80px" src="<?=base_url('assets/uploads/payment/paylater.jpg')?>" /></div>
                                 <div class="col-9 p-2">
                                   <span class="text-actionable-bold">Bayar Nanti</span> <br><span class="text-actionable-caption">Bayar Nanti dengan pembelian produk pertama</span></div>
                               </div>
