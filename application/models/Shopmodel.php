@@ -272,6 +272,32 @@ class Shopmodel extends CI_Model {
 
 		if ($return['status']){
 
+      if ($userdata->secure_registered == 'F'){
+      	$produk2 = $this->db->get_where('master_produk', ['produk_id' == '0'])->row();
+      	$data = array(
+	        'id'      			=> $produk2->produk_id,
+	        'qty'     			=> 1,
+	        'price'   			=> $produk2->produk_price,
+	        'name'    			=> $produk2->produk_name,
+	        'type'      		=> $produk2->produk_type,
+	        'options'				=> ['image' => $produk2->produk_image],
+	        'maxbuy' 				=> $produk2->produk_maxbuy,
+	        'promo' 				=> '',
+	        'diskon' 				=> $produk2->produk_discount, 
+	        'weight' 				=> $produk2->produk_weight,
+	        'tanggal_acara' => $produk2->produk_date_acara,
+	        'bv'						=> $produk2->produk_bv,
+	        'paket'					=> $produk2->produk_paket,
+	        'rsp'						=> $produk2->produk_rsp,
+	        'shipping'      => $produk2->produk_shipping,
+	        'join_amount' 	=> $produk2->produk_join_amount,
+	        'ro_point' 			=> $produk2->produk_point,
+				);
+
+				$this->cart->insert($data);
+				$harga += $produk2->produk_price;
+      }
+
 			$isi_cart = $this->cart->contents();
 			$object['sale_type'] 			= '';
 		  foreach ($isi_cart as $key) {

@@ -824,6 +824,21 @@ class Adminmodel extends CI_Model {
 						if (isset($item->type)){
 							$is_upgrade = ($item->type == 'upgrade')? true : false; 
 						}
+
+						if ($item->id == 0){
+							$apdet_secure['secure_registered'] = 'T'; 
+							$this->db->where('secure_id', $user->secure_id);
+							$this->db->update('master_secure', $apdet_secure); //disini
+
+							$apdet_formregis['formregis_status'] = 'success'; 
+							$this->db->where('formregis_secureid', $user->secure_id);
+							$cek_statusnya = $this->db->update('master_formregis', $apdet_formregis);
+
+							$insertBepe['bv_amount'] = '1';
+							$insertBepe['bv_userid'] = $user->secure_id;
+							$this->db->insert('master_bv', $insertBepe);
+						}
+
 						$get_jml_join = 0;
 						if ($user->sale_type == 'RSP'){
 							$produk = $this->db->get_where('master_produkrsp', ['produkrsp_id' => $item->produkid])->row();

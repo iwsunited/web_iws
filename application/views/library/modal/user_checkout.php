@@ -614,6 +614,11 @@
 
 		<hr>
 		Rincian Pembelian : <br>
+		<?php 
+	    if ($userdata->secure_registered == 'F'){
+	      $total_belanja += 100000;
+	    }
+		?>
 		<input type="hidden" name="" id="total_belanja" value="<?=$total_belanja?>">
 		<h4>Sub Total  <span class="font-20 float-right"><?=uang($total_belanja).'.00';?></span></h4>
 		

@@ -138,7 +138,10 @@
         $harganya = $harganya - $sale->sale_discount;
       }
     }
-
+    $userdata = userdata();
+    if ($userdata->secure_registered == 'F'){
+      $harganya += 100000;
+    }
     $uang = uang($harganya+$ongkirnya+$sale->sale_biayalain);
     $kode_va = json_decode($sale->payment_code)->no;
     $no_va = $kode_va.''.sprintf("%08d", $sale->sale_id);
