@@ -134,24 +134,36 @@
     $formregis_formregis_datelimit = '';
   }else{
     $formregis = $userget->row();
-    $show_chanel = ($formregis->formregis_payment == '')? 'show active' : '';
-    $show_pay = ($formregis->formregis_payment != '')? 'show active' : '';
+    if ($formregis->formregis_payment == 0){
+      $show_chanel = 'show active';
+      $show_pay = '';
+      $uang = '';
+      $no_va = '';
+      $no = '';
+      $nama = '';
+      $formregis_secureid = '';
+      $formregis_payment_icon = '';
+      $formregis_formregis_datelimit = '';
+    }else{
+      $show_chanel = ($formregis->formregis_payment == '')? 'show active' : '';
+      $show_pay = ($formregis->formregis_payment != '')? 'show active' : '';
 
-    $mode_bayar_bni = ($formregis->formregis_payment == 1)? 'display : block' : 'display: none';
-    $mode_bayar_bca = ($formregis->formregis_payment == 2)? 'display : block' : 'display: none';
-    
-    $harganya = '100000';
-    
-    $uang = uang($harganya);
-    $kode_va = json_decode($formregis->payment_code)->no;
-    $no_va = $kode_va.'1'.sprintf("%07d", $formregis->formregis_secureid);
-    
-    $formregis_secureid = $formregis->formregis_secureid;
-    $formregis_payment_icon = $formregis->payment_icon;
-    $formregis_formregis_datelimit = $formregis->formregis_datelimit;
+      $mode_bayar_bni = ($formregis->formregis_payment == 1)? 'display : block' : 'display: none';
+      $mode_bayar_bca = ($formregis->formregis_payment == 2)? 'display : block' : 'display: none';
+      
+      $harganya = '100000';
+      
+      $uang = uang($harganya);
+      $kode_va = json_decode($formregis->payment_code)->no;
+      $no_va = $kode_va.'1'.sprintf("%07d", $formregis->formregis_secureid);
+      
+      $formregis_secureid = $formregis->formregis_secureid;
+      $formregis_payment_icon = $formregis->payment_icon;
+      $formregis_formregis_datelimit = $formregis->formregis_datelimit;
 
-    $no = json_decode($formregis->payment_code)->no;
-    $nama = json_decode($formregis->payment_code)->nama;
+      $no = json_decode($formregis->payment_code)->no;
+      $nama = json_decode($formregis->payment_code)->nama;
+    }
   }
 ?>
 <script type="text/javascript">
