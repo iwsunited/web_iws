@@ -65,6 +65,21 @@
                   </td>
                 </tr>
               <?php endforeach; ?>
+
+              <?php 
+                $userdata = userdata();
+                if ($userdata->secure_registered == 'F'){
+                  ?>
+                    <tr>
+                      <td>-</td>
+                      <td><h5 class="message-title">Biaya Pendaftaran</h5></td>
+                      <td><?=uang('100000')?></td>
+                      <td><div class="row"><div class="col-6">1</div></div></td>
+                      <td class="text-center"></td>
+                    </tr>
+                  <?php
+                }
+              ?>
             </tbody>
           </table>
 

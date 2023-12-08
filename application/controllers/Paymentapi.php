@@ -271,7 +271,7 @@ class Paymentapi extends CI_Controller {
 				
 				$object['formregis_secureid'] = post('secureid');
 				$object['formregis_payment'] = post('payment');
-				$object['formregis_datelimit'] = date('Y-m-d H:i:s', strtotime($user->secure_created."+24 Hours"));;
+				$object['formregis_datelimit'] = date('Y-m-d H:i:s', strtotime($user->secure_created."+24 Hours"));
 				$this->db->insert('master_formregis', $object);
 				
 				if ($user->member_wa != ''){
@@ -280,6 +280,24 @@ class Paymentapi extends CI_Controller {
 			}
 		}
 
+		echo json_encode($data);
+	}
+
+	public function skip_pay($value='')
+	{
+		$object['formregis_secureid'] = post('secureid');
+		$object['formregis_payment'] = '0';
+		$object['formregis_datelimit'] = date('Y-m-d H:i:s', strtotime("+24 Hours"));
+		$this->db->insert('master_formregis', $object);
+
+		$objects['secure_access'] = '3'; // member_belum Beli Produk, tapi sudah bayar registrasi
+		$objects['secure_registered'] = 'F'; 
+		$this->db->where('secure_id', post('secureid'));
+		$this->db->update('master_secure', $objects); //disini
+		$this->session->set_userdata(['hak_access' => '3']);
+
+		$data['status'] = true;
+		$data['message'] = 'Silahkan lakukan pembayaran nanti';
 		echo json_encode($data);
 	}
 

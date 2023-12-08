@@ -508,6 +508,38 @@
                                 }
                               </script>
                             <?php } ?>
+                              <div class="row pays" style="cursor:pointer;" onclick="bayar_nanti()">
+                                <div class="col-3">
+                                  <img class="img-fluid" src="<?=base_url('assets/uploads/payment/produk1.png')?>" /></div>
+                                <div class="col-9 p-2">
+                                  <span class="text-actionable-bold">Bayar Nanti</span> <br><span class="text-actionable-caption">Bayar Nanti dengan pembelian produk pertama</span></div>
+                              </div>
+
+                              <script type="text/javascript">
+                                function bayar_nanti(argument) {
+                                  event.preventDefault();
+                                  $('body').loading();
+                                  secureid = '<?=$userdata->secure_id?>';
+                                  $.ajax({
+                                    url: '<?=base_url('paymentapi/skip_pay') ?>',
+                                    type: 'post',
+                                    dataType: 'json',
+                                    data: {secureid},
+                                  })
+                                  .done(function( data ) {
+                                    Swal.fire({
+                                      title: data.heading,
+                                      html: data.message,
+                                      icon: data.type
+                                    }).then(function(){
+                                      if (data.status) {window.location.href = '<?=base_url('page/shop')?>';}
+                                    })
+                                  })
+                                  .always(function(){
+                                    $('body').loading('stop');
+                                  });
+                                }
+                              </script>
                           </div>
                           
                           <div class="tab-pane faded <?=$show_pay?>" id="nav-show" role="tabpanel" aria-labelledby="nav-show-tab">
