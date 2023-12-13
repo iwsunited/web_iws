@@ -48,8 +48,10 @@
             <br><hr>
             <h5>BONUS NORMAL</h5>
             
-            Bonus Pasangan : Rp. <span>200.000 | 100.000</span><br>
+            Bonus Pasangan : Rp. <span>600.000 | 200.000 | 150.000 | 100.000</span><br>
+            Total Bonus 600.000 : <span id="total_bonus600"></span><br>
             Total Bonus 200.000 : <span id="total_bonus200"></span><br>
+            Total Bonus 150.000 : <span id="total_bonus150"></span><br>
             Total Bonus 100.000 : <span id="total_bonus100"></span><br>
             Total Bonus : Rp. <span id="total_bonus"></span><br>
             Total Sisa Normal : Rp.<span id="total_sisa"></span><br><br>
@@ -66,8 +68,18 @@
           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="border-left:1px solid #ebebeb">
             <?php echo form_open('', array('class' => 'form-horizontal', 'id' => 'form_payout'), null); ?>
               <div class="input-group">
+                <span class="input-group-text" for="index600">Index Payout BV 4000</span>
+                <input type="number" step="any" onchange="asd.click()" id="index600" name="index600" max="100" class="form-control text-right" placeholder="<?=option('persen_bonus_600')?>" value="<?=option('persen_bonus_600')?>" >
+                <span class="input-group-text btn-success">%</span>
+              </div>
+              <div class="input-group">
                 <span class="input-group-text" for="index200">Index Payout BV 2000</span>
                 <input type="number" step="any" onchange="asd.click()" id="index200" name="index200" max="100" class="form-control text-right" placeholder="<?=option('persen_bonus_200')?>" value="<?=option('persen_bonus_200')?>" >
+                <span class="input-group-text btn-success">%</span>
+              </div>
+              <div class="input-group">
+                <span class="input-group-text" for="index150">Index Payout BV 1400 (bonus 150ewu)</span>
+                <input type="number" step="any" onchange="asd.click()" id="index150" name="index150" max="100" class="form-control text-right" placeholder="<?=option('persen_bonus_150')?>" value="<?=option('persen_bonus_150')?>" >
                 <span class="input-group-text btn-success">%</span>
               </div>
               <div class="input-group">
@@ -83,8 +95,10 @@
             <?=form_close()?>
             <hr>
             <h5>BONUS INDEX</h5>
-            Bonus Pasangan : Rp. <span id="index_bonuspass">200.000 | 100.000</span><br>
+            Bonus Pasangan : Rp. <span id="index_bonuspass">600.000 | 200.000 | 150.000 | 100.000</span><br>
+            Total Bonus 600.000 : <span id="index_bonus600"></span><br>
             Total Bonus 200.000 : <span id="index_bonus200"></span><br>
+            Total Bonus 150.000 : <span id="index_bonus150"></span><br>
             Total Bonus 100.000 : <span id="index_bonus100"></span><br>
             Total Bonus : Rp. <span id="index_bonus"></span><br>
             Total Sisa Index : Rp.<span id="index_sisa"></span><br><br>
@@ -176,12 +190,16 @@
   function input_data(data) {
   	$('#total_omset').html(data.total_omset);
     $('#total_bonus').html(data.total_bonus);
+    $('#total_bonus600').html(data.total_bonus600);
+    $('#total_bonus150').html(data.total_bonus150);
     $('#total_bonus200').html(data.total_bonus200);
     $('#total_bonus100').html(data.total_bonus100);
     $('#total_bonus_sponsor').html(data.total_bonus_sponsor);
     $('#total_bonus_generasi').html(data.total_bonus_generasi);
     $('#total_bonus_titik').html(data.total_bonus_titik);
     $('#total_sisa').html(data.total_sisa);
+    $('#index_bonus600').html(data.index_bonus600);
+    $('#index_bonus150').html(data.index_bonus150);
     $('#index_bonus200').html(data.index_bonus200);
     $('#index_bonus100').html(data.index_bonus100);
     $('#index_bonus').html(data.index_bonus);
