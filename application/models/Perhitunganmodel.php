@@ -260,28 +260,28 @@ class Perhitunganmodel extends CI_Model {
 
       $total_bonus_asli = $total_pasangan + $bonus_sponsor + $bonus_generasi + $bonus_titik;
 
+      $return['total_bonus600'] = $penerima_bonus_600.' Pasang | '.uang($penerima_bonus_600*600000);
       $return['total_bonus200'] = $penerima_bonus_200.' Pasang | '.uang($penerima_bonus_200*200000);
+      $return['total_bonus150'] = $penerima_bonus_150.' Pasang | '.uang($penerima_bonus_150*150000);
       $return['total_bonus100'] = $penerima_bonus_100.' Pasang | '.uang($penerima_bonus_100*100000);
-      $return['total_bonus100'] = $penerima_bonus_600.' Pasang | '.uang($penerima_bonus_600*600000);
-      $return['total_bonus100'] = $penerima_bonus_150.' Pasang | '.uang($penerima_bonus_150*150000);
       $return['total_bonus_sponsor'] = angka($bonus_sponsor);
       $return['total_bonus_generasi'] = angka($bonus_generasi);
       $return['total_bonus_titik'] = angka($bonus_titik);
       $return['total_bonus'] = angka($total_bonus_asli);
       $return['total_sisa'] = angka($omset-$total_bonus_asli);
 
-      $index200 = $penerima_bonus_200*(200000*($persen200/100));
-			$index100 = $penerima_bonus_100*(100000*($persen100/100));
 			$index600 = $penerima_bonus_600*(600000*($persen600/100));
+      $index200 = $penerima_bonus_200*(200000*($persen200/100));
 			$index150 = $penerima_bonus_100*(150000*($persen150/100));
+			$index100 = $penerima_bonus_100*(100000*($persen100/100));
       $total_pasangan_index = $index200 + $index100 + $index600 + $index150;
       
       $return['index_bonuspass'] = angka(600000*($persen600/100)).' | '.angka(200000*($persen200/100)).' | '.angka(150000*($persen150/100)).' | '.angka(100000*($persen100/100));
       
-      $return['index_bonus200'] = $penerima_bonus_200.' Pasang | '.uang($index200);
-      $return['index_bonus100'] = $penerima_bonus_100.' Pasang | '.uang($index100);
       $return['index_bonus600'] = $penerima_bonus_600.' Pasang | '.uang($index600);
+      $return['index_bonus200'] = $penerima_bonus_200.' Pasang | '.uang($index200);
       $return['index_bonus150'] = $penerima_bonus_150.' Pasang | '.uang($index150);
+      $return['index_bonus100'] = $penerima_bonus_100.' Pasang | '.uang($index100);
 
       
       $total_bonus_index = $total_pasangan_index + $bonus_sponsor + $bonus_generasi + $bonus_titik;
@@ -333,8 +333,8 @@ class Perhitunganmodel extends CI_Model {
 
     if ($is_run){
     	$bonus_fix_600 = 600000*($persen600/100);
-    	$bonus_fix_150 = 150000*($persen150/100);
     	$bonus_fix_200 = 200000*($persen200/100);
+    	$bonus_fix_150 = 150000*($persen150/100);
     	$bonus_fix_100 = 100000*($persen100/100);
 
     	foreach ($data_bonus as $bonustemp) {
