@@ -525,7 +525,7 @@
                                   <img class="img-fluid" src="<?=base_url('assets/uploads/payment/BCA.png')?>" />
                                 </div>
                                 <div class="col-9 p-2">
-                                  <span class="text-actionable-bold">BCA</span> <br><span class="text-actionable-caption">Bayar dengan BCA Virtual Account<br>(Note : Dapat dibayar menggunakan Bank Lain)</span></div>
+                                  <span class="text-actionable-bold">BCA (DALAM TAHAP PERBAIKAN)</span> <br><span class="text-actionable-caption">Bayar dengan BCA Virtual Account<br>(Note : Dapat dibayar menggunakan Bank Lain)</span></div>
                               </div>
                               <div class="row pays" style="cursor:pointer;">
                                 <div class="col-3">
