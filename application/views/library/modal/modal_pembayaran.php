@@ -249,6 +249,13 @@
                     </div>
                   </div>
                 <?php }} ?>
+                <div class="row row-1" style="cursor:not-allowed;background-color:#ebebeb">
+                  <div class="col-3">
+                    <img class="img-fluid" src="<?=base_url('assets/uploads/payment/BCA.png')?>" />
+                  </div>
+                  <div class="col-9">
+                    <span class="text-actionable-bold">BCA (DALAM TAHAP PERBAIKAN)</span> <br><span class="text-actionable-caption">Bayar dengan BCA Virtual Account<br>(Note : Dapat dibayar menggunakan Bank Lain)</span></div>
+                </div>
               </div>
               <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
                 <span class="header-title">Manual Payment </span><br>
