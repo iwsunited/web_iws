@@ -24,7 +24,7 @@ class Main extends CI_Controller {
 			$this->mainmodel->checkFormRegister90Days();
 			// Proses arsip bonus kemarin
 			if ($_SERVER['HTTP_HOST'] != 'localhost'){
-				$this->cek_mutasi();
+				// $this->cek_mutasi();
 			}
 			$this->bonusmodel->antrikan_bonus_kemarin();
 
