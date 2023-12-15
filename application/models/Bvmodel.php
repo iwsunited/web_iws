@@ -42,7 +42,6 @@ class Bvmodel extends CI_Model {
 		
 		$pin_member_baru = $user->secure_username;
 
-		$jaringan = $this->jaringanmodel->get_upline_keatas($member_baru);
 		$nomer = 0;
 		$bv_history = [];
 
@@ -65,6 +64,7 @@ class Bvmodel extends CI_Model {
 			$this->db->where('secure_id', $member_baru);
 			$this->db->update('master_secure', $update_member);
 		}
+		$jaringan = $this->jaringanmodel->get_upline_keatas($member_baru);
 		
 		$no = 0;
 		$urutan_grade=1;
