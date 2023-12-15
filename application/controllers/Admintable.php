@@ -662,7 +662,7 @@ class Admintable extends CI_Controller {
         $isi .= $key.' ('.$value.') <br>';
       }
       $row[] = $isi;
-      $hasil_potongan = $view->bonus_amount;
+      $hasil_potongan = $view->bonus_amounts;
       
       if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Month')) ){
         $hasil_potongan -= (0.05 * $hasil_potongan);
@@ -823,7 +823,7 @@ class Admintable extends CI_Controller {
       $row[] = 'IFT_BULK';
       $row[] = date('d/m/Y').'&nbsp;';
       $row[] = 'IDR';
-      $hasil_potongan = $view->bonus_amount;
+      $hasil_potongan = $view->bonus_amounts;
       if ($view->bonus_date <= date('Y-m-d', strtotime('-1 Month')) ){
         $hasil_potongan -= (0.05 * $hasil_potongan);
       }
@@ -2365,7 +2365,8 @@ class Admintable extends CI_Controller {
               }
             }); 
           })";
-      $row[] = $button;
+		$btns = ($view->withdrawl_status == 'success')?'-': $button;
+      $row[] = $btns;
 
       $data[] = $row;
     }

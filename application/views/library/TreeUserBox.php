@@ -18,12 +18,18 @@
 
     if( $result == '1' ): 
     
-    ?>
+			if (strtoupper($fullname) == 'BANNED'){
+			?>
+			<a href="javascript:" style="cursor: not-allowed;" class="treebox treebox-unavailable">
+            <p><span class="label" style="background-color: #999">UNAVAILABLE</span></p>
+            <img class="img-thumbnail img-circle" src="<?=base_url('assets/img/user_lock.png')?>" width="70"><br>
+        </a>
+    <?php }else{ ?>
 
     <a href="<?php echo base_url('networktree/'.$userid.'') ?>" style="border: 1px solid #ebebeb;" class="treebox treebox-member">
       <p title="<?=$fullname?>"><span class="label" style="background-color: #0099ff"><?=character_limiter($fullname, 10); ?></span></p>
       <p>
-      <?php 
+      <?php
         if (($userid == secureid()) || ($this->session->userdata('type') == 'admin')){
           $this->db->where('bv_userid', $userid);
           $get = $this->db->get('master_bv');
@@ -49,7 +55,8 @@
       </div>
     </a>
 
-    <?php else: ?>
+    <?php }
+		else: ?>
       <?php 
         // CEK BV
         $this->db->where('bv_userid', $upline);
@@ -103,7 +110,8 @@
                   $text = 'LANJUT DAFTAR';
                   $warna = 'danger';
                   $daftar = true;
-                  $url = base_url('register/'.$data->register_upline.'/'.$data->register_posisi.'');
+						 $pcc = $this->jaringanmodel->cek_posisi_sponsor($data->register_upline,$data->register_posisi);
+                  $url = base_url('register/'.$data->register_upline.'/'.$data->register_posisi.'/'.$pcc.'?default=true');
 
                 }
               }else{

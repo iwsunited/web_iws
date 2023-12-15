@@ -279,7 +279,7 @@ class Bvmodel extends CI_Model {
 
 							$presentase_bonus 	= $get_paket->paket_pasangan;
 							$flashout 					= $this->bonusmodel->cek_flashout_index($data->secure_id, $get_paket->paket_flashout);
-							if ($data->secure_id >= 64271){
+							if ($data->secure_id >= 66137){ //64271
 								$this->bonus_generasi($data->secure_id);
 							}
 							if ( $flashout == TRUE ) {

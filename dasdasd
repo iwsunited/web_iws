@@ -1,0 +1,251 @@
+[33mcommit 8654ca49c1bf04e34811e59a15456cb297db6962[m[33m ([m[1;36mHEAD -> [m[1;32mmaster[m[33m)[m
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Tue Jan 24 19:47:05 2023 +0700
+
+    dari server
+
+[33mcommit c75f1bda745b61a94a195255580080797bb64f37[m[33m ([m[1;31morigin/master[m[33m)[m
+Author: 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 <a>
+Date:   Tue Jan 24 19:43:54 2023 +0700
+
+    fix
+
+[33mcommit 433a7b15b5f4593e801b2e9992f820ab6e60b9bd[m
+Author: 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 <a>
+Date:   Sat Dec 10 09:21:45 2022 +0700
+
+    fix ubah rekening
+
+[33mcommit 84771c24be1d03c96ff2f7e3897b79700981b633[m
+Author: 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 <a>
+Date:   Sun Dec 4 09:29:59 2022 +0700
+
+    fix
+
+[33mcommit cc84f7b0fda78822bdc8c09c4fa0b7a005e65b94[m
+Author: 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 <a>
+Date:   Tue Nov 29 17:28:16 2022 +0700
+
+    fix
+
+[33mcommit 7b44f9ad4ebbf0e00bfa90142c162864cdbc7e40[m
+Author: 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 <a>
+Date:   Mon Nov 28 17:42:53 2022 +0700
+
+    fix
+
+[33mcommit b33cff37bd0bbb07f8b0098f7bb25b109915b1fb[m
+Author: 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 <a>
+Date:   Mon Nov 28 14:11:09 2022 +0700
+
+    fix update member
+
+[33mcommit 024e0fbedd748be0eae178d7e82ecd75e0690787[m
+Merge: afd0f508 ec9301b2
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Sat Nov 12 20:57:45 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 2ffeb77a388969cf92f120f6a4a65c7ccae28dee[m
+Merge: 4a6e394f c9ee226a
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Sun Sep 4 09:08:29 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 9e5ecb426a838e7b5eb1e69db9624866ee0da3a0[m
+Merge: dcff77bd 081021e0
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Sun Sep 4 09:04:30 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit dcff77bd29aca4c37b3cba980696815c8c0216ed[m
+Merge: 9736f94c 58e6173e
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Sun Sep 4 09:01:01 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit ce58ec0ad184c556d8aea70cf38387030356df2b[m
+Merge: 299001da aaea2e92
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Fri Sep 2 17:46:51 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 299001da54c05c9faffdb8b5fd927a9761988d41[m
+Merge: ae99d61a cfb23967
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Fri Sep 2 17:45:07 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit ae99d61ab76a97700632ffbd66af5047acaf4a6a[m
+Merge: fb7d700d 58dfa8e1
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Fri Sep 2 17:44:31 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit fb7d700dd42b1e957f48510cb9b6993f1c1441bb[m
+Merge: 7d0d7547 3870e3d6
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Fri Sep 2 17:43:41 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 7d0d7547a4e4071bb39afef3af84361c6aa6a473[m
+Merge: 0ba1aa67 44eb41c9
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Fri Sep 2 17:42:35 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 0ba1aa67333fc1f2357e81685f3e6bd32bedb7fa[m
+Merge: 21f81944 692e7d2f
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Fri Sep 2 17:39:45 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 21f8194449ecb5bb3854bc88942258b5c28336c9[m
+Merge: 09c7f3bf 6cde6177
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Fri Sep 2 17:38:04 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 09c7f3bf73fd01c2e673a4f98c0360fbe267b197[m
+Merge: e1e5bad9 d17d6d8d
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Fri Sep 2 17:34:48 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit e1e5bad9bdb2e1272c16012129af782dbf918c87[m
+Merge: 5d5d3200 1ae34d65
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Fri Sep 2 16:53:22 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 5d5d32003e0a690e7f76016a26ac1bbb9deccd21[m
+Merge: bd38e13f acf956ad
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Fri Sep 2 16:51:46 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit bd38e13f2ec37d1fdd075a76e6e60f05c97d7c6d[m
+Merge: e5ffd2bb ec1e8dfe
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Fri Sep 2 16:48:44 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 20a0103e9272afa32caaf3580129855d1c3eae6a[m
+Merge: 044d6e3b 669b281e
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Fri Sep 2 15:14:37 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 044d6e3bbbe4aa0cacaec8bc05d1c9c948c3dbf4[m
+Merge: bdeca249 76ad19cf
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Wed Aug 31 19:32:12 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit bdf12c4ba2abfaf4fccac207b825eb88b0208b7e[m
+Merge: babd5d20 4ae51283
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Wed Aug 31 17:11:42 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit babd5d200e1b3a35d3af8b2a7cc75a3c2c32bda4[m
+Merge: d33b3205 f8328f8b
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Sat Aug 27 14:42:29 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit d33b3205d151b8cef310b669389587db11efc7af[m
+Merge: 7b875879 6fb87352
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Sat Aug 27 14:19:26 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 0b9e4645c65e0791817b8a0611bb8f047eaafc79[m
+Merge: cb44c3ae 536eafdd
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Tue May 31 17:58:43 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit cb44c3ae178b3d746a0a15d607151e6d2145a8e0[m
+Merge: 75f65fdb 87af7eb3
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Tue May 31 17:57:35 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 2c539fe966e4784531efe6eec9b7eeafb8953148[m
+Merge: 3d62926d a3b9e44e
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Tue May 31 17:48:14 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 3d62926d076ab4a5e960a2bf427de8fa54f11fa1[m
+Merge: 47040348 2079ac60
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Mon May 23 11:54:38 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit eaaca50a3f3ba621e599f1c2575deca4f79661e9[m
+Merge: 66775a1f 6ec537b7
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Thu May 19 00:00:00 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit fa032895f1e67b7f7ac73544be9b4405ad16b20c[m
+Merge: b637a1d5 ed81d32a
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Wed May 18 23:13:19 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 8adda571f6e1987a893508505475467469a751ab[m
+Merge: 03310b86 d16442a2
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Wed May 18 13:50:46 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 03310b867e5bc93efb3ea8aca82c9a916064e77c[m
+Merge: 1d3ff1e2 28b73b01
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Wed May 18 13:48:40 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 1d3ff1e298629ad1f8b3fb69a2eac91cbdf57a1e[m
+Merge: 9f405db3 836e7f2a
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Wed May 18 13:45:59 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsunited/iws_bv
+
+[33mcommit 38670251537faece6dd8456ccffd5c07429a9860[m
+Merge: d27c7978 24ad68e9
+Author: IWSUNITED <indo.wijaya.adm@gmail.com>
+Date:   Wed May 18 13:34:52 2022 +0700
+
+    Merge branch 'master' of https://github.com/iwsuni

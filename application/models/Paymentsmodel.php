@@ -329,8 +329,14 @@ class Paymentsmodel extends CI_Model {
 	public function createPinOnly($secure_id='',$upline='',$posisi='',$creator='',$statuse='no_serial')
 	{
 		// cron job hapus PIN yang di posisi itu 
+		$this->db->order_by('pin_id','desc');
+		$pinakhir = $this->db->get('master_pin')->row()->pin_id;
+		$randomm = random_int(10,15);
+		$hasilpin = $pinakhir + $randomm;
+		
 		$serial = strtoupper('IWS'.random_string('alnum', 10));
 		$create_pin = [
+			'pin_id' => $hasilpin,
 			'pin_serial' => $serial,
 			'pin_memberid'	=> $secure_id,
 			'pin_status'	=> $statuse,
@@ -343,8 +349,7 @@ class Paymentsmodel extends CI_Model {
 		];
 		$this->db->insert('master_pin', $create_pin);
 		if ($statuse == 'no_serial_active'){
-			$pin = $this->db->get_where('master_pin', ['pin_serial' => $serial])->row()->pin_id;
-			return $pin;
+			return $hasilpin;
 		}
 	}
 
