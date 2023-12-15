@@ -10,8 +10,8 @@ class Main extends CI_Controller {
 		$jam = date('H:i:s');
 		
 		if (($jam >= date('H:i:s', strtotime('23:00:00'))) || ($jam <= date('H:i:s', strtotime('24:30:00')))){
-			// $this->mainmodel->hapus_semua_penjualan_yang_belum_terbayar();
-			// $this->mainmodel->hapus_notif_serial();
+			$this->mainmodel->hapus_semua_penjualan_yang_belum_terbayar();
+			$this->mainmodel->hapus_notif_serial();
 			if ($this->session->userdata('type') == 'member'){
 				$this->logout();
 			}
