@@ -804,7 +804,7 @@ class Adminmodel extends CI_Model {
 						$this->androidmodel->sendPushNotification($token2, $text_wa, 'false', 'VA');	
 					}
 					if ($user->member_wa != ''){
-						$this->whatsapp->send($user->member_wa, $text_wa);
+						// $this->whatsapp->send($user->member_wa, $text_wa);
 					}
 
 					$get_bv = 0;
