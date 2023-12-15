@@ -42,6 +42,7 @@
           <div class="form-group">
             <label for="tahun" class="form-control">Tahun</label>
             <select name="tahun" id="tahun" class="form-control">
+              <option value="2023" <?=(get('tahun') == '2023')? 'selected' : ''; ?>>2023</option>
               <option value="2022" <?=(get('tahun') == '2022')? 'selected' : ''; ?>>2022</option>
               <option value="2021" <?=(get('tahun') == '2021')? 'selected' : ''; ?>>2021</option>
             </select>
@@ -83,7 +84,7 @@
             <tbody>
               <?php 
                 $this->db->select('date(sale_date) as sale_date, JSON_EXTRACT(convert(sale_datapembelian using utf8), "$**.id") as jj');
-                $tahun = (get('tahun') != '')? get('tahun') : '2022';
+                $tahun = (get('tahun') != '')? get('tahun') : '2023';
                 $this->db->where('year(sale_date)', $tahun);
                 if (get('sale') != ''){
                   $sale = (get('sale') == 'new')? 'Aktivasi' : 'Repeat Order';
