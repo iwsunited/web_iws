@@ -29,6 +29,8 @@
 
     gtag('config', 'AW-749772120');
   </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2207333246917114"
+     crossorigin="anonymous"></script>
   <script src="<?=base_url('assets/plugin/sweet-alert/sweetalert.min.js')?>"></script>
   <script src="<?=base_url('assets/plugin/jquery-loading/jquery.loading.js')?>"></script> 
   <script src="<?=base_url('assets/js/select2.min.js')?>"></script>
