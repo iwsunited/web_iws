@@ -20,7 +20,15 @@
   <link rel="stylesheet" href="<?=base_url('assets/css/jquery.dataTables.min.css')?>">
   <script src="<?=base_url('assets/plugin/jquery/jquery.min.js')?>"></script> 
   <script src="<?=base_url()?>assets/js/jquery-ui.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-749772120"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
+    gtag('config', 'AW-749772120');
+  </script>
   <script src="<?=base_url('assets/plugin/sweet-alert/sweetalert.min.js')?>"></script>
   <script src="<?=base_url('assets/plugin/jquery-loading/jquery.loading.js')?>"></script> 
   <script src="<?=base_url('assets/js/select2.min.js')?>"></script>
