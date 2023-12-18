@@ -10,8 +10,13 @@
     <style type="text/css">
       @import "assets/dist/css/icons/font-awesome/css/fontawesome-all.css?v=";
     </style>
+    <link rel="stylesheet" type="text/css" href="<?=base_url('assets/plugin/OwlCarousel/dist/assets/owl.carousel.min.css')?>">
+    <link rel="stylesheet" type="text/css" href="<?=base_url('assets/plugin/OwlCarousel/dist/assets/owl.theme.default.min.css')?>">
+    
     <link href="<?=base_url()?>assets/plugin/sweet-alert/sweetalert.css" rel="stylesheet">
+    
     <script src="<?=base_url('assets/plugin/jquery/jquery.min.js')?>"></script> 
+    <script src="<?=base_url()?>assets/js/jquery-ui.js"></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-749772120"></script>
     <script>
@@ -24,7 +29,6 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2207333246917114"
      crossorigin="anonymous"></script>
     <script src="<?=base_url('assets/plugin/sweet-alert/sweetalert.min.js')?>"></script>
-    <script src="<?=base_url()?>assets/js/jquery-ui.js"></script>
     <script src="<?=base_url('assets/plugin/jquery-loading/jquery.loading.js')?>"></script> 
     <script src="<?=base_url('assets/plugin/bootstrap/js/bootstrap.min.js')?>"></script>
 
@@ -32,295 +36,254 @@
       $array_css  = array();
       $array_js   = array();
 
-      $array_css[]  = 'assets/css/login-page.css?v=1.7';
+      $array_css[]  = 'assets/css/login-page2.css?v=11';
 
       foreach ($array_css as $css) {
         echo '<link rel="stylesheet" href="'.base_url($css).'">';
       }
 
     ?>
-    <link rel="stylesheet" href="<?=base_url('assets/css/swiper.min.css')?>">
-    <script src="<?=base_url('assets/js/swiper.min.js')?>"></script>
-    <style type="text/css">
-      @media (min-width: 992px){
-        .dk-lg-block {
-            display: flex !important;
-        }
-      }
-      @media (min-width: 768px){
-        .dk-md-block {
-            display: flex !important;
-        }
-      }
-      .form-group {
-          margin-bottom: 0.2rem;
-      }
-    </style>
+    
   </head>
   <body>
-    <section class="login-block">
-      <div class="container-login" style="max-width: 90%">
-        <div class="row">
-          <div class="col-md-4 banner-sec col-sm-12 d-none d-lg-block">
-            <div class="swiper-container">
-              <div class="swiper-wrapper">
-                <?php 
-                  $this->db->order_by('slide_order', 'asc');
-                  $get_slide = $this->db->get_where('master_slide', ['slide_position' => 'login', 'slide_show' => 'Y']);
-                  foreach ($get_slide->result() as $data_slide) {
-                ?>
-                <div class="swiper-slide">
-                  <div class="swiper-zoom-container">
-                    <img style="border-radius: 9px 0 0 9px;" title="<?php echo $data_slide->slide_title ?>" src="<?php echo base_url('assets/uploads/slide/').$data_slide->slide_image ?>" width="100%">
+    <div class="main-wrapper">
+      <div class="row auth-wrapper gx-0">
+        <div class="col-lg-3 bg-success auth-box-2 on-sidebar">
+          <div class="h-100 d-flex align-items-center justify-content-center">
+            <div class="row justify-content-center text-center">
+              <div class="col-md-12">
+                <div id="slider" class="carousel slide" data-ride="carousel">
+                  <div class="carousel-inner" role="listbox">
+                    <ol class="carousel-indicators">
+                      <?php 
+                        $count_slide = $this->db->get_where('master_slide', ['slide_show' => 'Y', 'slide_position' => 'login'])->num_rows();
+                        for ($i=0; $i < $count_slide; $i++) { 
+                          $active = ($i == 0)? 'active' : '';
+                          echo '<li data-target="#slider" data-slide-to="'.$i.'" class="'.$active.'"></li>';
+                        }
+                      ?>
+                    </ol>
+                    <?php 
+                      $this->db->order_by('slide_order', 'asc');
+                      $get_slide = $this->db->get_where('master_slide', ['slide_position' => 'login', 'slide_show' => 'Y']);
+                      $no = 1;
+                      foreach ($get_slide->result() as $data_slide) {
+                        $active = ($no == 1)? 'active' : '';
+                        echo '
+                          <div class="carousel-item '.$active.'">
+                            <img class="img-fluid" src="'.base_url('assets/uploads/slide/'.$data_slide->slide_image).'" alt="Loading...">
+                            <div class="carousel-caption d-none d-md-block">
+                              <h3 class="text-white">'.$data_slide->slide_title.'</h3>
+                            </div>
+                          </div>
+                        ';
+                        $no++;
+                      } ?>
                   </div>
                 </div>
-                <?php } ?>
               </div>
-              <div class="swiper-button-prev"></div>
-              <div class="swiper-button-next"></div>
             </div>
           </div>
-          <div class="col-md-8 login-sec col-sm-12">
-            <div class="row">
-              <div class="col-lg-1"></div>
-              <?php if (get('register') == 'true'){ ?>
-                <div class="col-lg-9">
-                  <h2 class="text-center">Daftar Member Baru</h2>
-                  <p style="font-size: 11px">Jika anda belum memiliki ID, silahkan melanjutkan proses pendaftaran. isi biodata sesuai dengan tanda pengenal Anda, dan lakukan pembayaran.</p>
-                    <?php echo form_open('', ['id' => 'form_beliPin']); ?>
-                      <div class="form-group">
-                        <label for="exampleInputEmail1">Nama</label>
-                        <input type="text" name="nama" required class="form-control text-uppercase" placeholder="">
-                      </div>
-                      <div class="form-group">
-                        <label for="exampleInputPassword1">E-Mail</label>
-                        <input type="email" name="email" required class="form-control" placeholder="Masukkan E-Mail yang valid">
-                      </div>
-                      <div class="form-group">
-                        <label for="exampleInputPassword1">No. Telf</label>
-                        <div class="input-group">
-                          <span class="input-group-text" id="basic-addon1">+62</span>
-                          <input type="text" name="tlf" id="telp" required class="form-control">
-                        </div>
-                      </div>
-                      <script type="text/javascript">
-                        $('#telp').keyup(function(event) {
-                          if ($(this).val() != ''){
-                            $(this).val(parseInt($(this).val(), 10));
-                          }
-                        });
-                      </script>
-                      <div class="form-check pl-0">
-                        <a class="btn btn-success" href="<?=base_url('register')?>">Sudah Punya Pin?</a>
-                        <button type="submit" class="btn btn-login float-right">Lanjutkan</button>
-                        <a href="<?=base_url('')?>" class="btn btn-warning float-right mr-1">Kembali</a>
-                      </div>
-                      
-                    <?php echo form_close(); ?>
-                </div> 
-              <?php }else{ ?>
-                <div class="col-lg-9">
-                  <?php if ($this->input->get('forget') == 'true'){ ?>
-                    <?php echo form_open('', ['id' => 'formForget']); ?>
-                      <h2 class="text-center">Lupa Password</h2>
-                      <div class="form-group">
-                        <label for="exampleInputEmail1">PIN / Username</label>
-                        <input type="text" name="username" class="text-uppercase form-control" placeholder="contoh: IWS0000001">
-                      </div>
-                      <div class="form-check">
-                        <button type="submit" class="btn btn-login float-right">Kirim</button>
-                      </div>
-                      <a class="btn btn-default" href="<?=base_url()?>">Login ulang ?</a>
-
-                    <?php echo form_close(); ?>
-                  <?php }else if ($this->input->get('forget') == 'done'){ ?>
-                    <?php echo form_open('', ['id' => 'formReset']); ?>
-                      <h2 class="text-center">Reset Password</h2>
-                      <div class="form-group">
-                        <label for="exampleInputEmail1">KODE PIN</label>
-                        <input type="text" name="kodepin" class="form-control" placeholder="PIN dari Whatsapp">
-                      </div>
-                      <div class="form-group">
-                        <label for="exampleInputPassword1">PIN / Username</label>
-                        <input type="text" name="username" class="form-control text-uppercase" placeholder="IWSXXXXXXX">
-                      </div>
-                      <div class="form-group">
-                        <label for="exampleInputPassword1" class="text-uppercase">Password Baru</label>
-                        <div class="input-group">
-                          <input type="password" autocomplete="on" name="password" class="form-control" required="" id="password" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
-                          <div class="input-group-append">
-                            <button class="btn btn-outline-primary" onclick="viewPass('password', 'repassword')" type="button"><i class="fa fa-eye viewPass"></i></button>
+        </div>
+        <div class="col-lg-6 d-flex align-items-center justify-content-center">
+          <div class="row justify-content-center w-100 mt-4 mt-lg-0">
+            <div class="col-lg-12">
+              <?php if ($this->input->get('forget') == 'true'){ ?>
+                <div class="card">
+                  <div class="card-body">
+                    <div class="logo">
+                      <h3>Recover Password</h3>
+                      <p class="text-muted fs-4">
+                        Enter your ID and instructions will be sent to you!
+                      </p>
+                    </div>
+                    <div class="mt-4 pt-4">
+                      <!-- Form -->
+                      <?php echo form_open('', ['id' => 'formForget']); ?>
+                        <!-- email -->
+                        <div class="mb-4 pb-2">
+                          <div class="form-floating">
+                            <input class="form-control form-input-bg" name="username" type="text" required="" placeholder="PIN / Username">
+                            <label for="tb-email">PIN / Username</label>
                           </div>
                         </div>
-                      </div>
-                      <div class="form-group">
-                        <label for="exampleInputPassword1" class="text-uppercase">Ulangi Password</label>
-                        <div class="input-group">
-                          <input type="password" autocomplete="on" name="repassword" class="form-control" required="" id="repassword" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
+                        <div class="d-flex align-items-stretch button-group">
+                          <button type="submit" class="btn btn-info btn-lg px-4">Submit</button>
+                          <a href="<?=base_url()?>" id="to-login" class="btn btn-lg btn-light-secondary text-secondary font-medium">Cancel</a>
                         </div>
-                      </div>
-                      <div class="form-check">
-                        <button type="submit" class="btn btn-login float-right">RESET PASSWORD</button>
-                      </div>
-                    <?php echo form_close(); ?>
-                  <?php }else if ($this->input->get('reactivasi') == 'true'){ ?>
-                    <?php echo form_open('', ['id' => 'formReActivasi']); ?>
-                      <h2 class="text-center">Activasi Ulang Member</h2>
-                      <div class="row">
-                        <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-                          <div class="form-group">
-                            <label for="exampleInputEmail1">PIN</label>
-                            <input type="text" required="" name="pin" class="form-control text-uppercase" placeholder="IWSXXXXXXX">
+                      <?php echo form_close(); ?>
+                    </div>
+                  </div>
+                </div>
+              <?php }else if ($this->input->get('forget') == 'done'){ ?>
+                <div class="card">
+                  <div class="card-body">
+                    <div class="logo">
+                      <h3>Recover Password</h3>
+                      <p class="text-muted fs-4">
+                        Enter your Email and instructions will be sent to you!
+                      </p>
+                    </div>
+                    <div class="mt-4 pt-4">
+                      <!-- Form -->
+                      <?php echo form_open('', ['id' => 'formReset']); ?>
+                        <!-- email -->
+                        <div class="mb-4 pb-2">
+                          <div class="form-floating">
+                            <input class="form-control form-input-bg text-uppercase" name="kodepin" type="text" required="" placeholder="KODE PIN DARI WHATSAPP">
+                            <label for="tb-email">KODE PIN</label>
                           </div>
                         </div>
-                        <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-                          <div class="form-group">
-                            <label for="exampleInputPassword1">Serial</label>
-                            <input type="text" required="" name="serial" class="form-control text-uppercase" placeholder="IWSXXXXXXXXXX">
+                        <div class="mb-4 pb-2">
+                          <div class="form-floating">
+                            <input class="form-control form-input-bg text-uppercase" name="username" type="text" required="" placeholder="PIN (IWSXXXXXXX)">
+                            <label for="tb-email">PIN / Username</label>
                           </div>
                         </div>
-                      </div>
-                      <div class="form-group">
-                        <label for="exampleInputPassword1">Tanggal Lahir</label>
-                        <input type="date" required="" name="tanggal" style="background-color:#fff" class="form-control" placeholder="">
-                      </div>
-                      <div class="form-group">
-                        <label for="exampleInputPassword1">Nama Ibu Kandung</label>
-                        <input type="text" required="" name="ibu_kandung" class="form-control text-uppercase" placeholder="">
-                      </div>
-                      <div class="div-notice" onClick="showmodalaktivasi()" style="cursor:pointer;">
-                        <b>Pemberitahuan Penting</b> <br>
-                        Apabila anda mengalami kesulitan dalam melakukan aktivasi ulang akun, Anda dapat langsung menghubungi nomer Official Resmi PT di : 08133 409 6660 dengan melampirkan Foto KTP, ID IWS dan Nama Ibu sebagai pelengkap. Terima Kasih
-                      </div>
-                      <div class="form-check mt-2">
-                        <button type="submit" class="btn btn-login float-right">VERIFIKASI ULANG</button>
-                      </div>
-                    <?php echo form_close(); ?>
-                  <?php }else if ($this->input->get('vakum')){ ?>
-                    <?php echo form_open('', ['id' => 'formVakum']); ?>
-                      <h2 class="text-center">Aktivasi Ulang Member</h2>
-                      <div class="row">
-                        <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-                          <div class="form-group">
-                            <label for="exampleInputEmail1">PIN</label>
-                            <input type="text" value="<?=$this->input->get('vakum')?>" required="" name="pin" class="form-control text-uppercase" placeholder="IWSXXXXXXX">
+                        <div class="mb-4 pb-2">
+                          <div class="form-floating">
+                            <input class="form-control form-input-bg" name="password" type="password" required="" placeholder="Password">
+                            <label for="tb-email">Password</label>
                           </div>
                         </div>
-                        <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-                          <div class="form-group">
-                            <label for="exampleInputPassword1">Serial</label>
-                            <input type="text" required="" name="serial" class="form-control text-uppercase" placeholder="IWSXXXXXXXXXX">
+                        <div class="mb-4 pb-2">
+                          <div class="form-floating">
+                            <input class="form-control form-input-bg" name="repassword" type="password" required="" placeholder="Password">
+                            <label for="tb-email">Ulangi Password</label>
                           </div>
                         </div>
+                        <div class="d-flex align-items-stretch button-group">
+                          <button type="submit" class="btn btn-info btn-lg px-4">Ubah Password</button>
+                        </div>
+                      <?php echo form_close(); ?>
+                    </div>
+                  </div>
+                </div>
+              <?php }else if ($this->input->get('reactivasi') == 'true'){ ?>
+                <div class="card">
+                  <div class="card-body">
+                    <h2>Aktivasi Ulang Akun IWS</h2>
+                    <form class="form-horizontal mt-4 pt-4 needs-validation" id="formReActivasi" novalidate="" method="POST">
+                      <div class="form-floating mb-3">
+                        <input type="text" name="pin" class="form-control text-uppercase form-input-bg" id="tb-pin" placeholder="PIN" required="">
+                        <label for="tb-pin">ID. Member</label>
                       </div>
-                      <div class="form-group">
-                        <label for="exampleInputPassword1">Tanggal Lahir</label>
-                        <input type="date" required="" name="tanggal" style="background-color:#fff" class="form-control" placeholder="">
+                      <div class="form-floating mb-3">
+                        <input type="text" name="serial" class="form-control text-uppercase form-input-bg" id="text-password" required="" placeholder="Nomor Serial">
+                        <label for="text-password">Serial</label>
+                      </div>
+                      <div class="form-floating mb-3">
+                        <input type="date" name="tanggal" class="form-control form-input-bg" id="text-tgllhr"  required=""  placeholder="Tanggal Lahir">
+                        <label for="text-tgllhr">Tanggal Lahir</label>
+                      </div>
+                      <div class="form-floating mb-3">
+                        <input type="text" name="ibu_kandung" class="form-control text-uppercase form-input-bg" id="text-namaibu"  required="" placeholder="Nama Gadis Ibu Kandung">
+                        <label for="text-namaibu">Nama Ibu Kandung</label>
+                      </div>
+                      <div class="d-flex align-items-stretch button-group mt-4 pt-2">
+                        <button type="submit" class="btn btn-info btn-lg px-4">VERIFIKASI ULANG</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>  
+              <?php }else if ($this->input->get('vakum')){ ?>
+                <div class="card">
+                  <div class="card-body">
+                    <h2>Aktivasi Ulang Akun IWS</h2>
+                    <form class="form-horizontal mt-4 pt-4 needs-validation" id="formReActivasi" novalidate="" method="POST">
+                      <div class="form-floating mb-3">
+                        <input type="text" name="pin" class="form-control text-uppercase form-input-bg" id="tb-pin" value="<?=$this->input->get('vakum')?>" required="">
+                        <label for="tb-pin">ID. Member</label>
+                      </div>
+                      <div class="form-floating mb-3">
+                        <input type="text" name="serial" class="form-control text-uppercase form-input-bg" id="text-password" required="" placeholder="Nomor Serial">
+                        <label for="text-password">Serial</label>
+                      </div>
+                      <div class="form-floating mb-3">
+                        <input type="date" name="serial" class="form-control form-input-bg" id="text-tgllhr"  required=""  placeholder="Tanggal Lahir">
+                        <label for="text-tgllhr">Tanggal Lahir</label>
                       </div>
                       <div class="div-notice" style="font-size:12px" onClick="showmodalaktivasi2()" style="cursor:pointer;">
                         <b>Pemberitahuan Penting</b> <br>
                         Anda akan dikenakan tarif sebesar <?=uang(option('biaya_vakum'))?> untuk aktivasi ulang akun tersebut, Anda dapat langsung menghubungi nomer Official Resmi PT di : 08133 409 6660 dengan melampirkan Foto bukti pembayaran aktifasi ulang. Terima Kasih
                       </div>
-                      <div class="form-check mt-2">
-                        <button type="submit" class="btn btn-login float-right">VERIFIKASI ULANG</button>
+                      <div class="d-flex align-items-stretch button-group mt-4 pt-2">
+                        <button type="submit" class="btn btn-info btn-lg px-4">VERIFIKASI ULANG</button>
                       </div>
-                    <?php echo form_close(); ?>
-                  <?php }else{ ?>
-                    <?php echo form_open('', ['id' => 'formLogin']); ?>
-                      
-                      <p>Selamat Datang di IWS United</p>
-                      <div class="form-group">
-                        <label for="exampleInputEmail1" class="text-uppercase">ID. Member</label>
-                        <input type="text" name="username" value="<?=get('user')?>" required="" class="form-control text-uppercase" placeholder="IWSXXXXXXX">
-                      </div>
-                      <div class="form-group">
-                        <label for="exampleInputPassword1" class="text-uppercase">Sandi</label>
-                        <div class="input-group">
-                          <input type="password" autocomplete="on" name="password" class="form-control" required="" id="pass" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
-                          <div class="input-group-append">
-                            <button class="btn btn-outline-primary" onclick="viewPass('pass')" type="button"><i class="fa fa-eye viewPass"></i></button>
-                          </div>
-                        </div>
+                    </form>
+                  </div>
+                </div>  
+              <?php }else{ ?>
+                <div class="card">
+                  <div class="card-body">
+                    <h3>Selamat Datang di IWS United</h3>
+                    <form class="form-horizontal mt-4 pt-4 needs-validation" id="formLogin" novalidate="" method="POST">
+                      <div class="form-floating mb-3">
+                        <input type="text" name="username" class="form-control form-input-bg" value="<?=get('user')?>" id="tb-email" placeholder="IWSXXXXXXX" required="">
+                        <label for="tb-email">ID. Member</label>
+                        <div class="invalid-feedback">ID Member is required</div>
                       </div>
 
-                      <div class="form-check pl-0">
-                        <label class="form-check-label">
-                        <a class="btn btn-default pl-0" href="?forget=true">Lupa Password ?</a>
-                        </label>
-                        <button type="submit" class="btn btn-login float-right">Masuk</button>
+                      <div class="form-floating mb-3">
+                        <input type="password" name="password" class="form-control form-input-bg" id="text-password" placeholder="PASSWORD" required="">
+                        <label for="text-password">Password</label>
+                        <div class="invalid-feedback">Password is required</div>
                       </div>
-                      <br>
-                      <div class="div-notice" onclick="showmodallogin()" style="cursor:pointer;">
-                        <b>Pemberitahuan Penting</b> <br>
-Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi atau merusak terhadap konten situs web ini adalah kejahatan serius dan tindakan semacam itu atau upaya Anda untuk melakukannya akan menyebabkan diambilnya tindakan hukum dan tuntutan terhadap Anda. Tindakan hukum tersebut termasuk tuntutan kriminal dan tindakan untuk penggantian kerugian dan kerusakan akibat aktifitas ilegal tersebut
+
+                      <div class="d-flex align-items-center mb-3">
+                        <div class="ms-auto">
+                          <a href="<?=base_url('?forget=true')?>" id="to-recover" class="fw-bold">Lupa Password?</a>
+                        </div>
                       </div>
-                    <?php echo form_close(); ?>
-                  <?php } ?>
-                </div> 
+                      <div class="d-flex align-items-stretch button-group mt-4 pt-2">
+                        <button type="submit" class="btn btn-info btn-lg px-4">Masuk</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>  
               <?php } ?>
-              <div class="d-none dk-md-block dk-lg-block" style="bottom: 20px; position: absolute; width: 100%; display: flex;flex-wrap: wrap;">
-                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-center">
-                  <img height="40px" src="<?=base_url('assets/img/logo.png')?>">
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 bg-faded auth-box-2 on-sidebar" style="border-left: 1px solid #ebebeb;">
+          <h3>Latest News</h3><hr>
+          <div class="" style="max-height:80vh; overflow: auto;">
+            <div class="row text-center">
+              <?php 
+                $this->db->limit(4);
+                $this->db->order_by('blog_id', 'desc');
+                $getBlog = $this->db->get('tb_blogs');
+                foreach($getBlog->result() as $blog){
+                 
+              ?>
+              <div class="col-md-7 col-lg-12 col-xl-9">
+                <div class="row">
+                  <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <div class="card text-secondary">
+                      <a href="https://iwsunited.co.id/blogs/<?=$blog->blog_id?>" target="_blank">
+                        <div class="card-body">
+                          <h5 class="card-title"><?php echo $blog->blog_title?></h5>
+                          <img src="<?php echo base_url('assets/uploads/blogs/').$blog->blog_image?>" class="card-img-top" alt="...">
+                          <p class="card-text"><small class="text-muted"><?php echo date('d-m-Y', strtotime($blog->blog_created))?></small></p>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
                 </div>
-                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-center">
-                  <!-- <img height="40px" src="<?php //echo base_url('assets/img/ojk-logos-tok.png')?>"> -->
-                </div>
-                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-center">
-                  <img height="40px" src="<?=base_url('assets/img/ap2li-logo.png')?>">
-                </div>
-              </div>  
+              </div>
+              <hr>
+              <?php } ?>
             </div>
           </div>
         </div>
       </div>
-    </section>
-
-    <div id="modal_aktivasi" style="margin: 5.75rem auto;" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false">
-      <div class="modal-dialog modal-md" id="modal-size">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h4 class="modal-title" id="myModalLabel">Pemberitahuan Penting</h4>
-            <button type="button" id='closeModal' class="close" data-dismiss="modal" aria-hidden="true">×</button>
-          </div>
-          <div class="modal-body">
-            Apabila anda mengalami kesulitan dalam melakukan aktivasi ulang akun, Anda dapat langsung menghubungi nomer Official Resmi PT di : 08133 409 6660 dengan melampirkan Foto KTP, ID IWS dan Nama Ibu sebagai pelengkap. Terima Kasih
-          </div>
-
-        </div> 
-      </div> 
+      <!-- -------------------------------------------------------------- -->
+      <!-- Login box.scss -->
+      <!-- -------------------------------------------------------------- -->
     </div>
-
-    <div id="modal_aktivasi2" style="margin: 5.75rem auto;" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false">
-      <div class="modal-dialog modal-md" id="modal-size">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h4 class="modal-title" id="myModalLabel">Pemberitahuan Penting</h4>
-            <button type="button" id='closeModal' class="close" data-dismiss="modal" aria-hidden="true">×</button>
-          </div>
-          <div class="modal-body">
-            Anda akan dikenakan tarif sebesar <?=uang(option('biaya_vakum'))?> untuk aktivasi ulang akun tersebut, Anda dapat langsung menghubungi nomer Official Resmi PT di : 08133 409 6660 dengan melampirkan Foto bukti pembayaran aktifasi ulang. Terima Kasih
-          </div>
-
-        </div> 
-      </div> 
-    </div>
-
-    <div id="modal_login" style="margin: 5.75rem auto;" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false">
-      <div class="modal-dialog modal-md" id="modal-size">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h4 class="modal-title" id="myModalLabel">Pemberitahuan Penting</h4>
-            <button type="button" id='closeModal' class="close" data-dismiss="modal" aria-hidden="true">×</button>
-          </div>
-          <div class="modal-body">
-            Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi atau merusak terhadap konten situs web ini adalah kejahatan serius dan tindakan semacam itu atau upaya Anda untuk melakukannya akan menyebabkan diambilnya tindakan hukum dan tuntutan terhadap Anda. Tindakan hukum tersebut termasuk tuntutan kriminal dan tindakan untuk penggantian kerugian dan kerusakan akibat aktifitas ilegal tersebut
-          </div>
-
-        </div> 
-      </div> 
-    </div>
-
-    <script type="text/javascript">
+  </body>
+  <script type="text/javascript" src="<?=base_url('assets/plugin/OwlCarousel/dist/owl.carousel.js')?>"></script>
+  <script type="text/javascript">
       function viewPass(vari,vari2 = '') {
         var x = document.getElementById(vari);
         if (vari2 !== ''){
@@ -574,24 +537,16 @@ Anda memasuki situs web berpengaman. Setiap akses tanpa otorisasi, modifikasi at
         });
 
       });
-    
-    var swiper = new Swiper('.swiper-container', {
-      speed: 400,
-      effect : 'fade',
-      autoplay: {
-        delay: 2500,
-        disableOnInteraction: false,
-      },
-      grabCursor: true,
-      loop: true,
-      pagination: {
-        el: '.swiper-pagination',
-      },
-      navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-      },
-    });
+
+      var owl = $('.owl-carousel');
+      owl.owlCarousel({
+          items:1,
+          loop:true,
+          margin:10,
+          animateOut: 'fadeOut',
+          autoplay:true,
+          autoplayTimeout:5000,
+          autoplayHoverPause:false
+      });
     </script>
-  </body>
 </html>

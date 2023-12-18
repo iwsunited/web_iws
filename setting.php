@@ -1,6 +1,10 @@
 <?php 
+define('APP_NAME', 'IWS UNITED');
+define('APP_CURNAME', 'INDONESIA WIJAYA SEJAHTERA GLOBAL ASIA');
+define('APP_PTNAME', 'PT. Indonesia Wijaya Sejahtera Global Asia');
+
 define('CNF_APPNAME','IWS United');
-define('CNF_APPDESC','INDONESIA WIJAYA SEJAHTERA');
+define('CNF_APPDESC','INDONESIA WIJAYA SEJAHTERA GLOBAL ASIA');
 define('CNF_GROUP','3');
 define('CNF_ACTIVATION','Confirmation');
 define('CNF_REGIST','true');

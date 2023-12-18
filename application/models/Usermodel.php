@@ -267,16 +267,16 @@ class Usermodel extends CI_Model {
 			$return['message'] = validation_errors(' ',' <br>');
 		}
 		
+		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$this->db->where('secure_username', strtoupper(post('pin')) );
 		$this->db->where('UPPER(secure_serial)', strtoupper(post('serial')) );
 		$this->db->where('member_tanggallahir', date('Y-m-d', strtotime(post('tanggal'))) );
 		$this->db->where('UPPER(member_nama_ibu)', strtoupper(post('ibu_kandung')) );
-		$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 		$get_anggota = $this->db->get('master_secure');
 
 		if ($get_anggota->num_rows() == 0){
 			$return['status'] = false;
-			$return['message'] = 'Maaf data tidak Sesuai ';
+			$return['message'] = 'Maaf data tidak Sesuai';
 		}
 
 		if ($return['status']){
@@ -998,7 +998,7 @@ class Usermodel extends CI_Model {
 		$get_user = $this->db->get_where('master_secure', ['secure_username' => strtoupper(post('username'))]);
 		if ($get_user->num_rows() == 0){
 			$return['status'] = false;
-			$return['message'] = 'Maaf PIN tidak ditemukan';
+			$return['message'] = 'Maaf PIN tidak ditemukans';
 		}else{
 
 			$userdata = $get_user->row();

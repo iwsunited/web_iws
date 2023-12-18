@@ -32,6 +32,7 @@
 	    $ci->before_title = $title;
 	}
 
+
 	function medal($value='')
 	{
 		if ($value == '1'){
