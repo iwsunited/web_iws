@@ -149,7 +149,7 @@
                         <div class="input-group">
                           <input type="password" autocomplete="on" name="password" class="form-control" required="" id="password" placeholder="Password" aria-label="Recipient's username" aria-describedby="basic-addon2">
                           <div class="input-group-append">
-                            <button class="btn btn-outline-primary" onclick="viewPass('password', 'repassword')" type="button"><i class="fa fa-eye viewPass"></i></button>
+                            <button class="btn btn-outline-primary" onclick="viewPass('password', 'repassword')" type="button"><i class="mdi mdi-eye viewPass"></i></button>
                           </div>
                         </div>
                       </div>
