@@ -6,7 +6,6 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title><?php echo CNF_APPNAME.   ' - '  .CNF_APPDESC; ?></title>
     <link rel="shortcut icon" href="<?=base_url('assets/img/logo-only.png')?>">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7008794335630383" crossorigin="anonymous"></script>
     <link href="<?=base_url('assets/plugin/bootstrap/css/bootstrap.min.css')?>" rel="stylesheet" id="bootstrap-css">
     <style type="text/css">
       @import "assets/dist/css/icons/font-awesome/css/fontawesome-all.css?v=";
@@ -22,6 +21,8 @@
 
       gtag('config', 'AW-749772120');
     </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2207333246917114"
+     crossorigin="anonymous"></script>
     <script src="<?=base_url('assets/plugin/sweet-alert/sweetalert.min.js')?>"></script>
     <script src="<?=base_url()?>assets/js/jquery-ui.js"></script>
     <script src="<?=base_url('assets/plugin/jquery-loading/jquery.loading.js')?>"></script> 
