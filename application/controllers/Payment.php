@@ -39,13 +39,13 @@ class Payment extends CI_Controller {
 		}
 		else {
 			if ($data_json['client_id'] === $client_id) {
-				// $data_asli = BniEnc::decrypt(
-				// 	$data_json['data'],
-				// 	$client_id,
-				// 	$secret_key
-				// );
+				$data_asli = BniEnc::decrypt(
+					$data_json['data'],
+					$client_id,
+					$secret_key
+				);
 
-				$data_asli = $data_json['data'];
+				// $data_asli = $data_json['data'];
 
 				if (!$data_asli) {
 					// handling jika waktu server salah/tdk sesuai atau secret key salah
