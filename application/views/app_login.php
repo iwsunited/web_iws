@@ -263,7 +263,7 @@
                       <a href="https://iwsunited.co.id/blogs/<?=$blog->blog_id?>" target="_blank">
                         <div class="card-body">
                           <h5 class="card-title"><?php echo $blog->blog_title?></h5>
-                          <img src="<?php echo base_url('assets/uploads/blogs/').$blog->blog_image?>" class="card-img-top" alt="...">
+                          <img src="<?php echo 'https://iwsunited.co.id/assets/uploads/blogs/'.$blog->blog_image?>" class="card-img-top" alt="...">
                           <p class="card-text"><small class="text-muted"><?php echo date('d-m-Y', strtotime($blog->blog_created))?></small></p>
                         </div>
                       </a>
