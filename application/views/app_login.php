@@ -103,7 +103,7 @@
                         <!-- email -->
                         <div class="mb-4 pb-2">
                           <div class="form-floating">
-                            <input class="text-uppercase form-control form-input-bg" name="username" type="text" required="" placeholder="PIN / Username">
+                            <input class="form-control form-input-bg" name="username" type="text" required="" placeholder="PIN / Username">
                             <label for="tb-email">PIN / Username</label>
                           </div>
                         </div>
@@ -219,7 +219,7 @@
                     <h3>Selamat Datang di IWS United</h3>
                     <form class="form-horizontal mt-4 pt-4 needs-validation" id="formLogin" novalidate="" method="POST">
                       <div class="form-floating mb-3">
-                        <input type="text" name="username" class="text-uppercase form-control form-input-bg" value="<?=get('user')?>" id="tb-email" placeholder="IWSXXXXXXX" required="">
+                        <input type="text" name="username" class="form-control form-input-bg" value="<?=get('user')?>" id="tb-email" placeholder="IWSXXXXXXX" required="">
                         <label for="tb-email">ID. Member</label>
                         <div class="invalid-feedback">ID Member is required</div>
                       </div>
@@ -263,7 +263,7 @@
                       <a href="https://iwsunited.co.id/blogs/<?=$blog->blog_id?>" target="_blank">
                         <div class="card-body">
                           <h5 class="card-title"><?php echo $blog->blog_title?></h5>
-                          <img src="<?php echo 'https://iwsunited.co.id/assets/uploads/blogs/'.$blog->blog_image?>" class="card-img-top" alt="...">
+                          <img src="<?php echo base_url('assets/uploads/blogs/').$blog->blog_image?>" class="card-img-top" alt="...">
                           <p class="card-text"><small class="text-muted"><?php echo date('d-m-Y', strtotime($blog->blog_created))?></small></p>
                         </div>
                       </a>
