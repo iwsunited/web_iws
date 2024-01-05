@@ -111,6 +111,7 @@
               <div class="col-8"><span id="payout_index"></span></div>
             </div>
             <div class="text-right">
+              <button class="btn btn-warning" type="button" id="antrikan">ANTRIKAN</button>
               <button class="btn btn-danger" type="button" id="runnn">JALANKAN BONUS</button>
             </div>
           </div>
@@ -141,6 +142,31 @@
       Swal.fire({
         title: 'Setting Payout',
         html: 'Bonus Sudah Terealasasikan',
+        icon: 'success'
+      }).then(function(){
+        if (data.status) {location.reload();}
+      })
+    })
+    .always(function(){
+      $('body').loading('stop');
+    });
+  });
+
+  $('#antrikan').click(function(event) {
+    event.preventDefault();
+    $('body').loading();
+    $(this).hide();
+
+    $.ajax({
+      url: '<?=base_url('admin/postdata/bonusmodel/antrikan_bonus_button') ?>',
+      type: 'post',
+      dataType: 'json',
+      data: {is_run:false},
+    })
+    .done(function( data ) {
+      Swal.fire({
+        title: 'Setting Payout',
+        html: 'Bonus Sudah Diantrikan',
         icon: 'success'
       }).then(function(){
         if (data.status) {location.reload();}
