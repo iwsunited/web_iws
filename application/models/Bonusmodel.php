@@ -127,6 +127,18 @@ class Bonusmodel extends CI_Model {
 		}
 	}
 
+	public function antrikan_bonus_button($value='')
+	{
+		$this->db->where('bonus_status', 'pending');
+		// $this->db->where('date(bonus_date)', date('Y-m-d', strtotime('-1 Day')));
+		$get = $this->db->get('master_bonus');
+		if ($get->num_rows() > 0){
+			foreach ($get->result() as $data_trf) {
+				$this->antrikan($data_trf->bonus_id,$data_trf->bonus_secureid);
+			}
+		}
+	}
+
 	public function transfer($bonusid='',$secureid='', $amount='')
 	{
 		$bonus_update['bonus_status'] = 'terkirim';
