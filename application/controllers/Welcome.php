@@ -80,7 +80,7 @@ class Welcome extends CI_Controller {
 					echo '2';
 					$this->db->where('bv_userid', $data->secure_id);
 					$bepe = $this->db->get('master_bv')->row();
-					if ($bepe->bv_amount == 2000 ){
+					if ($bepe->bv_amount == 2001 ){
 						echo '3';
 						$fromiws = userdata(['secure_id' => $secureid])->secure_username;
 						echo 'User '.$data->secure_id. ' dari '.$fromiws;
