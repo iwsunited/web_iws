@@ -679,7 +679,7 @@ class Bvmodel extends CI_Model {
 				if ($int <= 20){
 					$this->db->where('bv_userid', $data->secure_id);
 					$bepe = $this->db->get('master_bv')->row();
-					if ($bepe->bv_amount == 2000 ){
+					if (($bepe->bv_amount >= 1999 ) and ($bepe->bv_amount <= 2001 )){
 						$fromiws = userdata(['secure_id' => $secureid])->secure_username;
 						$this->isaldomodel->add_bonus($data->secure_id, '10000', 'TITIK',$fromiws);
 					}
