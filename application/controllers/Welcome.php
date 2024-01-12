@@ -75,15 +75,12 @@ class Welcome extends CI_Controller {
 		$int = 1;
 		foreach ($jaringan as $data) {
 			if ($data->secure_id != $secureid){
-				echo '1';
 				if ($int <= 20){
-					echo '2';
 					$this->db->where('bv_userid', $data->secure_id);
 					$bepe = $this->db->get('master_bv')->row();
-					if ($bepe->bv_amount == 2001 ){
-						echo '3';
+					if (($bepe->bv_amount >= 1999 ) and ($bepe->bv_amount <= 2001 )){
 						$fromiws = userdata(['secure_id' => $secureid])->secure_username;
-						echo 'User '.$data->secure_id. ' dari '.$fromiws;
+						echo 'User '.$data->secure_id. ' dari '.$fromiws.'<br>';
 						// $this->isaldomodel->add_bonus($data->secure_id, '10000', 'TITIK',$fromiws);
 					}
 					$int += 1; // meskipun bv 1000 dia dihitung masuk tapi gak dapat bonus titik
