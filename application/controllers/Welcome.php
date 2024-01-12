@@ -75,10 +75,13 @@ class Welcome extends CI_Controller {
 		$int = 1;
 		foreach ($jaringan as $data) {
 			if ($data->secure_id != $secureid){
+				echo '1';
 				if ($int <= 20){
+					echo '2';
 					$this->db->where('bv_userid', $data->secure_id);
 					$bepe = $this->db->get('master_bv')->row();
 					if ($bepe->bv_amount == 2000 ){
+						echo '3';
 						$fromiws = userdata(['secure_id' => $secureid])->secure_username;
 						echo 'User '.$data->secure_id. ' dari '.$fromiws;
 						// $this->isaldomodel->add_bonus($data->secure_id, '10000', 'TITIK',$fromiws);
