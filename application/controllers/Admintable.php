@@ -380,6 +380,7 @@ class Admintable extends CI_Controller {
         $isi_produk .= $value->name.' ('.$value->qty.')<br>';
       }
       $row[] = $isi_produk;
+      $row[] = humanize($view->sale_type);
       $edit = ($this->allow_update)? '<button 
           type="button" 
           data-toggle="modal" 

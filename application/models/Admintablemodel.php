@@ -432,6 +432,9 @@ class Admintablemodel extends CI_Model {
 	  		case '7':
 	  			$ordering = 'sale_pengiriman';
 	  			break;
+	  		case '9':
+	  			$ordering = 'sale_type';
+	  			break;
 	  		default:
 	  			$ordering = 'sale_date';
 	  			break;
