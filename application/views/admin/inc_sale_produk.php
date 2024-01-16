@@ -37,6 +37,11 @@
           <div class="form-group">
               <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
           </div>
+          <select id="tipe_sale" class="form-control ml-2" name="tipe_sale">
+            <option value="ALL">Semua</option> 
+            <option value="Aktivasi">Aktivasi</option>
+            <option value="Repeat Order">Repeat Order</option>
+          </select>
           <select id="metode_pembayaran" class="form-control ml-2" name="metode_pembayaran">
             <option value="">Semua</option> 
             <option value="otomatis">Otomatis</option>
@@ -55,6 +60,7 @@
                 <th>Metode Pembayaran</th>
                 <th>Pengiriman</th>
                 <th>Produk</th>
+                <th>Type</th>
                 <th>Option</th>
               </tr>
             </thead>
@@ -83,7 +89,7 @@
             "type": "GET",
             "data": function(data){
               data.shop_status  = status_shop;
-              data.shop_type    = 'ALL';
+              data.shop_type    = $('#tipe_sale').val();
               data.mindate      = $('#min').val();
               data.maxdate      = $('#max').val();
               data.metode_pembayaran      = $('#metode_pembayaran').val();
@@ -91,7 +97,7 @@
         },
         "columnDefs": [
           { 
-            "targets": [ 0, 9 ], 
+            "targets": [ 0, 10 ], 
             "orderable": false, 
             "searchable": false,
           }
@@ -133,7 +139,7 @@
       $('#data_table').DataTable().ajax.reload();  
     });
 
-    $('#min, #max, #metode_pembayaran').change( function() {
+    $('#min, #max, #metode_pembayaran, #tipe_sale').change( function() {
         $('#data_table').DataTable().ajax.reload();  
     } );
 
