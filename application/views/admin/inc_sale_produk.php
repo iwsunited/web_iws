@@ -38,13 +38,13 @@
               <input type="date" name="sampai_tanggal" id="max" value="<?= date('Y-m-d') ?>" class="form-control" placeholder="Sampai tanggal" >
           </div>
           <select id="tipe_sale" class="form-control ml-2" name="tipe_sale">
-            <option value="ALL">Semua</option> 
+            <option value="ALL">Semua Tipe</option> 
             <option value="Aktivasi">Aktivasi</option>
             <option value="Repeat Order">Repeat Order</option>
             <option value="Upgrade">Upgrade</option>
           </select>
           <select id="metode_pembayaran" class="form-control ml-2" name="metode_pembayaran">
-            <option value="">Semua</option> 
+            <option value="">Semua Pembayaran</option> 
             <option value="otomatis">Otomatis</option>
             <option value="manual">Manual</option>
           </select>
