@@ -41,6 +41,7 @@
             <option value="ALL">Semua</option> 
             <option value="Aktivasi">Aktivasi</option>
             <option value="Repeat Order">Repeat Order</option>
+            <option value="Upgrade">Upgrade</option>
           </select>
           <select id="metode_pembayaran" class="form-control ml-2" name="metode_pembayaran">
             <option value="">Semua</option> 
