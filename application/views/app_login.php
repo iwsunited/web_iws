@@ -239,6 +239,9 @@
                       <div class="d-flex align-items-stretch button-group mt-4 pt-2">
                         <button type="submit" class="btn btn-info btn-lg px-4">Masuk</button>
                       </div>
+                      <div class="d-flex align-items-right text-right pull-right">
+                        <a href="https://iwsunited.co.id" class="">Kembali Ke Halaman Utama</a>
+                      </div>
                     </form>
                   </div>
                 </div>  
