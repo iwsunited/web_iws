@@ -795,7 +795,7 @@ class Adminmodel extends CI_Model {
 
 					$token = $user->secure_tokenweb;
 					$token2 = $user->secure_token;
-					$text_wa = "Selamat *".$user->member_nama."* dengan ID : ".$user->secure_username."\nPembelian Anda *".$user->sale_orderid."* \ntelah berhasil dikonfirmasi Oleh Admin. Silahkan login https://iwsunited.co.id/ \n\nSemoga Sukses Bersama IWS.";
+					$text_wa = "Selamat *".$user->member_nama."* dengan ID : ".$user->secure_username."\nPembelian Anda *".$user->sale_orderid."* \ntelah berhasil dikonfirmasi Oleh Admin. Silahkan login https://iwsunited.co.id/";
 					$this->load->model('androidmodel');
 					if ($token != ''){
 						$this->androidmodel->sendPushWeb($token, $text_wa);	
@@ -1234,7 +1234,7 @@ class Adminmodel extends CI_Model {
 
 			if ($kirim_wa){
 				if ($nomer_wa != ''){
-					$this->whatsapp->send($nomer_wa, "Selamat *".$namamember."* (".$pinmember.") bonus Anda *BERHASIL* ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda.\n\nSemoga Sukses Bersama IWS");
+					$this->whatsapp->send($nomer_wa, "Selamat *".$namamember."* (".$pinmember.") bonus Anda *BERHASIL* ditransfer sebesar : *".uang($nominal)."* silahkan cek mutasi pada rekening Anda.");
 				}
 			}
 		}

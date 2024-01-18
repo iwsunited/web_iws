@@ -425,7 +425,7 @@ class Bvmodel extends CI_Model {
 										$pasangan[$data->secure_id.'-'.$nomer_acak]['username'] = $data->secure_username;
 										$pasangan[$data->secure_id.'-'.$nomer_acak]['nominal'] = $presentase_bonus;
 									}
-									$text = 'Selamat *'.$data->member_nama.'* ('.$data->secure_username.') Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru."\nCek bonus anda : https://login.iwsunited.net/page/daily_bonus";
+									$text = 'Selamat *'.$data->member_nama.'* ('.$data->secure_username.') Anda mendapat Bonus Pasangan '.uang($presentase_bonus).' dari pendaftaran member '.$pin_member_baru."\nCek bonus di halaman virtual office anda";
 									makeNotif($text,$data->secure_id);
 									if ($data->secure_tokenweb != ''){
 										$this->androidmodel->sendPushWeb($data->secure_tokenweb, $text);
