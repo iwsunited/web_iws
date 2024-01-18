@@ -795,7 +795,7 @@ class Adminmodel extends CI_Model {
 
 					$token = $user->secure_tokenweb;
 					$token2 = $user->secure_token;
-					$text_wa = "Selamat *".$user->member_nama."* dengan ID : ".$user->secure_username."\nPembelian Anda ".$user->sale_orderid."* \ntelah berhasil dikonfirmasi Oleh Admin. Silahkan login https://login.iwsunited.net/ \n\n Semoga Sukses Bersama IWS.";
+					$text_wa = "Selamat *".$user->member_nama."* dengan ID : ".$user->secure_username."\nPembelian Anda *".$user->sale_orderid."* \ntelah berhasil dikonfirmasi Oleh Admin. Silahkan login https://iwsunited.co.id/ \n\nSemoga Sukses Bersama IWS.";
 					$this->load->model('androidmodel');
 					if ($token != ''){
 						$this->androidmodel->sendPushWeb($token, $text_wa);	
