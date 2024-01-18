@@ -14,7 +14,7 @@
     <link rel="stylesheet" type="text/css" href="<?=base_url('assets/plugin/OwlCarousel/dist/assets/owl.theme.default.min.css')?>">
     
     <link href="<?=base_url()?>assets/plugin/sweet-alert/sweetalert.css" rel="stylesheet">
-    <script type='text/javascript' src='//pl22194033.toprevenuegate.com/10/98/be/1098be5d1d5a80cf5b6c625f79eeff15.js'></script>
+    
     <script async="async" data-cfasync="false" src="//pl22193993.toprevenuegate.com/34dbe0277f2bffd6c4cb95263690d9e6/invoke.js"></script>
     <script src="<?=base_url('assets/plugin/jquery/jquery.min.js')?>"></script> 
     <script src="<?=base_url()?>assets/js/jquery-ui.js"></script>
