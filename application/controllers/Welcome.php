@@ -101,7 +101,7 @@ class Welcome extends CI_Controller {
 						$bv_update['bvjaringan_right'] = $jumlah_bv+$data_bv->bvjaringan_right;
 						$bv_update['bvjaringan_left'] = $data_bv->bvjaringan_left;			
 					}
-					$this->db->where('bvjaringan_userid', $data->secure_id);
+					// $this->db->where('bvjaringan_userid', $data->secure_id);
 					echo "<pre> bv_update";
 					print_r ($bv_update);
 					echo "</pre>";
@@ -112,7 +112,7 @@ class Welcome extends CI_Controller {
 				$kaki['kaki_kiri'] 	= ($posisi_sebelumnya == 1)? ($get_kaki->kaki_kiri+$jumlah_bv) : $get_kaki->kaki_kiri;
 				$kaki['kaki_kanan'] = ($posisi_sebelumnya == 2)? ($get_kaki->kaki_kanan+$jumlah_bv) : $get_kaki->kaki_kanan;
 
-				$this->db->where('kaki_userid', $data->secure_id);
+				// $this->db->where('kaki_userid', $data->secure_id);
 				// $this->db->update('master_kaki', $kaki);
 				echo "<pre> kaki atas";
 				print_r ($kaki);
@@ -121,7 +121,7 @@ class Welcome extends CI_Controller {
 				// Update Jumlah Kaki Member
 				$update_jmlkaki['secure_jmlkiri'] = ($posisi_sebelumnya == 1)? $data->secure_jmlkiri+1 : $data->secure_jmlkiri;
 				$update_jmlkaki['secure_jmlkanan'] = ($posisi_sebelumnya == 2)? $data->secure_jmlkanan+1 : $data->secure_jmlkanan;
-				$this->db->where('secure_id', $data->secure_id);
+				// $this->db->where('secure_id', $data->secure_id);
 				echo "<pre> jumlahkaki";
 				print_r ($update_jmlkaki);
 				echo "</pre>";
@@ -145,7 +145,7 @@ class Welcome extends CI_Controller {
 							// Update Kaki karena sesuai dengan regulasi
 							$kaki['kaki_kiri'] 	= ($get_kaki->kaki_kiri-$regulasi_paket);
 							$kaki['kaki_kanan'] = ($get_kaki->kaki_kanan-$regulasi_paket);
-							$this->db->where('kaki_userid', $data->secure_id);
+							// $this->db->where('kaki_userid', $data->secure_id);
 							echo "<pre> kaki bawah";
 							print_r ($kaki);
 							echo "</pre>";
