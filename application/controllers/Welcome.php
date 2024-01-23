@@ -101,31 +101,22 @@ class Welcome extends CI_Controller {
 						$bv_update['bvjaringan_right'] = $jumlah_bv+$data_bv->bvjaringan_right;
 						$bv_update['bvjaringan_left'] = $data_bv->bvjaringan_left;			
 					}
-					// $this->db->where('bvjaringan_userid', $data->secure_id);
-					echo "<pre> bv_update";
-					print_r ($bv_update);
-					echo "</pre>";
-					// $this->db->update('master_bvjaringan', $bv_update);
+					$this->db->where('bvjaringan_userid', $data->secure_id);
+					$this->db->update('master_bvjaringan', $bv_update);
 				}
 				$get_kaki = $this->db->get_where('master_kaki', ['kaki_userid' => $data->secure_id])->row();
 				
 				$kaki['kaki_kiri'] 	= ($posisi_sebelumnya == 1)? ($get_kaki->kaki_kiri+$jumlah_bv) : $get_kaki->kaki_kiri;
 				$kaki['kaki_kanan'] = ($posisi_sebelumnya == 2)? ($get_kaki->kaki_kanan+$jumlah_bv) : $get_kaki->kaki_kanan;
 
-				// $this->db->where('kaki_userid', $data->secure_id);
-				// $this->db->update('master_kaki', $kaki);
-				echo "<pre> kaki atas";
-				print_r ($kaki);
-				echo "</pre>";
+				$this->db->where('kaki_userid', $data->secure_id);
+				$this->db->update('master_kaki', $kaki);
 				
 				// Update Jumlah Kaki Member
 				$update_jmlkaki['secure_jmlkiri'] = ($posisi_sebelumnya == 1)? $data->secure_jmlkiri+1 : $data->secure_jmlkiri;
 				$update_jmlkaki['secure_jmlkanan'] = ($posisi_sebelumnya == 2)? $data->secure_jmlkanan+1 : $data->secure_jmlkanan;
-				// $this->db->where('secure_id', $data->secure_id);
-				echo "<pre> jumlahkaki";
-				print_r ($update_jmlkaki);
-				echo "</pre>";
-				// $this->db->update('master_secure', $update_jmlkaki);
+				$this->db->where('secure_id', $data->secure_id);
+				$this->db->update('master_secure', $update_jmlkaki);
 
 
 				$this->db->where('paket_id', $data->secure_paket);
@@ -145,31 +136,27 @@ class Welcome extends CI_Controller {
 							// Update Kaki karena sesuai dengan regulasi
 							$kaki['kaki_kiri'] 	= ($get_kaki->kaki_kiri-$regulasi_paket);
 							$kaki['kaki_kanan'] = ($get_kaki->kaki_kanan-$regulasi_paket);
-							// $this->db->where('kaki_userid', $data->secure_id);
-							echo "<pre> kaki bawah";
-							print_r ($kaki);
-							echo "</pre>";
-							// $this->db->update('master_kaki', $kaki);
+							$this->db->where('kaki_userid', $data->secure_id);
+							$this->db->update('master_kaki', $kaki);
 
 							$presentase_bonus 	= $get_paket->paket_pasangan;
 							$flashout 					= $this->bonusmodel->cek_flashout_index($data->secure_id, $get_paket->paket_flashout);
 							if ( $flashout == TRUE ) {
 								if ($data->secure_status != ''){
 									if ($data->secure_access != 99){
-										// $this->bonusmodel->create_bonustemp('P', $data->secure_id, $presentase_bonus, $urutan_grade);
-										echo 'Add bonus P '.$data->secure_id.' '. $presentase_bonus.' '. $urutan_grade;
+										$this->bonusmodel->create_bonustemp('P', $data->secure_id, $presentase_bonus, $urutan_grade);
 										$urutan_grade++;
 									}else{
 										$inser['simpan_secureid'] = $data->secure_id;
 										$inser['simpan_amount'] = $presentase_bonus;
 										$inser['simpan_name'] = 'PASANGAN';
-										// $this->db->insert('master_simpan', $inser);
+										$this->db->insert('master_simpan', $inser);
 									}
 								}else{
 									$inser['simpan_secureid'] = $data->secure_id;
 									$inser['simpan_amount'] = $presentase_bonus;
 									$inser['simpan_name'] = 'PASANGAN';
-									// $this->db->insert('master_simpan', $inser);
+									$this->db->insert('master_simpan', $inser);
 								}
 							}else{
 								// berikan bonus evi
@@ -193,10 +180,7 @@ class Welcome extends CI_Controller {
 			
 			$no++;
 		}
-		// $this->db->insert_batch('master_bvhistori', $bv_history);
-		echo "<pre> bvhistory";
-		print_r ($bv_history);
-		echo "</pre>";
+		$this->db->insert_batch('master_bvhistori', $bv_history);
 		// insert Jurnal Bonus
 		// $this->officemodel->jurnalBKK(json_encode($sponsor),json_encode($pasangan));
 	}
