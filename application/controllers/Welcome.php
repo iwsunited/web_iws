@@ -172,8 +172,8 @@ class Welcome extends CI_Controller {
 					$bv_history[$nomer]['bvhistori_userid'] 	= $data->secure_id;
 					$bv_history[$nomer]['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
 					$bv_history[$nomer]['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
-					$bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s', strtotime('2024-01-22 15:33:49'));
-					$bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member IWS0075940';
+					$bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s', strtotime('2024-01-22 15:11:11'));
+					$bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member IWS0075925';
 					$nomer++;
 				}
 			}
