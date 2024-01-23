@@ -64,13 +64,13 @@ class Welcome extends CI_Controller {
 		}
 	}
 
-	public function tambah_bv_munggah($value='')
+	public function tambah_bv_munggahjashkajnxkjashdkahsdjakdjandajhdahn($value='')
 	{
 		// $this->bvmodel->insertBv('10','2000','801167','no');
 		$paket_user = 10;
 		$jumlah_bv = 2000;
 		$member_baru = 5805;
-		$the_paket = $this->db->get_where('master_paket', ['paket_id >=' => $paket_user, 'paket_active' => 'T'])->row(); 
+		 
 		$pasangan = array();
 
 		$nomer = 0;
