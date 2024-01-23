@@ -64,6 +64,145 @@ class Welcome extends CI_Controller {
 		}
 	}
 
+	public function tambah_bv_munggah($value='')
+	{
+		// $this->bvmodel->insertBv('10','2000','801167','no');
+		$paket_user = 10;
+		$jumlah_bv = 2000;
+		$member_baru = 801167;
+		$the_paket = $this->db->get_where('master_paket', ['paket_id >=' => $paket_user, 'paket_active' => 'T'])->row(); 
+		$pasangan = array();
+
+		$nomer = 0;
+		$bv_history = [];
+
+		$jaringan = $this->jaringanmodel->get_upline_keatas(5805);
+		
+		$no = 0;
+		$urutan_grade=1;
+		foreach ($jaringan as $data) {
+			// cek dia sudah ada record belum
+			$this->db->where('bvjaringan_userid', $data->secure_id);
+			$cek = $this->db->get('master_bvjaringan');
+			$claim_posisi[$no]['id'] = $data->secure_id;
+			$claim_posisi[$no]['posisi'] = $data->secure_posisi;
+			
+			if ($data->secure_id != $member_baru){
+				$posisi_sebelumnya = $claim_posisi[$no-1]['posisi'];
+				
+				// model update
+				if ($cek->num_rows() > 0){
+					$data_bv = $cek->row();
+					
+					if ($posisi_sebelumnya == 1){
+						$bv_update['bvjaringan_left'] = $jumlah_bv+$data_bv->bvjaringan_left;
+						$bv_update['bvjaringan_right'] = $data_bv->bvjaringan_right;
+					}else{
+						$bv_update['bvjaringan_right'] = $jumlah_bv+$data_bv->bvjaringan_right;
+						$bv_update['bvjaringan_left'] = $data_bv->bvjaringan_left;			
+					}
+					$this->db->where('bvjaringan_userid', $data->secure_id);
+					echo "<pre> bv_update";
+					print_r ($bv_update);
+					echo "</pre>";
+					// $this->db->update('master_bvjaringan', $bv_update);
+				}
+				$get_kaki = $this->db->get_where('master_kaki', ['kaki_userid' => $data->secure_id])->row();
+				
+				$kaki['kaki_kiri'] 	= ($posisi_sebelumnya == 1)? ($get_kaki->kaki_kiri+$jumlah_bv) : $get_kaki->kaki_kiri;
+				$kaki['kaki_kanan'] = ($posisi_sebelumnya == 2)? ($get_kaki->kaki_kanan+$jumlah_bv) : $get_kaki->kaki_kanan;
+
+				$this->db->where('kaki_userid', $data->secure_id);
+				// $this->db->update('master_kaki', $kaki);
+				echo "<pre> kaki atas";
+				print_r ($kaki);
+				echo "</pre>";
+				
+				// Update Jumlah Kaki Member
+				$update_jmlkaki['secure_jmlkiri'] = ($posisi_sebelumnya == 1)? $data->secure_jmlkiri+1 : $data->secure_jmlkiri;
+				$update_jmlkaki['secure_jmlkanan'] = ($posisi_sebelumnya == 2)? $data->secure_jmlkanan+1 : $data->secure_jmlkanan;
+				$this->db->where('secure_id', $data->secure_id);
+				echo "<pre> jumlahkaki";
+				print_r ($update_jmlkaki);
+				echo "</pre>";
+				// $this->db->update('master_secure', $update_jmlkaki);
+
+
+				$this->db->where('paket_id', $data->secure_paket);
+				$get_paket	= $this->db->get('master_paket')->row();
+				$regulasi_paket = $get_paket->paket_bvpair;
+				if ($regulasi_paket != 0){
+					// Menentukan jumlah perkalian BV baru dengan regulasi paket
+					$perkalian = ceil($jumlah_bv/$regulasi_paket);
+					$nomer_pas = 0;
+
+					for ($i=0; $i < $perkalian; $i++) { 
+						$get_kaki = $this->db->get_where('master_kaki', ['kaki_userid' => $data->secure_id])->row();
+						// cek apakah semua kaki bisa dikurangi regulasi
+						$cek_kaki_kiri = $get_kaki->kaki_kiri - $regulasi_paket;
+						$cek_kaki_kanan = $get_kaki->kaki_kanan - $regulasi_paket;
+						if (($cek_kaki_kiri >= 0) && ($cek_kaki_kanan >= 0)){
+							// Update Kaki karena sesuai dengan regulasi
+							$kaki['kaki_kiri'] 	= ($get_kaki->kaki_kiri-$regulasi_paket);
+							$kaki['kaki_kanan'] = ($get_kaki->kaki_kanan-$regulasi_paket);
+							$this->db->where('kaki_userid', $data->secure_id);
+							echo "<pre> kaki bawah";
+							print_r ($kaki);
+							echo "</pre>";
+							// $this->db->update('master_kaki', $kaki);
+
+							$presentase_bonus 	= $get_paket->paket_pasangan;
+							$flashout 					= $this->bonusmodel->cek_flashout_index($data->secure_id, $get_paket->paket_flashout);
+							if ( $flashout == TRUE ) {
+								if ($data->secure_status != ''){
+									if ($data->secure_access != 99){
+										// $this->bonusmodel->create_bonustemp('P', $data->secure_id, $presentase_bonus, $urutan_grade);
+										echo 'Add bonus P '.$data->secure_id.' '. $presentase_bonus.' '. $urutan_grade;
+										$urutan_grade++;
+									}else{
+										$inser['simpan_secureid'] = $data->secure_id;
+										$inser['simpan_amount'] = $presentase_bonus;
+										$inser['simpan_name'] = 'PASANGAN';
+										// $this->db->insert('master_simpan', $inser);
+									}
+								}else{
+									$inser['simpan_secureid'] = $data->secure_id;
+									$inser['simpan_amount'] = $presentase_bonus;
+									$inser['simpan_name'] = 'PASANGAN';
+									// $this->db->insert('master_simpan', $inser);
+								}
+							}else{
+								// berikan bonus evi
+								$this->db->where('bv_userid', $data->secure_id);
+								$bv_user_ini = $this->db->get('master_bv')->row()->bv_amount;
+								$limit = ($bv_user_ini >= 2000)? 7 : 5;
+								// harus ada perimbangan 16 orang kiri dan 16 orang kanan,, bukan penambahan di jalur pendek sebanyak 16 orang baru.
+								// $this->evimodel->give_evi($data->secure_id,$limit, $get_paket->paket_reward);
+							}
+						}
+					}
+					
+					$bv_history[$nomer]['bvhistori_userid'] 	= $data->secure_id;
+					$bv_history[$nomer]['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
+					$bv_history[$nomer]['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
+					$bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s', strtotime('2024-01-22 15:33:49'));
+					$bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member IWS0075940';
+					$nomer++;
+				}
+			}
+			
+			$no++;
+		}
+		// $this->db->insert_batch('master_bvhistori', $bv_history);
+		echo "<pre> bvhistory";
+		print_r ($bv_history);
+		echo "</pre>";
+		// insert Jurnal Bonus
+		// $this->officemodel->jurnalBKK(json_encode($sponsor),json_encode($pasangan));
+	}
+
+
+
 	public function hilangkan_history($value='')
 	{
 		// code...
