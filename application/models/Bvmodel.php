@@ -28,13 +28,17 @@ class Bvmodel extends CI_Model {
 		if ($cek_pangkat == 'no'){ //khusus selain upgrade pangkat pokoknya
 			$this->bonusmodel->add_bonus($user, $the_paket->paket_sponsor);
 		}
+
+		// Bonus Titik
+		$cek_generasi = $the_paket->paket_generasi;
+		$nominal_bonus = 5000;
 		if ($jumlah_bv == 2000){
-			$cek_titik = $the_paket->paket_titik;
-			$cek_generasi = $the_paket->paket_generasi;
-			if ($cek_titik > 0){
-				$this->bonus_titik($user->secure_id);
-			}
+			$nominal_bonus = 10000;
+		}else if ($jumlah_bv == 4000){
+			$nominal_bonus = 20000;
 		}
+		$this->bonus_titik($user->secure_id, $nominal_bonus);
+		
 
 		$sponsor['username'] = userdata(['secure_id' => $user->secure_sponsor])->secure_username;
 		$sponsor['nominal'] = $the_paket->paket_sponsor;
@@ -670,7 +674,7 @@ class Bvmodel extends CI_Model {
 		}
 	}
 
-	public function bonus_titik($secureid = '')
+	public function bonus_titik($secureid = '', $nominal_bonus = '')
 	{
 		$jaringan = $this->jaringanmodel->get_upline_keatas($secureid);
 		$int = 1;
@@ -681,7 +685,7 @@ class Bvmodel extends CI_Model {
 					$bepe = $this->db->get('master_bv')->row();
 					if (($bepe->bv_amount >= 1999 ) and ($bepe->bv_amount <= 2001 )){
 						$fromiws = userdata(['secure_id' => $secureid])->secure_username;
-						$this->isaldomodel->add_bonus($data->secure_id, '10000', 'TITIK',$fromiws);
+						$this->isaldomodel->add_bonus($data->secure_id, $nominal_bonus, 'TITIK',$fromiws);
 					}
 					$int += 1; // meskipun bv 1000 dia dihitung masuk tapi gak dapat bonus titik
 				}else{
