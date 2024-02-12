@@ -680,14 +680,16 @@ class Bvmodel extends CI_Model {
 	{
 		$jaringan = $this->jaringanmodel->get_upline_keatas($secureid);
 		$int = 1;
+		$jumlah_bonus_all = 0;
 		foreach ($jaringan as $data) {
 			if ($data->secure_id != $secureid){
-				if ($int <= 20){
+				if (($int <= 20) || ($jumlah_bonus_all <= 200000)){
 					$this->db->where('bv_userid', $data->secure_id);
 					$bepe = $this->db->get('master_bv')->row();
 					if (($bepe->bv_amount >= 1999 ) and ($bepe->bv_amount <= 2001 )){
 						$fromiws = userdata(['secure_id' => $secureid])->secure_username;
 						$this->isaldomodel->add_bonus($data->secure_id, $nominal_bonus, 'TITIK',$fromiws);
+						$jumlah_bonus_all += $nominal_bonus;
 					}
 					$int += 1; // meskipun bv 1000 dia dihitung masuk tapi gak dapat bonus titik
 				}else{
