@@ -31,15 +31,17 @@ class Bvmodel extends CI_Model {
 
 		// Bonus Titik
 		$cek_generasi = $the_paket->paket_generasi;
-		$nominal_bonus = 5000;
+		$nominal_bonus = 0; //5000
 		if ($jumlah_bv <= 1999){
-			$nominal_bonus = 5000;
+			$nominal_bonus = 0; //5000
 		}else if ($jumlah_bv <= 3999){
 			$nominal_bonus = 10000;
 		}else if ($jumlah_bv >= 4000){
-			$nominal_bonus = 20000;
+			$nominal_bonus = 0; //20000
 		}
-		$this->bonus_titik($user->secure_id, $nominal_bonus);
+		if ($nominal_bonus > 0){
+			$this->bonus_titik($user->secure_id, $nominal_bonus);
+		}
 		
 
 		$sponsor['username'] = userdata(['secure_id' => $user->secure_sponsor])->secure_username;
