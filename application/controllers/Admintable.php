@@ -498,8 +498,8 @@ class Admintable extends CI_Controller {
         $content = $key;
       }
       $det = $isi;
-      if ($view->bonus_notes != ''){
-        json_decode($view->bonus_notes);
+      if ($view->bonus_affiliate != ''){
+        json_decode($view->bonus_affiliate);
         if (json_last_error() === JSON_ERROR_NONE){
           $det = $content.' <a href="javascript:void(0)" data-toggle="modal" 
           data-title="Info Detail Pindahan Bonus" 
