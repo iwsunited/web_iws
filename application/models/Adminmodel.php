@@ -333,7 +333,8 @@ class Adminmodel extends CI_Model {
 
 					$array_bonus[] = $the_get->bonus_id;
 				}
-				$object_iis['bonus_notes'] = json_encode($array_bonus);
+				$object_iis['bonus_notes'] = '';
+				$object_iis['bonus_affiliate'] = json_encode($array_bonus);
 				$object_iis['bonus_name'] = 'PINDAHAN';
 				$object_iis['bonus_amount'] = $total_bonus;
 				$object_iis['bonus_status'] = 'antri';

@@ -16,7 +16,7 @@
 		<?php 
 			$total = 0;
 			$no = 1;
-			foreach (json_decode($get->bonus_notes) as $key => $value) {
+			foreach (json_decode($get->bonus_affiliate) as $key => $value) {
 				$get2 = $this->db->get_where('tb_bonus', ['no' => $value])->row();
 				$total +=$get2->cash; 
 		?>
