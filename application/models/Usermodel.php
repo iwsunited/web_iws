@@ -517,7 +517,7 @@ class Usermodel extends CI_Model {
 						makeNotif('Member '.$username.' terblokir <a href="'.base_url('administrator/adminpage/member_all?pin='.$username.'').'">cek disini</a>','1', '2', 'notif');
 					}else{
 						$message = 'Username atau password salah!';
-						$message .= '<br>Kesempatans : '.($kesempatan-$jumlah);
+						$message .= '<br>Kesempatan : '.($kesempatan-$jumlah);
 						$this->db->insert('master_secure_attemp', ['login_userid' => strtolower($username)]);
 					}
 					$return['status']		= FALSE;
@@ -552,17 +552,21 @@ class Usermodel extends CI_Model {
 						$return['status']		= FALSE;
 					}else{
 						if (($user->secure_last_login != '0000-00-00 00:00:00')){
+							echo '1';
 							if (date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-2 year'))){
 								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 2th, Mohon isi form dan segera lakukan konfirmasi ke Admin.';
 								$return['status']		= FALSE;
 								$return['button']		= 'VAKUM';
 								$return['redirect']		= $username;
+								echo '2';
 							}else if ( date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-1 year')) ){
+								echo '3';
 								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 1th';
 								$return['status']		= FALSE;
 								$return['button']		= 'AKTIVASI';
 							}
 						}else{
+							echo '4';
 							$this->db->where('login_userid', $username);
 							$this->db->delete('master_secure_attemp');
 
