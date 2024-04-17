@@ -517,7 +517,7 @@ class Usermodel extends CI_Model {
 						makeNotif('Member '.$username.' terblokir <a href="'.base_url('administrator/adminpage/member_all?pin='.$username.'').'">cek disini</a>','1', '2', 'notif');
 					}else{
 						$message = 'Username atau password salah!';
-						$message .= '<br>Kesempatan : '.($kesempatan-$jumlah);
+						$message .= '<br>Kesempatans : '.($kesempatan-$jumlah);
 						$this->db->insert('master_secure_attemp', ['login_userid' => strtolower($username)]);
 					}
 					$return['status']		= FALSE;
