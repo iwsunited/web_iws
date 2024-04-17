@@ -524,7 +524,6 @@ class Usermodel extends CI_Model {
 					$return['status']		= FALSE;
 					$return['message'] 		= $message;
 				}else{
-				// only for admin
 					$this->db->join('master_member', 'member_id = secure_member_id', 'left');
 					$this->db->where('secure_username', $username);
 					$only_admin = $this->db->get('master_secure')->row();
@@ -548,9 +547,13 @@ class Usermodel extends CI_Model {
 					$return['status']		= FALSE;
 				}else{
 					$user = $cek_user->row();
+					echo "<pre>";
+					print_r ($user);
+					echo "</pre>";
 					if ($user->secure_status == 'pasif'){
 						$return['message'] 		= 'User Anda Terblokir, Silahkan menghubungi Admin';
 						$return['status']		= FALSE;
+						$return['additional'] = 'pasip';
 					}else{
 						if (($user->secure_last_login != '0000-00-00 00:00:00')){
 							$return['additional'] = '1';
@@ -600,7 +603,7 @@ class Usermodel extends CI_Model {
 				'member_pass'	=> $data['member_pass'],
 				'type'				=> $data['type_user'],
 				'hak_access'	=> $data['access_id'],
-				'pin'	=> $data['pin']
+				'pin'					=> $data['pin']
 			);
 			
 			$data['session'] 	= $this->session->set_userdata($session);
