@@ -547,9 +547,7 @@ class Usermodel extends CI_Model {
 					$return['status']		= FALSE;
 				}else{
 					$user = $cek_user->row();
-					echo "<pre>";
-					print_r ($user);
-					echo "</pre>";
+					$return['additional'] = $user;
 					if ($user->secure_status == 'pasif'){
 						$return['message'] 		= 'User Anda Terblokir, Silahkan menghubungi Admin';
 						$return['status']		= FALSE;
