@@ -482,7 +482,7 @@
           data: $('#formLogin').serialize(),
         })
         .done(function( data ) {
-          $('input[name=csrf_iws]').val( data.csrf_data );
+          console.log(data);
           if (data.status == false){
             if (data.button == 'AKTIVASI'){
               Swal.fire({
