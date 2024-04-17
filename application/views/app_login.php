@@ -484,7 +484,6 @@
           data: $('#formLogin').serialize(),
         })
         .done(function( data ) {
-          console.log(data);
           if (data.status == false){
             if (data.button == 'AKTIVASI'){
               Swal.fire({
@@ -529,10 +528,11 @@
               showConfirmButton: false,
               timer: 1500
             });
+            console.log(data);
             if (data.redirect != ''){
               window.location.href = '<?=base_url('page/index')?>';
             }else{
-              location.reload();
+              // location.reload();
             }
           }
 
