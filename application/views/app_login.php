@@ -201,7 +201,7 @@
                         <label for="text-password">Serial</label>
                       </div>
                       <div class="form-floating mb-3">
-                        <input type="date" name="serial" class="form-control form-input-bg" id="text-tgllhr"  required=""  placeholder="Tanggal Lahir">
+                        <input type="date" name="tanggal" class="form-control form-input-bg" id="text-tgllhr"  required=""  placeholder="Tanggal Lahir">
                         <label for="text-tgllhr">Tanggal Lahir</label>
                       </div>
                       <div class="div-notice" style="font-size:12px" onClick="showmodalaktivasi2()" style="cursor:pointer;">
