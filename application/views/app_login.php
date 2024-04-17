@@ -526,13 +526,13 @@
               icon: 'success',
               title: data.message,
               showConfirmButton: false,
-              timer: 1500
+              timer: 3500
             });
             console.log(data);
             if (data.redirect != ''){
               window.location.href = '<?=base_url('page/index')?>';
             }else{
-              // location.reload();
+              location.reload();
             }
           }
 
