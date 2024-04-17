@@ -547,28 +547,22 @@ class Usermodel extends CI_Model {
 					$return['status']		= FALSE;
 				}else{
 					$user = $cek_user->row();
-					$return['additional'] = $user;
 					if ($user->secure_status == 'pasif'){
 						$return['message'] 		= 'User Anda Terblokir, Silahkan menghubungi Admin';
 						$return['status']		= FALSE;
-						$return['additional'] = 'pasip';
 					}else{
 						if (($user->secure_last_login != '0000-00-00 00:00:00')){
-							$return['additional'] = '1';
 							if (date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-2 year'))){
 								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 2th, Mohon isi form dan segera lakukan konfirmasi ke Admin.';
 								$return['status']		= FALSE;
 								$return['button']		= 'VAKUM';
 								$return['redirect']		= $username;
-								$return['additional'] = '2';
 							}else if ( date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-1 year')) ){
-								$return['additional'] = '3';
 								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 1th';
 								$return['status']		= FALSE;
 								$return['button']		= 'AKTIVASI';
 							}
 						}else{
-							$return['additional'] = '4';
 							$this->db->where('login_userid', $username);
 							$this->db->delete('master_secure_attemp');
 
