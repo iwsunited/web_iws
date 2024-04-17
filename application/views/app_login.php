@@ -191,7 +191,7 @@
                 <div class="card">
                   <div class="card-body">
                     <h2>Aktivasi Ulang Akun IWS</h2>
-                    <form class="form-horizontal mt-4 pt-4 needs-validation" id="formReActivasi" novalidate="" method="POST">
+                    <form class="form-horizontal mt-4 pt-4 needs-validation" id="formVakum" novalidate="" method="POST">
                       <div class="form-floating mb-3">
                         <input type="text" name="pin" class="form-control text-uppercase form-input-bg" id="tb-pin" value="<?=$this->input->get('vakum')?>" required="">
                         <label for="tb-pin">ID. Member</label>
