@@ -530,7 +530,7 @@
             if (data.redirect != ''){
               window.location.href = '<?=base_url('page/index')?>';
             }else{
-              location.reload();
+              // location.reload();
             }
           }
 
