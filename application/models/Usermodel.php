@@ -551,13 +551,13 @@ class Usermodel extends CI_Model {
 						$return['message'] 		= 'User Anda Terblokir, Silahkan menghubungi Admin';
 						$return['status']		= FALSE;
 					}else{
-						if (($user->secure_last_login != '0000-00-00 00:00:00') && ( date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-1 year')) )){
+						if (($user->secure_last_login != '0000-00-00 00:00:00')){
 							if (date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-2 year'))){
 								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 2th, Mohon isi form dan segera lakukan konfirmasi ke Admin.';
 								$return['status']		= FALSE;
 								$return['button']		= 'VAKUM';
 								$return['redirect']		= $username;
-							}else{
+							}else if ( date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-1 year')) ){
 								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 1th';
 								$return['status']		= FALSE;
 								$return['button']		= 'AKTIVASI';
