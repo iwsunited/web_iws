@@ -464,6 +464,7 @@ class Usermodel extends CI_Model {
 		$data['type_user']		= 'member';
 		$return['redirect'] 		= '';
 		$kesempatan = option('login_attemp');
+		$return['additional'] = 0;
 
 		$explode 	= explode('IWS', strtoupper($username)) ;
 		if (count( $explode ) == 2 ) {
@@ -552,21 +553,21 @@ class Usermodel extends CI_Model {
 						$return['status']		= FALSE;
 					}else{
 						if (($user->secure_last_login != '0000-00-00 00:00:00')){
-							echo '1';
+							$return['additional'] = '1';
 							if (date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-2 year'))){
 								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 2th, Mohon isi form dan segera lakukan konfirmasi ke Admin.';
 								$return['status']		= FALSE;
 								$return['button']		= 'VAKUM';
 								$return['redirect']		= $username;
-								echo '2';
+								$return['additional'] = '2';
 							}else if ( date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-1 year')) ){
-								echo '3';
+								$return['additional'] = '3';
 								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 1th';
 								$return['status']		= FALSE;
 								$return['button']		= 'AKTIVASI';
 							}
 						}else{
-							echo '4';
+							$return['additional'] = '4';
 							$this->db->where('login_userid', $username);
 							$this->db->delete('master_secure_attemp');
 
