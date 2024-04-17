@@ -260,7 +260,7 @@ class Usermodel extends CI_Model {
 		$this->form_validation->set_rules('pin', 'PIN', 'trim|required|min_length[10]');
 		$this->form_validation->set_rules('serial', 'SERIAL', 'trim|required|min_length[8]');
 		$this->form_validation->set_rules('tanggal', 'Tanggal Lahir', 'trim|required');
-		$this->form_validation->set_rules('ibu_kandung', 'Nama Ibu Kandung', 'trim|required');
+		$this->form_validation->set_rules('ibu_kandung', 'Nama Ibu Kandung', 'trim');
 
 		if ($this->form_validation->run() == false) {
 			$return['status'] = false;
@@ -271,7 +271,9 @@ class Usermodel extends CI_Model {
 		$this->db->where('secure_username', strtoupper(post('pin')) );
 		$this->db->where('UPPER(secure_serial)', strtoupper(post('serial')) );
 		$this->db->where('member_tanggallahir', date('Y-m-d', strtotime(post('tanggal'))) );
-		$this->db->where('UPPER(member_nama_ibu)', strtoupper(post('ibu_kandung')) );
+		if (post("ibu_kandung") != ''){
+			$this->db->where('UPPER(member_nama_ibu)', strtoupper(post('ibu_kandung')) );
+		}
 		$get_anggota = $this->db->get('master_secure');
 
 		if ($get_anggota->num_rows() == 0){
