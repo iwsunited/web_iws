@@ -464,7 +464,6 @@ class Usermodel extends CI_Model {
 		$data['type_user']		= 'member';
 		$return['redirect'] 		= '';
 		$kesempatan = option('login_attemp');
-		$return['additional'] = 0;
 
 		$explode 	= explode('IWS', strtoupper($username)) ;
 		if (count( $explode ) == 2 ) {
@@ -551,7 +550,7 @@ class Usermodel extends CI_Model {
 						$return['message'] 		= 'User Anda Terblokir, Silahkan menghubungi Admin';
 						$return['status']		= FALSE;
 					}else{
-						if (($user->secure_last_login != '0000-00-00 00:00:00')){
+						if (($user->secure_last_login != '0000-00-00 00:00:00') && ( date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-1 year')) )){
 							if (date('Y-m-d', strtotime($user->secure_last_login)) <= date('Y-m-d', strtotime('-2 year'))){
 								$return['message'] 		= 'Anda sudah tidak pernah login lebih dari 2th, Mohon isi form dan segera lakukan konfirmasi ke Admin.';
 								$return['status']		= FALSE;
