@@ -54,9 +54,11 @@ class Shopmodel extends CI_Model {
 			}
 
 			foreach ($this->cart->contents() as $caripaket){
-				if ($caripaket['paket'] != ''){
-					$return['status'] = false;
-					$return['message'] = 'Hanya bisa membeli 1 jenis paket join saja.';
+				if (isset($caripaket['paket'])){
+					if ($caripaket['paket'] != ''){
+						$return['status'] = false;
+						$return['message'] = 'Hanya bisa membeli 1 jenis paket join saja.';
+					}
 				}
 			}
 
