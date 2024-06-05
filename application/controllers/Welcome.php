@@ -21,7 +21,10 @@ class Welcome extends CI_Controller {
 
 	public function kirim_wa($value='')
 	{
-		$this->whatsapp->send('085157511818','Test kirim WA!');
+		$a = $this->whatsapp->send('085157511818','Test kirim WA!');
+		echo "<pre>";
+		print_r ($a);
+		echo "</pre>";
 	}
 	
 	public function ok2(){
