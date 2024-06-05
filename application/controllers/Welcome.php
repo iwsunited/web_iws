@@ -18,6 +18,11 @@ class Welcome extends CI_Controller {
 	 * map to /index.php/welcome/<method_name>
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
+
+	public function kirim_wa($value='')
+	{
+		$this->whatsapp->send('085157511818','Test kirim WA!');
+	}
 	
 	public function ok2(){
 		$this->db->order_by('pin_id','desc');
