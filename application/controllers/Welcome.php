@@ -19,12 +19,15 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function kirim_wa($value='')
+	public function check($value='')
 	{
-		$a = $this->whatsapp->send('85157511818','Test kirim WA!');
-		echo "<pre>";
-		print_r ($a);
-		echo "</pre>";
+		echo phpinfo();
+	}
+
+	public function bca($value='')
+	{
+		$this->load->library('bcaapi2');
+		$this->bcaapi2->get_token();
 	}
 	
 	public function ok2(){
