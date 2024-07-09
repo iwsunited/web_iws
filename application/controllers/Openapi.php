@@ -49,9 +49,9 @@ class Openapi extends CI_Controller {
 		echo "</pre>";
 
 		if ($timestamp == ''){
-			$client_key = $header['X_CLIENT_KEY'];
-			$timestamp = $header['X_TIMESTAMP'];
-			$private = $header['X_Private_Key'];
+			$client_key = $header['X-CLIENT-KEY'];
+			$timestamp = $header['X-TIMESTAMP'];
+			$private = $header['X-Private-Key'];
 
 			if ($client_key != $this->client_secret){
 				$returns['responseCode'] = 4017100;
