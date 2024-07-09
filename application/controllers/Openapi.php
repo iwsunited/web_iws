@@ -49,8 +49,8 @@ class Openapi extends CI_Controller {
 		echo "</pre>";
 
 		if ($timestamp == ''){
-			$client_key = $header['X-CLIENT-KEY'];
-			$timestamp = $header['X-TIMESTAMP'];
+			$client_key = $header['X-Client-Key'];
+			$timestamp = $header['X-Timestamp'];
 			$private = $header['X-Private-Key'];
 
 			if ($client_key != $this->client_secret){
