@@ -10,6 +10,11 @@ class Mainmodel extends CI_Model {
 		
 	}
 
+	public function hapus_bcahit($value='')
+	{
+		$this->db->truncate('master_bcahit');
+	}
+
 	public function clearTemporaryEvi($value='')
 	{
 		$data_temp = $this->db->get('master_evitemp')->result_array();
