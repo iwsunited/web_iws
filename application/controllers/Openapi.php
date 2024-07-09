@@ -25,12 +25,26 @@ class Openapi extends CI_Controller {
       return $date;
   }
 
+  function getRequestHeaders() {
+    $headers = array();
+    foreach($_SERVER as $key => $value) {
+        if (substr($key, 0, 5) <> 'HTTP_') {
+            continue;
+        }
+        $header = str_replace(' ', '-', ucwords(str_replace('_', ' ', strtolower(substr($key, 5)))));
+        $headers[$header] = $value;
+    }
+    return $headers;
+	}
+
+
+
   public function make_signature($timestamp='',$return = 'echo')
 	{
-		$header = apache_request_headers();
+		// $header = apache_request_headers();
 		$lanjut = true;
 		echo "<pre>";
-		print_r ($header);
+		print_r ($this->getRequestHeaders());
 		echo "</pre>";
 		if ($timestamp == ''){
 			$client_key = $header['X-CLIENT-KEY'];
