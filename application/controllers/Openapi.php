@@ -41,14 +41,13 @@ class Openapi extends CI_Controller {
 
   public function make_signature($timestamp='',$return = 'echo')
 	{
-		// $header = apache_response_headers();
+		$header = apache_request_headers();
 		$lanjut = true;
-		echo "<pre>";
-		// print_r ($header);
+		echo "HEADER <pre>";
+		print_r ($header);
 		echo "</pre>";
-
-		echo "<pre>";
-		print_r (headers_list());
+		echo "GETALL <pre>";
+		print_r (getallheaders());
 		echo "</pre>";
 		if ($timestamp == ''){
 			$client_key = $header['X-CLIENT-KEY'];
