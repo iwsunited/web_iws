@@ -44,10 +44,14 @@ class Openapi extends CI_Controller {
 		$header = apache_request_headers();
 		$lanjut = true;
 
+		echo "<pre>";
+		print_r ($header);
+		echo "</pre>";
+
 		if ($timestamp == ''){
-			$client_key = $header['X-CLIENT-KEY'];
-			$timestamp = $header['X-TIMESTAMP'];
-			$private = $header['X-Private-Key'];
+			$client_key = $header['X_CLIENT_KEY'];
+			$timestamp = $header['X_TIMESTAMP'];
+			$private = $header['X_Private_Key'];
 
 			if ($client_key != $this->client_secret){
 				$returns['responseCode'] = 4017100;
