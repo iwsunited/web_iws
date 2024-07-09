@@ -43,7 +43,9 @@ class Openapi extends CI_Controller {
 	{
 		$header = getallheaders();
 		$lanjut = true;
-		
+		echo "<pre>";
+		print_r ($header);
+		echo "</pre>";
 		if ($timestamp == ''){
 			$client_key = $header['X-CLIENT-KEY'];
 			$timestamp = $header['X-TIMESTAMP'];
