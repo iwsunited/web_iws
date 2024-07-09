@@ -25,28 +25,10 @@ class Openapi extends CI_Controller {
       return $date;
   }
 
-  function getRequestHeaders() {
-    $headers = array();
-    foreach($_SERVER as $key => $value) {
-        if (substr($key, 0, 5) <> 'HTTP_') {
-            continue;
-        }
-        $header = str_replace(' ', '-', ucwords(str_replace('_', ' ', strtolower(substr($key, 5)))));
-        $headers[$header] = $value;
-    }
-    return $headers;
-	}
-
-
-
   public function make_signature($timestamp='',$return = 'echo')
 	{
 		$header = getallheaders();
 		$lanjut = true;
-
-		echo "<pre>";
-		print_r ($header);
-		echo "</pre>";
 
 		if ($timestamp == ''){
 			$client_key = $header['X-Client-Key'];
@@ -86,12 +68,12 @@ class Openapi extends CI_Controller {
 
 	public function token()
 	{
-		$header = apache_request_headers();
+		$header = getallheaders();
 
-		$timestamp = $header['X-TIMESTAMP'];
-		$client_key = $header['X-CLIENT-KEY'];
-		$signature = $header['X-SIGNATURE'];
-		
+		$timestamp = $header['X-Timestamp'];
+		$client_key = $header['X-Client-Key'];
+		$signature = $header['X-Signature'];
+
 		$verif = $this->verify($client_key,$timestamp,$signature);
 
 		header('Content-Type: application/json');
