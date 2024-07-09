@@ -245,8 +245,9 @@ class Openapi extends CI_Controller {
 	  		$lanjut = false;
 			}
 			// Cek EXTERNAL_ID disesuaikan dengan master_bcahit
-			$header = apache_request_headers();
-			$external = $this->db->get_where('master_bcahit', ['bcahit_external_id' => $header['X-EXTERNAL-ID']]);
+			$header = getallheaders();
+
+			$external = $this->db->get_where('master_bcahit', ['bcahit_external_id' => $header['X-External-Id']]);
 			if ($external->num_rows() > 0){
 				$output["responseCode"] 		= "4092400";
 	  		$output["responseMessage"] 	= "Conflict";
@@ -254,7 +255,7 @@ class Openapi extends CI_Controller {
 	  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "X-EXTERNAL-ID tidak boleh sama";
 	  		$lanjut = false;
 			}else{
-				$hit['bcahit_external_id'] = $header['X-EXTERNAL-ID'];
+				$hit['bcahit_external_id'] = $header['X-External-Id'];
 				$hit['bcahit_header'] = json_encode($header);
 				$hit['bcahit_data'] = json_encode($post);
 				$this->db->insert('master_bcahit', $hit);
@@ -449,12 +450,12 @@ class Openapi extends CI_Controller {
 	{
 		$json = file_get_contents('php://input');
 		$post = json_decode($json);
-		$header = apache_request_headers();
+		$header = getallheaders();
 		$mbayar = $post->paidAmount->value;
 		$lanjut = true;
 		
 		if (isset($post->paymentRequestId)){
-			$extraID = $this->db->get_where('master_bcahit', ['bcahit_external_id' => $header['X-EXTERNAL-ID'],'bcahit_paymentRequestId' => $post->paymentRequestId]);
+			$extraID = $this->db->get_where('master_bcahit', ['bcahit_external_id' => $header['X-External-Id'],'bcahit_paymentRequestId' => $post->paymentRequestId]);
 			if ($extraID->num_rows() > 0){
 				$output["responseCode"] 		= "4042518";
 	  		$output["responseMessage"] 	= "Inconsistent Request";
@@ -463,7 +464,7 @@ class Openapi extends CI_Controller {
 	  		$lanjut = false;
 
 			}else{
-				$hit['bcahit_external_id'] = $header['X-EXTERNAL-ID'];
+				$hit['bcahit_external_id'] = $header['X-External-Id'];
 				$hit['bcahit_paymentRequestId'] = $post->paymentRequestId;
 				$hit['bcahit_header'] = json_encode($header);
 				$hit['bcahit_data'] = json_encode($post);
@@ -754,7 +755,7 @@ class Openapi extends CI_Controller {
 			}
 		}
 			
-	  $output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s", $header['X-PARTNER-ID']);
+	  $output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s", $header['X-Partner-Id']);
 		$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
 		$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 		$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
@@ -771,12 +772,12 @@ class Openapi extends CI_Controller {
 	{
 		$json = file_get_contents('php://input');
 		$post = json_decode($json);
-		$header = apache_request_headers();
+		$header = getallheaders();
 		$harga_total = 0;
 		$statusBayar = 'Failed';
 		$statusBayarInd = 'Batal';
 
-		$hit['bcahit_external_id'] = $header['X-EXTERNAL-ID'];
+		$hit['bcahit_external_id'] = $header['X-External-Id'];
 		$hit['bcahit_header'] = json_encode($header);
 		$hit['bcahit_data'] = json_encode($post);
 		$this->db->insert('master_bcahit', $hit);		
@@ -923,7 +924,7 @@ class Openapi extends CI_Controller {
 		$payID = (isset($post->paymentRequestId))?$post->paymentRequestId : '';
 		
 
-		$output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s", $header['X-PARTNER-ID']);
+		$output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s", $header['X-Partner-Id']);
 		$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
 		$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 		$output["virtualAccountData"]["inquiryRequestId"] 					= $reqID;
