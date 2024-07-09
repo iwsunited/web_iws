@@ -1,0 +1,50 @@
+<?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+
+class Widgetmodel extends CI_Model {
+
+	public $variable;
+
+	public function __construct()
+	{
+		parent::__construct();
+    $this->load->library('whatsapp');
+	}
+
+	public function get_balance($value='')
+	{
+    $wa = $this->whatsapp->info();
+    if ($wa->result != 'false'){
+    	return uang($wa->balance);
+    }else{
+    	return 'InActive';
+    }
+	}
+
+	public function get_date($value='')
+	{
+		$wa = $this->whatsapp->info();
+		if ($wa->result != 'false'){
+    	return date('d F Y', strtotime($wa->devices[0]->expired));
+    }else{
+    	return '-';
+    }
+		
+	}
+
+	public function wa($by='')
+	{
+		if($by != ''){
+			if ($by == 'terkirim'){
+				$this->db->where('wa_status', 'sent - Kirim pesan sukses!');
+			}else{
+				$this->db->where('wa_status !=', 'sent - Kirim pesan sukses!');
+			}
+		}
+		$this->db->select('count(wa_id) as jml, wa_status');
+		return $this->db->get('master_wa')->row()->jml;
+	}
+
+}
+
+/* End of file  */
+/* Location: ./application/models/ */

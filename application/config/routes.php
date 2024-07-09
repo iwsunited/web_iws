@@ -33,6 +33,12 @@ $route['usermodal/(:any)'] 					= 'user/modal/$1';
 $route['undangan/(:any)'] 					= 'main/index/undangan/$1';
 $route['undangan/pay/(:any)'] 			= 'main/index/undangan/pay/$1';
 
+$route['openapi/v1.0/utilities/signature-auth'] 			= 'openapi/make_signature/';
+$route['openapi/v1.0/access-token/b2b'] 				= 'openapi/token/';
+$route['openapi/v1.0/transfer-va/inquiry'] 			= 'openapi/inquiry/';
+$route['openapi/v1.0/transfer-va/payment'] 			= 'openapi/pay_va/';
+$route['openapi/v1.0/transfer-va/status'] 			= 'openapi/status/';
+
 $route['default_controller'] = 'main';
 $route['404_override'] = 'main/empatkosongempat';
 $route['translate_uri_dashes'] = FALSE;
