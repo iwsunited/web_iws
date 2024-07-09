@@ -25,6 +25,49 @@ class Openapi extends CI_Controller {
       return $date;
   }
 
+  public function make_signature($timestamp='',$return = 'echo')
+	{
+		$header = apache_request_headers();
+		$lanjut = true;
+		echo "<pre>";
+		print_r ($header);
+		echo "</pre>";
+		if ($timestamp == ''){
+			$client_key = $header['X-CLIENT-KEY'];
+			$timestamp = $header['X-TIMESTAMP'];
+			$private = $header['Private_Key'];
+
+			if ($client_key != $this->client_secret){
+				$returns['responseCode'] = 4017100;
+				$returns['responseMessage'] = 'Unauthorized. [Unknown client]';
+
+				echo json_encode($returns);
+				$lanjut = false;
+			}
+
+			if ($private != $this->private_key){
+				$returns['responseCode'] = 5000000;
+				$returns['responseMessage'] = 'Internal Server Error';
+
+				echo json_encode($returns);
+				$lanjut = false;
+			}
+		}
+
+		if ($lanjut){
+			$data = $this->client_id."|".$timestamp;
+			$privateKeyId = openssl_pkey_get_private(file_get_contents('./private_key.pem'));
+			openssl_sign($data, $signature, $privateKeyId, 'RSA-SHA256');
+			openssl_free_key($privateKeyId);
+			$ret['signature'] = base64_encode( $signature );
+			if ($return == 'echo'){
+				echo json_encode($ret);
+			}else{
+				return base64_encode( $signature );
+			}
+		}
+	}
+
 	public function token()
 	{
 		$header = apache_request_headers();
@@ -73,48 +116,6 @@ class Openapi extends CI_Controller {
 			// $this->whatsapp->send('85157511818','BCA Error, gak bisa get token');
 		// }
 		echo json_encode($return, JSON_PRETTY_PRINT);	
-	}
-
-	public function make_signature($timestamp='',$return = 'echo')
-	{
-		$header = apache_request_headers();
-		
-		$lanjut = true;
-		
-		if ($timestamp == ''){
-			$client_key = $header['X-CLIENT-KEY'];
-			$timestamp = $header['X-TIMESTAMP'];
-			$private = $header['Private_Key'];
-
-			if ($client_key != $this->client_secret){
-				$returns['responseCode'] = 4017100;
-				$returns['responseMessage'] = 'Unauthorized. [Unknown client]';
-
-				echo json_encode($returns);
-				$lanjut = false;
-			}
-
-			if ($private != $this->private_key){
-				$returns['responseCode'] = 5000000;
-				$returns['responseMessage'] = 'Internal Server Error';
-
-				echo json_encode($returns);
-				$lanjut = false;
-			}
-		}
-
-		if ($lanjut){
-			$data = $this->client_id."|".$timestamp;
-			$privateKeyId = openssl_pkey_get_private(file_get_contents('./private_key.pem'));
-			openssl_sign($data, $signature, $privateKeyId, 'RSA-SHA256');
-			openssl_free_key($privateKeyId);
-			$ret['signature'] = base64_encode( $signature );
-			if ($return == 'echo'){
-				echo json_encode($ret);
-			}else{
-				return base64_encode( $signature );
-			}
-		}
 	}
 
 	public function verify($client_key,$timestamp,$signature)
