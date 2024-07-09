@@ -41,7 +41,7 @@ class Openapi extends CI_Controller {
 
   public function make_signature($timestamp='',$return = 'echo')
 	{
-		$header = getallheaders();
+		$header = apache_response_headers();
 		$lanjut = true;
 		echo "<pre>";
 		print_r ($header);
