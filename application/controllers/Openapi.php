@@ -164,8 +164,8 @@ class Openapi extends CI_Controller {
 			$ret = false;  
 		}else{
 			$ret = true;
-			// $this->db->where('token_access', $token);
-			// $this->db->delete('master_api_token');
+			$this->db->where('token_access', $token);
+			$this->db->delete('master_api_token');
 		}
 
 		return $ret;
@@ -182,6 +182,7 @@ class Openapi extends CI_Controller {
 		if (!json_decode($cek_1)->status){
 			echo $cek_1;
 			$inquiryStatus = false;
+			$lanjut = false;
 		}else{
 			$json = file_get_contents('php://input');
 			$post = json_decode($json);
