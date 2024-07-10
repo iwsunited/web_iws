@@ -787,163 +787,169 @@ class Openapi extends CI_Controller {
 		$statusBayar = 'Failed';
 		$statusBayarInd = 'Batal';
 
-		$hit['bcahit_external_id'] = $header['X-External-Id'];
-		$hit['bcahit_header'] = json_encode($header);
-		$hit['bcahit_data'] = json_encode($post);
-		$this->db->insert('master_bcahit', $hit);		
-
-		$output["virtualAccountData"]["paymentFlagStatus"]	= "01";
-
-		if (substr($post->customerNo, 0,1) == '9'){ //khusus skincare
-			$nomerID = substr($post->customerNo, 1,7);
-			$this->db->join('sc_user', 'user_id = order_user', 'left');
-			$this->db->where('order_id', $nomerID);
-			$get = $this->db->get('sc_order');
-
-			$output["responseCode"] 		= "2002600";
-  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-
-			if ($get->num_rows() > 0){
-				$data_sale = $get->row();
-				$harga_total = $data_sale->order_total;
-				$statusBayar = ($data_sale->sale_status == 'batal')? 'Failed' : $data_sale->sale_status;
-				$statusBayarInd = ($data_sale->sale_status == 'batal')? 'Batal' : $data_sale->sale_status;
-				$statusBayar = ($statusBayar == 'success')? 'Sukses' : $statusBayar;
-				$statusBayarInd = ($statusBayarInd == 'success')? 'Sukses' : $statusBayarInd;
-
-		    $output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->user_name, 0, 30);
-				$output["responseCode"] 																		= "2002500";
-			  $output["responseMessage"] 																	= "Successful";
-			  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
-				$output["virtualAccountData"]["paymentFlagReason"]['english'] = $statusBayar;
-				$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = $statusBayarInd;
-				if ($statusBayar == 'Failed'){
-					$harga_total = 0;
-				}
-		  }
-		}else if (substr($post->customerNo, 0,1) == '6'){ //khusus topup
-			$nomerID = $post->customerNo;
-			$namauser = substr($post['customerNo'], 1,7);
-			$this->db->order_by('topup_id', 'desc');
-			$this->db->where('topup_status', 'pending');
-			$this->db->where('topup_paymentdata', $nomerID);
-			$get = $this->db->get('master_topup');
-
-			$output["responseCode"] 		= "2002600";
-  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
-
-			if ($get->num_rows() > 0){
-				// Return True
-				$data_topup = $get->row();
-				$harga_total = $data_topup->topup_amount+1000;
-				$statusBayar = ($data_topup->topup_status == 'failed')? 'Failed' : $data_topup->topup_status;
-				$statusBayarInd = ($data_topup->topup_status == 'failed')? 'Batal' : $data_topup->topup_status;
-				$statusBayar = ($statusBayar == 'success')? 'Sukses' : $statusBayar;
-				$statusBayarInd = ($statusBayarInd == 'success')? 'Sukses' : $statusBayarInd;
-
-				$output["virtualAccountData"]["virtualAccountName"] 				= 'IWS'.substr($namauser, 0, 30);
-				$output["responseCode"] 																		= "2002500";
-			  $output["responseMessage"] 																	= "Successful";
-			  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
-				$output["virtualAccountData"]["paymentFlagReason"]['english'] = $statusBayar;
-				$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = $statusBayarInd;
-				if ($statusBayar == 'Failed'){
-					$harga_total = 0;
-				}
-		  }
-		}else if (substr($post->customerNo, 0,1) == '1'){ //khusus registrasi
-			$nomerID = substr($post->customerNo, 1,7);
-			$this->db->join('master_secure', 'secure_id = formregis_secureid', 'left');
-			$this->db->join('master_member', 'secure_member_id = member_id', 'left');
-			$this->db->where('formregis_secureid', $nomerID);
-			$get = $this->db->get('master_formregis');
-
-			$output["responseCode"] 		= "2002600";
-  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
-
-	    if ($get->num_rows() > 0){
-				$data_regis = $get->row();
-				$statusBayar = ($data_regis->formregis_status == 'failed')? 'Failed' : $data_regis->formregis_status;
-				$statusBayarInd = ($data_regis->formregis_status == 'failed')? 'Batal' : $data_regis->formregis_status;
-				$statusBayar = ($statusBayar == 'success')? 'Sukses' : $statusBayar;
-				$statusBayarInd = ($statusBayarInd == 'success')? 'Sukses' : $statusBayarInd;
-				$harga_total = 100000;
-				$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_regis->member_nama, 0, 30);
-				$output["responseCode"] 																		= "2002500";
-			  $output["responseMessage"] 																	= "Successful";
-			  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
-				$output["virtualAccountData"]["paymentFlagReason"]['english'] = $statusBayar;
-				$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = $statusBayarInd;
-				if ($statusBayar == 'Failed'){
-					$harga_total = 0;
-				}
-		  }
+		$cek_1 = $this->cek_auth();
+		if (!json_decode($cek_1)->status){
+			echo $cek_1;
 		}else{
-  		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
-			$this->db->join('master_member', 'secure_member_id = member_id', 'left');
-			$this->db->where('sale_id', $post->customerNo);
-			$get = $this->db->get('master_sale');
 
-			$output["responseCode"] 		= "2002600";
-  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
-  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+			$hit['bcahit_external_id'] = $header['X-External-Id'];
+			$hit['bcahit_header'] = json_encode($header);
+			$hit['bcahit_data'] = json_encode($post);
+			$this->db->insert('master_bcahit', $hit);		
 
-			if ($get->num_rows() > 0){
-				$data_sale = $get->row();
-				
-				$sale_price = $data_sale->sale_price;
-	    	$sale_ongkir = $data_sale->sale_ongkir;
+			$output["virtualAccountData"]["paymentFlagStatus"]	= "01";
 
-				if ($data_sale->sale_discount != 0){
-	        $this->db->where('voucher_code', $data_sale->sale_voucher);
-	        $this->db->where('voucher_status', 'T');
-	        $voucher = $this->db->get('master_voucher')->row();
-	        if ($voucher->voucher_type == 'free_ongkir'){
-	          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
-	          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
-	        }else if ($voucher->voucher_type == 'minus_sale'){
-	          $sale_price = $sale_price - $data_sale->sale_discount;
-	        }
-	      }
-				$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
-				$statusBayar = ($data_sale->sale_status == 'batal')? 'Failed' : $data_sale->sale_status;
-				$statusBayarInd = ($data_sale->sale_status == 'batal')? 'Batal' : $data_sale->sale_status;
-				$statusBayar = ($statusBayar == 'success')? 'Sukses' : $statusBayar;
-				$statusBayarInd = ($statusBayarInd == 'success')? 'Sukses' : $statusBayarInd;
+			if (substr($post->customerNo, 0,1) == '9'){ //khusus skincare
+				$nomerID = substr($post->customerNo, 1,7);
+				$this->db->join('sc_user', 'user_id = order_user', 'left');
+				$this->db->where('order_id', $nomerID);
+				$get = $this->db->get('sc_order');
 
-				$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->member_nama, 0, 30);
-				$output["responseCode"] 																		= "2002500";
-			  $output["responseMessage"] 																	= "Successful";
-			  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
-				$output["virtualAccountData"]["paymentFlagReason"]['english'] = $statusBayar;
-				$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = $statusBayarInd;
-				if ($statusBayar == 'Failed'){
-					$harga_total = 0;
-				}
-		  }
+				$output["responseCode"] 		= "2002600";
+	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
+	  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
+	  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
+
+				if ($get->num_rows() > 0){
+					$data_sale = $get->row();
+					$harga_total = $data_sale->order_total;
+					$statusBayar = ($data_sale->sale_status == 'batal')? 'Failed' : $data_sale->sale_status;
+					$statusBayarInd = ($data_sale->sale_status == 'batal')? 'Batal' : $data_sale->sale_status;
+					$statusBayar = ($statusBayar == 'success')? 'Sukses' : $statusBayar;
+					$statusBayarInd = ($statusBayarInd == 'success')? 'Sukses' : $statusBayarInd;
+
+			    $output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->user_name, 0, 30);
+					$output["responseCode"] 																		= "2002500";
+				  $output["responseMessage"] 																	= "Successful";
+				  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
+					$output["virtualAccountData"]["paymentFlagReason"]['english'] = $statusBayar;
+					$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = $statusBayarInd;
+					if ($statusBayar == 'Failed'){
+						$harga_total = 0;
+					}
+			  }
+			}else if (substr($post->customerNo, 0,1) == '6'){ //khusus topup
+				$nomerID = $post->customerNo;
+				$namauser = substr($post['customerNo'], 1,7);
+				$this->db->order_by('topup_id', 'desc');
+				$this->db->where('topup_status', 'pending');
+				$this->db->where('topup_paymentdata', $nomerID);
+				$get = $this->db->get('master_topup');
+
+				$output["responseCode"] 		= "2002600";
+	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
+	  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
+	  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+
+				if ($get->num_rows() > 0){
+					// Return True
+					$data_topup = $get->row();
+					$harga_total = $data_topup->topup_amount+1000;
+					$statusBayar = ($data_topup->topup_status == 'failed')? 'Failed' : $data_topup->topup_status;
+					$statusBayarInd = ($data_topup->topup_status == 'failed')? 'Batal' : $data_topup->topup_status;
+					$statusBayar = ($statusBayar == 'success')? 'Sukses' : $statusBayar;
+					$statusBayarInd = ($statusBayarInd == 'success')? 'Sukses' : $statusBayarInd;
+
+					$output["virtualAccountData"]["virtualAccountName"] 				= 'IWS'.substr($namauser, 0, 30);
+					$output["responseCode"] 																		= "2002500";
+				  $output["responseMessage"] 																	= "Successful";
+				  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
+					$output["virtualAccountData"]["paymentFlagReason"]['english'] = $statusBayar;
+					$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = $statusBayarInd;
+					if ($statusBayar == 'Failed'){
+						$harga_total = 0;
+					}
+			  }
+			}else if (substr($post->customerNo, 0,1) == '1'){ //khusus registrasi
+				$nomerID = substr($post->customerNo, 1,7);
+				$this->db->join('master_secure', 'secure_id = formregis_secureid', 'left');
+				$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+				$this->db->where('formregis_secureid', $nomerID);
+				$get = $this->db->get('master_formregis');
+
+				$output["responseCode"] 		= "2002600";
+	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
+	  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
+	  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+
+		    if ($get->num_rows() > 0){
+					$data_regis = $get->row();
+					$statusBayar = ($data_regis->formregis_status == 'failed')? 'Failed' : $data_regis->formregis_status;
+					$statusBayarInd = ($data_regis->formregis_status == 'failed')? 'Batal' : $data_regis->formregis_status;
+					$statusBayar = ($statusBayar == 'success')? 'Sukses' : $statusBayar;
+					$statusBayarInd = ($statusBayarInd == 'success')? 'Sukses' : $statusBayarInd;
+					$harga_total = 100000;
+					$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_regis->member_nama, 0, 30);
+					$output["responseCode"] 																		= "2002500";
+				  $output["responseMessage"] 																	= "Successful";
+				  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
+					$output["virtualAccountData"]["paymentFlagReason"]['english'] = $statusBayar;
+					$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = $statusBayarInd;
+					if ($statusBayar == 'Failed'){
+						$harga_total = 0;
+					}
+			  }
+			}else{
+	  		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+				$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+				$this->db->where('sale_id', $post->customerNo);
+				$get = $this->db->get('master_sale');
+
+				$output["responseCode"] 		= "2002600";
+	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
+	  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
+	  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+
+				if ($get->num_rows() > 0){
+					$data_sale = $get->row();
+					
+					$sale_price = $data_sale->sale_price;
+		    	$sale_ongkir = $data_sale->sale_ongkir;
+
+					if ($data_sale->sale_discount != 0){
+		        $this->db->where('voucher_code', $data_sale->sale_voucher);
+		        $this->db->where('voucher_status', 'T');
+		        $voucher = $this->db->get('master_voucher')->row();
+		        if ($voucher->voucher_type == 'free_ongkir'){
+		          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
+		          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+		        }else if ($voucher->voucher_type == 'minus_sale'){
+		          $sale_price = $sale_price - $data_sale->sale_discount;
+		        }
+		      }
+					$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
+					$statusBayar = ($data_sale->sale_status == 'batal')? 'Failed' : $data_sale->sale_status;
+					$statusBayarInd = ($data_sale->sale_status == 'batal')? 'Batal' : $data_sale->sale_status;
+					$statusBayar = ($statusBayar == 'success')? 'Sukses' : $statusBayar;
+					$statusBayarInd = ($statusBayarInd == 'success')? 'Sukses' : $statusBayarInd;
+
+					$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->member_nama, 0, 30);
+					$output["responseCode"] 																		= "2002500";
+				  $output["responseMessage"] 																	= "Successful";
+				  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
+					$output["virtualAccountData"]["paymentFlagReason"]['english'] = $statusBayar;
+					$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = $statusBayarInd;
+					if ($statusBayar == 'Failed'){
+						$harga_total = 0;
+					}
+			  }
+			}
+
+			$reqID = (isset($post->inquiryRequestId))?$post->inquiryRequestId : '';
+			$payID = (isset($post->paymentRequestId))?$post->paymentRequestId : '';
+			
+
+			$output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s", $header['X-Partner-Id']);
+			$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
+			$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
+			$output["virtualAccountData"]["inquiryRequestId"] 					= $reqID;
+			$output["virtualAccountData"]["paymentRequestId"] 					= $payID;
+			$output["virtualAccountData"]["paidAmount"]["value"] 				= $harga_total.'.00';
+			$output["virtualAccountData"]["paidAmount"]["currency"] 		= 'IDR';
+			$output["virtualAccountData"]["trxDateTime"] 								= $this->generateIsoTime();
+
+			echo json_encode($output, JSON_PRETTY_PRINT);	
 		}
-
-		$reqID = (isset($post->inquiryRequestId))?$post->inquiryRequestId : '';
-		$payID = (isset($post->paymentRequestId))?$post->paymentRequestId : '';
-		
-
-		$output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s", $header['X-Partner-Id']);
-		$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
-		$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
-		$output["virtualAccountData"]["inquiryRequestId"] 					= $reqID;
-		$output["virtualAccountData"]["paymentRequestId"] 					= $payID;
-		$output["virtualAccountData"]["paidAmount"]["value"] 				= $harga_total.'.00';
-		$output["virtualAccountData"]["paidAmount"]["currency"] 		= 'IDR';
-		$output["virtualAccountData"]["trxDateTime"] 								= $this->generateIsoTime();
-
-		echo json_encode($output, JSON_PRETTY_PRINT);	
 	}
 
 }
