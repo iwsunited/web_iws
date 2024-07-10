@@ -445,7 +445,9 @@ class Openapi extends CI_Controller {
 		  $output["virtualAccountData"]["subCompany"]									= "00000";
 		  $output["virtualAccountData"]["virtualAccountTrxType"] 			= "C";
 		}
-	  echo json_encode($output, JSON_PRETTY_PRINT);	
+		if (count($output) > 0){
+	  	echo json_encode($output, JSON_PRETTY_PRINT);	
+	  }
 	}
 	public function pay_va($value='')
 	{
