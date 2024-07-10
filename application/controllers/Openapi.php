@@ -82,37 +82,35 @@ class Openapi extends CI_Controller {
 		if ($client_key != $this->client_secret){
 			$return['responseCode'] = 4017300;
 			$return['responseMessage'] = 'Unauthorized. [Unknown client]';
-		}else if (!$verif){
-			$return['responseCode'] = 4017300;
-			$return['responseMessage'] = 'Unathorized. [Signature]';
-		}else{
-			if (post('grant_type') == 'client_credentials'){
-				$hash = hash('sha256',date('c'));
-				$return['responseCode'] = 2007300;
-				$return['responseMessage'] = 'Successful';
-				$return['accessToken'] = $hash;
-				$return['tokenType'] = "bearer";
-				$return['expiresIn'] = 900;
-
-				$ins['token_user'] = 'BCA';
-				$ins['token_pass'] = 'TOKEN';
-				$ins['token_access'] = 'Bearer '.$hash;
-				$ins['token_expires'] = date('Y-m-d H:i:s', strtotime('+900 Minutes'));
-				$ins['token_created'] = date('Y-m-d H:i:s');
-				$this->db->insert('master_api_token', $ins);
-
-				$this->db->where('token_expires<', date('Y-m-d H:i:s'));
-				$this->db->delete('master_api_token');
-
+		}else {
+			if (!$verif){
+				$return['responseCode'] = 4017300;
+				$return['responseMessage'] = 'Unathorized. [Signature]';
 			}else{
-				$return['responseCode'] = 4017301;
-				$return['responseMessage'] = 'Invalid field format [clientId/clientSecret/grantType]';
+				if (post('grant_type') == 'client_credentials'){
+					$hash = hash('sha256',date('c'));
+					$return['responseCode'] = 2007300;
+					$return['responseMessage'] = 'Successful';
+					$return['accessToken'] = $hash;
+					$return['tokenType'] = "bearer";
+					$return['expiresIn'] = 900;
+
+					$ins['token_user'] = 'BCA';
+					$ins['token_pass'] = 'TOKEN';
+					$ins['token_access'] = 'Bearer '.$hash;
+					$ins['token_expires'] = date('Y-m-d H:i:s', strtotime('+900 Minutes'));
+					$ins['token_created'] = date('Y-m-d H:i:s');
+					$this->db->insert('master_api_token', $ins);
+
+					$this->db->where('token_expires<', date('Y-m-d H:i:s'));
+					$this->db->delete('master_api_token');
+
+				}else{
+					$return['responseCode'] = 4017301;
+					$return['responseMessage'] = 'Invalid field format [clientId/clientSecret/grantType]';
+				}
 			}
 		}
-
-		// }else{
-			// $this->whatsapp->send('85157511818','BCA Error, gak bisa get token');
-		// }
 		echo json_encode($return, JSON_PRETTY_PRINT);	
 	}
 
