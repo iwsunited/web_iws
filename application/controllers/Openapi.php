@@ -456,318 +456,325 @@ class Openapi extends CI_Controller {
 		$header = getallheaders();
 		$mbayar = $post->paidAmount->value;
 		$lanjut = true;
-		
-		if (isset($post->paymentRequestId)){
-			$extraID = $this->db->get_where('master_bcahit', ['bcahit_external_id' => $header['X-External-Id'],'bcahit_paymentRequestId' => $post->paymentRequestId]);
-			if ($extraID->num_rows() > 0){
-				$output["responseCode"] 		= "4042518";
-	  		$output["responseMessage"] 	= "Inconsistent Request";
-	  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-ID and paymentRequestId";
-	  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId tidak boleh sama";
-	  		$lanjut = false;
 
-			}else{
-				$hit['bcahit_external_id'] = $header['X-External-Id'];
-				$hit['bcahit_paymentRequestId'] = $post->paymentRequestId;
-				$hit['bcahit_header'] = json_encode($header);
-				$hit['bcahit_data'] = json_encode($post);
-				$this->db->insert('master_bcahit', $hit);		
+		$cek_1 = $this->cek_auth();
+		$AllStatus = false;
+		if (!json_decode($cek_1)->status){
+			echo $cek_1;
+			$lanjut = false;
+		}else{
+		
+			if (isset($post->paymentRequestId)){
+				$extraID = $this->db->get_where('master_bcahit', ['bcahit_external_id' => $header['X-External-Id'],'bcahit_paymentRequestId' => $post->paymentRequestId]);
+				if ($extraID->num_rows() > 0){
+					$output["responseCode"] 		= "4042518";
+		  		$output["responseMessage"] 	= "Inconsistent Request";
+		  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-ID and paymentRequestId";
+		  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId tidak boleh sama";
+		  		$lanjut = false;
+
+				}else{
+					$hit['bcahit_external_id'] = $header['X-External-Id'];
+					$hit['bcahit_paymentRequestId'] = $post->paymentRequestId;
+					$hit['bcahit_header'] = json_encode($header);
+					$hit['bcahit_data'] = json_encode($post);
+					$this->db->insert('master_bcahit', $hit);		
+				}
+
 			}
+			
+			if ($lanjut){
+				if (substr($post->customerNo, 0,1) == '9'){ //khusus skincare
+					$nomerID = substr($post->customerNo, 1,7);
+					$this->db->join('sc_user', 'user_id = order_user', 'left');
+					$this->db->where('order_id', $nomerID);
+					$get = $this->db->get('sc_order');
 
-		}
-		
-		if ($lanjut){
-			if (substr($post->customerNo, 0,1) == '9'){ //khusus skincare
-				$nomerID = substr($post->customerNo, 1,7);
-				$this->db->join('sc_user', 'user_id = order_user', 'left');
-				$this->db->where('order_id', $nomerID);
-				$get = $this->db->get('sc_order');
+					$output["responseCode"] 		= "4042512";
+		  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
+		  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
+		  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
 
-				$output["responseCode"] 		= "4042512";
-	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-	  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-	  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
-
-				if ($get->num_rows() > 0){
-					// Return True
-					$data_sale = $get->row();
-					if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
-						$output["responseCode"] 		= "4042519";
-			  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
-			  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account expired";
-			  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid kadaluarsa";
-					}else{
-						if ($data_sale->sale_status == 'unpaid'){
-							$harga_total = $data_sale->order_total;
-					    $output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->user_name, 0, 30);
-							if ($mbayar != $harga_total){
-								$output["responseCode"] 																		= "4042513";
-							  $output["responseMessage"] 																	= "Invalid Amount";
-								$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
-								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
-							}else{
-								$output["responseCode"] 																		= "2002500";
-							  $output["responseMessage"] 																	= "Successful";
-								$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
-								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
-						    // ADMIN MODEL PEMBAYARAN SUKSES
-
-						    // insert data asli ke db
-								$data_aslixx = array(
-									'bca_trx_id' => $post->customerNo,
-									'bca_virtual_account' => $this->CompanyCode.''.$post->customerNo,
-									'bca_customer_name' => substr($data_sale->member_nama, 0, 30),
-									'bca_trx_amount' => $harga_total,
-									'bca_payment_amount' => $harga_total,
-									'bca_cumulative_payment_amount' => '',
-									'bca_payment_ntb' => 'N',
-									'bca_datetime_payment' => date('Y-m-d H:i:s'),
-									'bca_source_bank' => $post->sourceBankCode
-								); 
-
-								$this->load->model('adminmodel');
-								$object_updatesale['order_pamentdate'] = date('Y-m-d H:i:s');
-								$object_updatesale['order_tglbayar'] = date('Y-m-d H:i:s');
-								$object_updatesale['order_totalbayar'] = $harga_total;
-								$this->db->where('order_id', $data_sale->order_id);
-								$this->db->update('sc_order', $object_updatesale);
-								$this->adminmodel->konfirmasi_pembelian_skincare($data_sale->order_id, 'paid', 'callback');
-								$this->db->insert('master_callback_bca', $data_aslixx);
-						  }
-				    }else{
-				    	$output["responseCode"] 		= "4042514";
-				  		$output["responseMessage"] 	= "Paid Bill";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account already paid";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
-				    }
-				  }
-			  }
-			}else if (substr($post->customerNo, 0,1) == '6'){ //khusus topup
-				$nomerID = $post->customerNo;
-				$namauser = substr($post['customerNo'], 1,7);
-				$this->db->order_by('topup_id', 'desc');
-				$this->db->where('topup_status', 'pending');
-				$this->db->where('topup_paymentdata', $nomerID);
-				$get = $this->db->get('master_topup');
-
-				$output["responseCode"] 		= "4042512";
-	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-	  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-	  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
-
-				if ($get->num_rows() > 0){
-					// Return True
-					$data_topup = $get->row();
-					if ($data_topup->topup_status == 'pending'){
-						$harga_total = $data_topup->topup_amount+1000;
-						$output["virtualAccountData"]["virtualAccountName"] = 'IWS'.substr($namauser, 0, 30);
-
-						if ($mbayar != $harga_total){
-							$output["responseCode"] 																		= "4042513";
-							  $output["responseMessage"] 																	= "Invalid Amount";
-								$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
-								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
+					if ($get->num_rows() > 0){
+						// Return True
+						$data_sale = $get->row();
+						if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
+							$output["responseCode"] 		= "4042519";
+				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account expired";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid kadaluarsa";
 						}else{
-							$output["responseCode"] 																		= "2002500";
-						  $output["responseMessage"] 																	= "Successful";
-							$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
-							$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
+							if ($data_sale->sale_status == 'unpaid'){
+								$harga_total = $data_sale->order_total;
+						    $output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->user_name, 0, 30);
+								if ($mbayar != $harga_total){
+									$output["responseCode"] 																		= "4042513";
+								  $output["responseMessage"] 																	= "Invalid Amount";
+									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
+									$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
+								}else{
+									$output["responseCode"] 																		= "2002500";
+								  $output["responseMessage"] 																	= "Successful";
+									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
+									$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
+							    // ADMIN MODEL PEMBAYARAN SUKSES
 
-					    // insert data asli ke db
-							$data_aslixx = array(
-								'bca_trx_id' => $post->customerNo,
-								'bca_virtual_account' => $this->CompanyCode.''.$post->customerNo,
-								'bca_customer_name' => 'IWS'.substr($namauser, 0, 30),
-								'bca_trx_amount' => $harga_total,
-								'bca_payment_amount' => $harga_total,
-								'bca_cumulative_payment_amount' => '',
-								'bca_payment_ntb' => 'N',
-								'bca_datetime_payment' => date('Y-m-d H:i:s'),
-								'bca_source_bank' => $post->sourceBankCode
-							);
+							    // insert data asli ke db
+									$data_aslixx = array(
+										'bca_trx_id' => $post->customerNo,
+										'bca_virtual_account' => $this->CompanyCode.''.$post->customerNo,
+										'bca_customer_name' => substr($data_sale->member_nama, 0, 30),
+										'bca_trx_amount' => $harga_total,
+										'bca_payment_amount' => $harga_total,
+										'bca_cumulative_payment_amount' => '',
+										'bca_payment_ntb' => 'N',
+										'bca_datetime_payment' => date('Y-m-d H:i:s'),
+										'bca_source_bank' => $post->sourceBankCode
+									); 
 
-							$object_topup['topup_successdate'] = date('Y-m-d H:i:s');
-							$object_topup['topup_status'] = 'success';
-							$this->db->where('topup_id', $data_topup->topup_id);
-							$this->db->update('master_topup', $object_topup);
-
-							$this->load->model('isaldomodel');
-							$this->isaldomodel->upgrade_saldo($data_topup->topup_userid, $data_topup->topup_amount, 'plus');
-
-							$this->db->insert('master_callback_bca', $data_aslixx);
+									$this->load->model('adminmodel');
+									$object_updatesale['order_pamentdate'] = date('Y-m-d H:i:s');
+									$object_updatesale['order_tglbayar'] = date('Y-m-d H:i:s');
+									$object_updatesale['order_totalbayar'] = $harga_total;
+									$this->db->where('order_id', $data_sale->order_id);
+									$this->db->update('sc_order', $object_updatesale);
+									$this->adminmodel->konfirmasi_pembelian_skincare($data_sale->order_id, 'paid', 'callback');
+									$this->db->insert('master_callback_bca', $data_aslixx);
+							  }
+					    }else{
+					    	$output["responseCode"] 		= "4042514";
+					  		$output["responseMessage"] 	= "Paid Bill";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account already paid";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
+					    }
 					  }
 				  }
-			  }
-			}else if (substr($post->customerNo, 0,1) == '1'){ //khusus registrasi
-				$nomerID = substr($post->customerNo, 1,7);
-				$this->db->join('master_secure', 'secure_id = formregis_secureid', 'left');
-				$this->db->join('master_member', 'secure_member_id = member_id', 'left');
-				$this->db->where('formregis_secureid', $nomerID);
-				$get = $this->db->get('master_formregis');
+				}else if (substr($post->customerNo, 0,1) == '6'){ //khusus topup
+					$nomerID = $post->customerNo;
+					$namauser = substr($post['customerNo'], 1,7);
+					$this->db->order_by('topup_id', 'desc');
+					$this->db->where('topup_status', 'pending');
+					$this->db->where('topup_paymentdata', $nomerID);
+					$get = $this->db->get('master_topup');
 
-				$output["responseCode"] 		= "4042512";
-	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-	  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-	  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+					$output["responseCode"] 		= "4042512";
+		  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
+		  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
+		  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
 
-		    if ($get->num_rows() > 0){
-					// Return True
-					$data_regis = $get->row();
-					if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
-						$output["responseCode"] 		= "4042519";
-			  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
-			  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account expired";
-			  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid kadaluarsa";
-					}else{
-						if ($data_regis->formregis_status == 'proses'){
-							$harga_total = 100000;
-					    $AllStatus = true;
-							$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_regis->member_nama, 0, 30);
-					    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
-					    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
-					    $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = $harga_total.".00";
-			  			$output["virtualAccountData"]["billDetails"]["billAmount"]["currency"] = "IDR";
-
-			  			if ($mbayar != $harga_total){
-								$output["responseCode"] 																		= "4042513";
-							  $output["responseMessage"] 																	= "Invalid Amount";
-								$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
-								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
-							}else{
-								$output["responseCode"] 																		= "2002500";
-							  $output["responseMessage"] 																	= "Successful";
-								$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
-								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
-						    // ADMIN MODEL PEMBAYARAN SUKSES
-
-						    // insert data asli ke db
-								$data_aslixx = array(
-									'bca_trx_id' => $post->customerNo,
-									'bca_virtual_account' => $this->CompanyCode.''.$post->customerNo,
-									'bca_customer_name' => substr($data_regis->member_nama, 0, 30),
-									'bca_trx_amount' => $harga_total,
-									'bca_payment_amount' => $harga_total,
-									'bca_cumulative_payment_amount' => '',
-									'bca_payment_ntb' => 'N',
-									'bca_datetime_payment' => date('Y-m-d H:i:s'),
-									'bca_source_bank' => $post->sourceBankCode
-								);  
-
-								$this->db->insert('master_callback_bca', $data_aslixx);
-								$this->load->model('adminmodel');
-								$object_updatesale['formregis_paydate'] = date('Y-m-d H:i:s');
-								$object_updatesale['formregis_totalbayar'] = $mbayar;
-								$object_updatesale['formregis_status'] = 'success';
-								$this->db->where('formregis_id', $data_regis->formregis_id);
-								$this->db->update('master_formregis', $object_updatesale);
-								$this->adminmodel->konfirmasi_bayar_regis($data_regis->formregis_secureid,'success','callback');
-						  }
-				    }else{
-				    	$output["responseCode"] 		= "4042514";
-				  		$output["responseMessage"] 	= "Paid Bill";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account already paid";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
-				    }
-				  }
-			  }
-			}else{
-	  		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
-				$this->db->join('master_member', 'secure_member_id = member_id', 'left');
-				$this->db->where('sale_id', $post->customerNo);
-				$get = $this->db->get('master_sale');
-
-				$output["responseCode"] 		= "4042512";
-	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
-	  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-	  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
-
-				if ($get->num_rows() > 0){
-					// Return True
-					$data_sale = $get->row();
-					if (date('Y-m-d H:i:s', strtotime($data_sale->sale_datelimit)) < date('Y-m-d H:i:s')){
-						$output["responseCode"] 		= "4042519";
-			  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
-			  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account expired";
-			  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid kadaluarsa";
-					}else{
-						if ($data_sale->sale_status == 'belum_bayar'){
-							$sale_price = $data_sale->sale_price;
-				    	$sale_ongkir = $data_sale->sale_ongkir;
-
-							if ($data_sale->sale_discount != 0){
-				        $this->db->where('voucher_code', $data_sale->sale_voucher);
-				        $this->db->where('voucher_status', 'T');
-				        $voucher = $this->db->get('master_voucher')->row();
-				        if ($voucher->voucher_type == 'free_ongkir'){
-				          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
-				          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
-				        }else if ($voucher->voucher_type == 'minus_sale'){
-				          $sale_price = $sale_price - $data_sale->sale_discount;
-				        }
-				      }
-							$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
-							$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->member_nama, 0, 30);
+					if ($get->num_rows() > 0){
+						// Return True
+						$data_topup = $get->row();
+						if ($data_topup->topup_status == 'pending'){
+							$harga_total = $data_topup->topup_amount+1000;
+							$output["virtualAccountData"]["virtualAccountName"] = 'IWS'.substr($namauser, 0, 30);
 
 							if ($mbayar != $harga_total){
-						    $output["responseCode"] 																		= "4042513";
-							  $output["responseMessage"] 																	= "Invalid Amount";
-								$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
-								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
+								$output["responseCode"] 																		= "4042513";
+								  $output["responseMessage"] 																	= "Invalid Amount";
+									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
+									$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 							}else{
 								$output["responseCode"] 																		= "2002500";
 							  $output["responseMessage"] 																	= "Successful";
 								$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
 								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
-						    // ADMIN MODEL PEMBAYARAN SUKSES
 
 						    // insert data asli ke db
 								$data_aslixx = array(
 									'bca_trx_id' => $post->customerNo,
 									'bca_virtual_account' => $this->CompanyCode.''.$post->customerNo,
-									'bca_customer_name' => substr($data_sale->member_nama, 0, 30),
+									'bca_customer_name' => 'IWS'.substr($namauser, 0, 30),
 									'bca_trx_amount' => $harga_total,
 									'bca_payment_amount' => $harga_total,
 									'bca_cumulative_payment_amount' => '',
 									'bca_payment_ntb' => 'N',
 									'bca_datetime_payment' => date('Y-m-d H:i:s'),
 									'bca_source_bank' => $post->sourceBankCode
-								); 
+								);
 
-								$this->load->model('adminmodel');
-								$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
-								$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s');
-								$object_update_sale['sale_totalbayar'] = $harga_total;
-								$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
-								$this->db->where('sale_id', $data_sale->sale_id);
-								$this->db->update('master_sale', $object_update_sale);
-								$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
+								$object_topup['topup_successdate'] = date('Y-m-d H:i:s');
+								$object_topup['topup_status'] = 'success';
+								$this->db->where('topup_id', $data_topup->topup_id);
+								$this->db->update('master_topup', $object_topup);
+
+								$this->load->model('isaldomodel');
+								$this->isaldomodel->upgrade_saldo($data_topup->topup_userid, $data_topup->topup_amount, 'plus');
+
 								$this->db->insert('master_callback_bca', $data_aslixx);
-								
-
-								// $this->send_wa($data_sale->sale_id, $data_sale->sale_secureid);
 						  }
-					    
-				    }else{
-				    	$output["responseCode"] 		= "4042514";
-				  		$output["responseMessage"] 	= "Paid Bill";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account already paid";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
-				    }
+					  }
 				  }
-			  }
-			}
-		}
-			
-	  $output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s", $header['X-Partner-Id']);
-		$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
-		$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
-		$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
-		$output["virtualAccountData"]["paidAmount"]["value"] 				= $mbayar;
-		$output["virtualAccountData"]["paidAmount"]["currency"] 		= 'IDR';
-		$output["virtualAccountData"]["trxDateTime"] 								= $this->generateIsoTime();
+				}else if (substr($post->customerNo, 0,1) == '1'){ //khusus registrasi
+					$nomerID = substr($post->customerNo, 1,7);
+					$this->db->join('master_secure', 'secure_id = formregis_secureid', 'left');
+					$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+					$this->db->where('formregis_secureid', $nomerID);
+					$get = $this->db->get('master_formregis');
 
-		  
-	  echo json_encode($output, JSON_PRETTY_PRINT);	
+					$output["responseCode"] 		= "4042512";
+		  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
+		  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
+		  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+
+			    if ($get->num_rows() > 0){
+						// Return True
+						$data_regis = $get->row();
+						if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
+							$output["responseCode"] 		= "4042519";
+				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account expired";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid kadaluarsa";
+						}else{
+							if ($data_regis->formregis_status == 'proses'){
+								$harga_total = 100000;
+						    $AllStatus = true;
+								$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_regis->member_nama, 0, 30);
+						    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
+						    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
+						    $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = $harga_total.".00";
+				  			$output["virtualAccountData"]["billDetails"]["billAmount"]["currency"] = "IDR";
+
+				  			if ($mbayar != $harga_total){
+									$output["responseCode"] 																		= "4042513";
+								  $output["responseMessage"] 																	= "Invalid Amount";
+									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
+									$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
+								}else{
+									$output["responseCode"] 																		= "2002500";
+								  $output["responseMessage"] 																	= "Successful";
+									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
+									$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
+							    // ADMIN MODEL PEMBAYARAN SUKSES
+
+							    // insert data asli ke db
+									$data_aslixx = array(
+										'bca_trx_id' => $post->customerNo,
+										'bca_virtual_account' => $this->CompanyCode.''.$post->customerNo,
+										'bca_customer_name' => substr($data_regis->member_nama, 0, 30),
+										'bca_trx_amount' => $harga_total,
+										'bca_payment_amount' => $harga_total,
+										'bca_cumulative_payment_amount' => '',
+										'bca_payment_ntb' => 'N',
+										'bca_datetime_payment' => date('Y-m-d H:i:s'),
+										'bca_source_bank' => $post->sourceBankCode
+									);  
+
+									$this->db->insert('master_callback_bca', $data_aslixx);
+									$this->load->model('adminmodel');
+									$object_updatesale['formregis_paydate'] = date('Y-m-d H:i:s');
+									$object_updatesale['formregis_totalbayar'] = $mbayar;
+									$object_updatesale['formregis_status'] = 'success';
+									$this->db->where('formregis_id', $data_regis->formregis_id);
+									$this->db->update('master_formregis', $object_updatesale);
+									$this->adminmodel->konfirmasi_bayar_regis($data_regis->formregis_secureid,'success','callback');
+							  }
+					    }else{
+					    	$output["responseCode"] 		= "4042514";
+					  		$output["responseMessage"] 	= "Paid Bill";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account already paid";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
+					    }
+					  }
+				  }
+				}else{
+		  		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+					$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+					$this->db->where('sale_id', $post->customerNo);
+					$get = $this->db->get('master_sale');
+
+					$output["responseCode"] 		= "4042512";
+		  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
+		  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
+		  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+
+					if ($get->num_rows() > 0){
+						// Return True
+						$data_sale = $get->row();
+						if (date('Y-m-d H:i:s', strtotime($data_sale->sale_datelimit)) < date('Y-m-d H:i:s')){
+							$output["responseCode"] 		= "4042519";
+				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account expired";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid kadaluarsa";
+						}else{
+							if ($data_sale->sale_status == 'belum_bayar'){
+								$sale_price = $data_sale->sale_price;
+					    	$sale_ongkir = $data_sale->sale_ongkir;
+
+								if ($data_sale->sale_discount != 0){
+					        $this->db->where('voucher_code', $data_sale->sale_voucher);
+					        $this->db->where('voucher_status', 'T');
+					        $voucher = $this->db->get('master_voucher')->row();
+					        if ($voucher->voucher_type == 'free_ongkir'){
+					          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
+					          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+					        }else if ($voucher->voucher_type == 'minus_sale'){
+					          $sale_price = $sale_price - $data_sale->sale_discount;
+					        }
+					      }
+								$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
+								$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->member_nama, 0, 30);
+
+								if ($mbayar != $harga_total){
+							    $output["responseCode"] 																		= "4042513";
+								  $output["responseMessage"] 																	= "Invalid Amount";
+									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
+									$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
+								}else{
+									$output["responseCode"] 																		= "2002500";
+								  $output["responseMessage"] 																	= "Successful";
+									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
+									$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
+							    // ADMIN MODEL PEMBAYARAN SUKSES
+
+							    // insert data asli ke db
+									$data_aslixx = array(
+										'bca_trx_id' => $post->customerNo,
+										'bca_virtual_account' => $this->CompanyCode.''.$post->customerNo,
+										'bca_customer_name' => substr($data_sale->member_nama, 0, 30),
+										'bca_trx_amount' => $harga_total,
+										'bca_payment_amount' => $harga_total,
+										'bca_cumulative_payment_amount' => '',
+										'bca_payment_ntb' => 'N',
+										'bca_datetime_payment' => date('Y-m-d H:i:s'),
+										'bca_source_bank' => $post->sourceBankCode
+									); 
+
+									$this->load->model('adminmodel');
+									$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
+									$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s');
+									$object_update_sale['sale_totalbayar'] = $harga_total;
+									$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
+									$this->db->where('sale_id', $data_sale->sale_id);
+									$this->db->update('master_sale', $object_update_sale);
+									$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
+									$this->db->insert('master_callback_bca', $data_aslixx);
+									
+
+									// $this->send_wa($data_sale->sale_id, $data_sale->sale_secureid);
+							  }
+						    
+					    }else{
+					    	$output["responseCode"] 		= "4042514";
+					  		$output["responseMessage"] 	= "Paid Bill";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account already paid";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
+					    }
+					  }
+				  }
+				}
+			}
+				
+		  $output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s", $header['X-Partner-Id']);
+			$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
+			$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
+			$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
+			$output["virtualAccountData"]["paidAmount"]["value"] 				= $mbayar;
+			$output["virtualAccountData"]["paidAmount"]["currency"] 		= 'IDR';
+			$output["virtualAccountData"]["trxDateTime"] 								= $this->generateIsoTime();
+
+			echo json_encode($output, JSON_PRETTY_PRINT);	
+		}
 	
 	}
 
