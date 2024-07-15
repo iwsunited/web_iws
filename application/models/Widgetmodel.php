@@ -44,6 +44,19 @@ class Widgetmodel extends CI_Model {
 		return $this->db->get('master_wa')->row()->jml;
 	}
 
+	public function getROPoint($secure_id='')
+	{
+		$this->db->where('ropoint_userid', $secure_id);
+		$a = $this->db->get('master_ropoint');
+		$amount = 0;
+		if ($a->num_rows() > 0){
+			$amount = $a->row()->ropoint_amount;
+		}
+
+		return $amount;
+
+	}
+
 }
 
 /* End of file  */
