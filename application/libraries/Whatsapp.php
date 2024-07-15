@@ -44,6 +44,13 @@ class Whatsapp
 		return true;
 	}
 
+	public function qrcode($value='')
+	{
+		$payload["token"] = $this->TOKEN;
+		$response = $this->CURL('qrcode', json_encode($payload));
+		return $response;
+	}
+
 	
 	public function info($value='')
 	{

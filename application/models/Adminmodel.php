@@ -930,7 +930,7 @@ class Adminmodel extends CI_Model {
 								$this->bvmodel->insertBv($get_paket, $get_bv, $user,'yes'); //kene
 							}else{
 								// Kirim RSP
-								$this->bvmodel->bonusRO($user->secure_id, $total_point);
+								$this->bvmodel->bonusRO($user->secure_id, $total_point*5000);
 								$object['sale_type'] = 'Repeat Order';
 								// ubah master_sale kalau ini adalah Repeat Order
 							}
