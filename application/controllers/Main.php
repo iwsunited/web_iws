@@ -23,6 +23,7 @@ class Main extends CI_Controller {
 			$this->mainmodel->clearTemporaryEvi();
 			$this->mainmodel->checkRegisterJaringan();
 			$this->mainmodel->checkFormRegister90Days();
+			$this->mainmodel->cek_expired_user_ro();
 			// Proses arsip bonus kemarin
 			if ($_SERVER['HTTP_HOST'] != 'localhost'){
 				// $this->cek_mutasi();
