@@ -322,7 +322,7 @@
             <?php if ($ci->widgetmodel->getROPoint($userdata->secure_id, 'point') != 0){ ?>
               <div class="ml-auto align-self-center">
                 <h2 class="font-medium mb-0"><?=uang($ci->widgetmodel->getROPoint($userdata->secure_id,'amount'))?></h2>
-                <br><?=angka($ci->widgetmodel->getROPoint($userdata->secure_id, 'point'))?> Point
+                <br><?=angka($ci->widgetmodel->getROPoint($userdata->secure_id, 'point'))?> Point (<?=$c0->widgetmodel->getExpRO($userdata->secure_id)?>)
               </div>
             <?php }else{ ?>
               <div class="ml-auto align-self-center">
