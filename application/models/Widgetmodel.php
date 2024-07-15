@@ -44,7 +44,7 @@ class Widgetmodel extends CI_Model {
 		return $this->db->get('master_wa')->row()->jml;
 	}
 
-	public function getROPoint($secure_id='')
+	public function getROPoint($secure_id='', $mode = '')
 	{
 		$this->db->where('ropoint_userid', $secure_id);
 		$a = $this->db->get('master_ropoint');
@@ -53,7 +53,11 @@ class Widgetmodel extends CI_Model {
 			$amount = $a->row()->ropoint_amount;
 		}
 
-		return $amount;
+		if ($mode == 'point'){
+			return $amount;
+		}else{
+			return $amount * 5000;
+		}
 
 	}
 

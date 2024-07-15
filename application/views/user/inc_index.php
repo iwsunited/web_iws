@@ -320,8 +320,8 @@
               <span>Bonus Repeat Order IWS</span>
             </div>
             <div class="ml-auto align-self-center">
-              <h2 class="font-medium mb-0"><?=angka($ci->widgetmodel->getROPoint($userdata->secure_id))?></h2>
-              <?php /*<br><a style="text-decoration: underline; cursor: pointer;" href="<?=base_url('page/evi')?>">Redeem</a> */ ?>
+              <h2 class="font-medium mb-0"><?=uang($ci->widgetmodel->getROPoint($userdata->secure_id,'amount'))?></h2>
+              <br><?=angka($ci->widgetmodel->getROPoint($userdata->secure_id, 'point'))?> Point
             </div>
           </div>
         </div>
