@@ -67,6 +67,22 @@ class Widgetmodel extends CI_Model {
 		return date('d F Y', strtotime($a->ropoint_expired));
 	}
 
+	public function getActiveRO($secure_id='')
+	{
+		$this->db->where('ropoint_userid', $secure_id);
+		$a = $this->db->get('master_ropoint');
+		$status = false;
+		if ($a->num_rows() > 0){
+			$now = date('Y-m-d');
+			if ($now > date('d F Y', strtotime($a->ropoint_expired))){
+				$status = 'Expired';
+			}else{
+				$status = 'Aktif';
+			}
+		}
+		return $status;
+	}
+
 }
 
 /* End of file  */

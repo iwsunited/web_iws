@@ -102,6 +102,9 @@
 
     .treebox-member{
       background: linear-gradient(180deg, rgba(0,81,246,1) 0%, rgba(126,237,237,1) 50%, rgba(251,251,251,1) 51%);
+    }
+    .treebox-ro{
+      background: linear-gradient(180deg, rgb(246 147 0) 0%, rgb(237 218 126) 50%, rgba(251, 251, 251, 1) 51%);
     }/*
     .treebox-member:hover {
         background: linear-gradient(180deg, rgba(255,0,0,1) 0%, rgba(255,0,0,1) 50%, rgba(255,255,255,1) 50%, rgba(255,255,255,1) 100%);

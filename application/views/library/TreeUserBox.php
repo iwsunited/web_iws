@@ -25,8 +25,14 @@
             <img class="img-thumbnail img-circle" src="<?=base_url('assets/img/user_lock.png')?>" width="70"><br>
         </a>
     <?php }else{ ?>
-
-    <a href="<?php echo base_url('networktree/'.$userid.'') ?>" style="border: 1px solid #ebebeb;" class="treebox treebox-member">
+      <?php 
+        $warnaBeck = 'treebox-member';
+        $getsss = $this->widgetmodel->getActiveRO($userid);
+        if ($getsss == 'Aktif'){
+          $warnaBeck = 'treebox-ro';
+        }
+      ?>
+    <a href="<?php echo base_url('networktree/'.$userid.'') ?>" style="border: 1px solid #ebebeb;" class="treebox <?=$warnaBeck?>">
       <p title="<?=$fullname?>"><span class="label" style="background-color: #0099ff"><?=character_limiter($fullname, 10); ?></span></p>
       <p>
       <?php
