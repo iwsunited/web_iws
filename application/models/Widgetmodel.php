@@ -73,8 +73,7 @@ class Widgetmodel extends CI_Model {
 		$a = $this->db->get('master_ropoint');
 		$status = false;
 		if ($a->num_rows() > 0){
-			$now = date('Y-m-d');
-			if ($now > date('d F Y', strtotime($a->row()->ropoint_expired))){
+			if (date('Y-m-d') > date('Y-m-d', strtotime($a->row()->ropoint_expired))){
 				$status = 'Expired';
 			}else{
 				$status = 'Aktif';
