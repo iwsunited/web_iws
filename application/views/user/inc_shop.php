@@ -297,7 +297,7 @@
                 <span class="discount"><?=uang($produk->produk_price + ($produk->produk_price *$produk->produk_discount /100))?></span>
                 <?php } ?>
                 <span class="price"><?=uang($produk->produk_price)?></span> <br>
-                <span class="sub-title"><?=$bepe.''.$pion?></span>
+                <span class="sub-title text-danger"><?=$bepe.''.$pion?></span>
               </div>
             </div>
           </div>
