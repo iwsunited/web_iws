@@ -32,7 +32,7 @@
           $warnaBeck = 'treebox-ro';
         }
       ?>
-    <a href="<?php echo base_url('networktree/'.$userid.'') ?>" style="border: 1px solid #ebebeb;" class="treebox <?=$warnaBeck?>"> <?=$this->widgetmodel->getActiveRO($userid);?>
+    <a href="<?php echo base_url('networktree/'.$userid.'') ?>" style="border: 1px solid #ebebeb;" class="treebox <?=$warnaBeck?>">
       <p title="<?=$fullname?>"><span class="label" style="background-color: #0099ff"><?=character_limiter($fullname, 10); ?></span></p>
       <p>
       <?php
