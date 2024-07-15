@@ -261,7 +261,7 @@ class Mainmodel extends CI_Model {
 
 	public function cek_expired_user_ro($value='')
 	{
-		$this->db->where('DATE(ropoint_expired) ==', date('Y-m-d', strtotime('+1 Day')));
+		$this->db->where('DATE(ropoint_expired)', date('Y-m-d', strtotime('+1 Day')));
 		$a = $this->db->get('master_ropoint');
 		if ($a->num_rows() > 0){
 			$userdata = userdata(['secure_id' => $a->row()->ropoint_userid]);
