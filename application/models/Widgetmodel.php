@@ -58,7 +58,13 @@ class Widgetmodel extends CI_Model {
 		}else{
 			return $amount * 5000;
 		}
+	}
 
+	public function getExpRO($secure_id='')
+	{
+		$this->db->where('ropoint_userid', $secure_id);
+		$a = $this->db->get('master_ropoint')->row();
+		return date('d F Y', strtotime($a->ropoint_expired));
 	}
 
 }
