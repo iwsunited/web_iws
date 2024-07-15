@@ -314,7 +314,7 @@
       <div class="card">
         <div class="card-body">
           <div class="d-flex flex-row">
-            <div class="round align-self-center round-info display-7"><i class="mdi mdi-alpha-e fa-2x"></i></div>
+            <div class="round align-self-center round-info display-7"><i class="mdi mdi-alpha-r fa-2x"></i></div>
             <div class="ml-3 p-10 align-self-center">
               <h4 class="mb-0">Bonus RO </h4>
               <span>Bonus Repeat Order IWS</span>
@@ -322,7 +322,7 @@
             <?php if ($ci->widgetmodel->getROPoint($userdata->secure_id, 'point') != 0){ ?>
               <div class="ml-auto align-self-center">
                 <h2 class="font-medium mb-0"><?=uang($ci->widgetmodel->getROPoint($userdata->secure_id,'amount'))?></h2>
-                <br><?=angka($ci->widgetmodel->getROPoint($userdata->secure_id, 'point'))?> Point (<?=$ci->widgetmodel->getExpRO($userdata->secure_id)?>)
+                <br><?=angka($ci->widgetmodel->getROPoint($userdata->secure_id, 'point'))?> Point (<span class="text-success"><?=$ci->widgetmodel->getExpRO($userdata->secure_id)?></span>)
               </div>
             <?php }else{ ?>
               <div class="ml-auto align-self-center">
