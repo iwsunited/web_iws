@@ -730,21 +730,21 @@ class Bvmodel extends CI_Model {
 		// $this->bonusmodel->add_bonus_ro_upline(userdata(['secure_id' => $userid])->secure_upline, ($persen_cashback_upline * $amount));
 	}
 
-	public function bonusRO($userid='', $amount='')
+	public function bonusRO($userid='', $amount='5000')
 	{
 		//ubah user ini valid untuk mendapatkan bonus RO hingga 1 bulan kedepan
 		$this->db->where('ropoint_userid', $userid);
 		$cek_awal = $this->db->get('master_ropoint');
 		if ($cek_awal->num_rows() > 0){
 			$data_awal = $cek_awal->row();
-			$updated_user['ropoint_expired'] = date('Y-m-d H:i:s');
+			$updated_user['ropoint_expired'] = date('Y-m-d H:i:s', strtotime('+1 MONTH'));
 			$updated_user['ropoint_amount'] = $data_awal->ropoint_amount + $amount;
 			$this->db->where('ropoint_userid', $userid);
 			$this->db->update('master_ropoint', $updated_user);
 		}else{
 			$insert_user['ropoint_userid'] = $userid;
 			$insert_user['ropoint_amount'] = $amount;
-			$insert_user['ropoint_expired'] = date('Y-m-d H:i:s');
+			$insert_user['ropoint_expired'] = date('Y-m-d H:i:s', strtotime('+1 MONTH'));
 			$insert_user['ropoint_created'] = date('Y-m-d H:i:s');
 			$this->db->insert('master_ropoint', $insert_user);
 		}
@@ -752,7 +752,7 @@ class Bvmodel extends CI_Model {
 		$jaringan = $this->jaringanmodel->get_upline_keatas($userid);
 		$count = 1;
 		foreach ($jaringan as $user) {
-			if ($count <= 5 ){
+			if ($count <= 12 ){
 				if ($userid != $user->secure_id){
 					$this->db->where('YEAR(ropoint_expired)', date('Y'));
 					$this->db->where('MONTH(ropoint_expired)', date('m'));
@@ -765,11 +765,10 @@ class Bvmodel extends CI_Model {
 							if ($user_roz->num_rows() == 0){
 								$insert_user['ropoint_userid'] = $user->secure_id;
 								$insert_user['ropoint_amount'] = $amount;
-								$insert_user['ropoint_expired'] = date('Y-m-d H:i:s');
+								$insert_user['ropoint_expired'] = date('Y-m-d H:i:s', strtotime('+1 MONTH'));
 								$insert_user['ropoint_created'] = date('Y-m-d H:i:s');
 								$this->db->insert('master_ropoint', $insert_user);
 							}
-							$user_ro = $user_roz->row();
 						}else{
 							$user_ro = $cek_ro->row();
 							$update_user['ropoint_amount'] = $user_ro->ropoint_amount + $amount;
@@ -781,6 +780,9 @@ class Bvmodel extends CI_Model {
 						$histori['ropointhistory_from'] = $userid;
 						$histori['ropointhistory_amount'] = $amount;
 						$this->db->insert('master_ropointhistory', $histori);
+						$this->load->model('isaldomodel');
+						$this->isaldomodel->upgrade_saldo($user->secure_id, $amount);
+						$this->isaldomodel->create_history( $user->secure_id, $amount, 'Penambahan dari Repeat Order Downline Anda', 'in');
 					}
 				}
 			}

@@ -28,26 +28,44 @@
                 <div class="mr-2">
                   <span class="text-big"><i class="mdi mdi-whatsapp fa-4x text-white"></i></span>
                 </div>
-                <?php 
-                  $CI =& get_instance();
-                  $CI->load->library('whatsapp');
-                  $wa = $CI->whatsapp->info();
-                ?>
-                <div>
-                  <span class="text-white op-5">Masa Aktif Hingga</span> <br>
-                  <h3 class="text-white mb-0" title="">
-                    <?php 
-                       echo date('d-m-Y H:i:s', strtotime($wa->devices[0]->expired));
-                    ?>
-                  </h3>
+                <div id="reload_div">
+                  <?php if ($this->widgetmodel->get_balance() != 'InActive'){ ?>
+                  <?php if ($this->whatsapp->qrcode()->message != 'AUTHENTICATED'){ ?>
+                    <script type="text/javascript">
+                      setInterval(function () {
+                        $("#reload_div").load(" #reload_div > *");
+                        console.log('reload');
+                      }, 20000);
+                    </script>
+                  <img src="<?=$this->whatsapp->qrcode()->qrcode?>" alt="WhatsApp QR-Code" class="img-fluid" width="220" height="220">
+                  <p>Silahkan Scan kode diatas dengan whatsapp Anda</p>
+                  <?php }else{ $info = $this->whatsapp->info(); ?>
+                    <i class="fa fa-check-circle fa-4x p-2 m-2"></i>
+                  <p class="mb-0"><?=date('d-m-Y H:i:s', strtotime($info->devices[0]->expired));?></p>
+                  <p class="mb-0"><?=uang($info->balance);?></p><hr>
+                  <div class="row p-2 align-content-center" style="height:60px">
+                    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 border-end bg-light-primary">
+                      <p class="mb-0">Pesan <br><?=angka($this->widgetmodel->wa(''));?></p>
+                    </div>
+                    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 border-end bg-light-success">
+                      <p class="mb-0">Terkirim <br><?=angka($this->widgetmodel->wa('terkirim'));?></p>
+                    </div>
+                    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 bg-light-danger">
+                      <p class="mb-0">Gagal <br><?=angka($this->widgetmodel->wa('gagal'));?></p>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-center justify-content-center my-4 gap-6">
+                    <button class="btn bg-success-subtle text-success">Connected</button>
+                  </div>
+                  <?php }}else { Echo 'InActive';}?>
                 </div>
               </div>
               <div class="row">
                 <div class="col-8 text-left text-white">
-                  Balance : <?=uang($wa->balance)?>
+                  Balance : <?=$this->widgetmodel->get_balance();?>
                 </div>
                 <div class="col-4 text-right">
-                  <button class="btn btn-reload bg-white" data-reload="bni-reload" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
+                  <button class="btn btn-reload bg-white" data-reload="reload_div" style="float: right;"><i class="fa mdi mdi-reload"></i></button>
                 </div>
               </div>
             </div>  
