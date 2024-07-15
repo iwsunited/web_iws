@@ -316,12 +316,12 @@
           <div class="d-flex flex-row">
             <div class="round align-self-center round-info display-7"><i class="mdi mdi-alpha-e fa-2x"></i></div>
             <div class="ml-3 p-10 align-self-center">
-              <h4 class="mb-0">e-Vi </h4>
-              <span>Electronic Voucher IWS</span>
+              <h4 class="mb-0">Bonus RO </h4>
+              <span>Bonus Repeat Order IWS</span>
             </div>
             <div class="ml-auto align-self-center">
-              <h2 class="font-medium mb-0"><?=angka($ci->evimodel->getSaldo($userdata->secure_id))?></h2>
-              <br><a style="text-decoration: underline; cursor: pointer;" href="<?=base_url('page/evi')?>">Redeem</a>
+              <h2 class="font-medium mb-0"><?=angka($ci->widgetmodel->getROPoint($userdata->secure_id))?></h2>
+              <?php /*<br><a style="text-decoration: underline; cursor: pointer;" href="<?=base_url('page/evi')?>">Redeem</a> */ ?>
             </div>
           </div>
         </div>
