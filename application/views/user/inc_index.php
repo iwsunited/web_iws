@@ -319,10 +319,16 @@
               <h4 class="mb-0">Bonus RO </h4>
               <span>Bonus Repeat Order IWS</span>
             </div>
-            <div class="ml-auto align-self-center">
-              <h2 class="font-medium mb-0"><?=uang($ci->widgetmodel->getROPoint($userdata->secure_id,'amount'))?></h2>
-              <br><?=angka($ci->widgetmodel->getROPoint($userdata->secure_id, 'point'))?> Point
-            </div>
+            <?php if ($ci->widgetmodel->getROPoint($userdata->secure_id, 'point') != 0){ ?>
+              <div class="ml-auto align-self-center">
+                <h2 class="font-medium mb-0"><?=uang($ci->widgetmodel->getROPoint($userdata->secure_id,'amount'))?></h2>
+                <br><?=angka($ci->widgetmodel->getROPoint($userdata->secure_id, 'point'))?> Point
+              </div>
+            <?php }else{ ?>
+              <div class="ml-auto align-self-center">
+                <h2 class="font-medium mb-0"><a href="<?=base_url('page/shop')?>">Aktivasi Sekarang</a></h2>
+              </div>
+            <?php } ?>
           </div>
         </div>
       </div>
