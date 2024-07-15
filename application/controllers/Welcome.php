@@ -21,13 +21,14 @@ class Welcome extends CI_Controller {
 
 	public function check($value='')
 	{
-		echo phpinfo();
+		$this->mainmodel->cek_expired_user_ro();
+
 	}
 
 	public function bca($value='')
 	{
-		$this->load->library('bcaapi2');
-		$this->bcaapi2->get_token();
+		$a = sprintf("%' 8s", 12345);
+		echo form_input('name', $a);
 	}
 	
 	public function ok2(){

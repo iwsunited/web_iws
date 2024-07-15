@@ -257,6 +257,22 @@ class Mainmodel extends CI_Model {
 			}
 		}
 	}
+
+
+	public function cek_expired_user_ro($value='')
+	{
+		$this->db->where('DATE(ropoint_expired) ==', date('Y-m-d', strtotime('+1 Day')));
+		$a = $this->db->get('master_ropoint');
+		if ($a->num_rows() > 0){
+			$userdata = userdata(['secure_id' => $a->row()->ropoint_userid]);
+			$text_wa = 'Hallo '.$user->member_nama.' Segera lakukan pembelian ulang produk IWS untuk tetap mendapatkan Bonus Repeat Order hingga 1 bulan kedepan.';
+			echo $text_wa;
+			if ($userdata->member_wa != ''){
+				// $this->whatsapp->send($userdata->member_wa, $text_wa);
+			}
+		}
+	}
+
 }
 
 /* End of file  */

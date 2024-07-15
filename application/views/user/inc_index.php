@@ -322,7 +322,12 @@
             <?php if ($ci->widgetmodel->getROPoint($userdata->secure_id, 'point') != 0){ ?>
               <div class="ml-auto align-self-center">
                 <h2 class="font-medium mb-0"><?=uang($ci->widgetmodel->getROPoint($userdata->secure_id,'amount'))?></h2>
-                <br><?=angka($ci->widgetmodel->getROPoint($userdata->secure_id, 'point'))?> Point (<span class="text-success"><?=$ci->widgetmodel->getExpRO($userdata->secure_id)?></span>)
+                <br><?=angka($ci->widgetmodel->getROPoint($userdata->secure_id, 'point'))?> Point 
+                <?php if ($ci->widgetmodel->getActiveRO($userdata->secure_id) != 'Expired'){ ?>
+                  (<span class="text-success"><?=$ci->widgetmodel->getExpRO($userdata->secure_id)?></span>)
+                <?php }else{ ?>
+                  (<span class="text-danger">EXPIRED</span>)
+                <?php } ?>
               </div>
             <?php }else{ ?>
               <div class="ml-auto align-self-center">
