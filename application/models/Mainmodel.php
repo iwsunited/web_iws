@@ -266,9 +266,8 @@ class Mainmodel extends CI_Model {
 		if ($a->num_rows() > 0){
 			$userdata = userdata(['secure_id' => $a->row()->ropoint_userid]);
 			$text_wa = 'Hallo '.$userdata->member_nama.' Segera lakukan pembelian ulang produk IWS untuk tetap mendapatkan Bonus Repeat Order hingga 1 bulan kedepan.';
-			echo $text_wa;
 			if ($userdata->member_wa != ''){
-				// $this->whatsapp->send($userdata->member_wa, $text_wa);
+				$this->whatsapp->send($userdata->member_wa, $text_wa);
 			}
 		}
 	}
