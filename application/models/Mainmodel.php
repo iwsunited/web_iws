@@ -268,6 +268,7 @@ class Mainmodel extends CI_Model {
 			$text_wa = 'Hallo '.$userdata->member_nama.' ('.$userdata->secure_username.') Segera lakukan pembelian ulang produk IWS untuk tetap mendapatkan Bonus Repeat Order hingga 1 bulan kedepan.';
 			if ($userdata->member_wa != ''){
 				$this->whatsapp->send($userdata->member_wa, $text_wa);
+				makeNotif('INFO : Segera lakukan pembelian ulang produk IWS untuk tetap aktif mendapatkan Bonus Repeat Order', $userdata->secure_id);
 			}
 		}
 	}
