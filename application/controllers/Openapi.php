@@ -64,24 +64,28 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			}else{
 				$json = file_get_contents('php://input');
 				$post = json_decode($json);
-				if ($post->grantType == 'client_credentials'){
-					$hash = hash('sha256',date('c'));
-					$return['responseCode'] = "2007300";
-					$return['responseMessage'] = 'Successful';
-					$return['accessToken'] = $hash;
-					$return['tokenType'] = "bearer";
-					$return['expiresIn'] = 900;
+				if (isset($post->grantType)){
+					if ($post->grantType == 'client_credentials'){
+						$hash = hash('sha256',date('c'));
+						$return['responseCode'] = "2007300";
+						$return['responseMessage'] = 'Successful';
+						$return['accessToken'] = $hash;
+						$return['tokenType'] = "bearer";
+						$return['expiresIn'] = 900;
 
-					$ins['token_user'] = 'BCA';
-					$ins['token_pass'] = 'TOKEN';
-					$ins['token_access'] = 'Bearer '.$hash;
-					$ins['token_expires'] = date('Y-m-d H:i:s', strtotime('+900 Minutes'));
-					$ins['token_created'] = date('Y-m-d H:i:s');
-					$this->db->insert('master_api_token', $ins);
+						$ins['token_user'] = 'BCA';
+						$ins['token_pass'] = 'TOKEN';
+						$ins['token_access'] = 'Bearer '.$hash;
+						$ins['token_expires'] = date('Y-m-d H:i:s', strtotime('+900 Minutes'));
+						$ins['token_created'] = date('Y-m-d H:i:s');
+						$this->db->insert('master_api_token', $ins);
 
-					$this->db->where('token_expires<', date('Y-m-d H:i:s'));
-					$this->db->delete('master_api_token');
-
+						$this->db->where('token_expires<', date('Y-m-d H:i:s'));
+						$this->db->delete('master_api_token');
+					}else{
+						$return['responseCode'] = "4017301";
+						$return['responseMessage'] = 'Invalid field format [clientId/clientSecret/grantType]';
+					}
 				}else{
 					$return['responseCode'] = "4017301";
 					$return['responseMessage'] = 'Invalid field format [clientId/clientSecret/grantType]';
