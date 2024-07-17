@@ -45,9 +45,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
   {
     if (empty($body)) {
         $body = '';
-    } else {
-        $toStrip = [" ", "\r", "\n", "\t"];
-        $body = str_replace($toStrip, '', $body);
     }
     echo $body;
     echo "\n";
@@ -230,7 +227,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$output = array();
 		$cek_1 = '';
 		$AllStatus = false;
-		$bodyy = json_decode( stripslashes (file_get_contents('php://input') ) ) ;
+		$bodyy = json_decode( file_get_contents('php://input'));
 		$cek_signature = $this->verify2('openapi/v1.0/transfer-va/inquiry',$bodyy);
 		if (!$cek_signature){
 			header("HTTP/1.1 401");
