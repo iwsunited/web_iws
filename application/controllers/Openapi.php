@@ -8,6 +8,7 @@ class Openapi extends CI_Controller {
 	public $private_key = "-----BEGIN PRIVATE KEY----- MIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQCrHberDsIjI6HdaBw5mizql1B+7afyDTBKJxNBEsQGX8vyWm93NbcuGZX0ro1r6gJe0lVrwB2eoSfK8it4q+xVsUUTttGug3y1wJVEri4L3aPaDrI4LDgzFSLVkqkK7VgVJsPRro8ep28rMzT1/GH9SuTrxuS5Zcl+f7BOwSKt2dX6Vr8lO5nd3ScNXTX4Jup8l/aqwlpNgGonOTW5xTV9ZSpNTcrKuijgcJUU7eeKddcvX+nJ2O4UFD0WrAvJQn1UcOMe6FDtueWawZGSdf4bRktYxFKw6QRP57xnfSBGpwB0pH0+NLyRHNwmvjHtvlBWg1qxzpf+Utw9w4swFUURAgMBAAECggEBAJV8l6jLctRJ261Vt1qnEtg6KmtIaTCvTuFo84wkvbUn2T62vKvy9D1EwtkH6Ko+u6VksJU6N2YOOXo1R77aytMt0z/etZ10Zu1M+doPJFDfZrYnopAqKUqPC2hzAFR4dju8KtOyYHuSIC8oQ/slaeFinUxQ7B3/CyEEodybIxWmS1E1gCgOttB+J7BcFRRNoAOfKE2kHKwn1Z0nxBddfuRCSsrto+EK4Tn/fj+hY/qUtArt9YlL5cNKd6P9ew1gfC2yeSVUXvcr4ynQXaNIjuhR3vJlzDVa3FWqnEU2Am7+kRL//T9KbrtJTNqQ9sMzMOBRWEwCmpI9AaD+03CKKzUCgYEA1yi7q3uxSEAvMUn+B9b8Adi4lA5qJ5lld2QwVwqegjQJB+FRk4OHSUetyY226uld2pOwLnE+iguwNDlBnfMfeATF1P1KtMjgD8eMTjHBRIzgmq9scYgihW0QdAQpWtdk4oO8gJPHHuHnYQ/FuiwMVmIaIN8TJRmCMP4wnGbXKJ8CgYEAy5jLD+Gm+fnW3QeXulCIxmkdCE/kF7+0y8/LVWc7GP5jLl5NBOVhH8r68g654Ruo//MtjxLlk6bzCwpZHZyQu4hYMTgYb/249vIlzJRGBYH2mzqdeU+OK8mfYuUoMdon1FN+0s2sTNavxJvY8W5d5EeYeyzgLt3uWuN/SuGqxE8CgYBR55upZ+jQzD4q0TP24AwG1+1Lz0Dx2h8aF/We7NfyUMSvT0KymPtDFho+A8iCHFwx/M6wn0NjYZeuCa3E5uwv0AFPVyy9LUq+NwReL+qWodpOiEEL5vrdN+tvfrYPcrdg0y1K9PZz9yMRe+OVP3di2u1/Xev3z4IUDG+M2klFmQKBgQDIGuOyN0njNWCuG1FQaOkVgahsTAFWKjCrhQ9HYE/gb97RaxPt9Pjxw5HDqR+elY4UClHD5oHIDnWga0pNZV2HRCnSLl0ubUSHSlZGbZEoxqS3yvONkNieRuulyq8n2E//SxVCYa2wU+2rorWmDaCwxoGixueMiMpFgIXS9lvd1wKBgQCCI0aC6dbdgMrWA1YhxAddeoSNQw2CEe7j5KSt1Fgupf0IUPdb0ZmAbzRx7SE6pHdcvEeG/LyTAE8mcYIabReaydjVJrxhrpopbYoCdMN+WWgZBf2UvT0cXp8nI9YzYlNCF59c5CHcwIrTjBMs19uf6aYrYR6eRrA2vkzSCYrF2w== -----END PRIVATE KEY-----";
 	public $public_key = "-----BEGIN PUBLIC KEY----- MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZDcYQ4dgN6q11IDUCr22txaP7gmnyHpFyJHcu4FEbVbnEJp9w8hCisiJTUsqT79aqzySYDK01j650NQUIDQWPBVBcoL4Cv1fGwd0rLoGaGrzQLekoqEUloXX9e0k2P+JeDzNnldX01+0V1gXq3c4wSYtrpovVbdMHqvj1toFUyZjVN2wUUJaUs2fC/IZvqpw5p5Bwak33J8e5soJ+i/ij7rttZoq+brHbgg5KwmGdIL7jUqLUx1uJZUPOVM+GwvKXau/7VZKCU1XWnYo7NCYyhoIdIXSRjotW3WFvXXQdXrsvQHxHFSwIDAQAB -----END PUBLIC KEY-----";
 
+
 	public $token = '';
 	// public $CompanyCode = '13769';
 	public $CompanyCode = '95051';
@@ -23,6 +24,14 @@ class Openapi extends CI_Controller {
   {
      	$date = date('Y-m-d\TH:i:sP');
       return $date;
+  }
+
+  function destroy_private($private=''){
+  	$a1 = explode('-----BEGIN PRIVATE KEY----- ', $private);
+  	$a2 = explode(' -----END PRIVATE KEY-----', $a1[0]);
+  	$private = $a2[0];
+  	$split = chunk_split($private, 64);
+  	$ret = "-----BEGIN PRIVATE KEY----- ".$split." -----END PRIVATE KEY-----";
   }
 
   public function make_signature($timestamp='',$return = 'echo')
@@ -53,11 +62,9 @@ class Openapi extends CI_Controller {
 		}
 
 		if ($lanjut){
-			$client_key = $header['X-Client-Key'];
-			$timestamp = $header['X-Timestamp'];
-			$private = $header['X-Private-Key'];
 			$data = $this->client_id."|".$timestamp;
-			$privateKeyId = openssl_pkey_get_private($private);
+			$privates = $this->destroy_private($private);
+			$privateKeyId = openssl_pkey_get_private($privates);
 			openssl_sign($data, $signature, $privateKeyId, 'RSA-SHA256');
 			openssl_free_key($privateKeyId);
 			$ret['signature'] = base64_encode( $signature );
