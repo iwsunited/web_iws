@@ -41,72 +41,91 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		}
 	}
 
+	function validISO8601Date($value)
+	{
+    if (!is_string($value)) {
+        return false;
+    }
+
+    $dateTime = \DateTime::createFromFormat(\DateTime::ISO8601, $value);
+
+    if ($dateTime) {
+        return $dateTime->format(\DateTime::ISO8601) === $value;
+    }
+
+    return false;
+	}
+
 	public function token()
 	{
 		$header = getallheaders();
-
-		$timestamp = $header['X-Timestamp'];
-		$client_key = $header['X-Client-Key'];
-		$signature = $header['X-Signature'];
-
-		$verif = $this->verify($client_key,$timestamp,$signature);
 		$isi_error = false;
-		header('Content-Type: application/json');
-		$this->output->set_content_type('application/json');
-		
-		if ($client_key != $this->client_secret){
-			header("HTTP/1.1 401");
-			$return['responseCode'] = "4017300";
-			$return['responseMessage'] = 'Unauthorized. [Unknown client]';
-		}else {
-			if (!$verif){
+		$timestamp = $header['X-Timestamp'];
+		if (!$this->validISO8601Date($timestamp)){
+			$isi_error = true;
+		}else{
+			$client_key = $header['X-Client-Key'];
+			$signature = $header['X-Signature'];
+
+			$verif = $this->verify($client_key,$timestamp,$signature);
+			$isi_error = false;
+			header('Content-Type: application/json');
+			$this->output->set_content_type('application/json');
+			
+			if ($client_key != $this->client_secret){
 				header("HTTP/1.1 401");
 				$return['responseCode'] = "4017300";
-				$return['responseMessage'] = 'Unathorized. [Signature]';
-			}else{
-				$json = file_get_contents('php://input');
-				$post = json_decode($json);
-				$array = ['grantType'];
-				$isi = array();
-				$false = array();
-				
-				foreach($array as $needle => $isipost){
-					if (!isset($post->$isipost)){
-						$isi[] = $isipost;
-						if (!isset($post->grantType)){
-							$post->grantType = '';
+				$return['responseMessage'] = 'Unauthorized. [Unknown client]';
+			}else {
+				if (!$verif){
+					header("HTTP/1.1 401");
+					$return['responseCode'] = "4017300";
+					$return['responseMessage'] = 'Unathorized. [Signature]';
+				}else{
+					$json = file_get_contents('php://input');
+					$post = json_decode($json);
+					$array = ['grantType'];
+					$isi = array();
+					$false = array();
+					
+					foreach($array as $needle => $isipost){
+						if (!isset($post->$isipost)){
+							$isi[] = $isipost;
+							if (!isset($post->grantType)){
+								$post->grantType = '';
+							}else{
+								$isi_error = true;
+							}
+						}else{
+							$isi_error = true;
+						}
+					}
+					if (isset($post->grantType)){
+						if ($post->grantType == 'client_credentials'){
+							$hash = hash('sha256',date('c'));
+							header("HTTP/1.1 200");
+							$return['responseCode'] = "2007300";
+							$return['responseMessage'] = 'Successful';
+							$return['accessToken'] = $hash;
+							$return['tokenType'] = "bearer";
+							$return['expiresIn'] = 900;
+
+							$ins['token_user'] = 'BCA';
+							$ins['token_pass'] = 'TOKEN';
+							$ins['token_access'] = 'Bearer '.$hash;
+							$ins['token_expires'] = date('Y-m-d H:i:s', strtotime('+900 Minutes'));
+							$ins['token_created'] = date('Y-m-d H:i:s');
+							$this->db->insert('master_api_token', $ins);
+
+							$this->db->where('token_expires<', date('Y-m-d H:i:s'));
+							$this->db->delete('master_api_token');
+							$isi_error = false;
 						}else{
 							$isi_error = true;
 						}
 					}else{
 						$isi_error = true;
 					}
-				}
-				if (isset($post->grantType)){
-					if ($post->grantType == 'client_credentials'){
-						$hash = hash('sha256',date('c'));
-						header("HTTP/1.1 200");
-						$return['responseCode'] = "2007300";
-						$return['responseMessage'] = 'Successful';
-						$return['accessToken'] = $hash;
-						$return['tokenType'] = "bearer";
-						$return['expiresIn'] = 900;
-
-						$ins['token_user'] = 'BCA';
-						$ins['token_pass'] = 'TOKEN';
-						$ins['token_access'] = 'Bearer '.$hash;
-						$ins['token_expires'] = date('Y-m-d H:i:s', strtotime('+900 Minutes'));
-						$ins['token_created'] = date('Y-m-d H:i:s');
-						$this->db->insert('master_api_token', $ins);
-
-						$this->db->where('token_expires<', date('Y-m-d H:i:s'));
-						$this->db->delete('master_api_token');
-						$isi_error = false;
-					}else{
-						$isi_error = true;
-					}
-				}else{
-					$isi_error = true;
 				}
 			}
 		}
