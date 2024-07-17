@@ -196,6 +196,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		// CEK AUTH + TOKEN
 		$inquiryStatus = true;
 		$lanjut = true;
+		header("HTTP/1.1 400");
 		$output = array();
 		$cek_1 = $this->cek_auth();
 		$AllStatus = false;
@@ -270,6 +271,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 			$external = $this->db->get_where('master_bcahit', ['bcahit_external_id' => $header['X-External-Id']]);
 			if ($external->num_rows() > 0){
+				header("HTTP/1.1 409");
 				$output["responseCode"] 		= "4092400";
 	  		$output["responseMessage"] 	= "Conflict";
 	  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Cannot use the same X-EXTERNAL-ID";
@@ -305,7 +307,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				$this->db->join('sc_user', 'user_id = order_user', 'left');
 				$this->db->where('order_id', $nomerID);
 				$get = $this->db->get('sc_order');
-
+				header("HTTP/1.1 404");
 				$output["responseCode"] 		= "4042412";
 	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
 	  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account not listed";
@@ -315,6 +317,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					// Return True
 					$data_sale = $get->row();
 					if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
+						header("HTTP/1.1 404");
 						$output["responseCode"] 		= "4042419";
 			  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
 			  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account expired";
@@ -329,6 +332,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					    $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = $harga_total.".00";
 			  			$output["virtualAccountData"]["billDetails"]["billAmount"]["currency"] = "IDR";
 				    }else{
+				    	header("HTTP/1.1 404");
 				    	$output["responseCode"] 		= "4042414";
 				  		$output["responseMessage"] 	= "Paid Bill";
 				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account already paid";
@@ -343,7 +347,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				$this->db->where('topup_status', 'pending');
 				$this->db->where('topup_paymentdata', $nomerID);
 				$get = $this->db->get('master_topup');
-
+				header("HTTP/1.1 404");
 				$output["responseCode"] 		= "4042412";
 	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
 	  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account not listed";
@@ -361,6 +365,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				    $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = $harga_total.".00";
 		  			$output["virtualAccountData"]["billDetails"]["billAmount"]["currency"] = "IDR";
 			    }else{
+			    	header("HTTP/1.1 404");
 			    	$output["responseCode"] 		= "4042414";
 			  		$output["responseMessage"] 	= "Paid Bill";
 			  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account already paid";
@@ -373,7 +378,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				$this->db->join('master_member', 'secure_member_id = member_id', 'left');
 				$this->db->where('formregis_secureid', $nomerID);
 				$get = $this->db->get('master_formregis');
-
+				header("HTTP/1.1 404");
 				$output["responseCode"] 		= "4042412";
 	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
 	  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account not listed";
@@ -383,6 +388,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					// Return True
 					$data_regis = $get->row();
 					if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
+						header("HTTP/1.1 404");
 						$output["responseCode"] 		= "4042419";
 			  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
 			  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account expired";
@@ -397,6 +403,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					    $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = $harga_total.".00";
 			  			$output["virtualAccountData"]["billDetails"]["billAmount"]["currency"] = "IDR";
 				    }else{
+				    	header("HTTP/1.1 404");
 				    	$output["responseCode"] 		= "4042414";
 				  		$output["responseMessage"] 	= "Paid Bill";
 				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account already paid";
@@ -409,7 +416,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				$this->db->join('master_member', 'secure_member_id = member_id', 'left');
 				$this->db->where('sale_id', $post->customerNo);
 				$get = $this->db->get('master_sale');
-
+				header("HTTP/1.1 404");
 				$output["responseCode"] 		= "4042412";
 	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
 	  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account not listed";
@@ -419,6 +426,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					// Return True
 					$data_sale = $get->row();
 					if (date('Y-m-d H:i:s', strtotime($data_sale->sale_datelimit)) < date('Y-m-d H:i:s')){
+						header("HTTP/1.1 404");
 						$output["responseCode"] 		= "4042419";
 			  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
 			  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account expired";
@@ -447,6 +455,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					    $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = $harga_total.".00";
 			  			$output["virtualAccountData"]["billDetails"]["billAmount"]["currency"] = "IDR";
 				    }else{
+				    	header("HTTP/1.1 404");
 				    	$output["responseCode"] 		= "4042414";
 				  		$output["responseMessage"] 	= "Paid Bill";
 				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account already paid";
@@ -457,6 +466,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			}
 		}
 		if ($AllStatus){
+			header("HTTP/1.1 200");
 		  $output["responseCode"] 																		= "2002400";
 		  $output["responseMessage"] 																	= "Successful";
 	    $output["virtualAccountData"]["inquiryStatus"] 							= "00";
@@ -474,6 +484,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$json = file_get_contents('php://input');
 		$post = json_decode($json);
 		$header = getallheaders();
+		header("HTTP/1.1 404");
 		$mbayar = $post->paidAmount->value;
 		$lanjut = true;
 
@@ -509,7 +520,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					$this->db->join('sc_user', 'user_id = order_user', 'left');
 					$this->db->where('order_id', $nomerID);
 					$get = $this->db->get('sc_order');
-
+					header("HTTP/1.1 404");
 					$output["responseCode"] 		= "4042512";
 		  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
 		  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
@@ -533,6 +544,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
 									$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 								}else{
+									header("HTTP/1.1 200");
 									$output["responseCode"] 																		= "2002500";
 								  $output["responseMessage"] 																	= "Successful";
 									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
@@ -595,6 +607,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
 									$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 							}else{
+								header("HTTP/1.1 200");
 								$output["responseCode"] 																		= "2002500";
 							  $output["responseMessage"] 																	= "Successful";
 								$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
@@ -661,6 +674,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
 									$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 								}else{
+									header("HTTP/1.1 200");
 									$output["responseCode"] 																		= "2002500";
 								  $output["responseMessage"] 																	= "Successful";
 									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
@@ -741,6 +755,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
 									$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 								}else{
+									header("HTTP/1.1 200");
 									$output["responseCode"] 																		= "2002500";
 								  $output["responseMessage"] 																	= "Successful";
 									$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
@@ -804,6 +819,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$post = json_decode($json);
 		$header = getallheaders();
 		$harga_total = 0;
+		header("HTTP/1.1 200");
 		$statusBayar = 'Failed';
 		$statusBayarInd = 'Batal';
 
@@ -824,7 +840,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				$this->db->join('sc_user', 'user_id = order_user', 'left');
 				$this->db->where('order_id', $nomerID);
 				$get = $this->db->get('sc_order');
-
 				$output["responseCode"] 		= "2002600";
 	  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
 	  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
