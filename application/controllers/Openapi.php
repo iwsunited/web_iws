@@ -28,8 +28,15 @@ class Openapi extends CI_Controller {
 
   function destroy_private($private=''){
   	$a1 = explode('-----BEGIN PRIVATE KEY----- ', $private);
+  	echo "<pre>";
+  	print_r ($a1);
+  	echo "</pre>";
   	$a2 = explode(' -----END PRIVATE KEY-----', $a1[0]);
+  	echo "<pre>";
+  	print_r ($a2);
+  	echo "</pre>";
   	$private = $a2[0];
+  	
   	$split = chunk_split($private, 64);
   	$ret = "-----BEGIN PRIVATE KEY----- ".$split." -----END PRIVATE KEY-----";
   	echo $ret;
