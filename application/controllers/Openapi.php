@@ -52,7 +52,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
     return strtolower(hash('sha256', $body));
   }
 
-	public function verify2($endpoinurl="",$body="")
+	public function verify2($endpoinurl,$body)
 	{
 		$header = apache_request_headers();
 		$pubkeyid = openssl_pkey_get_public($this->public_key);
@@ -227,7 +227,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$output = array();
 		$cek_1 = $this->cek_auth();
 		$AllStatus = false;
-		$cek_signature = $this->verify2('openapi/v1.0/transfer-va/inquiry',json_decode(file_get_contents('php://input')));
+		$cek_signature = $this->verify2('openapi/v1.0/transfer-va/inquiry',file_get_contents('php://input'));
 		if (!$cek_signature){
 			header("HTTP/1.1 401");
 			$inquiryStatus = false;
