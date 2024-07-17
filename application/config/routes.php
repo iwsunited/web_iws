@@ -34,6 +34,7 @@ $route['undangan/(:any)'] 					= 'main/index/undangan/$1';
 $route['undangan/pay/(:any)'] 			= 'main/index/undangan/pay/$1';
 
 $route['openapi/v1.0/utilities/signature-auth'] 			= 'openapi/make_signature/';
+$route['openapi/v1.0/utilities/verify_signature'] 			= 'openapi/verify/';
 $route['openapi/v1.0/access-token/b2b'] 				= 'openapi/token/';
 $route['openapi/v1.0/transfer-va/inquiry'] 			= 'openapi/inquiry/';
 $route['openapi/v1.0/transfer-va/payment'] 			= 'openapi/pay_va/';
