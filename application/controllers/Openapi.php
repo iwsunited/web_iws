@@ -62,7 +62,9 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				$return['responseCode'] = "4017300";
 				$return['responseMessage'] = 'Unathorized. [Signature]';
 			}else{
-				if (post('grant_type') == 'client_credentials'){
+				$json = file_get_contents('php://input');
+				$post = json_decode($json);
+				if ($post->grant_type == 'client_credentials'){
 					$hash = hash('sha256',date('c'));
 					$return['responseCode'] = "2007300";
 					$return['responseMessage'] = 'Successful';
