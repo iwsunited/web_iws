@@ -99,6 +99,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 						$this->db->where('token_expires<', date('Y-m-d H:i:s'));
 						$this->db->delete('master_api_token');
+						$isi_error = false;
 					}else{
 						$isi_error = true;
 					}
