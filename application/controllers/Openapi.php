@@ -55,9 +55,9 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 	public function verify2($endpoinurl,$body)
 	{
 		$header = apache_request_headers();
-		echo $accesstoken = explode('Bearer ', $header['Authorization'])[0];
-		echo $timestamp = $header['X-Timestamp'];
-		echo $signature = $header['X-Signature'];
+		$accesstoken = explode('Bearer ', $header['Authorization'])[0];
+		$timestamp = $header['X-Timestamp'];
+		$signature = $header['X-Signature'];
 
 		$payload = $this->hashbody($body);
 		$data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
