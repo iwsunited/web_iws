@@ -68,7 +68,7 @@ class Openapi extends CI_Controller {
 
 	public function verify($client_key,$timestamp,$signature)
 	{
-		// $signature_ori = $this->make_signature($timestamp, 'return');
+		$signature_ori = $this->make_signature($timestamp, 'return');
 		if ($signature == $signature_ori){
 			return true;
 		}else{
