@@ -99,11 +99,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					foreach($array as $needle => $isipost){
 						if (!isset($post->$isipost)){
 							$isi[] = $isipost;
-							if (!isset($post->grantType)){
-								$post->grantType = '';
-							}else{
-								$isi_error = true;
-							}
 						}else{
 							$isi_error = true;
 						}
