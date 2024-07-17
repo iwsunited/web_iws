@@ -30,12 +30,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 	public function verify($client_id,$timestamp,$signature)
 	{
 		$pubkeyid = openssl_pkey_get_public($this->public_key);
-		$json = file_get_contents('php://input');
-		$post = json_decode($json);
-
-		$signature = $post->signature;
-		$timestamp = $post->timestamp;
-		$client_id = $post->client_id;
 
 		$data = $client_id."|".$timestamp;
 		$ok = openssl_verify($data, base64_decode($signature), $pubkeyid, "SHA256");
