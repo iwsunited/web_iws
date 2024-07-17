@@ -41,15 +41,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		}
 	}
 
-	private function hashbody($body)
+	public function hashbody($body='')
   {
-    if (empty($body)) {
-        $body = '';
-    }
-    echo $body;
-    echo "\n";
-    echo preg_replace('/\s+/', '', $body);
-    return strtolower(hash('sha256', $body));
+    $body = json_decode($body);
+    echo strtolower(hash('sha256', $body));
   }
 
 	public function verify2($endpoinurl,$body)
@@ -227,7 +222,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$output = array();
 		$cek_1 = '';
 		$AllStatus = false;
-		$cek_signature = $this->verify2('openapi/v1.0/transfer-va/inquiry',file_get_contents('php://input'));
+		$bodyy = json_encode(file_get_contents('php://input'), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+		$cek_signature = $this->verify2('openapi/v1.0/transfer-va/inquiry',$bodyy);
 		if (!$cek_signature){
 			header("HTTP/1.1 401");
 			$inquiryStatus = false;
