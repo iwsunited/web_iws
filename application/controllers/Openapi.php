@@ -46,8 +46,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
     if (empty($body)) {
         $body = '';
     } else {
-        //$toStrip = [" ", "\r", "\n", "\t"];
-        //$body = str_replace($toStrip, '', $body);
+        $toStrip = [" ", "\r", "\n", "\t"];
+        $body = str_replace($toStrip, '', $body);
     }
     return strtolower(hash('sha256', $body));
   }
