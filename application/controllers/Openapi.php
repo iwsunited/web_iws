@@ -50,7 +50,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$signature = $header['X-Signature'];
 
 		$verif = $this->verify($client_key,$timestamp,$signature);
-
+		$isi_error = false;
 		header('Content-Type: application/json');
 		$this->output->set_content_type('application/json');
 		
@@ -64,6 +64,22 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			}else{
 				$json = file_get_contents('php://input');
 				$post = json_decode($json);
+				$array = ['grantType'];
+				$isi = array();
+				$false = array();
+				
+				foreach($array as $needle => $isipost){
+					if (!isset($post->$isipost)){
+						$isi[] = $isipost;
+						if (!isset($post->grantType)){
+							$post->grantType = '';
+						}else{
+							$isi_error = true;
+						}
+					}else{
+						$isi_error = true;
+					}
+				}
 				if (isset($post->grantType)){
 					if ($post->grantType == 'client_credentials'){
 						$hash = hash('sha256',date('c'));
@@ -83,14 +99,17 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						$this->db->where('token_expires<', date('Y-m-d H:i:s'));
 						$this->db->delete('master_api_token');
 					}else{
-						$return['responseCode'] = "4017301";
-						$return['responseMessage'] = 'Invalid field format [clientId/clientSecret/grantType]';
+						$isi_error = true;
 					}
 				}else{
-					$return['responseCode'] = "4017301";
-					$return['responseMessage'] = 'Invalid field format [clientId/clientSecret/grantType]';
+					$isi_error = true;
 				}
 			}
+		}
+
+		if ($isi_error){
+			$return['responseCode'] = "4017301";
+			$return['responseMessage'] = 'Invalid field format [clientId/clientSecret/grantType]';
 		}
 		echo json_encode($return, JSON_PRETTY_PRINT);	
 	}
