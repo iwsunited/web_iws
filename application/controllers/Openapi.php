@@ -230,7 +230,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$output = array();
 		$cek_1 = '';
 		$AllStatus = false;
-		$bodyy = json_decode( html_entity_decode( stripslashes (file_get_contents('php://input') ) ) );
+		$bodyy = json_decode( file_get_contents('php://input'), JSON_PRETTY_PRINT) ;
 		$cek_signature = $this->verify2('openapi/v1.0/transfer-va/inquiry',$bodyy);
 		if (!$cek_signature){
 			header("HTTP/1.1 401");
