@@ -53,6 +53,9 @@ class Openapi extends CI_Controller {
 		}
 
 		if ($lanjut){
+			$client_key = $header['X-Client-Key'];
+			$timestamp = $header['X-Timestamp'];
+			$private = $header['X-Private-Key'];
 			$data = $this->client_id."|".$timestamp;
 			$privateKeyId = openssl_pkey_get_private($private);
 			openssl_sign($data, $signature, $privateKeyId, 'RSA-SHA256');
