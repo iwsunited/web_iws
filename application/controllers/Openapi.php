@@ -46,9 +46,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
     if (empty($body)) {
         $body = '';
     }
-    echo "<pre>";
-    print_r ($body);
-    echo "</pre>";
+    echo $body;
     
     return strtolower(hash('sha256', $body));
   }
