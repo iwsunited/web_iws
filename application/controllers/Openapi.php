@@ -31,7 +31,7 @@ class Openapi extends CI_Controller {
   	$a2 = explode(' -----END PRIVATE KEY-----', $a1[1]);
   	$private = $a2[0];
   	$split = chunk_split($private, 64);
-  	$ret = "-----BEGIN PRIVATE KEY----- ".$split." -----END PRIVATE KEY-----";
+  	$ret = "-----BEGIN PRIVATE KEY-----\n".$split."\n-----END PRIVATE KEY-----";
   	echo $ret;
   }
 
