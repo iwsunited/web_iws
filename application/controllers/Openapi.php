@@ -49,6 +49,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
         $toStrip = [" ", "\r", "\n", "\t"];
         $body = str_replace($toStrip, '', $body);
     }
+    echo $body;
     return strtolower(hash('sha256', $body));
   }
 
