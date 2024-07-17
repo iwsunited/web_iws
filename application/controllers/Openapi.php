@@ -62,7 +62,9 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$isi_error = false;
 		$timestamp = $header['X-Timestamp'];
 		if (!$this->validISO8601Date($timestamp)){
-			$isi_error = true;
+			header("HTTP/1.1 400");
+			$return['responseCode'] = "4007301";
+			$return['responseMessage'] = 'Invalid field format [X-TIMESTAMP]';
 		}else{
 			$client_key = $header['X-Client-Key'];
 			$signature = $header['X-Signature'];
