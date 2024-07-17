@@ -5,7 +5,9 @@ class Openapi extends CI_Controller {
 	public $timestamp = '';
 	public $client_id = "6hd829s0-1673-4981-gsd6-a5peh7192h5sn"; 
 	public $client_secret = "6hd829s0-1673-4981-gsd6-a5peh7192h5sn"; 
-
+	public $public_key = "-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZDcYQ4dgN6q11IDUCr22txaP7gmnyHpFyJHcu4FEbVbnEJp9w8hCisiJTUsqT79aqzySYDK01j650NQUIDQWPBVBcoL4Cv1fGwd0rLoGaGrzQLekoqEUloXX9e0k2P+JeDzNnldX01+0V1gXq3c4wSYtrpovVbdMHqvj1toFUyZjVN2wUUJaUs2fC/IZvqpw5p5Bwak33J8e5soJ+i/ij7rttZoq+brHbgg5KwmGdIL7jUqLUx1uJZUPOVM+GwvKXau/7VZKCU1XWnYo7NCYyhoIdIXSRjotW3WFvXXQdXrsvQHxHFSwIDAQAB
+-----END PUBLIC KEY-----";
 
 
 	public $token = '';
@@ -25,72 +27,9 @@ class Openapi extends CI_Controller {
       return $date;
   }
 
-  function destroy_private($private=''){
-  	$a1 = explode('-----BEGIN PRIVATE KEY----- ', $private);
-  	$a2 = explode(' -----END PRIVATE KEY-----', $a1[1]);
-  	$private = $a2[0];
-  	$split = chunk_split($private, 64);
-  	$ret = "-----BEGIN PRIVATE KEY-----\n".$split."-----END PRIVATE KEY-----";
-  	return $ret;
-  }
-
-  public function make_signature($timestamp='',$return = 'echo')
+	public function verify($client_id,$timestamp,$signature)
 	{
-		$header = getallheaders();
-		$lanjut = true;
-
-		if ($timestamp == ''){
-			$client_key = $header['X-Client-Key'];
-			$timestamp = $header['X-Timestamp'];
-			$private = $header['X-Private-Key'];
-
-			if ($client_key != $this->client_secret){
-				$returns['responseCode'] = "4017100";
-				$returns['responseMessage'] = 'Unauthorized. [Unknown client]';
-
-				echo json_encode($returns);
-				$lanjut = false;
-			}
-
-			// if ($private != $this->private_key){
-			// 	$returns['responseCode'] = "5000000";
-			// 	$returns['responseMessage'] = 'Internal Server Error';
-
-			// 	echo json_encode($returns);
-			// 	$lanjut = false;
-			// }
-		}
-
-		if ($lanjut){
-			$private = $header['X-Private-Key'];
-			$data = $this->client_id."|".$timestamp;
-			$privates = $this->destroy_private($private);
-			$privateKeyId = openssl_pkey_get_private($privates);
-			openssl_sign($data, $signature, $privateKeyId, 'RSA-SHA256');
-			openssl_free_key($privateKeyId);
-			$ret['signature'] = base64_encode( $signature );
-			if ($return == 'echo'){
-				echo json_encode($ret);
-			}else{
-				return base64_encode( $signature );
-			}
-		}
-	}
-
-	public function verify_old($client_key,$timestamp,$signature)
-	{
-		$signature_ori = $this->make_signature($timestamp, 'return');
-		if ($signature == $signature_ori){
-			return true;
-		}else{
-			return false;
-		}
-	}
-
-	public function verify($timestamp,$signature)
-	{
-		$pubkeyid = openssl_pkey_get_public("\public-key.pem");
-
+		$pubkeyid = openssl_pkey_get_public($this->public_key);
 		$json = file_get_contents('php://input');
 		$post = json_decode($json);
 
@@ -99,11 +38,12 @@ class Openapi extends CI_Controller {
 		$client_id = $post->client_id;
 
 		$data = $client_id."|".$timestamp;
-		$ok = openssl_verify($data, $signature, $pubkeyid);
+		$ok = openssl_verify($data, base64_decode($signature), $pubkeyid, "SHA256");
+		
 		if ($ok == 1) {
-		    echo 'true';
+		    return true;
 		} elseif ($ok == 0) {
-		    echo 'false';
+		    return false;
 		}
 	}
 
