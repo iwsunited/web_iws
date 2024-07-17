@@ -134,8 +134,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		}
 
 		if ($isi_error){
-			header("HTTP/1.1 401");
-			$return['responseCode'] = "4017301";
+			header("HTTP/1.1 400");
+			$return['responseCode'] = "4007301";
 			$return['responseMessage'] = 'Invalid field format [clientId/clientSecret/grantType]';
 		}
 		echo json_encode($return, JSON_PRETTY_PRINT);	
