@@ -62,15 +62,14 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$signature = $header['X-Signature'];
 
 		$payload = $this->hashbody($body);
-    
 		$data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
-		$ok = openssl_verify($data, base64_decode($signature), $pubkeyid, "SHA256");
-		
-		if ($ok == 1) {
-		    return true;
-		} elseif ($ok == 0) {
-		    return false;
-		}
+    $str = hash_hmac('sha512', $data, $this->client_secret);
+
+		if(strcmp($str, $signature) == 0){
+        return true;
+    }else{
+		  return false;
+    }
 	}
 
 	function isTimestampIsoValid($timestamp)
