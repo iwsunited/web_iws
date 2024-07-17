@@ -83,6 +83,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				if (isset($post->grantType)){
 					if ($post->grantType == 'client_credentials'){
 						$hash = hash('sha256',date('c'));
+						header("HTTP/1.1 200");
 						$return['responseCode'] = "2007300";
 						$return['responseMessage'] = 'Successful';
 						$return['accessToken'] = $hash;
@@ -108,6 +109,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		}
 
 		if ($isi_error){
+			header("HTTP/1.1 401");
 			$return['responseCode'] = "4017301";
 			$return['responseMessage'] = 'Invalid field format [clientId/clientSecret/grantType]';
 		}
