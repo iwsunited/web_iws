@@ -41,19 +41,25 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		}
 	}
 
-	function validISO8601Date($value)
+	function isTimestampIsoValid($timestamp)
 	{
-    if (!is_string($value)) {
+    if (preg_match('/^'.
+            '(\d{4})-(\d{2})-(\d{2})T'. // YYYY-MM-DDT ex: 2014-01-01T
+            '(\d{2}):(\d{2}):(\d{2})'.  // HH-MM-SS  ex: 17:00:00
+            '(Z|((-|\+)\d{2}:\d{2}))'.  // Z or +01:00 or -01:00
+            '$/', $timestamp, $parts) == true)
+    {
+        try {
+            new \DateTime($timestamp);
+            return true;
+        }
+        catch ( \Exception $e)
+        {
+            return false;
+        }
+    } else {
         return false;
     }
-
-    $dateTime = \DateTime::createFromFormat(\DateTime::ISO8601, $value);
-
-    if ($dateTime) {
-        return $dateTime->format(\DateTime::ISO8601) === $value;
-    }
-
-    return false;
 	}
 
 	public function token()
@@ -61,7 +67,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$header = getallheaders();
 		$isi_error = false;
 		$timestamp = $header['X-Timestamp'];
-		if (!$this->validISO8601Date($timestamp)){
+		if (!$this->isTimestampIsoValid($timestamp)){
 			header("HTTP/1.1 400");
 			$return['responseCode'] = "4007301";
 			$return['responseMessage'] = 'Invalid field format [X-TIMESTAMP]';
