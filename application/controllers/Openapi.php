@@ -46,9 +46,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
     if (empty($body)) {
         $body = '';
     }
-    echo $body;
-    echo "\n";
-    echo preg_replace('/\s+/', '', $body);
+    echo "<pre>";
+    print_r ($body);
+    echo "</pre>";
+    
     return strtolower(hash('sha256', $body));
   }
 
