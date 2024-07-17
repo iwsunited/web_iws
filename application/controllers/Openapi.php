@@ -32,6 +32,7 @@ class Openapi extends CI_Controller {
   	$private = $a2[0];
   	$split = chunk_split($private, 64);
   	$ret = "-----BEGIN PRIVATE KEY----- ".$split." -----END PRIVATE KEY-----";
+  	return $ret;
   }
 
   public function make_signature($timestamp='',$return = 'echo')
