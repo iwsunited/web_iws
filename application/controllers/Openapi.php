@@ -52,7 +52,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
     return strtolower(hash('sha256', $body));
   }
 
-	public function verify2($endpoinurl,$body,$timestamp)
+	public function verify2($endpoinurl="",$body="")
 	{
 		$header = apache_request_headers();
 		$pubkeyid = openssl_pkey_get_public($this->public_key);
