@@ -43,18 +43,18 @@ class Openapi extends CI_Controller {
 				$lanjut = false;
 			}
 
-			if ($private != $this->private_key){
-				$returns['responseCode'] = "5000000";
-				$returns['responseMessage'] = 'Internal Server Error';
+			// if ($private != $this->private_key){
+			// 	$returns['responseCode'] = "5000000";
+			// 	$returns['responseMessage'] = 'Internal Server Error';
 
-				echo json_encode($returns);
-				$lanjut = false;
-			}
+			// 	echo json_encode($returns);
+			// 	$lanjut = false;
+			// }
 		}
 
 		if ($lanjut){
 			$data = $this->client_id."|".$timestamp;
-			$privateKeyId = openssl_pkey_get_private(file_get_contents('./private_key.pem'));
+			$privateKeyId = openssl_pkey_get_private($private);
 			openssl_sign($data, $signature, $privateKeyId, 'RSA-SHA256');
 			openssl_free_key($privateKeyId);
 			$ret['signature'] = base64_encode( $signature );
@@ -63,6 +63,16 @@ class Openapi extends CI_Controller {
 			}else{
 				return base64_encode( $signature );
 			}
+		}
+	}
+
+	public function verify($client_key,$timestamp,$signature)
+	{
+		// $signature_ori = $this->make_signature($timestamp, 'return');
+		if ($signature == $signature_ori){
+			return true;
+		}else{
+			return false;
 		}
 	}
 
@@ -112,16 +122,6 @@ class Openapi extends CI_Controller {
 			}
 		}
 		echo json_encode($return, JSON_PRETTY_PRINT);	
-	}
-
-	public function verify($client_key,$timestamp,$signature)
-	{
-		$signature_ori = $this->make_signature($timestamp, 'return');
-		if ($signature == $signature_ori){
-			return true;
-		}else{
-			return false;
-		}
 	}
 
 	public function cek_auth()
