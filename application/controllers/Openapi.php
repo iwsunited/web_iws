@@ -61,7 +61,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$timestamp = $header['X-Timestamp'];
 		$signature = $header['X-Signature'];
 
-		$payload = $this->hashbodyhash($body);
+		$payload = $this->hashbody($body);
     
 		$data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
 		$ok = openssl_verify($data, base64_decode($signature), $pubkeyid, "SHA256");
