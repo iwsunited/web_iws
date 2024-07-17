@@ -49,7 +49,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
         //$toStrip = [" ", "\r", "\n", "\t"];
         //$body = str_replace($toStrip, '', $body);
     }
-    return strtolower(hash('sha256', strtolower($body)));
+    return strtolower(hash('sha256', preg_replace('/\s+/', '', $body)));
   }
 
 	public function verify2($endpoinurl,$body)
@@ -65,7 +65,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
     echo $str = hash_hmac('sha512', $data, $this->client_secret);
     echo '<br>';
-    echo $signature;
+    echo $signature; 
 
 		if(strcmp($str, $signature) == 0){
         return true;
