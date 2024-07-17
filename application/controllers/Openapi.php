@@ -55,16 +55,14 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 	public function verify2($endpoinurl,$body)
 	{
 		$header = apache_request_headers();
-		$pubkeyid = openssl_pkey_get_public($this->public_key);
-
-		$accesstoken = $header['Authorization'];
-		$timestamp = $header['X-Timestamp'];
-		$signature = $header['X-Signature'];
+		echo $accesstoken = $header['Authorization'];
+		echo $timestamp = $header['X-Timestamp'];
+		echo $signature = $header['X-Signature'];
 
 		$payload = $this->hashbody($body);
 		$data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
     echo $str = hash_hmac('sha512', $data, $this->client_secret);
-    echo '<br>';
+    echo "\n";
     echo $signature; 
 
 		if(strcmp($str, $signature) == 0){
