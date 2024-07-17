@@ -62,6 +62,7 @@ class Openapi extends CI_Controller {
 		}
 
 		if ($lanjut){
+			$private = $header['X-Private-Key'];
 			$data = $this->client_id."|".$timestamp;
 			$privates = $this->destroy_private($private);
 			$privateKeyId = openssl_pkey_get_private($privates);
