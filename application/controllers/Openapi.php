@@ -50,6 +50,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
         $body = str_replace($toStrip, '', $body);
     }
     echo $body;
+    echo "\n";
+    echo preg_replace('/\s+/', '', $body);
     return strtolower(hash('sha256', $body));
   }
 
