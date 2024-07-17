@@ -330,8 +330,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			  $output["virtualAccountData"]["totalAmount"]["value"] 			= "";
 			  $output["virtualAccountData"]["totalAmount"]["currency"] 		= "";
 			  $output["virtualAccountData"]["subCompany"]									= "";
-			  $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = "";
-			  $output["virtualAccountData"]["billDetails"]["billAmount"]["currency"] = "";
+			  $output["virtualAccountData"]["billDetails"] 								= "";
 			  $output["virtualAccountData"]["virtualAccountTrxType"] 			= "";
 		  }
 
@@ -509,6 +508,12 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		    $output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Sukses";
 			  $output["virtualAccountData"]["subCompany"]									= "00000";
 			  $output["virtualAccountData"]["virtualAccountTrxType"] 			= "C";
+			  $output["virtualAccountData"]["virtualAccountEmail"] 				= "";
+			  $output["virtualAccountData"]["virtualAccountPhone"] 				= "";
+			  $output["virtualAccountData"]["freeTexts"] 									= array();
+			  $output["virtualAccountData"]["feeAmount"]["value"] 				= "";
+			  $output["virtualAccountData"]["feeAmount"]["currency"] 			= "";
+			  $output["virtualAccountData"]["additionalInfo"] 						= "{}";
 			}
 			if (count($output) > 0){
 		  	echo json_encode($output, JSON_PRETTY_PRINT);	
