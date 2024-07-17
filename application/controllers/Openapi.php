@@ -225,7 +225,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$lanjut = true;
 		header("HTTP/1.1 400");
 		$output = array();
-		$cek_1 = $this->cek_auth();
+		$cek_1 = '';
 		$AllStatus = false;
 		$cek_signature = $this->verify2('openapi/v1.0/transfer-va/inquiry',file_get_contents('php://input'));
 		if (!$cek_signature){
@@ -234,6 +234,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			$lanjut = false;
 			$output["responseCode"] 		= "4012400";
 		  $output["responseMessage"] 	= "Unauthorized. [Signature]";
+		}else{
+			$cek_1 = $this->cek_auth();
 		}
 		if (!json_decode($cek_1)->status){
 			echo $cek_1;
