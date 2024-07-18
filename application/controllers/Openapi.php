@@ -47,19 +47,27 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
     return strtolower(hash('sha256', $body));
   }
 
-	public function verify2($endpoinurl,$body)
+	public function verify2($endpoinurl='',$body='',$out='ret')
 	{
 		$header = apache_request_headers();
 		$accesstoken = explode('Bearer ', $header['Authorization'])[0];
 		$timestamp = $header['X-Timestamp'];
 		$signature = $header['X-Signature'];
+		if ($out != 'ret'){
+			$endpoinurl = $header['X-Endpoint'];
+			$body = json_encode(file_get_contents('php://input'), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+		}
 		
 		$payload = $this->hashbody($body);
 		$data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
     $str = base64_encode(hash_hmac('SHA512', $data, $this->client_secret, true));
 
 		if(strcmp($str, $signature) == 0){
-      return true;
+			if ($out != 'ret'){
+				echo $ret;
+			}else{
+      	return true;
+			}
     }else{
 		  return false;
     }
