@@ -880,6 +880,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					$output["virtualAccountData"]["paidAmount"]["value"] 				= $mbayar;
 					$output["virtualAccountData"]["paidAmount"]["currency"] 		= 'IDR';
 					$output["virtualAccountData"]["trxDateTime"] 								= $this->generateIsoTime();
+				}
 			}
 		}
 
