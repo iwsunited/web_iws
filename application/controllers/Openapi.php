@@ -274,6 +274,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}else{
 					$cek_1 = $this->cek_auth();
 					if (json_decode($cek_1)->responseCode == '4012401'){
+						header("HTTP/1.1 401");
 						echo $cek_1;
 						$inquiryStatus = false;
 						$lanjut = false;
@@ -940,6 +941,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 					$cek_1 = $this->cek_auth();
 					if (json_decode($cek_1)->responseCode == '4012401'){
+						header("HTTP/1.1 401");
 						echo $cek_1;
 					}else{
 
