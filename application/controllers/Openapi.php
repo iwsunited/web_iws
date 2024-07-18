@@ -57,8 +57,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		
 		$payload = $this->hashbody($body);
 		$data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
-    $str = base64_encode(hash_hmac('SHA512', $data, $this->client_secret, true));
-		echo $str;
+    $str['signature'] = base64_encode(hash_hmac('SHA512', $data, $this->client_secret, true));
+		var_dump($str);
 	}
 
 	public function verify2($endpoinurl='',$body='')
