@@ -203,6 +203,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		if (isset($header['Authorization'])){
 			if ($this->check_token($header['Authorization'])) {
 				$ret['status'] = true; 
+				$ret['responseCode'] = "200";
 			}else{
 				$ret['responseCode'] = "4012401"; 
 				$ret['responseMessage'] = 'Invalid Token (B2B)'; 
