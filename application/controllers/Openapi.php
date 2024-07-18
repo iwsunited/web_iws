@@ -247,7 +247,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				$inquiryStatus = false;
 				$lanjut = false;
 				$output["responseCode"] 		= "4012400";
-			  $output["responseMessage"] 	= "Unauthorized. [Signatures]";
+			  $output["responseMessage"] 	= "Unauthorized. [Signature]";
 			}else{
 				$cek_1 = $this->cek_auth();
 				if (!json_decode($cek_1)->status){
