@@ -257,7 +257,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			$return['responseMessage'] = 'Invalid field format [X-TIMESTAMP]';
 		}else{
 			//check Channel ID
-			if ($header['CHANNEL-ID'] != $this->chanel_id){
+			if ($header['Channel-Id'] != $this->chanel_id){
 				header("HTTP/1.1 401");
 				$inquiryStatus = false;
 				$lanjut = false;
