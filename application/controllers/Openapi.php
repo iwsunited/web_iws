@@ -560,8 +560,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			$return['responseCode'] = "4007301";
 			$return['responseMessage'] = 'Invalid field format [X-TIMESTAMP]';
 		}else{
-			$bodyy = json_encode(file_get_contents('php://input'), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
-			$cek_signature = $this->verify2('/openapi/v1.0/transfer-va/inquiry',$bodyy);
+			$cek_signature = $this->verify2('/openapi/v1.0/transfer-va/payment');
 			if (!$cek_signature){
 				header("HTTP/1.1 401");
 				$inquiryStatus = false;
@@ -915,8 +914,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			$return['responseCode'] = "4007301";
 			$return['responseMessage'] = 'Invalid field format [X-TIMESTAMP]';
 		}else{
-			$bodyy = json_encode(file_get_contents('php://input'), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
-			$cek_signature = $this->verify2('/openapi/v1.0/transfer-va/inquiry',$bodyy);
+			$cek_signature = $this->verify2('/openapi/v1.0/transfer-va/status');
 			if (!$cek_signature){
 				header("HTTP/1.1 401");
 				$inquiryStatus = false;
