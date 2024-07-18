@@ -9,6 +9,7 @@ class Openapi extends CI_Controller {
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZDcYQ4dgN6q11IDUCr22txaP7gmnyHpFyJHcu4FEbVbnEJp9w8hCisiJTUsqT79aqzySYDK01j650NQUIDQWPBVBcoL4Cv1fGwd0rLoGaGrzQLekoqEUloXX9e0k2P+JeDzNnldX01+0V1gXq3c4wSYtrpovVbdMHqvj1toFUyZjVN2wUUJaUs2fC/IZvqpw5p5Bwak33J8e5soJ+i/ij7rttZoq+brHbgg5KwmGdIL7jUqLUx1uJZUPOVM+GwvKXau/7VZKCU1XWnYo7NCYyhoIdIXSRjotW3WFvXXQdXrsvQHxHFSwIDAQAB
 -----END PUBLIC KEY-----";
 	public $chanel_id = '95231';
+	public $partner = '13769';
 
 
 	public $token = '';
@@ -257,7 +258,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			$return['responseMessage'] = 'Invalid field format [X-TIMESTAMP]';
 		}else{
 			//check Channel ID
-			if ($header['Channel-Id'] != $this->chanel_id){
+			if (($header['Channel-Id'] != $this->chanel_id) || ($header['X-Partner-Id'] != $this->partner)){
 				header("HTTP/1.1 401");
 				$inquiryStatus = false;
 				$lanjut = false;
