@@ -76,13 +76,13 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		echo json_encode($str);
 	}
 
-	public function verify2($endpoinurl='',$body='')
+	public function verify2($endpoinurl='')
 	{
 		$header = apache_request_headers();
 		$accesstoken = explode('Bearer ', $header['Authorization'])[1];
 		$timestamp = $header['X-Timestamp'];
 		$signature = $header['X-Signature'];
-		
+		$body = json_encode(file_get_contents('php://input'), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
 		$payload = $this->hashbody($body);
 		$data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
     $str = base64_encode(hash_hmac('SHA512', $data, $this->client_secret, true));
@@ -256,7 +256,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			$return['responseMessage'] = 'Invalid field format [X-TIMESTAMP]';
 		}else{
 			$bodyy = json_encode(file_get_contents('php://input'), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
-			$cek_signature = $this->verify2('/openapi/v1.0/transfer-va/inquiry',$bodyy);
+			$cek_signature = $this->verify2('/openapi/v1.0/transfer-va/inquiry');
 			if (!$cek_signature){
 				header("HTTP/1.1 401");
 				$inquiryStatus = false;
