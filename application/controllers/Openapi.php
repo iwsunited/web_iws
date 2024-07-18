@@ -535,7 +535,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				  $output["virtualAccountData"]["freeTexts"] 									= array();
 				  $output["virtualAccountData"]["feeAmount"]["value"] 				= "";
 				  $output["virtualAccountData"]["feeAmount"]["currency"] 			= "";
-				  $output["virtualAccountData"]["additionalInfo"] 						= json_encode("");
+				  $output["virtualAccountData"]["additionalInfo"] 						= json_encode(array());
 				}
 			}
 		}
