@@ -339,6 +339,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			  $output["virtualAccountData"]["totalAmount"]["currency"] 		= "";
 			  $output["virtualAccountData"]["subCompany"]									= "";
 			  $output["virtualAccountData"]["billDetails"] 								= "";
+			  $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = "";
+				$output["virtualAccountData"]["billDetails"]["billAmount"]["currency"] = "";
 			  $output["virtualAccountData"]["virtualAccountTrxType"] 			= "";
 		  }
 
@@ -494,8 +496,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->member_nama, 0, 30);
 						    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
 						    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
-						    // $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = $harga_total.".00";
-				  			// $output["virtualAccountData"]["billDetails"]["billAmount"]["currency"] = "IDR";
+						    $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = $harga_total.".00";
+				  			$output["virtualAccountData"]["billDetails"]["billAmount"]["currency"] = "IDR";
 					    }else{
 					    	header("HTTP/1.1 404");
 					    	$output["responseCode"] 		= "4042414";
