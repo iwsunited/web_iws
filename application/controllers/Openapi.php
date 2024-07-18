@@ -47,7 +47,21 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
     return strtolower(hash('sha256', $body));
   }
 
-	public function verify2($endpoinurl,$body)
+  public function make_signature_service()
+	{
+		$header = apache_request_headers();
+		$accesstoken = explode('Bearer ', $header['Authorization'])[0];
+		$timestamp = $header['X-Timestamp'];
+		$endpoinurl = $header['X-Endpoint'];
+		$body = json_encode(file_get_contents('php://input'), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+		
+		$payload = $this->hashbody($body);
+		$data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
+    $str = base64_encode(hash_hmac('SHA512', $data, $this->client_secret, true));
+		echo $str;
+	}
+
+	public function verify2($endpoinurl='',$body='')
 	{
 		$header = apache_request_headers();
 		$accesstoken = explode('Bearer ', $header['Authorization'])[0];
@@ -59,7 +73,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
     $str = base64_encode(hash_hmac('SHA512', $data, $this->client_secret, true));
 
 		if(strcmp($str, $signature) == 0){
-      return true;
+      	return true;
     }else{
 		  return false;
     }
