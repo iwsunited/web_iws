@@ -44,7 +44,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 	public function hashbody($body='')
   {
     $body = json_decode($body);
-    echo strtolower(hash('sha256', $body));
+    return strtolower(hash('sha256', $body));
   }
 
 	public function verify2($endpoinurl,$body)
@@ -53,16 +53,13 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$accesstoken = explode('Bearer ', $header['Authorization'])[0];
 		$timestamp = $header['X-Timestamp'];
 		$signature = $header['X-Signature'];
-
-		echo $payload = $this->hashbody($body);
-		echo "\n";
+		
+		$payload = $this->hashbody($body);
 		$data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
-    echo $str = hash_hmac('sha256', $data, $this->client_secret);
-    echo "\n";
-    echo $signature; 
+    $str = base64_encode(hash_hmac('SHA512', $data, $this->client_secret, true));
 
 		if(strcmp($str, $signature) == 0){
-        return true;
+      return true;
     }else{
 		  return false;
     }
@@ -223,7 +220,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$cek_1 = '';
 		$AllStatus = false;
 		$bodyy = json_encode(file_get_contents('php://input'), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
-		$cek_signature = $this->verify2('openapi/v1.0/transfer-va/inquiry',$bodyy);
+		$cek_signature = $this->verify2('/openapi/v1.0/transfer-va/inquiry',$bodyy);
 		if (!$cek_signature){
 			header("HTTP/1.1 401");
 			$inquiryStatus = false;
