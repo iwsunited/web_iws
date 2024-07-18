@@ -57,7 +57,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		echo $payload = $this->hashbody($body);
 		echo "\n";
 		$data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
-    echo $str = hash_hmac('sha512', $data, $this->client_secret);
+    echo $str = hash_hmac('sha256', $data, $this->client_secret);
     echo "\n";
     echo $signature; 
 
