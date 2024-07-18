@@ -65,7 +65,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
   public function make_signature_service()
 	{
 		$header = apache_request_headers();
-		$accesstoken = explode('Bearer ', $header['Authorization'])[0];
+		$accesstoken = explode('Bearer ', $header['Authorization'])[1];
 		$timestamp = $header['X-Timestamp'];
 		$endpoinurl = $header['X-Endpoint'];
 		$body = json_encode(file_get_contents('php://input'), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
