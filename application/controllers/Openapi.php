@@ -202,11 +202,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			if ($this->check_token($header['Authorization'])) {
 				$ret['status'] = true; 
 			}else{
-				$ret['status'] = false; 
 				$ret['responseCode'] = "4012401"; 
 				$ret['responseMessage'] = 'Invalid Token (B2B)'; 
-	  		$ret["virtualAccountData"]["inquiryReason"]["english"]		= "Unauthorized .";
-	  		$ret["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Unknown Client";
+	  		// $ret["virtualAccountData"]["inquiryReason"]["english"]		= "Unauthorized .";
+	  		// $ret["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Unknown Client";
 			}
 
 		}else{
