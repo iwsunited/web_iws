@@ -60,6 +60,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		echo $data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
 		echo "\n Signature : ";
 		echo $signature = base64_encode(hash_hmac('SHA512', $data, $this->client_secret, true));
+
   }
 
   public function make_signature_service()
@@ -206,8 +207,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				$ret['responseMessage'] = 'Invalid Token (B2B)'; 
 	  		$ret["virtualAccountData"]["inquiryReason"]["english"]		= "Unauthorized .";
 	  		$ret["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Unknown Client";
-	  		$x = new stdClass();
-				  $ret["virtualAccountData"]["additionalInfo"] 						= json_encode($x);
 			}
 
 		}else{
@@ -538,7 +537,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				  $output["virtualAccountData"]["feeAmount"]["value"] 				= "";
 				  $output["virtualAccountData"]["feeAmount"]["currency"] 			= "";
 				  $x = new stdClass();
-				  $output["virtualAccountData"]["additionalInfo"] 						= json_encode($x);
+				  $output["virtualAccountData"]["additionalInfo"] 						= $x;
 				}
 			}
 		}
