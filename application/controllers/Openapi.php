@@ -47,6 +47,21 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
     return strtolower(hash('sha256', $body));
   }
 
+  public function cek_hash()
+  {
+  	$json = file_get_contents('php://input');
+  	$post = json_decode($json);
+
+  	$timestamp = $post->Timestamp;
+		$endpoinurl = $post->Endpoint;
+		$payload = $post->body;
+		$accesstoken = $post->accesstoken;
+		echo 'Payload : ';
+		echo $data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
+		echo "\n Signature : ";
+		echo $signature = base64_encode(hash_hmac('SHA512', $data, $this->client_secret, true));
+  }
+
   public function make_signature_service()
 	{
 		$header = apache_request_headers();
@@ -64,7 +79,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 	public function verify2($endpoinurl='',$body='')
 	{
 		$header = apache_request_headers();
-		$accesstoken = explode('Bearer ', $header['Authorization'])[0];
+		$accesstoken = explode('Bearer ', $header['Authorization'])[1];
 		$timestamp = $header['X-Timestamp'];
 		$signature = $header['X-Signature'];
 		
