@@ -185,7 +185,9 @@ class Bvmodel extends CI_Model {
 			
 			$no++;
 		}
-		$this->db->insert_batch('master_bvhistori', $bv_history);
+		if (count($bv_history) > 0){
+			$this->db->insert_batch('master_bvhistori', $bv_history);
+		}
 		// insert Jurnal Bonus
 		// $this->officemodel->jurnalBKK(json_encode($sponsor),json_encode($pasangan));
 	}
