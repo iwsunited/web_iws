@@ -976,8 +976,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								$output["responseCode"] 																		= "2002500";
 							  $output["responseMessage"] 																	= "Successful";
 							  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
-								$output["virtualAccountData"]["paymentFlagReason"]['english'] = $statusBayar;
-								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = $statusBayarInd;
+								$output["virtualAccountData"]["paymentFlagReason"]['english'] = humanize($statusBayar);
+								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = humanize($statusBayarInd);
 								if ($statusBayar == 'Failed'){
 									$harga_total = 0;
 								}
@@ -1008,8 +1008,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								$output["responseCode"] 																		= "2002500";
 							  $output["responseMessage"] 																	= "Successful";
 							  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
-								$output["virtualAccountData"]["paymentFlagReason"]['english'] = $statusBayar;
-								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = $statusBayarInd;
+								$output["virtualAccountData"]["paymentFlagReason"]['english'] = humanize($statusBayar);
+								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = humanize($statusBayarInd);
 								if ($statusBayar == 'Failed'){
 									$harga_total = 0;
 								}
@@ -1037,8 +1037,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								$output["responseCode"] 																		= "2002500";
 							  $output["responseMessage"] 																	= "Successful";
 							  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
-								$output["virtualAccountData"]["paymentFlagReason"]['english'] = $statusBayar;
-								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = $statusBayarInd;
+								$output["virtualAccountData"]["paymentFlagReason"]['english'] = humanize($statusBayar);
+								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = humanize($statusBayarInd);
 								if ($statusBayar == 'Failed'){
 									$harga_total = 0;
 								}
@@ -1081,8 +1081,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								$output["responseCode"] 																		= "2002500";
 							  $output["responseMessage"] 																	= "Successful";
 							  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
-								$output["virtualAccountData"]["paymentFlagReason"]['english'] = $statusBayar;
-								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = $statusBayarInd;
+								$output["virtualAccountData"]["paymentFlagReason"]['english'] = humanize($statusBayar);
+								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = humanize($statusBayarInd);
 								if ($statusBayar == 'Failed'){
 									$harga_total = 0;
 								}
