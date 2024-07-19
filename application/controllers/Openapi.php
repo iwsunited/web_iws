@@ -567,6 +567,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		header("HTTP/1.1 404");
 		$mbayar = $post->paidAmount->value;
 		$lanjut = true;
+		$output = array();
 
 		$timestamp = $header['X-Timestamp'];
 		if (!$this->isTimestampIsoValid($timestamp)){
@@ -873,6 +874,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								        $output["virtualAccountData"]["paymentFlagStatus"] = "00";
 								        $output["virtualAccountData"]["billDetails"] = array();
 								        $output["virtualAccountData"]["freeTexts"] = array();
+								        $output["virtualAccountData"]["additionalInfo"] = new stdClass();
 										    // ADMIN MODEL PEMBAYARAN SUKSES
 
 										    // insert data asli ke db
