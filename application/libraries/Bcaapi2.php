@@ -3,7 +3,7 @@
 class Bcaapi2 {
 
 		public $corp 						= "uatcorp001"; 
-		public $url 						= "https://simulator.api.bca.co.id"; 
+		public $url 						= "https://devapi.bca.co.id"; 
 		public $nomer_rekening 	= "0613005908"; 
 		public $nomer_rekening2 = "0611111231"; 
 		public $client_id 			= BCA_ClientID; 
