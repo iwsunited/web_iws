@@ -10,6 +10,13 @@ class Bca extends CI_Controller {
 		header('Access-Control-Allow-Origin: *');
 	}
 
+	public function test($val)
+	{
+		$this->load->library('bcaapi2');
+		$this->output->set_content_type('application/json');
+		echo json_encode($this->bcaapi2->$val());
+	}
+
 	public function getbalance($value='')
 	{
 		$re = $this->main('get_balance');
