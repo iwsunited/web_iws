@@ -599,8 +599,25 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						$lanjut = false;
 					}else{
 						if (isset($post->paymentRequestId)){
-							$extraID = $this->db->get_where('master_bcahit', ['bcahit_external_id' => $header['X-External-Id'],'bcahit_paymentRequestId' => $post->paymentRequestId]);
+							$extraID = $this->db->get_where('master_bcahit', ['bcahit_external_id' => $header['X-External-Id']]);
 							if ($extraID->num_rows() > 0){
+								header("HTTP/1.1 404");
+								$output["responseCode"] 		= "4042518";
+					  		$output["responseMessage"] 	= "Inconsistent Request";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-ID and paymentRequestId";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId Tidak Boleh Sama";
+					  		$lanjut = true;
+					  		$dibayar = false;
+							}else{
+								$hit['bcahit_external_id'] = $header['X-External-Id'];
+								$hit['bcahit_paymentRequestId'] = $post->paymentRequestId;
+								$hit['bcahit_header'] = json_encode($header);
+								$hit['bcahit_data'] = json_encode($post);
+								$this->db->insert('master_bcahit', $hit);		
+							}
+
+							$extraID2 = $this->db->get_where('master_bcahit', ['bcahit_paymentRequestId' => $post->paymentRequestId]);
+							if ($extraID2->num_rows() > 0){
 								header("HTTP/1.1 404");
 								$output["responseCode"] 		= "4042518";
 					  		$output["responseMessage"] 	= "Inconsistent Request";
@@ -831,7 +848,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
 					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Invalid Bill";
 					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Tagihan tidak valid";
-					  		
+
 								if ($get->num_rows() > 0){
 									// Return True
 									$data_sale = $get->row();
