@@ -1056,37 +1056,45 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 							if ($get->num_rows() > 0){
 								$data_sale = $get->row();
+								if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_sale->sale_datelimit))){
+									header("HTTP/1.1 404");
+									$output["responseCode"] 		= "4042519";
+						  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
+						  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Expired";
+						  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
+								}else{
 								
-								$sale_price = $data_sale->sale_price;
-					    	$sale_ongkir = $data_sale->sale_ongkir;
+									$sale_price = $data_sale->sale_price;
+						    	$sale_ongkir = $data_sale->sale_ongkir;
 
-								if ($data_sale->sale_discount != 0){
-					        $this->db->where('voucher_code', $data_sale->sale_voucher);
-					        $this->db->where('voucher_status', 'T');
-					        $voucher = $this->db->get('master_voucher')->row();
-					        if ($voucher->voucher_type == 'free_ongkir'){
-					          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
-					          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
-					        }else if ($voucher->voucher_type == 'minus_sale'){
-					          $sale_price = $sale_price - $data_sale->sale_discount;
-					        }
-					      }
-								$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
-								$statusBayar = ($data_sale->sale_status == 'batal')? 'Failed' : $data_sale->sale_status;
-								$statusBayarInd = ($data_sale->sale_status == 'batal')? 'Batal' : $data_sale->sale_status;
-								$statusBayar = ($statusBayar == 'success')? 'Sukses' : $statusBayar;
-								$statusBayarInd = ($statusBayarInd == 'success')? 'Sukses' : $statusBayarInd;
+									if ($data_sale->sale_discount != 0){
+						        $this->db->where('voucher_code', $data_sale->sale_voucher);
+						        $this->db->where('voucher_status', 'T');
+						        $voucher = $this->db->get('master_voucher')->row();
+						        if ($voucher->voucher_type == 'free_ongkir'){
+						          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
+						          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+						        }else if ($voucher->voucher_type == 'minus_sale'){
+						          $sale_price = $sale_price - $data_sale->sale_discount;
+						        }
+						      }
+									$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
+									$statusBayar = ($data_sale->sale_status == 'batal')? 'Failed' : $data_sale->sale_status;
+									$statusBayarInd = ($data_sale->sale_status == 'batal')? 'Batal' : $data_sale->sale_status;
+									$statusBayar = ($statusBayar == 'success')? 'Sukses' : $statusBayar;
+									$statusBayarInd = ($statusBayarInd == 'success')? 'Sukses' : $statusBayarInd;
 
-								$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->member_nama, 0, 30);
-								$output["responseCode"] 																		= "2002500";
-							  $output["responseMessage"] 																	= "Successful";
-							  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
-								$output["virtualAccountData"]["paymentFlagReason"]['english'] = humanize($statusBayar);
-								$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = humanize($statusBayarInd);
-								if ($statusBayar == 'Failed'){
-									$harga_total = 0;
-								}
-						  }
+									$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->member_nama, 0, 30);
+									$output["responseCode"] 																		= "2002500";
+								  $output["responseMessage"] 																	= "Successful";
+								  $output["virtualAccountData"]["paymentFlagStatus"]	= "00";
+									$output["virtualAccountData"]["paymentFlagReason"]['english'] = humanize($statusBayar);
+									$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = humanize($statusBayarInd);
+									if ($statusBayar == 'Failed'){
+										$harga_total = 0;
+									}
+							  }
+							}
 						}
 
 						$reqID = (isset($post->inquiryRequestId))?$post->inquiryRequestId : '';
