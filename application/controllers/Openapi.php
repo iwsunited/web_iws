@@ -604,8 +604,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					  		$output["responseMessage"] 	= "Inconsistent Request";
 					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-ID and paymentRequestId";
 					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId Tidak Boleh Sama";
-					  		$lanjut = false;
-
+					  		$lanjut = true;
 							}else{
 								$hit['bcahit_external_id'] = $header['X-External-Id'];
 								$hit['bcahit_paymentRequestId'] = $post->paymentRequestId;
