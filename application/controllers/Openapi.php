@@ -604,7 +604,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								header("HTTP/1.1 404");
 								$output["responseCode"] 		= "4042518";
 					  		$output["responseMessage"] 	= "Inconsistent Request";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-ID and paymentRequestId";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-IDs and paymentRequestId";
 					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId Tidak Boleh Sama";
 							}else{
 								$extraID2 = $this->db->get_where('master_bcahit', ['bcahit_paymentRequestId' => $post->paymentRequestId]);
@@ -612,7 +612,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									header("HTTP/1.1 404");
 									$output["responseCode"] 		= "4042518";
 						  		$output["responseMessage"] 	= "Inconsistent Request";
-						  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-ID and paymentRequestId";
+						  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicates X-EXTERNAL-ID and paymentRequestId";
 						  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId Tidak Boleh Sama";
 						  		$lanjut = true;
 						  		$dibayar = false;
@@ -896,9 +896,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 													$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s');
 													$object_update_sale['sale_totalbayar'] = $harga_total;
 													$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
+													$object_update_sale['sale_status'] =  'sukses';
 													$this->db->where('sale_id', $data_sale->sale_id);
 													$this->db->update('master_sale', $object_update_sale);
-													$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
+													// $this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
 													$this->db->insert('master_callback_bca', $data_aslixx);
 													header("HTTP/1.1 200");
 													$output["responseCode"] 																		= "2002500";
