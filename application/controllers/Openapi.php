@@ -578,14 +578,14 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			if (($header['Channel-Id'] != $this->chanel_id) || ($header['X-Partner-Id'] != $this->partner)){
 				header("HTTP/1.1 401");
 				$lanjut = false;
-				$output["responseCode"] 		= "4012400";
+				$output["responseCode"] 		= "4012500";
 			  $output["responseMessage"] 	= "Unauthorized. [Unknown client]";
 			}else{
 				$cek_signature = $this->verify2('/openapi/v1.0/transfer-va/payment');
 				if (!$cek_signature){
 					header("HTTP/1.1 401");
 					$lanjut = false;
-					$output["responseCode"] 		= "4012400";
+					$output["responseCode"] 		= "4012500";
 				  $output["responseMessage"] 	= "Unauthorized. [Signature]";
 				}else{
 					$cek_1 = $this->cek_auth();
