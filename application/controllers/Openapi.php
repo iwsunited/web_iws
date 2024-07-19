@@ -391,8 +391,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									header("HTTP/1.1 404");
 									$output["responseCode"] 		= "4042419";
 						  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
-						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account expired";
-						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Valid kadaluarsa";
+						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Expired";
+						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 								}else{
 									if ($data_sale->order_status == 'unpaid'){
 										$harga_total = $data_sale->order_total;
@@ -404,8 +404,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							    	header("HTTP/1.1 404");
 							    	$output["responseCode"] 		= "4042414";
 							  		$output["responseMessage"] 	= "Paid Bill";
-							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account already paid";
-							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
+							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Already Paid";
+							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
 							    }
 							  }
 						  }
@@ -420,7 +420,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							$output["responseCode"] 		= "4042412";
 				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
 				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account not listed";
-				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
 
 							if ($get->num_rows() > 0){
 								// Return True
@@ -435,8 +435,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						    	header("HTTP/1.1 404");
 						    	$output["responseCode"] 		= "4042414";
 						  		$output["responseMessage"] 	= "Paid Bill";
-						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account already paid";
-						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
+						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Already Paid";
+						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
 						    }
 						  }
 						}else if (substr($post->customerNo, 0,1) == '1'){ //khusus registrasi
@@ -448,8 +448,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							header("HTTP/1.1 404");
 							$output["responseCode"] 		= "4042412";
 				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account not listed";
-				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Not Listed";
+				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
 
 					    if ($get->num_rows() > 0){
 								// Return True
@@ -458,8 +458,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									header("HTTP/1.1 404");
 									$output["responseCode"] 		= "4042419";
 						  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
-						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account expired";
-						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Valid kadaluarsa";
+						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Expired";
+						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 								}else{
 									if ($data_regis->formregis_status == 'proses'){
 										$harga_total = 100000;
@@ -471,8 +471,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							    	header("HTTP/1.1 404");
 							    	$output["responseCode"] 		= "4042414";
 							  		$output["responseMessage"] 	= "Paid Bill";
-							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account already paid";
-							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
+							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Already Paid";
+							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
 							    }
 							  }
 						  }
@@ -484,8 +484,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							header("HTTP/1.1 404");
 							$output["responseCode"] 		= "4042412";
 				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
-				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account not listed";
-				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Not Listed";
+				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
 
 							if ($get->num_rows() > 0){
 								// Return True
@@ -494,8 +494,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									header("HTTP/1.1 404");
 									$output["responseCode"] 		= "4042419";
 						  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
-						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account expired";
-						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Valid kadaluarsa";
+						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Expired";
+						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 								}else{
 									if ($data_sale->sale_status == 'belum_bayar'){
 										$sale_price = $data_sale->sale_price;
@@ -521,8 +521,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							    	header("HTTP/1.1 404");
 							    	$output["responseCode"] 		= "4042414";
 							  		$output["responseMessage"] 	= "Paid Bill";
-							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account already paid";
-							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
+							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Already Paid";
+							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
 							    }
 							  }
 						  }
@@ -592,7 +592,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								$output["responseCode"] 		= "4042518";
 					  		$output["responseMessage"] 	= "Inconsistent Request";
 					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-ID and paymentRequestId";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId tidak boleh sama";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId Tidak Boleh Sama";
 					  		$lanjut = false;
 
 							}else{
@@ -614,8 +614,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								header("HTTP/1.1 404");
 								$output["responseCode"] 		= "4042512";
 					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Not Listed";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
 
 								if ($get->num_rows() > 0){
 									// Return True
@@ -623,8 +623,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
 										$output["responseCode"] 		= "4042519";
 							  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
-							  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account expired";
-							  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid kadaluarsa";
+							  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Expired";
+							  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 									}else{
 										if ($data_sale->sale_status == 'unpaid'){
 											$harga_total = $data_sale->order_total;
@@ -632,7 +632,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 											if ($mbayar != $harga_total){
 												$output["responseCode"] 																		= "4042513";
 											  $output["responseMessage"] 																	= "Invalid Amount";
-												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
+												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match';
 												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 											}else{
 												header("HTTP/1.1 200");
@@ -667,8 +667,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								    }else{
 								    	$output["responseCode"] 		= "4042514";
 								  		$output["responseMessage"] 	= "Paid Bill";
-								  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account already paid";
-								  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
+								  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Already Paid";
+								  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
 								    }
 								  }
 							  }
@@ -682,8 +682,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 								$output["responseCode"] 		= "4042512";
 					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Not Listed";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
 
 								if ($get->num_rows() > 0){
 									// Return True
@@ -694,9 +694,9 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 										if ($mbayar != $harga_total){
 											$output["responseCode"] 																		= "4042513";
-											  $output["responseMessage"] 																	= "Invalid Amount";
-												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
-												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
+										  $output["responseMessage"] 																	= "Invalid Amount";
+											$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match';
+											$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 										}else{
 											header("HTTP/1.1 200");
 											$output["responseCode"] 																		= "2002500";
@@ -738,8 +738,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 								$output["responseCode"] 		= "4042512";
 					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Not Listed";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
 
 						    if ($get->num_rows() > 0){
 									// Return True
@@ -747,8 +747,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
 										$output["responseCode"] 		= "4042519";
 							  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
-							  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account expired";
-							  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid kadaluarsa";
+							  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Expired";
+							  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 									}else{
 										if ($data_regis->formregis_status == 'proses'){
 											$harga_total = 100000;
@@ -762,7 +762,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							  			if ($mbayar != $harga_total){
 												$output["responseCode"] 																		= "4042513";
 											  $output["responseMessage"] 																	= "Invalid Amount";
-												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
+												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match';
 												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 											}else{
 												header("HTTP/1.1 200");
@@ -797,8 +797,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								    }else{
 								    	$output["responseCode"] 		= "4042514";
 								  		$output["responseMessage"] 	= "Paid Bill";
-								  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account already paid";
-								  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
+								  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Already Paid";
+								  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
 								    }
 								  }
 							  }
@@ -810,8 +810,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 								$output["responseCode"] 		= "4042512";
 					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Not Listed";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
 
 								if ($get->num_rows() > 0){
 									// Return True
@@ -819,8 +819,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									if (date('Y-m-d H:i:s', strtotime($data_sale->sale_datelimit)) < date('Y-m-d H:i:s')){
 										$output["responseCode"] 		= "4042519";
 							  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
-							  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account expired";
-							  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid kadaluarsa";
+							  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Expired";
+							  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 									}else{
 										if ($data_sale->sale_status == 'belum_bayar'){
 											$sale_price = $data_sale->sale_price;
@@ -843,7 +843,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 											if ($mbayar != $harga_total){
 										    $output["responseCode"] 																		= "4042513";
 											  $output["responseMessage"] 																	= "Invalid Amount";
-												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment not match';
+												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match';
 												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 											}else{
 												header("HTTP/1.1 200");
@@ -883,8 +883,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								    }else{
 								    	$output["responseCode"] 		= "4042514";
 								  		$output["responseMessage"] 	= "Paid Bill";
-								  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account already paid";
-								  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Valid sudah lunas";
+								  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Already Paid";
+								  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
 								    }
 								  }
 							  }
@@ -957,8 +957,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							$get = $this->db->get('sc_order');
 							$output["responseCode"] 		= "2002600";
 				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Not Listed";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Virtual Account Tidak Terdaftar";
 
 							if ($get->num_rows() > 0){
 								$data_sale = $get->row();
@@ -988,8 +988,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 							$output["responseCode"] 		= "2002600";
 				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Not Listed";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
 
 							if ($get->num_rows() > 0){
 								// Return True
@@ -1019,8 +1019,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 							$output["responseCode"] 		= "2002600";
 				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Not Listed";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
 
 					    if ($get->num_rows() > 0){
 								$data_regis = $get->row();
@@ -1047,8 +1047,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 							$output["responseCode"] 		= "2002600";
 				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account not listed";
-				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Not Listed";
+				  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
 
 							if ($get->num_rows() > 0){
 								$data_sale = $get->row();
