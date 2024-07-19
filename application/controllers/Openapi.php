@@ -176,8 +176,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							$ins['token_created'] = date('Y-m-d H:i:s');
 							$this->db->insert('master_api_token', $ins);
 
-							$this->db->where('token_expires<', date('Y-m-d H:i:s'));
-							$this->db->delete('master_api_token');
 							$isi_error = false;
 						}else{
 							$isi_error = true;
@@ -233,8 +231,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			$ret = false;  
 		}else{
 			$ret = true;
-			$this->db->where('token_access', $token);
-			$this->db->delete('master_api_token');
 		}
 
 		return $ret;
