@@ -601,7 +601,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						if (isset($post->paymentRequestId)){
 							$this->db->where('bcahit_external_id', $header['X-External-Id']);
 							$this->db->or_where('bcahit_paymentRequestId', $post->paymentRequestId);
-							$extraID = $this->db->get_where('master_bcahit', ['bcahit_external_id' => ]);
+							$extraID = $this->db->get('master_bcahit');
 							if ($extraID->num_rows() > 0){
 								header("HTTP/1.1 404");
 								$output["responseCode"] 		= "4042518";
