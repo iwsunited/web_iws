@@ -195,7 +195,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		echo json_encode($return, JSON_PRETTY_PRINT);	
 	}
 
-	public function cek_auth()
+	public function cek_auth($kode = '4012401')
 	{
 		$header = apache_request_headers();
 		if (isset($header['Authorization'])){
@@ -203,13 +203,13 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				$ret['status'] = true; 
 				$ret['responseCode'] = "200";
 			}else{
-				$ret['responseCode'] = "4012401"; 
+				$ret['responseCode'] = $kode; 
 				$ret['responseMessage'] = 'Invalid Token (B2B)'; 
 			}
 
 		}else{
 			$ret['status'] = false;
-			$ret['responseCode'] = "4012401"; 
+			$ret['responseCode'] = $kode; 
 			$ret['responseMessage'] = 'Timeout'; 
   		$ret["virtualAccountData"]["inquiryReason"]["english"]		= "Timeout";
   		$ret["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Waktu Habis";
@@ -589,10 +589,9 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					$output["responseCode"] 		= "4012500";
 				  $output["responseMessage"] 	= "Unauthorized. [Signature]";
 				}else{
-					$cek_1 = $this->cek_auth();
+					$cek_1 = $this->cek_auth('4012501');
 					$AllStatus = false;
-					if (json_decode($cek_1)->responseCode == '4012401'){
-						$cek1['responseCode'] = '4012501';
+					if (json_decode($cek_1)->responseCode == '4012501'){
 						echo $cek_1;
 						$lanjut = false;
 					}else{
