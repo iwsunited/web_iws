@@ -369,6 +369,12 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					  $output["virtualAccountData"]["subCompany"]									= "";
 					  $output["virtualAccountData"]["billDetails"] 								= array();
 					  $output["virtualAccountData"]["virtualAccountTrxType"] 			= "";
+					  $output["virtualAccountData"]["additionalInfo"] 						= new stdClass();
+			  		$output["virtualAccountData"]["feeAmount"]["currency"] 			= "";
+			  		$output["virtualAccountData"]["feeAmount"]["value"] 				= "";
+			  		$output["virtualAccountData"]["freeTexts"] 									= array();
+			  		$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
+			  		$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
 				  }
 
 				  // CEK SALES dengan nomer ID yg dikirimkan
@@ -473,6 +479,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							  		$output["responseMessage"] 	= "Paid Bill";
 							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Already Paid";
 							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
+							  		$output["virtualAccountData"]["additionalInfo"] 						= new stdClass();
 							    }
 							  }
 						  }
@@ -542,8 +549,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					  $output["virtualAccountData"]["freeTexts"] 									= array();
 					  $output["virtualAccountData"]["feeAmount"]["value"] 				= "";
 					  $output["virtualAccountData"]["feeAmount"]["currency"] 			= "";
-					  $x = new stdClass();
-					  $output["virtualAccountData"]["additionalInfo"] 						= $x;
+					  $output["virtualAccountData"]["additionalInfo"] 						= new stdClass();
 					}
 				}
 			}
