@@ -609,6 +609,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId Tidak Boleh Sama";
 					  		$lanjut = true;
 						  	$dibayar = false;
+						  	echo 'here';
 							}else{
 								$hit['bcahit_external_id'] = $header['X-External-Id'];
 								$hit['bcahit_paymentRequestId'] = $post->paymentRequestId;
