@@ -592,6 +592,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					$cek_1 = $this->cek_auth();
 					$AllStatus = false;
 					if (json_decode($cek_1)->responseCode == '4012401'){
+						$cek1->responseCode = '4012501';
 						echo $cek_1;
 						$lanjut = false;
 					}else{
