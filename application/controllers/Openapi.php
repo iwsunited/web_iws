@@ -903,7 +903,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							}
 						}
 							
-					  $output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s", $header['X-Partner-Id']);
+					  $output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s",$header['X-Partner-Id']);
 					  $output["virtualAccountData"]["referenceNo"] 								= $post->referenceNo;
 						$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
 						$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
@@ -912,33 +912,26 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						$output["virtualAccountData"]["virtualAccountName"] 				= "";
 						$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
 						$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
-						$output["virtualAccountData"]["trxId"] 				= "";
+						$output["virtualAccountData"]["trxId"] 											= "";
 						$output["virtualAccountData"]["paidAmount"]["value"] 				= "";
 						$output["virtualAccountData"]["paidAmount"]["currency"] 		= "";
-						$output["virtualAccountData"]["paidBills"] = "";
-						$output["virtualAccountData"]["totalAmount"]["value"] = "";
-            $output["virtualAccountData"]["totalAmount"]["currency"] = "";
-            $output["virtualAccountData"]["journalNum"] = "";
-		        $output["virtualAccountData"]["paymentType"] = "";
-		        $output["virtualAccountData"]["flagAdvise"] = "N";
-            $output["virtualAccountData"]["paymentFlagStatus"] = "01";
-            $output["virtualAccountData"]["billDetails"] = array();
-            $output["virtualAccountData"]["freeTexts"] = array();
-            $output["additionalInfo"] = new stdClass();
+						$output["virtualAccountData"]["paidBills"] 									= "";
+						$output["virtualAccountData"]["totalAmount"]["value"] 			= "";
+            $output["virtualAccountData"]["totalAmount"]["currency"] 		= "";
+            $output["virtualAccountData"]["journalNum"] 								= "";
+		        $output["virtualAccountData"]["paymentType"] 								= "";
+		        $output["virtualAccountData"]["flagAdvise"] 								= "N";
+            $output["virtualAccountData"]["paymentFlagStatus"] 					= "01";
+            $output["virtualAccountData"]["billDetails"] 								= array();
+            $output["virtualAccountData"]["freeTexts"] 									= array();
+            $output["additionalInfo"] 																	= new stdClass();
 						
 						if ($hit_success){
-							$output["virtualAccountData"]["virtualAccountEmail"] = "";
-			        $output["virtualAccountData"]["virtualAccountPhone"] = "";
-			        $output["virtualAccountData"]["trxId"] = "";
-			        $output["virtualAccountData"]["paidAmount"]["value"] 				= $mbayar;
-							$output["virtualAccountData"]["paidAmount"]["currency"] 		= 'IDR';
-              $output["virtualAccountData"]["totalAmount"]["value"] = $mbayar;
-              $output["virtualAccountData"]["totalAmount"]["currency"] = "IDR";
-			        $output["virtualAccountData"]["journalNum"] = "";
-			        $output["virtualAccountData"]["paymentType"] = "";
-			        $output["virtualAccountData"]["flagAdvise"] = "N";
-			        $output["virtualAccountData"]["paymentFlagStatus"] = "00";
-			        $output["virtualAccountData"]["freeTexts"] = array();
+			        $output["virtualAccountData"]["paidAmount"]["value"] 			= $mbayar;
+							$output["virtualAccountData"]["paidAmount"]["currency"] 	= 'IDR';
+              $output["virtualAccountData"]["totalAmount"]["value"] 		= $mbayar;
+              $output["virtualAccountData"]["totalAmount"]["currency"] 	= "IDR";
+			        $output["virtualAccountData"]["paymentFlagStatus"] 				= "00";
 			      }
 					}
 				}
