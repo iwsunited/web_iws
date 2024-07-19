@@ -53,15 +53,6 @@ class Bcaapi2 {
       return $date;
   }
 
-  public function signature_token_old(){
-		$this->timestamp = $this->generateIsoTime();
-    $stringToSign = "IWSxBCA|".$this->timestamp;
-    $url = '/api/v1/utilities/signature-auth';
-    $header = ["X-CLIENT-KEY: ".$this->client_id." ", "Private_Key: ".$this->private_key."","X-Timestamp: ".$this->timestamp];
-    $output = $this->bca_curl('POST',$header,$url,'','nohit');
-    echo $output->signature;
-	}
-
 	public function make_signature_token(){
 		$this->timestamp = $this->generateIsoTime();
     $stringToSign = $this->client_id."|".$this->timestamp;
@@ -87,7 +78,7 @@ class Bcaapi2 {
 		echo "\n<pre>Results : ";
 		print_r ($rs);
 		echo "</pre>";
-		return $rs;
+		// return $rs;
 	}
 
 	public function signature($method='',$url = '',$payloads=""){

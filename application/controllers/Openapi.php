@@ -417,7 +417,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  }
 						}else if (substr($post->customerNo, 0,1) == '6'){ //khusus topup
 							$nomerID = $post->customerNo;
-							$namauser = substr($post['customerNo'], 1,7);
+							$namauser = substr($post->customerNo, 1,7);
 							$this->db->order_by('topup_id', 'desc');
 							$this->db->where('topup_status', 'pending');
 							$this->db->where('topup_paymentdata', $nomerID);
@@ -1015,7 +1015,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  }
 						}else if (substr($post->customerNo, 0,1) == '6'){ //khusus topup
 							$nomerID = $post->customerNo;
-							$namauser = substr($post['customerNo'], 1,7);
+							$namauser = substr($post->customerNo, 1,7);
 							$this->db->order_by('topup_id', 'desc');
 							$this->db->where('topup_status', 'pending');
 							$this->db->where('topup_paymentdata', $nomerID);
