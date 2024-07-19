@@ -882,9 +882,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 												$this->db->update('master_sale', $object_update_sale);
 												$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
 												$this->db->insert('master_callback_bca', $data_aslixx);
-												
-
-												// $this->send_wa($data_sale->sale_id, $data_sale->sale_secureid);
 										  }
 									    
 								    }else{
