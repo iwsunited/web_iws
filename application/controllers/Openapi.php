@@ -897,8 +897,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 										  }
 									    
 								    }else{
-								    	$output["responseCode"] 		= "4042514";
-								  		$output["responseMessage"] 	= "Paid Bill";
+								    	if (!$dibayar){
+									    	$output["responseCode"] 		= "4042514";
+									  		$output["responseMessage"] 	= "Paid Bill";
+									  	}
 								  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Already Paid";
 								  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
 								    }
