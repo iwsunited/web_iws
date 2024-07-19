@@ -695,7 +695,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								$get = $this->db->get('master_topup');
 
 								$output["responseCode"] 		= "4042512";
-					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
+					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Accounts [Not Found]";
 					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Invalid Bill";
 					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Tagihan tidak valid";
 
