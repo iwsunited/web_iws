@@ -569,6 +569,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$lanjut = true;
 		$output = array();
 		$hit_success = false;
+		$dibayar = false;
 
 		$timestamp = $header['X-Timestamp'];
 		if (!$this->isTimestampIsoValid($timestamp)){
@@ -605,6 +606,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-ID and paymentRequestId";
 					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId Tidak Boleh Sama";
 					  		$lanjut = true;
+					  		$dibayar = false;
 							}else{
 								$hit['bcahit_external_id'] = $header['X-External-Id'];
 								$hit['bcahit_paymentRequestId'] = $post->paymentRequestId;
@@ -645,11 +647,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match';
 												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 											}else{
-												header("HTTP/1.1 200");
-												$output["responseCode"] 																		= "2002500";
-											  $output["responseMessage"] 																	= "Successful";
-												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
-												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
 												$hit_success = true;
 										    // ADMIN MODEL PEMBAYARAN SUKSES
 
@@ -665,15 +662,21 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 													'bca_datetime_payment' => date('Y-m-d H:i:s'),
 													'bca_source_bank' => $post->sourceBankCode
 												); 
-
-												$this->load->model('adminmodel');
-												$object_updatesale['order_pamentdate'] = date('Y-m-d H:i:s');
-												$object_updatesale['order_tglbayar'] = date('Y-m-d H:i:s');
-												$object_updatesale['order_totalbayar'] = $harga_total;
-												$this->db->where('order_id', $data_sale->order_id);
-												$this->db->update('sc_order', $object_updatesale);
-												$this->adminmodel->konfirmasi_pembelian_skincare($data_sale->order_id, 'paid', 'callback');
-												$this->db->insert('master_callback_bca', $data_aslixx);
+												if ($dibayar){
+													$this->load->model('adminmodel');
+													$object_updatesale['order_pamentdate'] = date('Y-m-d H:i:s');
+													$object_updatesale['order_tglbayar'] = date('Y-m-d H:i:s');
+													$object_updatesale['order_totalbayar'] = $harga_total;
+													$this->db->where('order_id', $data_sale->order_id);
+													$this->db->update('sc_order', $object_updatesale);
+													$this->adminmodel->konfirmasi_pembelian_skincare($data_sale->order_id, 'paid', 'callback');
+													$this->db->insert('master_callback_bca', $data_aslixx);
+													header("HTTP/1.1 200");
+													$output["responseCode"] 																		= "2002500";
+												  $output["responseMessage"] 																	= "Successful";
+												}
+												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
+												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
 										  }
 								    }else{
 								    	$output["responseCode"] 		= "4042514";
@@ -709,11 +712,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 											$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match';
 											$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 										}else{
-											header("HTTP/1.1 200");
-											$output["responseCode"] 																		= "2002500";
-										  $output["responseMessage"] 																	= "Successful";
-											$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
-											$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
 											$hit_success = true;
 									    // insert data asli ke db
 											$data_aslixx = array(
@@ -728,15 +726,22 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 												'bca_source_bank' => $post->sourceBankCode
 											);
 
-											$object_topup['topup_successdate'] = date('Y-m-d H:i:s');
-											$object_topup['topup_status'] = 'success';
-											$this->db->where('topup_id', $data_topup->topup_id);
-											$this->db->update('master_topup', $object_topup);
+											if ($dibayar){
+												$object_topup['topup_successdate'] = date('Y-m-d H:i:s');
+												$object_topup['topup_status'] = 'success';
+												$this->db->where('topup_id', $data_topup->topup_id);
+												$this->db->update('master_topup', $object_topup);
 
-											$this->load->model('isaldomodel');
-											$this->isaldomodel->upgrade_saldo($data_topup->topup_userid, $data_topup->topup_amount, 'plus');
+												$this->load->model('isaldomodel');
+												$this->isaldomodel->upgrade_saldo($data_topup->topup_userid, $data_topup->topup_amount, 'plus');
 
-											$this->db->insert('master_callback_bca', $data_aslixx);
+												$this->db->insert('master_callback_bca', $data_aslixx);
+												header("HTTP/1.1 200");
+												$output["responseCode"] 																		= "2002500";
+											  $output["responseMessage"] 																	= "Successful";
+											}
+											$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
+											$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
 									  }
 								  }
 							  }
@@ -776,11 +781,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match';
 												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 											}else{
-												header("HTTP/1.1 200");
-												$output["responseCode"] 																		= "2002500";
-											  $output["responseMessage"] 																	= "Successful";
-												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
-												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
 										    // ADMIN MODEL PEMBAYARAN SUKSES
 										    $hit_success = true;
 
@@ -796,15 +796,21 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 													'bca_datetime_payment' => date('Y-m-d H:i:s'),
 													'bca_source_bank' => $post->sourceBankCode
 												);  
-
-												$this->db->insert('master_callback_bca', $data_aslixx);
-												$this->load->model('adminmodel');
-												$object_updatesale['formregis_paydate'] = date('Y-m-d H:i:s');
-												$object_updatesale['formregis_totalbayar'] = $mbayar;
-												$object_updatesale['formregis_status'] = 'success';
-												$this->db->where('formregis_id', $data_regis->formregis_id);
-												$this->db->update('master_formregis', $object_updatesale);
-												$this->adminmodel->konfirmasi_bayar_regis($data_regis->formregis_secureid,'success','callback');
+												if ($dibayar){
+													$this->db->insert('master_callback_bca', $data_aslixx);
+													$this->load->model('adminmodel');
+													$object_updatesale['formregis_paydate'] = date('Y-m-d H:i:s');
+													$object_updatesale['formregis_totalbayar'] = $mbayar;
+													$object_updatesale['formregis_status'] = 'success';
+													$this->db->where('formregis_id', $data_regis->formregis_id);
+													$this->db->update('master_formregis', $object_updatesale);
+													$this->adminmodel->konfirmasi_bayar_regis($data_regis->formregis_secureid,'success','callback');
+													header("HTTP/1.1 200");
+													$output["responseCode"] 																		= "2002500";
+												  $output["responseMessage"] 																	= "Successful";
+												}
+												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
+												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
 										  }
 								    }else{
 								    	$output["responseCode"] 		= "4042514";
@@ -858,12 +864,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match';
 												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 											}else{
-												header("HTTP/1.1 200");
-												$output["responseCode"] 																		= "2002500";
-											  $output["responseMessage"] 																	= "Successful";
-												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
-												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
-
+												
 												$hit_success = true;
 										    // ADMIN MODEL PEMBAYARAN SUKSES
 
@@ -879,16 +880,22 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 													'bca_datetime_payment' => date('Y-m-d H:i:s'),
 													'bca_source_bank' => $post->sourceBankCode
 												); 
-
-												$this->load->model('adminmodel');
-												$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
-												$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s');
-												$object_update_sale['sale_totalbayar'] = $harga_total;
-												$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
-												$this->db->where('sale_id', $data_sale->sale_id);
-												$this->db->update('master_sale', $object_update_sale);
-												$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
-												$this->db->insert('master_callback_bca', $data_aslixx);
+												if ($dibayar){
+													$this->load->model('adminmodel');
+													$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
+													$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s');
+													$object_update_sale['sale_totalbayar'] = $harga_total;
+													$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
+													$this->db->where('sale_id', $data_sale->sale_id);
+													$this->db->update('master_sale', $object_update_sale);
+													$this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
+													$this->db->insert('master_callback_bca', $data_aslixx);
+													header("HTTP/1.1 200");
+													$output["responseCode"] 																		= "2002500";
+												  $output["responseMessage"] 																	= "Successful";
+												}
+												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
+												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
 										  }
 									    
 								    }else{
