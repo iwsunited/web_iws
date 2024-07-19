@@ -78,7 +78,7 @@ class Bcaapi2 {
 		echo "\n<pre>Results : ";
 		print_r ($rs);
 		echo "</pre>";
-		// return $rs;
+		return '';
 	}
 
 	public function signature($method='',$url = '',$payloads=""){
