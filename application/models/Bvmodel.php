@@ -43,9 +43,13 @@ class Bvmodel extends CI_Model {
 			$this->bonus_titik($user->secure_id, $nominal_bonus);
 		}
 		
-
-		$sponsor['username'] = userdata(['secure_id' => $user->secure_sponsor])->secure_username;
-		$sponsor['nominal'] = $the_paket->paket_sponsor;
+		if ($user->secure_sponsor != 0){
+			$sponsor['username'] = userdata(['secure_id' => $user->secure_sponsor])->secure_username;
+			$sponsor['nominal'] = $the_paket->paket_sponsor;
+		}else{
+			$sponsor['username'] = 'PUSAT';
+			$sponsor['nominal'] = '0';
+		}
 		$pasangan = array();
 		
 		$pin_member_baru = $user->secure_username;
