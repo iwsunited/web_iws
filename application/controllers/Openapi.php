@@ -625,8 +625,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								header("HTTP/1.1 404");
 								$output["responseCode"] 		= "4042512";
 					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Not Listed";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Invalid Bill";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Tagihan tidak valid";
 
 								if ($get->num_rows() > 0){
 									// Return True
@@ -694,8 +694,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 								$output["responseCode"] 		= "4042512";
 					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Not Listed";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Invalid Bill";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Tagihan tidak valid";
 
 								if ($get->num_rows() > 0){
 									// Return True
@@ -750,8 +750,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 								$output["responseCode"] 		= "4042512";
 					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Not Listed";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Invalid Bill";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Tagihan tidak valid";
 
 						    if ($get->num_rows() > 0){
 									// Return True
@@ -823,8 +823,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 								$output["responseCode"] 		= "4042512";
 					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Not Listed";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Invalid Bill";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Tagihan tidak valid";
 
 								if ($get->num_rows() > 0){
 									// Return True
@@ -908,24 +908,37 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
 						$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 						$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
-						$output["virtualAccountData"]["paidAmount"]["value"] 				= $mbayar;
-						$output["virtualAccountData"]["paidAmount"]["currency"] 		= 'IDR';
 						$output["virtualAccountData"]["trxDateTime"] 								= $this->generateIsoTime();
+						$output["virtualAccountData"]["virtualAccountName"] 				= "";
+						$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
+						$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
+						$output["virtualAccountData"]["trxId"] 				= "";
+						$output["virtualAccountData"]["paidAmount"]["value"] 				= "";
+						$output["virtualAccountData"]["paidAmount"]["currency"] 		= "";
+						$output["virtualAccountData"]["paidBills"] = "";
+						$output["virtualAccountData"]["totalAmount"]["value"] = "";
+            $output["virtualAccountData"]["totalAmount"]["currency"] = "";
+            $output["virtualAccountData"]["journalNum"] = "";
+		        $output["virtualAccountData"]["paymentType"] = "";
+		        $output["virtualAccountData"]["flagAdvise"] = "N";
+            $output["virtualAccountData"]["paymentFlagStatus"] = "01";
+            $output["virtualAccountData"]["billDetails"] = array();
+            $output["virtualAccountData"]["freeTexts"] = array();
+            $output["additionalInfo"] = new stdClass();
 						
 						if ($hit_success){
 							$output["virtualAccountData"]["virtualAccountEmail"] = "";
 			        $output["virtualAccountData"]["virtualAccountPhone"] = "";
 			        $output["virtualAccountData"]["trxId"] = "";
-			        $output["virtualAccountData"]["paidBills"] = "";
+			        $output["virtualAccountData"]["paidAmount"]["value"] 				= $mbayar;
+							$output["virtualAccountData"]["paidAmount"]["currency"] 		= 'IDR';
               $output["virtualAccountData"]["totalAmount"]["value"] = $mbayar;
               $output["virtualAccountData"]["totalAmount"]["currency"] = "IDR";
 			        $output["virtualAccountData"]["journalNum"] = "";
 			        $output["virtualAccountData"]["paymentType"] = "";
 			        $output["virtualAccountData"]["flagAdvise"] = "N";
 			        $output["virtualAccountData"]["paymentFlagStatus"] = "00";
-			        $output["virtualAccountData"]["billDetails"] = array();
 			        $output["virtualAccountData"]["freeTexts"] = array();
-			        $output["additionalInfo"] = new stdClass();
 			      }
 					}
 				}
