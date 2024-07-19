@@ -570,7 +570,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$lanjut = true;
 		$output = array();
 		$hit_success = false;
-		$dibayar = false;
+		$dibayar = true;
 
 		$timestamp = $header['X-Timestamp'];
 		if (!$this->isTimestampIsoValid($timestamp)){
@@ -827,6 +827,11 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								$this->db->where('sale_id', $post->customerNo);
 								$get = $this->db->get('master_sale');
 
+								$output["responseCode"] 		= "4042512";
+					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Invalid Bill";
+					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Tagihan tidak valid";
+					  		
 								if ($get->num_rows() > 0){
 									// Return True
 									$data_sale = $get->row();
@@ -901,11 +906,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
 								    }
 								  }
-							  }else{
-							  	$output["responseCode"] 		= "4042512";
-						  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
-						  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Invalid Bill";
-						  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Tagihan tidak valid";
 							  }
 							}
 						}
