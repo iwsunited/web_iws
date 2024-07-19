@@ -118,6 +118,48 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
     }
 	}
 
+
+	public function cek_auth($kode = '4012401')
+	{
+		$header = apache_request_headers();
+		if (isset($header['Authorization'])){
+			if ($this->check_token($header['Authorization'])) {
+				$ret['status'] = true; 
+				$ret['responseCode'] = "200";
+			}else{
+				$ret['responseCode'] = $kode; 
+				$ret['responseMessage'] = 'Invalid Token (B2B)'; 
+			}
+
+		}else{
+			$ret['status'] = false;
+			$ret['responseCode'] = $kode; 
+			$ret['responseMessage'] = 'Timeout'; 
+  		$ret["virtualAccountData"]["inquiryReason"]["english"]		= "Timeout";
+  		$ret["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Waktu Habis";
+		}
+
+		return json_encode($ret);
+	}
+
+	public function check_token($token='')
+	{
+		header('Content-Type: application/json');
+		$this->output->set_content_type('application/json');
+		$this->db->where('token_expires < ', date('Y-m-d H:i:s'));
+		$this->db->delete('master_api_token');
+
+		$this->db->where('token_access', $token);
+		$get = $this->db->get('master_api_token');
+		if ($get->num_rows() < 1){	
+			$ret = false;  
+		}else{
+			$ret = true;
+		}
+
+		return $ret;
+	}
+
 	public function token()
 	{
 		$header = getallheaders();
@@ -193,47 +235,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			$return['responseMessage'] = 'Invalid field format [clientId/clientSecret/grantType]';
 		}
 		echo json_encode($return, JSON_PRETTY_PRINT);	
-	}
-
-	public function cek_auth($kode = '4012401')
-	{
-		$header = apache_request_headers();
-		if (isset($header['Authorization'])){
-			if ($this->check_token($header['Authorization'])) {
-				$ret['status'] = true; 
-				$ret['responseCode'] = "200";
-			}else{
-				$ret['responseCode'] = $kode; 
-				$ret['responseMessage'] = 'Invalid Token (B2B)'; 
-			}
-
-		}else{
-			$ret['status'] = false;
-			$ret['responseCode'] = $kode; 
-			$ret['responseMessage'] = 'Timeout'; 
-  		$ret["virtualAccountData"]["inquiryReason"]["english"]		= "Timeout";
-  		$ret["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Waktu Habis";
-		}
-
-		return json_encode($ret);
-	}
-
-	public function check_token($token='')
-	{
-		header('Content-Type: application/json');
-		$this->output->set_content_type('application/json');
-		$this->db->where('token_expires < ', date('Y-m-d H:i:s'));
-		$this->db->delete('master_api_token');
-
-		$this->db->where('token_access', $token);
-		$get = $this->db->get('master_api_token');
-		if ($get->num_rows() < 1){	
-			$ret = false;  
-		}else{
-			$ret = true;
-		}
-
-		return $ret;
 	}
 
 	public function inquiry($value='')
@@ -592,6 +593,9 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}else{
 					$cek_1 = $this->cek_auth('4012501');
 					$AllStatus = false;
+					echo "<pre>";
+					print_r ($cek_1);
+					echo "</pre>";
 					if (json_decode($cek_1)->responseCode == '4012501'){
 						header("HTTP/1.1 401");
 						echo $cek_1;
