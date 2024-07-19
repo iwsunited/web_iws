@@ -865,7 +865,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								        $output["virtualAccountData"]["virtualAccountPhone"] = "";
 								        $output["virtualAccountData"]["trxId"] = "";
 								        $output["virtualAccountData"]["paidBills"] = "";
-				                $output["virtualAccountData"]["totalAmount"]["value"] = $mbayar,
+				                $output["virtualAccountData"]["totalAmount"]["value"] = $mbayar;
 				                $output["virtualAccountData"]["totalAmount"]["currency"] = "IDR";
 								        $output["virtualAccountData"]["journalNum"] = "";
 								        $output["virtualAccountData"]["paymentType"] = "";
