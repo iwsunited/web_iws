@@ -568,6 +568,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$mbayar = $post->paidAmount->value;
 		$lanjut = true;
 		$output = array();
+		$hit_success = false;
 
 		$timestamp = $header['X-Timestamp'];
 		if (!$this->isTimestampIsoValid($timestamp)){
@@ -649,6 +650,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 											  $output["responseMessage"] 																	= "Successful";
 												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
 												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
+												$hit_success = true;
 										    // ADMIN MODEL PEMBAYARAN SUKSES
 
 										    // insert data asli ke db
@@ -712,7 +714,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 										  $output["responseMessage"] 																	= "Successful";
 											$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
 											$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
-
+											$hit_success = true;
 									    // insert data asli ke db
 											$data_aslixx = array(
 												'bca_trx_id' => $post->customerNo,
@@ -780,6 +782,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
 												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
 										    // ADMIN MODEL PEMBAYARAN SUKSES
+										    $hit_success = true;
 
 										    // insert data asli ke db
 												$data_aslixx = array(
@@ -861,20 +864,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
 												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
 
-												$output["virtualAccountData"]["referenceNo"] = $post->referenceNo;
-								        $output["virtualAccountData"]["virtualAccountEmail"] = "";
-								        $output["virtualAccountData"]["virtualAccountPhone"] = "";
-								        $output["virtualAccountData"]["trxId"] = "";
-								        $output["virtualAccountData"]["paidBills"] = "";
-				                $output["virtualAccountData"]["totalAmount"]["value"] = $mbayar;
-				                $output["virtualAccountData"]["totalAmount"]["currency"] = "IDR";
-								        $output["virtualAccountData"]["journalNum"] = "";
-								        $output["virtualAccountData"]["paymentType"] = "";
-								        $output["virtualAccountData"]["flagAdvise"] = "N";
-								        $output["virtualAccountData"]["paymentFlagStatus"] = "00";
-								        $output["virtualAccountData"]["billDetails"] = array();
-								        $output["virtualAccountData"]["freeTexts"] = array();
-								        $output["virtualAccountData"]["additionalInfo"] = new stdClass();
+												$hit_success = true;
 										    // ADMIN MODEL PEMBAYARAN SUKSES
 
 										    // insert data asli ke db
@@ -913,12 +903,29 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						}
 							
 					  $output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s", $header['X-Partner-Id']);
+					  $output["virtualAccountData"]["referenceNo"] 								= $post->referenceNo;
 						$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
 						$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 						$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
 						$output["virtualAccountData"]["paidAmount"]["value"] 				= $mbayar;
 						$output["virtualAccountData"]["paidAmount"]["currency"] 		= 'IDR';
 						$output["virtualAccountData"]["trxDateTime"] 								= $this->generateIsoTime();
+						
+						if ($hit_success){
+							$output["virtualAccountData"]["virtualAccountEmail"] = "";
+			        $output["virtualAccountData"]["virtualAccountPhone"] = "";
+			        $output["virtualAccountData"]["trxId"] = "";
+			        $output["virtualAccountData"]["paidBills"] = "";
+              $output["virtualAccountData"]["totalAmount"]["value"] = $mbayar;
+              $output["virtualAccountData"]["totalAmount"]["currency"] = "IDR";
+			        $output["virtualAccountData"]["journalNum"] = "";
+			        $output["virtualAccountData"]["paymentType"] = "";
+			        $output["virtualAccountData"]["flagAdvise"] = "N";
+			        $output["virtualAccountData"]["paymentFlagStatus"] = "00";
+			        $output["virtualAccountData"]["billDetails"] = array();
+			        $output["virtualAccountData"]["freeTexts"] = array();
+			        $output["additionalInfo"] = new stdClass();
+			      }
 					}
 				}
 			}
