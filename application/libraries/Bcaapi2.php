@@ -2,33 +2,22 @@
 
 class Bcaapi2 {
 
-		public $corp = "uatcorp001"; 
-		public $url = "https://sandbox.bca.co.id"; 
-		public $nomer_rekening = "0613005908"; 
+		public $corp 						= "uatcorp001"; 
+		public $url 						= "https://simulator.api.bca.co.id"; 
+		public $nomer_rekening 	= "0613005908"; 
 		public $nomer_rekening2 = "0611111231"; 
-		public $client_id = "7ea6bed2-0be2-409e-adfb-f344d60f9017"; 
-		public $client_secret = "a8fcb295-7d44-4981-890c-c9c87c4480f7"; 
-		public $private_key = "-----BEGIN PRIVATE KEY----- MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCe5ktDYufsqjv8HH78fzloRa6DjuDMMD8YxVCc3uQYOPxN2IWb2cNs/pG3NnO6cfuqnEvUgvougsUMhVUVl1n670pA2B2eiOQdsYPNxZsSUVPHUjg1ZHSWn5yNxMZ9MIZv1DhZVzdiRMtAw66jTyF9BleCcjq/oW3uHqKWGtepOJVHNtgLz9MGJTzEXb0uEOOK0uCuJK+VMMqKXlUhMZur2Bah99D6vuMnmpmCnNQEvVj4MqhFQHD4uzW6qq2IevwHVbk8wPOq1HByftBQW/fowdtJKfSRaUf6dShHBrdcHDWlu+5TOB7LcbUY7oKFDk8NGdrHQiRaKlgLfU2BGHVVAgMBAAECggEAUseq4fo+1N6CzX6S8TveTmIu3j6rAfUIigERVAgSUEQvvOZWBLFXzAp7IzVs6O7Eq0ctghKR/3UE7tbvUoY8zCupRUrRc2vhW07FWYfel5ZizO4adkZVLrsMNhcTSNjk0JGAoZp8Meeg86Z97nok+hs5r62OyZJx0KGJFiX5wB/ziNwBlrc5asxGk4DhwGsSILrpi+3/xTdTeUu1kAnSREHSEgunGW+VFE/lGXiG8gd254m6MW8nRlaKnSODlZd3+YRKbbRUAaZ/GyTdwMZZrptn9H+ZSRMl0Z9sS0pe8LmJM5eqiCjqCLaxeJ/nEQeJm5x3L1JQpGsnGVfZjDZowQKBgQDrevLyjZzFFJisTMBV1pe+KQuP0hF9SJqgzOXeMMMxnM93kC4obimgAcmJmiHUnWWLt1UGyut96kUZIkdZg3rj/rBrk2uKrnyrgdbhEtPtfWGJFSItLfcZcTBr+VoGWqqKEMhMFcVqxFTA8sY3Xzv6vzcrPtGtX0Q9PEj1Qo9A2QKBgQCsvv89kz98PYl+qx2oHZEXQcyEeGI6ibfDq98EYpoYjcflNSpzQm/QHNtLQLiJ9t5TW1gi/cNry24FiJTADw4O/6k3wIbuAIm7HsjUVwJYoeTtn98Q2Ymsksv4yu7K/F8qXb6ELIlYlXOV19ZERcJLKbbQ2yl88Ww7+i0reu0K3QKBgAn/45c3OkQINt+CNtyuSy1REuOdmQ6H6cEQUmaYDYHq1ciO/9bJrszTpppISE1+DZTcSSkLrupe62ZA1WTQt4Q9CYLX9MYj2Llzvws5wHQiUeT/V78xZ3/WFadQJGmGqh1Izyij+Akroym6ZX5udd6VBiO4/DBvjjdHexWnKOwpAoGBAJ5/0OnKhWGVhOa4UsnB9zKDqQeS/W4Alp/uvv3jCsikrljcY0rGFpm5IGz3wVq1LGEHWuMgO4JYcWaaXwGpzphsc/M3r5YI4FbUdCiAfSKdyNNO8Pkg4HV7a7OnX1rYHOlegkP8KTkiR5+hHnQeHZuhdqBDttlxGoIdlfxjGcPxAoGBALSkWh2WzX+rt5Q8jA2nPoj01Je2KXt1NkwWVddaYhI4M65Wsdi2qvi5nradXzOs2p2E/VuoJ0nDotPPxrzdygZ3at0teyGlYEAnfIJPacA3G9FD73smM/2CkVAbaMVt6kNZuVFypnEhMbf6A8SKbH0/N4QBo0GBAXH7OmA0hkSp -----END PRIVATE KEY-----"; 
-		public $public_key = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnuZLQ2Ln7Ko7/Bx+/H85aEWug47gzDA/GMVQnN7kGDj8TdiFm9nDbP6RtzZzunH7qpxL1IL6LoLFDIVVFZdZ+u9KQNgdnojkHbGDzcWbElFTx1I4NWR0lp+cjcTGfTCGb9Q4WVc3YkTLQMOuo08hfQZXgnI6v6Ft7h6ilhrXqTiVRzbYC8/TBiU8xF29LhDjitLgriSvlTDKil5VITGbq9gWoffQ+r7jJ5qZgpzUBL1Y+DKoRUBw+Ls1uqqtiHr8B1W5PMDzqtRwcn7QUFv36MHbSSn0kWlH+nUoRwa3XBw1pbvuUzgey3G1GO6ChQ5PDRnax0IkWipYC31NgRh1VQIDAQAB';
-		public $timestamp = '';
-		public $authen = 'Basic ZTMwNWE3NmEtNzhkMy00ZjkyLWI3MzQtYzIzYWU1OGM5N2Q4OjA0MDMxNzQzLTk2NDUtNGJjNy04NGU1LWM4OTQzNjE4YzJjOA==';
-
-	// Productions
-		// public $corp = "H2HAUTO016"; 
-		// public $url = "https://devapi.klikbca.com:8443"; 
-		// public $nomer_rekening = "0333044444"; // ini untuk trf bonus
-		// public $nomer_rekening2 = "0333816706"; // ini 
-		// public $api_key = "b77cbfce-6f49-4ee5-a18d-859ce06011ef";
-		// public $api_secret = "edc9d02f-19b1-4425-a852-7abdc37fb643";
-		// public $timestamp = '';
-		// public $authen = 'Basic M2VkM2E3NDItYjNiYy00MmYyLTk2OWMtZmExYjhlYjFiYTYyOmM1YjkzYWQ2LWRkNWEtNDUzZC04YjRlLWEwN2MwMjk5ZGJkYg==';
-		
-
+		public $client_id 			= BCA_ClientID; 
+		public $client_secret 	= BCA_ClientSecret; 
+		public $private_key 		= BCA_PrivateKey; 
+		public $public_key 			= BCA_PublicKey;
+		public $timestamp 			= '';
+		public $authen 					= 'Basic ZTMwNWE3NmEtNzhkMy00ZjkyLWI3MzQtYzIzYWU1OGM5N2Q4OjA0MDMxNzQzLTk2NDUtNGJjNy04NGU1LWM4OTQzNjE4YzJjOA==';
 
 	public function bca_curl($method ='', $header=[], $url='', $post='', $get='', $hit = 'true')
 	{
 		$ch = curl_init();
-		$complete_url = $this->url . '' . $url;
+		echo $complete_url = $this->url . '' . $url;
+		echo "\n";
 		curl_setopt($ch, CURLOPT_URL, $complete_url);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
@@ -60,37 +49,42 @@ class Bcaapi2 {
 
 	public function generateIsoTime()
   {
-     	$date = date('Y-m-d\TH:i:s');
-      return $date.'+07:00';
+     	$date = date('Y-m-d\TH:i:sP');
+      return $date;
   }
 
-  public function signature_token(){
+  public function signature_token_old(){
 		$this->timestamp = $this->generateIsoTime();
-    $stringToSign = $this->client_id."|".$this->timestamp;
+    $stringToSign = "IWSxBCA|".$this->timestamp;
     $url = '/api/v1/utilities/signature-auth';
     $header = ["X-CLIENT-KEY: ".$this->client_id." ", "Private_Key: ".$this->private_key."","X-Timestamp: ".$this->timestamp];
     $output = $this->bca_curl('POST',$header,$url,'','nohit');
-    return $output->signature;
+    echo $output->signature;
+	}
 
+	public function make_signature_token(){
+		$this->timestamp = $this->generateIsoTime();
+    $stringToSign = $this->client_id."|".$this->timestamp;
+    $private_key = openssl_pkey_get_private(file_get_contents('iws_private_key.pem'));
+    openssl_sign($stringToSign, $signature, $private_key, OPENSSL_ALGO_SHA256);
+    return base64_encode($signature);
 	}
 
   public function get_token($value='')
 	{
+		$signature = $this->make_signature_token();
 		$url = '/apenapi/v1.0/access-token/b2b';
 		$post['grantType'] = 'client_credentials';
-		// $posts = json_encode($post);
-		$posts = '{"grantType":"client_credentials"}';
-		// $signature = $this->signature_token();
-		$header = ["Content-Type: application/json","X-CLIENT-KEY: ".$this->client_id."", "X-SIGNATURE: USkfcNULU4CwdwK2ewzvsls0pKAolYaYusreLO421FpSVw6tICAASdI9pDyXnu6ag3mxZ9xgnQ/0EpzFa0bQMgtQ+NWCyMAnU15T/s/sHKm7dACFEgNghLdupCMJfVzi+9YpsA9AXm5G3l2mPiPSlCZdSqUqbjQBTSV0lsdrNPw0aTIuUQM2S0oO4fJR/2YXByamydkJgRIQVQk4fKldFR5EJxyTbrg4djAdVWmYf2qskvzB1yiJqd9ZDkvlYsoCn9Ox0TLSH386a5e5WgnVN1LQF/QYhL2m8VVcDjpjp6vs+pDXiiLrZUt1XxluFC6fJTDq/ySoLgi7SkPyhI997Q==","X-TIMESTAMP: 2024-07-03T20:26:05+07:00"];
-		// $header = ["Content-Type: application/json","X-CLIENT-KEY: ".$this->client_id." ", "X-SIGNATURE: ".$signature."","X-TIMESTAMP: ".$this->timestamp];
+		$posts = json_encode($post);
+		$header = ["Content-Type: application/json","X-CLIENT-KEY: ".$this->client_id, "X-SIGNATURE: ".$signature,"X-TIMESTAMP: ".$this->timestamp];
 		$rs = $this->bca_curl('POST',$header,$url,$posts,'nohit');
 		echo "<pre>Header : ";
 		print_r ($header);
 		echo "</pre>";
-		echo "<pre>Body : Json";
+		echo "\n<pre>Body :";
 		print_r ($posts);
 		echo "</pre>";
-		echo "<pre>Results : ";
+		echo "\n<pre>Results : ";
 		print_r ($rs);
 		echo "</pre>";
 		return $rs;

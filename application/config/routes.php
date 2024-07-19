@@ -40,6 +40,8 @@ $route['openapi/v1.0/transfer-va/inquiry'] 			= 'openapi/inquiry/';
 $route['openapi/v1.0/transfer-va/payment'] 			= 'openapi/pay_va/';
 $route['openapi/v1.0/transfer-va/status'] 			= 'openapi/status/';
 
+$route['bcatest/(:any)'] 			= 'bca/test/$1';
+
 $route['default_controller'] = 'main';
 $route['404_override'] = 'main/empatkosongempat';
 $route['translate_uri_dashes'] = FALSE;
