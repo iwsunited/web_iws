@@ -558,7 +558,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 	  	echo json_encode($output, JSON_PRETTY_PRINT);	
 	  }
 	}
-	
+
 	public function pay_va($value='')
 	{
 		$json = file_get_contents('php://input');
@@ -859,6 +859,20 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 											  $output["responseMessage"] 																	= "Successful";
 												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Success';
 												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Sukses';
+
+												$output["virtualAccountData"]["referenceNo"] = $post->referenceNo;
+								        $output["virtualAccountData"]["virtualAccountEmail"] = "";
+								        $output["virtualAccountData"]["virtualAccountPhone"] = "";
+								        $output["virtualAccountData"]["trxId"] = "";
+								        $output["virtualAccountData"]["paidBills"] = "";
+				                $output["virtualAccountData"]["totalAmount"]["value"] = $mbayar,
+				                $output["virtualAccountData"]["totalAmount"]["currency"] = "IDR";
+								        $output["virtualAccountData"]["journalNum"] = "";
+								        $output["virtualAccountData"]["paymentType"] = "";
+								        $output["virtualAccountData"]["flagAdvise"] = "N";
+								        $output["virtualAccountData"]["paymentFlagStatus"] = "00";
+								        $output["virtualAccountData"]["billDetails"] = array();
+								        $output["virtualAccountData"]["freeTexts"] = array();
 										    // ADMIN MODEL PEMBAYARAN SUKSES
 
 										    // insert data asli ke db
