@@ -613,8 +613,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								$output = json_decode($out, true);
 								$output["responseCode"] 		= "4042518";
 					  		$output["responseMessage"] 	= "Inconsistent Request";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-IDs and paymentRequestId";
-					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId Tidak Boleh Sama";
+					  		// $output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-IDs and paymentRequestId";
+					  		// $output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId Tidak Boleh Sama";
 					  		$lanjut = false;
 						  	$dibayar = false;
 						  	$setOutput = false;
