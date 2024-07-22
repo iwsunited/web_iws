@@ -64,7 +64,7 @@ class Bcaapi2 {
   public function get_token($value='')
 	{
 		$signature = $this->make_signature_token();
-		$url = '/apenapi/v1.0/access-token/b2b';
+		$url = '/openapi/v1.0/access-token/b2b';
 		$post['grantType'] = 'client_credentials';
 		$posts = json_encode($post);
 		$header = ["Content-Type: application/json","X-CLIENT-KEY: ".$this->client_id, "X-SIGNATURE: ".$signature,"X-TIMESTAMP: ".$this->timestamp];
