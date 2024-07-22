@@ -571,6 +571,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$output = array();
 		$hit_success = false;
 		$dibayar = true;
+		$save_hit = false;
 
 		$timestamp = $header['X-Timestamp'];
 		if (!$this->isTimestampIsoValid($timestamp)){
@@ -610,11 +611,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					  		$lanjut = true;
 						  	$dibayar = false;
 							}else{
-								$hit['bcahit_external_id'] = $header['X-External-Id'];
-								$hit['bcahit_paymentRequestId'] = $post->paymentRequestId;
-								$hit['bcahit_header'] = json_encode($header);
-								$hit['bcahit_data'] = json_encode($post);
-								$this->db->insert('master_bcahit', $hit);		
+								$save_hit = true;	
 							}
 
 						}
@@ -947,6 +944,15 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					}
 				}
 			}
+		}
+
+		if ($save_hit){
+			$hit['bcahit_external_id'] = $header['X-External-Id'];
+			$hit['bcahit_paymentRequestId'] = $post->paymentRequestId;
+			$hit['bcahit_header'] = json_encode($header);
+			$hit['bcahit_data'] = json_encode($post);
+			$hit['bcahit_output'] = json_encode($output);
+			$this->db->insert('master_bcahit', $hit);	
 		}
 
 		if (count($output) > 0){
