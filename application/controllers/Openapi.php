@@ -622,6 +622,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								$output["responseCode"] 		= "4042518";
 					  		$output["responseMessage"] 	= "Inconsistent Request";
 					  		$output["additionalInfo"] 																	= new stdClass();
+					  		$output["virtualAccountData"]["trxDateTime"] 								= $post->trxDateTime;
+					  		$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
 					  		$lanjut = false;
 						  	$dibayar = false;
 						  	$setOutput = false;
