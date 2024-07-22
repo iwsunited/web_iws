@@ -848,6 +848,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Expired";
 							  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 									}else{
+										$nama_pembeli = substr($data_sale->member_nama, 0, 30);
+										$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
 										if ($data_sale->sale_status == 'belum_bayar'){
 											$sale_price = $data_sale->sale_price;
 								    	$sale_ongkir = $data_sale->sale_ongkir;
@@ -864,7 +866,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								        }
 								      }
 											$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
-											$nama_pembeli = substr($data_sale->member_nama, 0, 30);
 
 											if ($mbayar != $harga_total){
 										    $output["responseCode"] 																		= "4042513";
@@ -951,7 +952,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 	          }
 						
 						if ($hit_success){
-							$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
 			        $output["virtualAccountData"]["paidAmount"]["value"] 			= $mbayar;
 							$output["virtualAccountData"]["paidAmount"]["currency"] 	= 'IDR';
               $output["virtualAccountData"]["totalAmount"]["value"] 		= $mbayar;
