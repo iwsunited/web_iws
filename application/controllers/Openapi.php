@@ -605,7 +605,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							$extraID2 = $this->db->get_where('master_bcahit', ['bcahit_paymentRequestId' => $post->paymentRequestId]);
 							if (($extraID->num_rows() > 0) || ($extraID2->num_rows() > 0)){
 								header("HTTP/1.1 404");
-								if ($extraID->num_rows == 0){
+								if ($extraID->num_rows() > 0){
 									$out = $extraID->row()->bcahit_output;
 								}else{
 									$out = $extraID2->row()->bcahit_output;
