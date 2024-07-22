@@ -621,6 +621,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								$output = json_decode($out, true);
 								$output["responseCode"] 		= "4042518";
 					  		$output["responseMessage"] 	= "Inconsistent Request";
+					  		$output["additionalInfo"] 																	= new stdClass();
 					  		$lanjut = false;
 						  	$dibayar = false;
 						  	$setOutput = false;
