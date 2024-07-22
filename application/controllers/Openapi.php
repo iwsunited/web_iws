@@ -242,6 +242,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		// CEK AUTH + TOKEN
 		$inquiryStatus = true;
 		$lanjut = true;
+		$nama_pembeli = '';
 		header("HTTP/1.1 400");
 		$output = array();
 		$cek_1 = '';
@@ -401,10 +402,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Expired";
 						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 								}else{
+									$nama_pembeli = substr($data_sale->user_name, 0, 30);
 									if ($data_sale->order_status == 'unpaid'){
 										$harga_total = $data_sale->order_total;
 										$AllStatus = true;
-										$nama_pembeli = substr($data_sale->user_name, 0, 30);
 								    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
 								    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
 							    }else{
@@ -432,10 +433,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							if ($get->num_rows() > 0){
 								// Return True
 								$data_topup = $get->row();
+								$nama_pembeli = 'IWS'.substr($namauser, 0, 27);
 								if ($data_topup->topup_status == 'pending'){
 									$harga_total = $data_topup->topup_amount+1000;
 							    $AllStatus = true;
-									$nama_pembeli = 'IWS'.substr($namauser, 0, 27);
 							    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
 							    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
 						    }else{
@@ -468,10 +469,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Expired";
 						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 								}else{
+									$nama_pembeli = substr($data_regis->member_nama, 0, 30);
 									if ($data_regis->formregis_status == 'proses'){
 										$harga_total = 100000;
 								    $AllStatus = true;
-										$nama_pembeli = substr($data_regis->member_nama, 0, 30);
 								    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
 								    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
 							    }else{
@@ -505,6 +506,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Expired";
 						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 								}else{
+									$nama_pembeli = substr($data_sale->member_nama, 0, 30);
 									if ($data_sale->sale_status == 'belum_bayar'){
 										$sale_price = $data_sale->sale_price;
 							    	$sale_ongkir = $data_sale->sale_ongkir;
@@ -522,7 +524,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							      }
 										$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
 								    $AllStatus = true;
-										$nama_pembeli = substr($data_sale->member_nama, 0, 30);
+										
 								    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
 								    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
 							    }else{
