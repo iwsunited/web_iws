@@ -743,7 +743,11 @@ class Bvmodel extends CI_Model {
 		$cek_awal = $this->db->get('master_ropoint');
 		if ($cek_awal->num_rows() > 0){
 			$data_awal = $cek_awal->row();
-			$tgl_awal = date('Y-m-d H:i:s', strtotime($data_awal->ropoint_expired.'+1 Month'));
+			if (date('Y-m-d H:i:s', strtotime($data_awal->ropoint_expired)) <= date('Y-m-d H:i:s')){
+				$tgl_awal = date('Y-m-d H:i:s', strtotime('+1 MONTH'));
+			}else{
+				$tgl_awal = date('Y-m-d H:i:s', strtotime($data_awal->ropoint_expired.'+1 Month'));
+			}
 			$updated_user['ropoint_expired'] = $tgl_awal;
 			$updated_user['ropoint_amount'] = $data_awal->ropoint_amount + $amount;
 			$this->db->where('ropoint_userid', $userid);
