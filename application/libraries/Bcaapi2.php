@@ -55,7 +55,7 @@ class Bcaapi2 {
 
 	public function make_signature_token(){
 		$this->timestamp = $this->generateIsoTime();
-    $stringToSign = $this->client_secret."|".$this->timestamp;
+    $stringToSign = $this->client_id."|".$this->timestamp;
     $private_key = openssl_pkey_get_private(file_get_contents('iws_private_key.pem'));
     openssl_sign($stringToSign, $signature, $private_key, OPENSSL_ALGO_SHA256);
     return base64_encode($signature);
@@ -67,7 +67,7 @@ class Bcaapi2 {
 		$url = '/openapi/v1.0/access-token/b2b';
 		$post['grantType'] = 'client_credentials';
 		$posts = json_encode($post);
-		$header = ["Content-Type: application/json","X-CLIENT-KEY: ".$this->client_id, "X-SIGNATURE: ".$signature,"X-TIMESTAMP: ".$this->timestamp];
+		$header = ["Content-Type: application/json","X-CLIENT-KEY: ".$this->client_secret, "X-SIGNATURE: ".$signature,"X-TIMESTAMP: ".$this->timestamp];
 		$rs = $this->bca_curl('POST',$header,$url,$posts,'nohit');
 		echo "<pre>Header : ";
 		print_r ($header);
