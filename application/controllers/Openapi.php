@@ -610,7 +610,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								}else{
 									$out = $extraID2->row()->bcahit_output;
 								}
-								$output = json_decode($out);
+								$output = json_decode($out, true);
 								// $output["responseCode"] 		= "4042518";
 					  		// $output["responseMessage"] 	= "Inconsistent Request";
 					  		// $output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-IDs and paymentRequestId";
