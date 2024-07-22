@@ -631,6 +631,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						}
 						
 						if ($lanjut){
+							$output["virtualAccountData"]["virtualAccountName"] 				= "";
 							if (substr($post->customerNo, 0,1) == '9'){ //khusus skincare
 								$nomerID = substr($post->customerNo, 1,7);
 								$this->db->join('sc_user', 'user_id = order_user', 'left');
@@ -933,7 +934,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 							$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
 							$output["virtualAccountData"]["trxDateTime"] 								= $this->generateIsoTime();
-							$output["virtualAccountData"]["virtualAccountName"] 				= "";
 							$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
 							$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
 							$output["virtualAccountData"]["trxId"] 											= "";
