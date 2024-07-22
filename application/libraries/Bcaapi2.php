@@ -55,7 +55,7 @@ class Bcaapi2 {
 
 	public function make_signature_token(){
 		$this->timestamp = $this->generateIsoTime();
-    $stringToSign = $this->client_id."|".$this->timestamp;
+    $stringToSign = $this->client_secret."|".$this->timestamp;
     $private_key = openssl_pkey_get_private(file_get_contents('iws_private_key.pem'));
     openssl_sign($stringToSign, $signature, $private_key, OPENSSL_ALGO_SHA256);
     return base64_encode($signature);
