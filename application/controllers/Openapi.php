@@ -569,6 +569,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$mbayar = $post->paidAmount->value;
 		$lanjut = true;
 		$output = array();
+		$nama_pembeli = '';
 		$hit_success = false;
 		$dibayar = true;
 		$save_hit = false;
@@ -613,8 +614,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								$output = json_decode($out, true);
 								$output["responseCode"] 		= "4042518";
 					  		$output["responseMessage"] 	= "Inconsistent Request";
-					  		// $output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Duplicate X-EXTERNAL-IDs and paymentRequestId";
-					  		// $output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId Tidak Boleh Sama";
 					  		$lanjut = false;
 						  	$dibayar = false;
 						  	$setOutput = false;
@@ -647,7 +646,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									}else{
 										if ($data_sale->sale_status == 'unpaid'){
 											$harga_total = $data_sale->order_total;
-									    $output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->user_name, 0, 30);
+									    $nama_pembeli = substr($data_sale->user_name, 0, 30);
 											if ($mbayar != $harga_total){
 												$output["responseCode"] 																		= "4042513";
 											  $output["responseMessage"] 																	= "Invalid Amount";
@@ -711,7 +710,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									$data_topup = $get->row();
 									if ($data_topup->topup_status == 'pending'){
 										$harga_total = $data_topup->topup_amount+1000;
-										$output["virtualAccountData"]["virtualAccountName"] = 'IWS'.substr($namauser, 0, 30);
+										$nama_pembeli = 'IWS'.substr($namauser, 0, 30);
 
 										if ($mbayar != $harga_total){
 											$output["responseCode"] 																		= "4042513";
@@ -776,7 +775,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 										if ($data_regis->formregis_status == 'proses'){
 											$harga_total = 100000;
 									    $AllStatus = true;
-											$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_regis->member_nama, 0, 30);
+											$nama_pembeli = substr($data_regis->member_nama, 0, 30);
 									    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
 									    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
 									    $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = $harga_total.".00";
@@ -858,7 +857,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								        }
 								      }
 											$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
-											$output["virtualAccountData"]["virtualAccountName"] 				= substr($data_sale->member_nama, 0, 30);
+											$nama_pembeli = substr($data_sale->member_nama, 0, 30);
 
 											if ($mbayar != $harga_total){
 										    $output["responseCode"] 																		= "4042513";
@@ -945,6 +944,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 	          }
 						
 						if ($hit_success){
+							$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
 			        $output["virtualAccountData"]["paidAmount"]["value"] 			= $mbayar;
 							$output["virtualAccountData"]["paidAmount"]["currency"] 	= 'IDR';
               $output["virtualAccountData"]["totalAmount"]["value"] 		= $mbayar;
