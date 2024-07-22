@@ -572,6 +572,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$hit_success = false;
 		$dibayar = true;
 		$save_hit = false;
+		$setOutput = true;
 
 		$timestamp = $header['X-Timestamp'];
 		if (!$this->isTimestampIsoValid($timestamp)){
@@ -616,7 +617,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID dan paymentRequestId Tidak Boleh Sama";
 					  		$lanjut = false;
 						  	$dibayar = false;
-
+						  	$setOutput = false;
 							}else{
 								$save_hit = true;	
 							}
@@ -917,29 +918,31 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							  }
 							}
 						}
-							
-					  $output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s",$header['X-Partner-Id']);
-					  $output["virtualAccountData"]["referenceNo"] 								= $post->referenceNo;
-						$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
-						$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
-						$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
-						$output["virtualAccountData"]["trxDateTime"] 								= $this->generateIsoTime();
-						$output["virtualAccountData"]["virtualAccountName"] 				= "";
-						$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
-						$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
-						$output["virtualAccountData"]["trxId"] 											= "";
-						$output["virtualAccountData"]["paidAmount"]["value"] 				= "";
-						$output["virtualAccountData"]["paidAmount"]["currency"] 		= "";
-						$output["virtualAccountData"]["paidBills"] 									= "";
-						$output["virtualAccountData"]["totalAmount"]["value"] 			= "";
-            $output["virtualAccountData"]["totalAmount"]["currency"] 		= "";
-            $output["virtualAccountData"]["journalNum"] 								= "";
-		        $output["virtualAccountData"]["paymentType"] 								= "";
-		        $output["virtualAccountData"]["flagAdvise"] 								= "N";
-            $output["virtualAccountData"]["paymentFlagStatus"] 					= "01";
-            $output["virtualAccountData"]["billDetails"] 								= array();
-            $output["virtualAccountData"]["freeTexts"] 									= array();
-            $output["additionalInfo"] 																	= new stdClass();
+						
+						if ($setOutput){	
+						  $output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s",$header['X-Partner-Id']);
+						  $output["virtualAccountData"]["referenceNo"] 								= $post->referenceNo;
+							$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
+							$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
+							$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
+							$output["virtualAccountData"]["trxDateTime"] 								= $this->generateIsoTime();
+							$output["virtualAccountData"]["virtualAccountName"] 				= "";
+							$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
+							$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
+							$output["virtualAccountData"]["trxId"] 											= "";
+							$output["virtualAccountData"]["paidAmount"]["value"] 				= "";
+							$output["virtualAccountData"]["paidAmount"]["currency"] 		= "";
+							$output["virtualAccountData"]["paidBills"] 									= "";
+							$output["virtualAccountData"]["totalAmount"]["value"] 			= "";
+	            $output["virtualAccountData"]["totalAmount"]["currency"] 		= "";
+	            $output["virtualAccountData"]["journalNum"] 								= "";
+			        $output["virtualAccountData"]["paymentType"] 								= "";
+			        $output["virtualAccountData"]["flagAdvise"] 								= "N";
+	            $output["virtualAccountData"]["paymentFlagStatus"] 					= "01";
+	            $output["virtualAccountData"]["billDetails"] 								= array();
+	            $output["virtualAccountData"]["freeTexts"] 									= array();
+	            $output["additionalInfo"] 																	= new stdClass();
+	          }
 						
 						if ($hit_success){
 			        $output["virtualAccountData"]["paidAmount"]["value"] 			= $mbayar;
