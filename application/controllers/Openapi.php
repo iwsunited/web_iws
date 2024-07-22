@@ -652,9 +652,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Expired";
 							  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 									}else{
+									  $nama_pembeli = substr($data_sale->user_name, 0, 30);
+									  $output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
 										if ($data_sale->sale_status == 'unpaid'){
 											$harga_total = $data_sale->order_total;
-									    $nama_pembeli = substr($data_sale->user_name, 0, 30);
 											if ($mbayar != $harga_total){
 												$output["responseCode"] 																		= "4042513";
 											  $output["responseMessage"] 																	= "Invalid Amount";
@@ -716,9 +717,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								if ($get->num_rows() > 0){
 									// Return True
 									$data_topup = $get->row();
+									$nama_pembeli = 'IWS'.substr($namauser, 0, 30);
+									$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
 									if ($data_topup->topup_status == 'pending'){
 										$harga_total = $data_topup->topup_amount+1000;
-										$nama_pembeli = 'IWS'.substr($namauser, 0, 30);
 
 										if ($mbayar != $harga_total){
 											$output["responseCode"] 																		= "4042513";
@@ -780,10 +782,11 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Virtual Account Expired";
 							  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 									}else{
+										$nama_pembeli = substr($data_regis->member_nama, 0, 30);
+										$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
 										if ($data_regis->formregis_status == 'proses'){
 											$harga_total = 100000;
 									    $AllStatus = true;
-											$nama_pembeli = substr($data_regis->member_nama, 0, 30);
 									    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
 									    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
 									    $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = $harga_total.".00";
