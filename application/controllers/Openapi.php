@@ -403,6 +403,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 								}else{
 									$nama_pembeli = substr($data_sale->user_name, 0, 30);
+									$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
 									if ($data_sale->order_status == 'unpaid'){
 										$harga_total = $data_sale->order_total;
 										$AllStatus = true;
@@ -434,6 +435,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								// Return True
 								$data_topup = $get->row();
 								$nama_pembeli = 'IWS'.substr($namauser, 0, 27);
+								$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
 								if ($data_topup->topup_status == 'pending'){
 									$harga_total = $data_topup->topup_amount+1000;
 							    $AllStatus = true;
@@ -470,6 +472,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 								}else{
 									$nama_pembeli = substr($data_regis->member_nama, 0, 30);
+									$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
 									if ($data_regis->formregis_status == 'proses'){
 										$harga_total = 100000;
 								    $AllStatus = true;
@@ -507,6 +510,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
 								}else{
 									$nama_pembeli = substr($data_sale->member_nama, 0, 30);
+									$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
 									if ($data_sale->sale_status == 'belum_bayar'){
 										$sale_price = $data_sale->sale_price;
 							    	$sale_ongkir = $data_sale->sale_ongkir;
