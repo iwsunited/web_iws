@@ -612,25 +612,35 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							$extraID = $this->db->get_where('master_bcahit', ['bcahit_external_id' => $header['X-External-Id']]);
 							$extraID2 = $this->db->get_where('master_bcahit', ['bcahit_paymentRequestId' => $post->paymentRequestId]);
 							if (($extraID->num_rows() > 0) || ($extraID2->num_rows() > 0)){
-								header("HTTP/1.1 404");
-								if ($extraID->num_rows() > 0){
-									$out = $extraID->row()->bcahit_output;
+								if (($extraID->num_rows() > 0) && ($extraID2->num_rows() == 0)){
+									header("HTTP/1.1 409");
+									$lanjut = false;
+							  	$dibayar = false;
+							  	$setOutput = true;
+							  	$output["responseCode"] 		= "4092400";
+						  		$output["responseMessage"] 	= "Conflict";
+						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Cannot use the same X-EXTERNAL-ID";
+						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "X-EXTERNAL-ID tidak boleh sama";
 								}else{
-									$out = $extraID2->row()->bcahit_output;
-								}
-								$output = json_decode($out, true);
-								$output["responseCode"] 		= "4042518";
-					  		$output["responseMessage"] 	= "Inconsistent Request";
-					  		$output["additionalInfo"] 																	= new stdClass();
-					  		$output["virtualAccountData"]["trxDateTime"] 								= $post->trxDateTime;
-					  		$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
-					  		$lanjut = false;
-						  	$dibayar = false;
-						  	$setOutput = false;
+									header("HTTP/1.1 404");
+									if ($extraID->num_rows() > 0){
+										$out = $extraID->row()->bcahit_output;
+									}else{
+										$out = $extraID2->row()->bcahit_output;
+									}
+									$output = json_decode($out, true);
+									$output["responseCode"] 		= "4042518";
+						  		$output["responseMessage"] 	= "Inconsistent Request";
+						  		$output["additionalInfo"] 																	= new stdClass();
+						  		$output["virtualAccountData"]["trxDateTime"] 								= $post->trxDateTime;
+						  		$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
+						  		$lanjut = false;
+							  	$dibayar = false;
+							  	$setOutput = false;
+							  }
 							}else{
 								$save_hit = true;	
 							}
-
 						}
 						
 						if ($lanjut){
