@@ -816,10 +816,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 										if ($data_regis->formregis_status == 'proses'){
 											$harga_total = 100000;
 									    $AllStatus = true;
-									    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
-									    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
-									    $output["virtualAccountData"]["billDetails"]["billAmount"]["value"] = $harga_total.".00";
-							  			$output["virtualAccountData"]["billDetails"]["billAmount"]["currency"] = "IDR";
 
 							  			if ($mbayar != $harga_total){
 												$output["responseCode"] 																		= "4042513";
@@ -973,7 +969,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							$output["virtualAccountData"]["paidAmount"]["value"] 				= $post->paidAmount->value;
 							$output["virtualAccountData"]["paidAmount"]["currency"] 		= $post->paidAmount->currency;
 							$output["virtualAccountData"]["totalAmount"]["value"] 			= $post->totalAmount->value;
-	            $output["virtualAccountData"]["totalAmount"]["currency"] 		= $post->totalAmount->value;
+	            $output["virtualAccountData"]["totalAmount"]["currency"] 		= $post->totalAmount->currency;
 	            $output["virtualAccountData"]["journalNum"] 								= "";
 			        $output["virtualAccountData"]["paymentType"] 								= "";
 			        $output["virtualAccountData"]["flagAdvise"] 								= "N";
