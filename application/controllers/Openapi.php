@@ -611,9 +611,9 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					}else{
 						if (isset($post->paymentRequestId)){
 							$extraID = $this->db->get_where('master_bcahit', ['bcahit_external_id' => $header['X-External-Id']]);
-							$extraID2 = $this->db->get_where('master_bcahit', ['bcahit_paymentRequestId' => $post->paymentRequestId]);
-							if (($extraID->num_rows() > 0) || ($extraID2->num_rows() > 0)){
-								if (($extraID->num_rows() > 0) && ($extraID2->num_rows() == 0)){
+							$paymentRquest = $this->db->get_where('master_bcahit', ['bcahit_paymentRequestId' => $post->paymentRequestId]);
+							if (($extraID->num_rows() > 0) || ($paymentRquest->num_rows() > 0)){
+								if (($extraID->num_rows() > 0) && ($paymentRquest->num_rows() == 0)){ // Ketika Extra ID SAMA
 									header("HTTP/1.1 409");
 									$lanjut = false;
 							  	$dibayar = false;
@@ -623,12 +623,12 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Cannot use the same X-EXTERNAL-ID";
 						  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID tidak boleh sama";
 						  		$output["virtualAccountData"]["virtualAccountName"] 				= $post->virtualAccountName;
-								}else if (($extraID->num_rows() == 0) && ($extraID2->num_rows() > 0)){
+								}else if (($extraID->num_rows() == 0) && ($paymentRquest->num_rows() > 0)){ // Ketika Pay ID SAMA
 									header("HTTP/1.1 404");
 									if ($extraID->num_rows() > 0){
 										$out = $extraID->row()->bcahit_output;
 									}else{
-										$out = $extraID2->row()->bcahit_output;
+										$out = $paymentRquest->row()->bcahit_output;
 									}
 									$output = json_decode($out, true);
 						  		$output["additionalInfo"] 																	= new stdClass();
@@ -637,12 +637,12 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  		$lanjut = false;
 							  	$dibayar = true;
 							  	$setOutput = false;
-								}else{
+								}else{ // Ketika Extra ID dan Pay ID SAMA
 									header("HTTP/1.1 404");
 									if ($extraID->num_rows() > 0){
 										$out = $extraID->row()->bcahit_output;
 									}else{
-										$out = $extraID2->row()->bcahit_output;
+										$out = $paymentRquest->row()->bcahit_output;
 									}
 									$output = json_decode($out, true);
 									$output["responseCode"] 		= "4042518";
@@ -955,6 +955,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
 						  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Invalid Bill";
 						  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Tagihan tidak valid";
+						  		$output["virtualAccountData"]["paidAmount"]["value"] 				= $post->paidAmount->value;
+									$output["virtualAccountData"]["paidAmount"]["currency"] 		= $post->paidAmount->currency;
+									$output["virtualAccountData"]["totalAmount"]["value"] 			= $post->totalAmount->value;
+			            $output["virtualAccountData"]["totalAmount"]["currency"] 		= $post->totalAmount->value;
 							  }
 							}
 						}
