@@ -68,19 +68,11 @@ class Bcaapi2 {
 		$posts = json_encode($post);
 		$header = ["Content-Type: application/json","X-CLIENT-KEY: ".$this->client_secret, "X-SIGNATURE: ".$signature,"X-TIMESTAMP: ".$this->timestamp];
 		$rs = $this->bca_curl('POST',$header,$url,$posts,'nohit');
-		echo "<br>";
-		echo "Header : ";
-		echo "<br>";
-		print_r ($header);
-		echo "<br>";echo "<br>";
-		echo "Body :";
-		echo "<br>";
-		print_r ($posts);
-		echo "<br>";echo "<br>";
-		echo "Results : ";
-		echo "<br>";
-		print_r ($rs);
-		// return null;
+
+		$return['header'] = $header;
+		$return['Body'] = $posts;
+		$return['Result'] = $rs;
+		return json_encode($return);
 	}
 
 	public function hashbody($body='')
