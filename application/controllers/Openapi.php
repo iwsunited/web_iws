@@ -619,8 +619,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							  	$setOutput = true;
 							  	$output["responseCode"] 		= "4092500";
 						  		$output["responseMessage"] 	= "Conflict";
-						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Cannot use the same X-EXTERNAL-ID";
-						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "X-EXTERNAL-ID tidak boleh sama";
+						  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Cannot use the same X-EXTERNAL-ID";
+						  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID tidak boleh sama";
 								}else{
 									header("HTTP/1.1 404");
 									if ($extraID->num_rows() > 0){
