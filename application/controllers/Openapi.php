@@ -617,7 +617,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									$lanjut = false;
 							  	$dibayar = false;
 							  	$setOutput = true;
-							  	$output["responseCode"] 		= "4092400";
+							  	$output["responseCode"] 		= "4092500";
 						  		$output["responseMessage"] 	= "Conflict";
 						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Cannot use the same X-EXTERNAL-ID";
 						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "X-EXTERNAL-ID tidak boleh sama";
