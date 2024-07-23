@@ -68,7 +68,7 @@ class Bcaapi2 {
 		$header = ["Content-Type: application/json","X-CLIENT-KEY: ".$this->client_secret, "X-SIGNATURE: ".$signature,"X-TIMESTAMP: ".$this->timestamp];
 		$rs = $this->bca_curl('POST',$header,$url,$posts,'nohit');
 
-		$return['URL'] = $$this->url.''.$url;
+		$return['URL'] = $this->url.''.$url;
 		$return['HEADER'] = $header;
 		$return['BODY'] = $post;
 		$return['RESULT'] = $rs;
