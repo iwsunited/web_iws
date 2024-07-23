@@ -924,7 +924,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 													$object_update_sale['sale_datetrf'] = date('Y-m-d H:i:s');
 													$object_update_sale['sale_totalbayar'] = $harga_total;
 													$object_update_sale['sale_tanggalbayar'] =  date('Y-m-d H:i:s');
-													// $object_update_sale['sale_status'] =  'sukses';
+													$object_update_sale['sale_status'] =  'sukses';
 													$this->db->where('sale_id', $data_sale->sale_id);
 													$this->db->update('master_sale', $object_update_sale);
 													// $this->adminmodel->konfirmasi_pembelian($data_sale->sale_id, 'sukses', 'callback');
