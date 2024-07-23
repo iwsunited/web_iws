@@ -54,16 +54,16 @@ if (BCA_PRODUCTIONS == false){
 	define('BCA_URL', 'https://devapi.klikbca.com:9443');
 	define('BCA_ClientID', '1d68d593-b8ca-4e21-94e5-126959bb1bd4');
 	define('BCA_ClientSecret', '5de575f0-1863-4f3f-bc8a-af591d710999');
-
 	define('BCA_ChannelId', '95231');
 	define('BCA_Corp', 'UATCORP001');
-	
+	define('BCA_Prefix', '13769');
 }else{
 	define('BCA_URL', 'https://devapi.klikbca.com');
 	define('BCA_ClientID', '7ea6bed2-0be2-409e-adfb-f344d60f9017');
 	define('BCA_ClientSecret', 'a8fcb295-7d44-4981-890c-c9c87c4480f7');
 	define('BCA_ChannelId', '95231');
 	define('BCA_Corp', 'UATCORP001');
+	define('BCA_Prefix', '13769');
 }
 
 
