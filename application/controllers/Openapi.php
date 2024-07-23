@@ -939,7 +939,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
 							$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 							$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
-							$output["virtualAccountData"]["trxDateTime"] 								= $this->generateIsoTime();
+							$output["virtualAccountData"]["trxDateTime"] 								= $post->trxDateTime;
 							$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
 							$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
 							$output["virtualAccountData"]["trxId"] 											= "";
