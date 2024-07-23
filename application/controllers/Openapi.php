@@ -581,6 +581,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$dibayar = true;
 		$save_hit = false;
 		$setOutput = true;
+		$muncul_nama = false;
 
 		$timestamp = $header['X-Timestamp'];
 		if (!$this->isTimestampIsoValid($timestamp)){
@@ -617,6 +618,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									$lanjut = false;
 							  	$dibayar = false;
 							  	$setOutput = true;
+							  	$muncul_nama = true;
 							  	$output["responseCode"] 		= "4092500";
 						  		$output["responseMessage"] 	= "Conflict";
 						  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Cannot use the same X-EXTERNAL-ID";
@@ -950,6 +952,9 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 							$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
 							$output["virtualAccountData"]["trxDateTime"] 								= $post->trxDateTime;
+							if ($muncul_nama){
+								$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
+							}
 							$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
 							$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
 							$output["virtualAccountData"]["trxId"] 											= "";
