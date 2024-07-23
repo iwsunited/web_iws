@@ -970,10 +970,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
 							$output["virtualAccountData"]["trxId"] 											= "";
 							$output["virtualAccountData"]["paidBills"] 									= "";
-							$output["virtualAccountData"]["paidAmount"]["value"] 				= json_decode($post->paidAmount)->value;
-							$output["virtualAccountData"]["paidAmount"]["currency"] 		= json_decode($post->paidAmount)->currency;
-							$output["virtualAccountData"]["totalAmount"]["value"] 			= json_decode($post->totalAmount)->value;
-	            $output["virtualAccountData"]["totalAmount"]["currency"] 		= json_decode($post->totalAmount)->value;
+							$output["virtualAccountData"]["paidAmount"]["value"] 				= $post->paidAmount->value;
+							$output["virtualAccountData"]["paidAmount"]["currency"] 		= $post->paidAmount->currency;
+							$output["virtualAccountData"]["totalAmount"]["value"] 			= $post->totalAmount->value;
+	            $output["virtualAccountData"]["totalAmount"]["currency"] 		= $post->totalAmount->value;
 	            $output["virtualAccountData"]["journalNum"] 								= "";
 			        $output["virtualAccountData"]["paymentType"] 								= "";
 			        $output["virtualAccountData"]["flagAdvise"] 								= "N";
