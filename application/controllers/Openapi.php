@@ -615,7 +615,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							if (($extraID->num_rows() > 0) || ($extraID2->num_rows() > 0)){
 								if (($extraID->num_rows() > 0) && ($extraID2->num_rows() == 0)){
 									header("HTTP/1.1 409");
-									$lanjut = false;
+									$lanjut = true;
 							  	$dibayar = false;
 							  	$setOutput = true;
 							  	$muncul_nama = true;
@@ -952,9 +952,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 							$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
 							$output["virtualAccountData"]["trxDateTime"] 								= $post->trxDateTime;
-							if ($muncul_nama){
-								$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
-							}
 							$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
 							$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
 							$output["virtualAccountData"]["trxId"] 											= "";
