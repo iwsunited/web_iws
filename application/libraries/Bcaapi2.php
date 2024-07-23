@@ -12,11 +12,18 @@ class Bcaapi2 {
 		public $timestamp 			= '';
 		public $nomer_prefix		= BCA_Prefix;
 
+
+	public function __construct()
+		{
+			parent::__construct();
+			$this->output->set_content_type('application/json');
+		}
+
 	public function bca_curl($method ='', $header=[], $url='', $post='', $get='', $hit = 'true')
 	{
 		$ch = curl_init();
 		echo $complete_url = $this->url . '' . $url;
-		echo "\n";
+		echo "<br>";
 		curl_setopt($ch, CURLOPT_URL, $complete_url);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
@@ -68,13 +75,19 @@ class Bcaapi2 {
 		$posts = json_encode($post);
 		$header = ["Content-Type: application/json","X-CLIENT-KEY: ".$this->client_secret, "X-SIGNATURE: ".$signature,"X-TIMESTAMP: ".$this->timestamp];
 		$rs = $this->bca_curl('POST',$header,$url,$posts,'nohit');
-		echo "\nHeader : \n";
+		echo "<br>";
+		echo "Header : ";
+		echo "<br>";
 		print_r ($header);
-		echo "\n\nBody :\n";
+		echo "<br>";echo "<br>";
+		echo "Body :";
+		echo "<br>";
 		print_r ($posts);
-		echo "\n\nResults : \n";
+		echo "<br>";echo "<br>";
+		echo "Results : ";
+		echo "<br>";
 		print_r ($rs);
-		return null;
+		// return null;
 	}
 
 	public function hashbody($body='')
