@@ -72,7 +72,7 @@ class Bcaapi2 {
 		$return['HEADER'] = $header;
 		$return['BODY'] = $post;
 		$return['RESULT'] = $rs;
-		return $return;
+		return json_encode($return);
 	}
 
 	public function hashbody($body='')
