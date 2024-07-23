@@ -623,6 +623,20 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Cannot use the same X-EXTERNAL-ID";
 						  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID tidak boleh sama";
 						  		$output["virtualAccountData"]["virtualAccountName"] 				= $post->virtualAccountName;
+								}else if (($extraID->num_rows() == 0) && ($extraID2->num_rows() > 0)){
+									header("HTTP/1.1 404");
+									if ($extraID->num_rows() > 0){
+										$out = $extraID->row()->bcahit_output;
+									}else{
+										$out = $extraID2->row()->bcahit_output;
+									}
+									$output = json_decode($out, true);
+						  		$output["additionalInfo"] 																	= new stdClass();
+						  		$output["virtualAccountData"]["trxDateTime"] 								= $post->trxDateTime;
+						  		$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
+						  		$lanjut = false;
+							  	$dibayar = true;
+							  	$setOutput = false;
 								}else{
 									header("HTTP/1.1 404");
 									if ($extraID->num_rows() > 0){
