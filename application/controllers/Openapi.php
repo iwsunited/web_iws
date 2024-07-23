@@ -615,14 +615,14 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							if (($extraID->num_rows() > 0) || ($extraID2->num_rows() > 0)){
 								if (($extraID->num_rows() > 0) && ($extraID2->num_rows() == 0)){
 									header("HTTP/1.1 409");
-									$lanjut = true;
+									$lanjut = false;
 							  	$dibayar = false;
 							  	$setOutput = true;
-							  	$muncul_nama = true;
 							  	$output["responseCode"] 		= "4092500";
 						  		$output["responseMessage"] 	= "Conflict";
 						  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Cannot use the same X-EXTERNAL-ID";
 						  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "X-EXTERNAL-ID tidak boleh sama";
+						  		$output["virtualAccountData"]["virtualAccountName"] 				= $post->virtualAccountName;
 								}else{
 									header("HTTP/1.1 404");
 									if ($extraID->num_rows() > 0){
