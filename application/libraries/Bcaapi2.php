@@ -15,8 +15,7 @@ class Bcaapi2 {
 	public function bca_curl($method ='', $header=[], $url='', $post='', $get='', $hit = 'true')
 	{
 		$ch = curl_init();
-		echo $complete_url = $this->url . '' . $url;
-		echo "<br>";
+		$complete_url = $this->url . '' . $url;
 		curl_setopt($ch, CURLOPT_URL, $complete_url);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
@@ -69,10 +68,11 @@ class Bcaapi2 {
 		$header = ["Content-Type: application/json","X-CLIENT-KEY: ".$this->client_secret, "X-SIGNATURE: ".$signature,"X-TIMESTAMP: ".$this->timestamp];
 		$rs = $this->bca_curl('POST',$header,$url,$posts,'nohit');
 
+		$return['URL'] = $$this->url.''.$url;
 		$return['HEADER'] = $header;
 		$return['BODY'] = $post;
 		$return['RESULT'] = $rs;
-		return json_encode($return);
+		return $return;
 	}
 
 	public function hashbody($body='')
