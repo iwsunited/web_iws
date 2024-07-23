@@ -955,10 +955,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
 						  		$output["virtualAccountData"]["paymentFlagReason"]["english"]		= "Invalid Bill";
 						  		$output["virtualAccountData"]["paymentFlagReason"]["indonesia"]	= "Tagihan tidak valid";
-						  		$output["virtualAccountData"]["paidAmount"]["value"] 				= json_decode($post->paidAmount)->value;
-									$output["virtualAccountData"]["paidAmount"]["currency"] 		= json_decode($post->paidAmount)->currency;
-									$output["virtualAccountData"]["totalAmount"]["value"] 			= json_decode($post->totalAmount)->value;
-			            $output["virtualAccountData"]["totalAmount"]["currency"] 		= json_decode($post->totalAmount)->value;
 							  }
 							}
 						}
@@ -973,11 +969,11 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
 							$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
 							$output["virtualAccountData"]["trxId"] 											= "";
-							$output["virtualAccountData"]["paidAmount"]["value"] 				= "";
-							$output["virtualAccountData"]["paidAmount"]["currency"] 		= "";
 							$output["virtualAccountData"]["paidBills"] 									= "";
-							$output["virtualAccountData"]["totalAmount"]["value"] 			= "";
-	            $output["virtualAccountData"]["totalAmount"]["currency"] 		= "";
+							$output["virtualAccountData"]["paidAmount"]["value"] 				= json_decode($post->paidAmount)->value;
+							$output["virtualAccountData"]["paidAmount"]["currency"] 		= json_decode($post->paidAmount)->currency;
+							$output["virtualAccountData"]["totalAmount"]["value"] 			= json_decode($post->totalAmount)->value;
+	            $output["virtualAccountData"]["totalAmount"]["currency"] 		= json_decode($post->totalAmount)->value;
 	            $output["virtualAccountData"]["journalNum"] 								= "";
 			        $output["virtualAccountData"]["paymentType"] 								= "";
 			        $output["virtualAccountData"]["flagAdvise"] 								= "N";
