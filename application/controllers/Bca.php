@@ -14,7 +14,7 @@ class Bca extends CI_Controller {
 	{
 		$this->load->library('bcaapi2');
 		$this->output->set_content_type('application/json');
-		echo json_encode($this->bcaapi2->$val());
+		var_dump (json_encode($this->bcaapi2->$val()));
 	}
 
 	public function getbalance($value='')
