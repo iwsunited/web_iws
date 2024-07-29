@@ -3,8 +3,9 @@
 class Openapi extends CI_Controller {
 
 	public $timestamp = '';
-	public $client_id = "6hd829s0-1673-4981-gsd6-a5peh7192h5sn"; 
-	public $client_secret = "6hd829s0-1673-4981-gsd6-a5peh7192h5sn"; 
+	public $client_id = "IWSxBCA"; 
+	// public $client_secret = "6hd829s0-1673-4981-gsd6-a5peh7192h5sn"; 
+	public $client_secret2 = "xhd8gd20-6457-gmii-batu-j3m0hb413ic0k"; 
 	public $public_key = "-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZDcYQ4dgN6q11IDUCr22txaP7gmnyHpFyJHcu4FEbVbnEJp9w8hCisiJTUsqT79aqzySYDK01j650NQUIDQWPBVBcoL4Cv1fGwd0rLoGaGrzQLekoqEUloXX9e0k2P+JeDzNnldX01+0V1gXq3c4wSYtrpovVbdMHqvj1toFUyZjVN2wUUJaUs2fC/IZvqpw5p5Bwak33J8e5soJ+i/ij7rttZoq+brHbgg5KwmGdIL7jUqLUx1uJZUPOVM+GwvKXau/7VZKCU1XWnYo7NCYyhoIdIXSRjotW3WFvXXQdXrsvQHxHFSwIDAQAB
 -----END PUBLIC KEY-----";
