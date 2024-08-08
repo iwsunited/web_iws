@@ -248,6 +248,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$output = array();
 		$cek_1 = '';
 		$AllStatus = false;
+		$exit = false;
 		$header = getallheaders();
 		$timestamp = $header['X-Timestamp'];
 		if (!$this->isTimestampIsoValid($timestamp)){
@@ -333,15 +334,16 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Missing Mandatory Field";
 				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Masukkan tidak sesuai";
 				  		$lanjut = false;
+				  		$exit = true;
 						}else if (count($false) > 0){
 							$output["responseCode"] 		= "4002401";
 				  		$output["responseMessage"] 	= "Invalid Mandatory Field [".implode (", ", $false)."]";
 				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Invalid Field Format";
 				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Masukkan tidak sesuai format";
 				  		$lanjut = false;
+				  		$exit = true;
 						}
 						// Cek EXTERNAL_ID disesuaikan dengan master_bcahit
-						
 
 						$external = $this->db->get_where('master_bcahit', ['bcahit_external_id' => $header['X-External-Id']]);
 						if ($external->num_rows() > 0){
@@ -360,122 +362,86 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						}
 					}
 
-					if ($inquiryStatus){
-				    $output["virtualAccountData"]["inquiryStatus"] 							= "01";
-						$output["virtualAccountData"]["partnerServiceId"] 					= $post->partnerServiceId;
-						$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
-						$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
-						$output["virtualAccountData"]["virtualAccountName"] 				= "";
-						$output["virtualAccountData"]["inquiryRequestId"] 					= $post->inquiryRequestId;
-					  $output["virtualAccountData"]["totalAmount"]["value"] 			= "";
-					  $output["virtualAccountData"]["totalAmount"]["currency"] 		= "";
-					  $output["virtualAccountData"]["subCompany"]									= "";
-					  $output["virtualAccountData"]["billDetails"] 								= array();
-					  $output["virtualAccountData"]["virtualAccountTrxType"] 			= "";
-					  $output["virtualAccountData"]["additionalInfo"] 						= new stdClass();
-			  		$output["virtualAccountData"]["feeAmount"]["currency"] 			= "";
-			  		$output["virtualAccountData"]["feeAmount"]["value"] 				= "";
-			  		$output["virtualAccountData"]["freeTexts"] 									= array();
-			  		$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
-			  		$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
-				  }
+					if (!$exit){
+						if ($inquiryStatus){
+					    $output["virtualAccountData"]["inquiryStatus"] 							= "01";
+							$output["virtualAccountData"]["partnerServiceId"] 					= $post->partnerServiceId;
+							$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
+							$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
+							$output["virtualAccountData"]["virtualAccountName"] 				= "";
+							$output["virtualAccountData"]["inquiryRequestId"] 					= $post->inquiryRequestId;
+						  $output["virtualAccountData"]["totalAmount"]["value"] 			= "";
+						  $output["virtualAccountData"]["totalAmount"]["currency"] 		= "";
+						  $output["virtualAccountData"]["subCompany"]									= "";
+						  $output["virtualAccountData"]["billDetails"] 								= array();
+						  $output["virtualAccountData"]["virtualAccountTrxType"] 			= "";
+						  $output["virtualAccountData"]["additionalInfo"] 						= new stdClass();
+				  		$output["virtualAccountData"]["feeAmount"]["currency"] 			= "";
+				  		$output["virtualAccountData"]["feeAmount"]["value"] 				= "";
+				  		$output["virtualAccountData"]["freeTexts"] 									= array();
+				  		$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
+				  		$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
+					  }
 
-				  // CEK SALES dengan nomer ID yg dikirimkan
-				  if ($lanjut){
-				  	if (substr($post->customerNo, 0,1) == '9'){ //khusus skincare
-							$nomerID = substr($post->customerNo, 1,7);
-							$this->db->join('sc_user', 'user_id = order_user', 'left');
-							$this->db->where('order_id', $nomerID);
-							$get = $this->db->get('sc_order');
-							header("HTTP/1.1 404");
-							$output["responseCode"] 		= "4042412";
-				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account not listed";
-				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
+					  // CEK SALES dengan nomer ID yg dikirimkan
+					  if ($lanjut){
+					  	if (substr($post->customerNo, 0,1) == '9'){ //khusus skincare
+								$nomerID = substr($post->customerNo, 1,7);
+								$this->db->join('sc_user', 'user_id = order_user', 'left');
+								$this->db->where('order_id', $nomerID);
+								$get = $this->db->get('sc_order');
+								header("HTTP/1.1 404");
+								$output["responseCode"] 		= "4042412";
+					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
+					  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account not listed";
+					  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account tidak terdaftar";
 
-							if ($get->num_rows() > 0){
-								// Return True
-								$data_sale = $get->row();
-								if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
-									header("HTTP/1.1 404");
-									$output["responseCode"] 		= "4042419";
-						  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
-						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Expired";
-						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
-								}else{
-									$nama_pembeli = substr($data_sale->user_name, 0, 30);
-									$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
-									if ($data_sale->order_status == 'unpaid'){
-										$harga_total = $data_sale->order_total;
-										$AllStatus = true;
-								    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
-								    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
-							    }else{
-							    	header("HTTP/1.1 404");
-							    	$output["responseCode"] 		= "4042414";
-							  		$output["responseMessage"] 	= "Paid Bill";
-							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Already Paid";
-							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
-							    }
+								if ($get->num_rows() > 0){
+									// Return True
+									$data_sale = $get->row();
+									if (date('Y-m-d', strtotime($data_sale->order_date)) != date('Y-m-d')){
+										header("HTTP/1.1 404");
+										$output["responseCode"] 		= "4042419";
+							  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
+							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Expired";
+							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
+									}else{
+										$nama_pembeli = substr($data_sale->user_name, 0, 30);
+										$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
+										if ($data_sale->order_status == 'unpaid'){
+											$harga_total = $data_sale->order_total;
+											$AllStatus = true;
+									    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
+									    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
+								    }else{
+								    	header("HTTP/1.1 404");
+								    	$output["responseCode"] 		= "4042414";
+								  		$output["responseMessage"] 	= "Paid Bill";
+								  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Already Paid";
+								  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
+								    }
+								  }
 							  }
-						  }
-						}else if (substr($post->customerNo, 0,1) == '6'){ //khusus topup
-							$nomerID = $post->customerNo;
-							$namauser = substr($post->customerNo, 1,7);
-							$this->db->order_by('topup_id', 'desc');
-							$this->db->where('topup_status', 'pending');
-							$this->db->where('topup_paymentdata', $nomerID);
-							$get = $this->db->get('master_topup');
-							header("HTTP/1.1 404");
-							$output["responseCode"] 		= "4042412";
-				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account not listed";
-				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
+							}else if (substr($post->customerNo, 0,1) == '6'){ //khusus topup
+								$nomerID = $post->customerNo;
+								$namauser = substr($post->customerNo, 1,7);
+								$this->db->order_by('topup_id', 'desc');
+								$this->db->where('topup_status', 'pending');
+								$this->db->where('topup_paymentdata', $nomerID);
+								$get = $this->db->get('master_topup');
+								header("HTTP/1.1 404");
+								$output["responseCode"] 		= "4042412";
+					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
+					  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account not listed";
+					  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
 
-							if ($get->num_rows() > 0){
-								// Return True
-								$data_topup = $get->row();
-								$nama_pembeli = 'IWS'.substr($namauser, 0, 27);
-								$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
-								if ($data_topup->topup_status == 'pending'){
-									$harga_total = $data_topup->topup_amount+1000;
-							    $AllStatus = true;
-							    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
-							    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
-						    }else{
-						    	header("HTTP/1.1 404");
-						    	$output["responseCode"] 		= "4042414";
-						  		$output["responseMessage"] 	= "Paid Bill";
-						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Already Paid";
-						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
-						    }
-						  }
-						}else if (substr($post->customerNo, 0,1) == '1'){ //khusus registrasi
-							$nomerID = substr($post->customerNo, 1,7);
-							$this->db->join('master_secure', 'secure_id = formregis_secureid', 'left');
-							$this->db->join('master_member', 'secure_member_id = member_id', 'left');
-							$this->db->where('formregis_secureid', $nomerID);
-							$get = $this->db->get('master_formregis');
-							header("HTTP/1.1 404");
-							$output["responseCode"] 		= "4042412";
-				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
-				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Not Listed";
-				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
-
-					    if ($get->num_rows() > 0){
-								// Return True
-								$data_regis = $get->row();
-								if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
-									header("HTTP/1.1 404");
-									$output["responseCode"] 		= "4042419";
-						  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
-						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Expired";
-						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
-								}else{
-									$nama_pembeli = substr($data_regis->member_nama, 0, 30);
+								if ($get->num_rows() > 0){
+									// Return True
+									$data_topup = $get->row();
+									$nama_pembeli = 'IWS'.substr($namauser, 0, 27);
 									$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
-									if ($data_regis->formregis_status == 'proses'){
-										$harga_total = 100000;
+									if ($data_topup->topup_status == 'pending'){
+										$harga_total = $data_topup->topup_amount+1000;
 								    $AllStatus = true;
 								    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
 								    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
@@ -485,80 +451,118 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							  		$output["responseMessage"] 	= "Paid Bill";
 							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Already Paid";
 							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
-							  		$output["virtualAccountData"]["additionalInfo"] 						= new stdClass();
 							    }
 							  }
-						  }
-						}else{
-				  		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
-							$this->db->join('master_member', 'secure_member_id = member_id', 'left');
-							$this->db->where('sale_id', $post->customerNo);
-							$get = $this->db->get('master_sale');
-							header("HTTP/1.1 404");
-							$output["responseCode"] 		= "4042412";
-				  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
-				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Not Listed";
-				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
+							}else if (substr($post->customerNo, 0,1) == '1'){ //khusus registrasi
+								$nomerID = substr($post->customerNo, 1,7);
+								$this->db->join('master_secure', 'secure_id = formregis_secureid', 'left');
+								$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+								$this->db->where('formregis_secureid', $nomerID);
+								$get = $this->db->get('master_formregis');
+								header("HTTP/1.1 404");
+								$output["responseCode"] 		= "4042412";
+					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found]";
+					  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Not Listed";
+					  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
 
-							if ($get->num_rows() > 0){
-								// Return True
-								$data_sale = $get->row();
-								if (date('Y-m-d H:i:s', strtotime($data_sale->sale_datelimit)) < date('Y-m-d H:i:s')){
-									header("HTTP/1.1 404");
-									$output["responseCode"] 		= "4042419";
-						  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
-						  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Expired";
-						  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
-								}else{
-									$nama_pembeli = substr($data_sale->member_nama, 0, 30);
-									$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
-									if ($data_sale->sale_status == 'belum_bayar'){
-										$sale_price = $data_sale->sale_price;
-							    	$sale_ongkir = $data_sale->sale_ongkir;
-
-										if ($data_sale->sale_discount != 0){
-							        $this->db->where('voucher_code', $data_sale->sale_voucher);
-							        $this->db->where('voucher_status', 'T');
-							        $voucher = $this->db->get('master_voucher')->row();
-							        if ($voucher->voucher_type == 'free_ongkir'){
-							          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
-							          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
-							        }else if ($voucher->voucher_type == 'minus_sale'){
-							          $sale_price = $sale_price - $data_sale->sale_discount;
-							        }
-							      }
-										$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
-								    $AllStatus = true;
-										
-								    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
-								    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
-							    }else{
-							    	header("HTTP/1.1 404");
-							    	$output["responseCode"] 		= "4042414";
-							  		$output["responseMessage"] 	= "Paid Bill";
-							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Already Paid";
-							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
-							    }
+						    if ($get->num_rows() > 0){
+									// Return True
+									$data_regis = $get->row();
+									if (date('Y-m-d H:i:s') > date('Y-m-d H:i:s', strtotime($data_regis->formregis_datelimit))){
+										header("HTTP/1.1 404");
+										$output["responseCode"] 		= "4042419";
+							  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
+							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Expired";
+							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
+									}else{
+										$nama_pembeli = substr($data_regis->member_nama, 0, 30);
+										$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
+										if ($data_regis->formregis_status == 'proses'){
+											$harga_total = 100000;
+									    $AllStatus = true;
+									    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
+									    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
+								    }else{
+								    	header("HTTP/1.1 404");
+								    	$output["responseCode"] 		= "4042414";
+								  		$output["responseMessage"] 	= "Paid Bill";
+								  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Already Paid";
+								  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
+								  		$output["virtualAccountData"]["additionalInfo"] 						= new stdClass();
+								    }
+								  }
 							  }
-						  }
+							}else{
+					  		$this->db->join('master_secure', 'secure_id = sale_secureid', 'left');
+								$this->db->join('master_member', 'secure_member_id = member_id', 'left');
+								$this->db->where('sale_id', $post->customerNo);
+								$get = $this->db->get('master_sale');
+								header("HTTP/1.1 404");
+								$output["responseCode"] 		= "4042412";
+					  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account [Not Found] ";
+					  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Not Listed";
+					  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Tidak Terdaftar";
+
+								if ($get->num_rows() > 0){
+									// Return True
+									$data_sale = $get->row();
+									if (date('Y-m-d H:i:s', strtotime($data_sale->sale_datelimit)) < date('Y-m-d H:i:s')){
+										header("HTTP/1.1 404");
+										$output["responseCode"] 		= "4042419";
+							  		$output["responseMessage"] 	= "Invalid Bill/Virtual Account";
+							  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Expired";
+							  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Kadaluarsa";
+									}else{
+										$nama_pembeli = substr($data_sale->member_nama, 0, 30);
+										$output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
+										if ($data_sale->sale_status == 'belum_bayar'){
+											$sale_price = $data_sale->sale_price;
+								    	$sale_ongkir = $data_sale->sale_ongkir;
+
+											if ($data_sale->sale_discount != 0){
+								        $this->db->where('voucher_code', $data_sale->sale_voucher);
+								        $this->db->where('voucher_status', 'T');
+								        $voucher = $this->db->get('master_voucher')->row();
+								        if ($voucher->voucher_type == 'free_ongkir'){
+								          $hasil_ongkirx = $sale_ongkir - $data_sale->sale_discount;
+								          $sale_ongkir = ($hasil_ongkirx < 1)? 0 : $hasil_ongkirx;
+								        }else if ($voucher->voucher_type == 'minus_sale'){
+								          $sale_price = $sale_price - $data_sale->sale_discount;
+								        }
+								      }
+											$harga_total = $sale_price+$sale_ongkir+$data_sale->sale_biayalain;
+									    $AllStatus = true;
+											
+									    $output["virtualAccountData"]["totalAmount"]["value"] 			= $harga_total.".00";
+									    $output["virtualAccountData"]["totalAmount"]["currency"] 		= "IDR";
+								    }else{
+								    	header("HTTP/1.1 404");
+								    	$output["responseCode"] 		= "4042414";
+								  		$output["responseMessage"] 	= "Paid Bill";
+								  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Virtual Account Already Paid";
+								  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Input no Virtual Account Sudah Lunas";
+								    }
+								  }
+							  }
+							}
 						}
-					}
-					if ($AllStatus){
-						header("HTTP/1.1 200");
-					  $output["responseCode"] 																		= "2002400";
-					  $output["responseMessage"] 																	= "Successful";
-				    $output["virtualAccountData"]["inquiryStatus"] 							= "00";
-				    $output["virtualAccountData"]["inquiryReason"]["english"]		= "Success";
-				    $output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Sukses";
-					  $output["virtualAccountData"]["subCompany"]									= "00000";
-					  $output["virtualAccountData"]["virtualAccountTrxType"] 			= "C";
-					  $output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
-					  $output["virtualAccountData"]["virtualAccountEmail"] 				= "";
-					  $output["virtualAccountData"]["virtualAccountPhone"] 				= "";
-					  $output["virtualAccountData"]["freeTexts"] 									= array();
-					  $output["virtualAccountData"]["feeAmount"]["value"] 				= "";
-					  $output["virtualAccountData"]["feeAmount"]["currency"] 			= "";
-					  $output["virtualAccountData"]["additionalInfo"] 						= new stdClass();
+						if ($AllStatus){
+							header("HTTP/1.1 200");
+						  $output["responseCode"] 																		= "2002400";
+						  $output["responseMessage"] 																	= "Successful";
+					    $output["virtualAccountData"]["inquiryStatus"] 							= "00";
+					    $output["virtualAccountData"]["inquiryReason"]["english"]		= "Success";
+					    $output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Sukses";
+						  $output["virtualAccountData"]["subCompany"]									= "00000";
+						  $output["virtualAccountData"]["virtualAccountTrxType"] 			= "C";
+						  $output["virtualAccountData"]["virtualAccountName"] 				= $nama_pembeli;
+						  $output["virtualAccountData"]["virtualAccountEmail"] 				= "";
+						  $output["virtualAccountData"]["virtualAccountPhone"] 				= "";
+						  $output["virtualAccountData"]["freeTexts"] 									= array();
+						  $output["virtualAccountData"]["feeAmount"]["value"] 				= "";
+						  $output["virtualAccountData"]["feeAmount"]["currency"] 			= "";
+						  $output["virtualAccountData"]["additionalInfo"] 						= new stdClass();
+						}
 					}
 				}
 			}
