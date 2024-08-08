@@ -362,7 +362,9 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						}
 					}
 
-					if (!$exit){
+					if ($exit){
+						echo 'asd';
+					}else{
 						if ($inquiryStatus){
 					    $output["virtualAccountData"]["inquiryStatus"] 							= "01";
 							$output["virtualAccountData"]["partnerServiceId"] 					= $post->partnerServiceId;
