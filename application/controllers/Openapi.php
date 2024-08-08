@@ -307,11 +307,17 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									if ((strlen($post->partnerServiceId) < 8) || (strlen($string) == '')){
 										$false[] = 'partnerServiceId Must in 8 String';
 									}
+									if (!is_string($post->$isipost)){
+										$false[] = 'partnerServiceId Must Be String';
+									}
 								}
 								if ($isipost == 'customerNo'){
 									$string = preg_replace('/\s+/','',$post->$isipost);
 									if ((strlen($post->customerNo) > 20) || (strlen($string) == '')){
 										$false[] = 'customerNo less then 20 digit';
+									}
+									if (!is_string($post->$isipost)){
+										$false[] = 'customerNo Must Be String';
 									}
 								}
 								if ($isipost == 'virtualAccountNo'){
@@ -322,11 +328,17 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 									if ((strlen($post->virtualAccountNo) > 28) || (strlen($string) == '')){
 										$false[] = 'virtualAccountNo less then 28 digit';
 									}
+									if (!is_string($post->$isipost)){
+										$false[] = 'virtualAccountNo Must Be String';
+									}
 								}
 								if ($isipost == 'inquiryRequestId'){
 									$string = preg_replace('/\s+/','',$post->$isipost);
 									if ((strlen($post->inquiryRequestId) > 128) || (strlen($string) == '')){
 										$false[] = 'inquiryRequestId less then 128 digit';
+									}
+									if (!is_string($post->$isipost)){
+										$false[] = 'inquiryRequestId Must Be String';
 									}
 								}
 							}
