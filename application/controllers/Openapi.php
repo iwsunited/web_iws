@@ -303,25 +303,25 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								}
 							}else{
 								if ($isipost == 'partnerServiceId'){
-									if (strlen($post->partnerServiceId) < 8){
+									if ((strlen($post->partnerServiceId) < 8) || (strlen(trim($post->partnerServiceId)) == '')){
 										$false[] = 'partnerServiceId Must in 8 String';
 									}
 								}
 								if ($isipost == 'customerNo'){
-									if (strlen($post->customerNo) > 20){
+									if ((strlen($post->customerNo) > 20) || (strlen(trim($post->customerNo)) == '')){
 										$false[] = 'customerNo less then 20 digit';
 									}
 								}
 								if ($isipost == 'virtualAccountNo'){
-									if (strlen($post->virtualAccountNo) < 10){
+									if ((strlen($post->virtualAccountNo) < 10) || (strlen(trim($post->virtualAccountNo)) == '')){
 										$false[] = 'virtualAccountNo must more then 10 digit ';
 									}
-									if (strlen($post->virtualAccountNo) > 28){
+									if ((strlen($post->virtualAccountNo) > 28) || (strlen(trim($post->virtualAccountNo)) == '')){
 										$false[] = 'virtualAccountNo less then 28 digit';
 									}
 								}
 								if ($isipost == 'inquiryRequestId'){
-									if (strlen($post->inquiryRequestId) > 128){
+									if ((strlen($post->inquiryRequestId) > 128) || (strlen(trim($post->inquiryRequestId)) == '')){
 										$false[] = 'inquiryRequestId less then 128 digit';
 									}
 								}
