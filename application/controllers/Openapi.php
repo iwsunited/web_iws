@@ -303,25 +303,29 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								}
 							}else{
 								if ($isipost == 'partnerServiceId'){
-									if ((strlen($post->partnerServiceId) < 8) || (strlen(trim($post->partnerServiceId)) == '')){
+									$string = preg_replace('/\s+/','',$post->$isipost);
+									if ((strlen($post->partnerServiceId) < 8) || (strlen($string) == '')){
 										$false[] = 'partnerServiceId Must in 8 String';
 									}
 								}
 								if ($isipost == 'customerNo'){
-									if ((strlen($post->customerNo) > 20) || (strlen(trim($post->customerNo)) == '')){
+									$string = preg_replace('/\s+/','',$post->$isipost);
+									if ((strlen($post->customerNo) > 20) || (strlen($string) == '')){
 										$false[] = 'customerNo less then 20 digit';
 									}
 								}
 								if ($isipost == 'virtualAccountNo'){
-									if ((strlen($post->virtualAccountNo) < 10) || (strlen(trim($post->virtualAccountNo)) == '')){
+									$string = preg_replace('/\s+/','',$post->$isipost);
+									if ((strlen($post->virtualAccountNo) < 10) || (strlen($string) == '')){
 										$false[] = 'virtualAccountNo must more then 10 digit ';
 									}
-									if ((strlen($post->virtualAccountNo) > 28) || (strlen(trim($post->virtualAccountNo)) == '')){
+									if ((strlen($post->virtualAccountNo) > 28) || (strlen($string) == '')){
 										$false[] = 'virtualAccountNo less then 28 digit';
 									}
 								}
 								if ($isipost == 'inquiryRequestId'){
-									if ((strlen($post->inquiryRequestId) > 128) || (strlen(trim($post->inquiryRequestId)) == '')){
+									$string = preg_replace('/\s+/','',$post->$isipost);
+									if ((strlen($post->inquiryRequestId) > 128) || (strlen($string) == '')){
 										$false[] = 'inquiryRequestId less then 128 digit';
 									}
 								}
@@ -362,9 +366,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						}
 					}
 
-					if ($exit){
-						echo 'asd';
-					}else{
+					if (!$exit){
 						if ($inquiryStatus){
 					    $output["virtualAccountData"]["inquiryStatus"] 							= "01";
 							$output["virtualAccountData"]["partnerServiceId"] 					= $post->partnerServiceId;
