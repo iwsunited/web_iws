@@ -670,7 +670,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				$post->paidAmount->currency = '';
 				$isi[] = 'Currency';
 			}else{
-				if (!isset($post->paidAmount->value)){
+				if (isset($post->paidAmount->value)){
 					$string = preg_replace('/\s+/','',$post->paidAmount->value);
 					if ((strlen($post->paidAmount->value) > 19) || (strlen($string) == '')){
 						$false[] = 'value less then 19 digit';
@@ -687,7 +687,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						}
 					}
 				}
-				if (!isset($post->paidAmount->currency)){
+				if (isset($post->paidAmount->currency)){
 					$string = preg_replace('/\s+/','',$post->paidAmount->currency);
 					if ((strlen($post->paidAmount->currency) > 3) || (strlen($string) == '')){
 						$false[] = 'currency less then 3 digit';
