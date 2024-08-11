@@ -671,10 +671,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					$post->currency = '';
 				}else{
 					$string = preg_replace('/\s+/','',$post->paidAmount->currency);
-					if ((strlen($$post->paidAmount->currency) > 3) || (strlen($string) == '')){
+					if ((strlen($post->paidAmount->currency) > 3) || (strlen($string) == '')){
 						$false[] = 'currency less then 3 digit';
 					}
-					if (!is_string($$post->paidAmount->currency)){
+					if (!is_string($post->paidAmount->currency)){
 						$false[] = 'currency Must Be String';
 					}
 				}
