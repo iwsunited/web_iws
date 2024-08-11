@@ -19,10 +19,10 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function check($value='')
+	public function check($value='40000')
 	{
 
-		$a = explode('.', '300000')[0];
+		$a = explode('.', $value)[0];
 
 		echo "<pre>";
 		print_r ($a);
