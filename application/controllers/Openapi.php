@@ -670,7 +670,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				if (!isset($post->paidAmount->currency)){
 					$post->currency = '';
 				}else{
-					$string = preg_replace('/\s+/','',$$post->paidAmount->currency);
+					$string = preg_replace('/\s+/','',$post->paidAmount->currency);
 					if ((strlen($$post->paidAmount->currency) > 3) || (strlen($string) == '')){
 						$false[] = 'currency less then 3 digit';
 					}
