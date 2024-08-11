@@ -621,6 +621,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$save_hit = false;
 		$setOutput = true;
 		$muncul_nama = false;
+		$exit = false;
 
 		$array = ['partnerServiceId','customerNo','virtualAccountNo','virtualAccountName','paymentRequestId','channelCode','hashedSourceAccountNo','sourceBankCode','paidAmount','flagAdvise','additionalInfo'];
 		$isi = array();
