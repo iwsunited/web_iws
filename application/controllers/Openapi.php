@@ -579,6 +579,24 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						  $output["virtualAccountData"]["feeAmount"]["currency"] 			= "";
 						  $output["virtualAccountData"]["additionalInfo"] 						= new stdClass();
 						}
+					}else{
+						$output["virtualAccountData"]["inquiryStatus"] 							= "01";
+						$output["virtualAccountData"]["partnerServiceId"] 					= $post->partnerServiceId;
+						$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
+						$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
+						$output["virtualAccountData"]["virtualAccountName"] 				= "";
+						$output["virtualAccountData"]["inquiryRequestId"] 					= $post->inquiryRequestId;
+					  $output["virtualAccountData"]["totalAmount"]["value"] 			= "";
+					  $output["virtualAccountData"]["totalAmount"]["currency"] 		= "";
+					  $output["virtualAccountData"]["subCompany"]									= "";
+					  $output["virtualAccountData"]["billDetails"] 								= array();
+					  $output["virtualAccountData"]["virtualAccountTrxType"] 			= "";
+					  $output["virtualAccountData"]["additionalInfo"] 						= new stdClass();
+			  		$output["virtualAccountData"]["feeAmount"]["currency"] 			= "";
+			  		$output["virtualAccountData"]["feeAmount"]["value"] 				= "";
+			  		$output["virtualAccountData"]["freeTexts"] 									= array();
+			  		$output["virtualAccountData"]["virtualAccountEmail"] 				= "";
+			  		$output["virtualAccountData"]["virtualAccountPhone"] 				= "";
 					}
 				}
 			}
