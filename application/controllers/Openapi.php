@@ -671,7 +671,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			}else{
 				if ($isipost == 'partnerServiceId'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->partnerServiceId) < 8) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) < 8) || (strlen($string) == '')){
 						$false[] = 'partnerServiceId Must in 8 String';
 					}
 					if (!is_string($post->$isipost)){
@@ -680,7 +680,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}
 				if ($isipost == 'customerNo'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->customerNo) > 20) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 20) || (strlen($string) == '')){
 						$false[] = 'customerNo less then 20 digit';
 					}
 					if (!is_string($post->$isipost)){
@@ -689,10 +689,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}
 				if ($isipost == 'virtualAccountNo'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->virtualAccountNo) < 10) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) < 10) || (strlen($string) == '')){
 						$false[] = 'virtualAccountNo must more then 10 digit ';
 					}
-					if ((strlen($post->virtualAccountNo) > 28) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 28) || (strlen($string) == '')){
 						$false[] = 'virtualAccountNo less then 28 digit';
 					}
 					if (!is_string($post->$isipost)){
@@ -701,7 +701,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}
 				if ($isipost == 'virtualAccountName'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->virtualAccountName) > 255) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 255) || (strlen($string) == '')){
 						$false[] = 'virtualAccountName less then 255 digit';
 					}
 					if (!is_string($post->$isipost)){
@@ -710,7 +710,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}
 				if ($isipost == 'paymentRequestId'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->paymentRequestId) > 128) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 128) || (strlen($string) == '')){
 						$false[] = 'paymentRequestId less then 128 digit';
 					}
 					if (!is_string($post->$isipost)){
@@ -719,7 +719,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}
 				if ($isipost == 'channelCode'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->channelCode) > 4) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 4) || (strlen($string) == '')){
 						$false[] = 'channelCode less then 4 digit';
 					}
 					if (!is_int($post->$isipost)){
@@ -728,7 +728,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}
 				if ($isipost == 'hashedSourceAccountNo'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->hashedSourceAccountNo) > 32) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 32) || (strlen($string) == '')){
 						$false[] = 'hashedSourceAccountNo less then 32 digit';
 					}
 					if (!is_string($post->$isipost)){
@@ -737,7 +737,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}
 				if ($isipost == 'sourceBankCode'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->sourceBankCode) > 3) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 3) || (strlen($string) == '')){
 						$false[] = 'sourceBankCode less then 3 digit';
 					}
 					if (!is_string($post->$isipost)){
@@ -751,7 +751,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}
 				if ($isipost == 'value'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($value->virtualAccountName) > 19) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 19) || (strlen($string) == '')){
 						$false[] = 'value less then 19 digit';
 					}
 					if (!is_string($post->$isipost)){
@@ -760,7 +760,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}
 				if ($isipost == 'currency'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->currency) > 3) || (strlen($string) == '')){
+					if ((strlen($post->isipost) > 3) || (strlen($string) == '')){
 						$false[] = 'currency less then 3 digit';
 					}
 					if (!is_string($post->$isipost)){
@@ -769,7 +769,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}
 				if ($isipost == 'flagAdvise'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->flagAdvise) > 1) || (strlen($string) == '')){
+					if ((strlen($post->isipost) > 1) || (strlen($string) == '')){
 						$false[] = 'flagAdvise less then 1 digit';
 					}
 					if (!is_string($post->$isipost)){
