@@ -719,8 +719,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					}
 				}
 				if ($isipost == 'virtualAccountName'){
-					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->$isipost) > 255) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 255)){
 						$false[] = 'virtualAccountName less then 255 digit';
 					}
 					if (!is_string($post->$isipost)){
@@ -737,8 +736,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					}
 				}
 				if ($isipost == 'channelCode'){
-					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->$isipost) > 4) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 4)){
 						$false[] = 'channelCode less then 4 digit';
 					}
 					if (!is_int($post->$isipost)){
@@ -746,8 +744,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					}
 				}
 				if ($isipost == 'hashedSourceAccountNo'){
-					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->$isipost) > 32) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 32)){
 						$false[] = 'hashedSourceAccountNo less then 32 digit';
 					}
 					if (!is_string($post->$isipost)){
@@ -755,8 +752,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					}
 				}
 				if ($isipost == 'sourceBankCode'){
-					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->$isipost) > 3) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 3)){
 						$false[] = 'sourceBankCode less then 3 digit';
 					}
 					if (!is_string($post->$isipost)){
