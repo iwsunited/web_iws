@@ -749,21 +749,21 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						$false[] = 'paidAmount Must Be an Object';
 					}
 				}
-				if ($isipost->value == 'value'){
-					$string = preg_replace('/\s+/','',$post->$isipost->value);
-					if ((strlen($post->$isipost->value) > 19) || (strlen($string) == '')){
+				if ($isipost == 'value'){
+					$string = preg_replace('/\s+/','',$post->$isipost);
+					if ((strlen($post->$isipost) > 19) || (strlen($string) == '')){
 						$false[] = 'value less then 19 digit';
 					}
-					if (!is_string($post->$isipost->value)){
+					if (!is_string($post->$isipost)){
 						$false[] = 'value Must Be String with 2 digit decimal places';
 					}
 				}
-				if ($isipost->currency == 'currency'){
-					$string = preg_replace('/\s+/','',$post->$isipost->currency);
-					if ((strlen($post->$isipost->currency) > 3) || (strlen($string) == '')){
+				if ($isipost == 'currency'){
+					$string = preg_replace('/\s+/','',$post->$isipost);
+					if ((strlen($post->$isipost) > 3) || (strlen($string) == '')){
 						$false[] = 'currency less then 3 digit';
 					}
-					if (!is_string($post->$isipost->currency)){
+					if (!is_string($post->$isipost)){
 						$false[] = 'currency Must Be String';
 					}
 				}
