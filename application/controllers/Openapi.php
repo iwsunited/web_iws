@@ -679,7 +679,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						$false[] = 'value Must Be String with 2 digit decimal places';
 					}
 					$a = explode('.', $post->paidAmount->value)[1];
-					if (isset($a[1]){
+					if (isset($a[1])) {
 						$false[] = 'value Must Be String with 2 digit decimal places';
 					}else{
 						if (strlen($a) < 2){
