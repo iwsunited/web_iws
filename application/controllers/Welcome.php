@@ -22,7 +22,7 @@ class Welcome extends CI_Controller {
 	public function check($value='40000')
 	{
 
-		$a = explode('.', $value)[0];
+		$a = explode('.', $value);
 
 		echo "<pre>";
 		print_r ($a);
