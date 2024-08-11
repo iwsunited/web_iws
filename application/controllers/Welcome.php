@@ -21,7 +21,12 @@ class Welcome extends CI_Controller {
 
 	public function check($value='')
 	{
-		$this->mainmodel->cek_expired_user_ro();
+
+		$a = explode('.', '300000')[0];
+
+		echo "<pre>";
+		print_r ($a);
+		echo "</pre>";
 
 	}
 
