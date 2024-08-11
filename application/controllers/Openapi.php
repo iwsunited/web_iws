@@ -676,14 +676,14 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						$false[] = 'value less then 19 digit';
 					}
 					if (!is_string($post->paidAmount->value)){
-						$false[] = 'value Must Be String with 2 digit decimal places';
+						$false[] = 'value Must Be String with 2 digit decimal places1';
 					}
 					$a = explode('.', $post->paidAmount->value);
 					if (!isset($a[1])) {
-						$false[] = 'value Must Be String with 2 digit decimal places';
+						$false[] = 'value Must Be String with 2 digit decimal places2';
 					}else{
 						if (strlen($a[1]) < 2) {
-							$false[] = 'value Must Be String with 2 digit decimal places';
+							$false[] = 'value Must Be String with 2 digit decimal places3';
 						}
 					}
 				}
