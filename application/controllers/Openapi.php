@@ -656,9 +656,18 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				if (!isset($post->paidAmount)){
 					$post->paidAmount = '';
 				}
+				if (!isset($post->flagAdvise)){
+					$post->flagAdvise = '';
+				}
+				if (!isset($post->additionalInfo)){
+					$post->additionalInfo = '';
+				}
+			}else if (!isset($post->paidAmount->value)){
+				$post->paidAmount->value = '';
+			}else if (!isset($post->paidAmount->currency)){
+				$post->paidAmount->currency = '';
+			}else{
 				if (!isset($post->paidAmount->value)){
-					$post->value = '';
-				}else{
 					$string = preg_replace('/\s+/','',$post->paidAmount->value);
 					if ((strlen($post->paidAmount->value) > 19) || (strlen($string) == '')){
 						$false[] = 'value less then 19 digit';
@@ -668,8 +677,6 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					}
 				}
 				if (!isset($post->paidAmount->currency)){
-					$post->currency = '';
-				}else{
 					$string = preg_replace('/\s+/','',$post->paidAmount->currency);
 					if ((strlen($post->paidAmount->currency) > 3) || (strlen($string) == '')){
 						$false[] = 'currency less then 3 digit';
@@ -678,13 +685,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						$false[] = 'currency Must Be String';
 					}
 				}
-				if (!isset($post->flagAdvise)){
-					$post->flagAdvise = '';
-				}
-				if (!isset($post->additionalInfo)){
-					$post->additionalInfo = '';
-				}
-			}else{
+
 				if ($isipost == 'partnerServiceId'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
 					if ((strlen($post->$isipost) < 8) || (strlen($string) == '')){
