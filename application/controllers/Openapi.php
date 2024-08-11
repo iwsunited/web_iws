@@ -656,10 +656,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				if (!isset($post->paidAmount)){
 					$post->paidAmount = '';
 				}
-				if (!isset($post->value)){
+				if (!isset($post->paidAmount->value)){
 					$post->value = '';
 				}
-				if (!isset($post->currency)){
+				if (!isset($post->paidAmount->currency)){
 					$post->currency = '';
 				}
 				if (!isset($post->flagAdvise)){
