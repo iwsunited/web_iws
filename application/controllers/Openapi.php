@@ -622,7 +622,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		$setOutput = true;
 		$muncul_nama = false;
 
-		$array = ['partnerServiceId','customerNo','virtualAccountNo','virtualAccountName','paymentRequestId','channelCode','hashedSourceAccountNo','sourceBankCode','paidAmount','value','currency','flagAdvise','additionalInfo'];
+		$array = ['partnerServiceId','customerNo','virtualAccountNo','virtualAccountName','paymentRequestId','channelCode','hashedSourceAccountNo','sourceBankCode','paidAmount','flagAdvise','additionalInfo'];
 		$isi = array();
 		$false = array();
 		
@@ -664,8 +664,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}
 			}else if (!isset($post->paidAmount->value)){
 				$post->paidAmount->value = '';
+				$isi[] = 'Value';
 			}else if (!isset($post->paidAmount->currency)){
 				$post->paidAmount->currency = '';
+				$isi[] = 'Currency';
 			}else{
 				if (!isset($post->paidAmount->value)){
 					$string = preg_replace('/\s+/','',$post->paidAmount->value);
