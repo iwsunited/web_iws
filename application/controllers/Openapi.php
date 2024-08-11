@@ -769,7 +769,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				}
 				if ($isipost == 'flagAdvise'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
-					if ((strlen($post->isipost) > 1) || (strlen($string) == '')){
+					if ((strlen($post->$isipost) > 1) || (strlen($string) == '')){
 						$false[] = 'flagAdvise less then 1 digit';
 					}
 					if (!is_string($post->$isipost)){
