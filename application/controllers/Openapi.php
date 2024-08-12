@@ -353,7 +353,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				  		$exit = true;
 						}else if (count($false) > 0){
 							$output["responseCode"] 		= "4002401";
-				  		$output["responseMessage"] 	= "Invalid Mandatory Field Format {".implode (", ", $false)."}";
+				  		$output["responseMessage"] 	= "Invalid Field Format {".implode (", ", $false)."}";
 				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Invalid Field Format";
 				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Masukkan tidak sesuai format";
 				  		$lanjut = false;
@@ -802,7 +802,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				$konten[] = $value;
 			}
 			$output["responseCode"] 		= "4002401";
-  		$output["responseMessage"] 	= "Invalid Mandatory Field Format {".implode (", ", $konten)."}";
+  		$output["responseMessage"] 	= "Invalid Field Format {".implode (", ", $konten)."}";
   		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Invalid Field Format";
   		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Masukkan tidak sesuai format";
   		$lanjut = false;
