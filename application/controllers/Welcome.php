@@ -19,14 +19,30 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-	public function check($value='40000')
+	public function reset_data_sale()
 	{
 
-		$a = explode('.', $value);
+		$array = ['40053','40052','40051','40050','40012']
 
-		echo "<pre>";
-		print_r ($a);
-		echo "</pre>";
+		foreach($array as $ok){
+			$status['sale_status'] = 'belum_bayar';
+			$status['sale_date'] = date('Y-m-d H:i:s');
+			$status['sale_datelimit'] = date('Y-m-d H:i:s', strtotime('+10 Hours'));
+			$status['sale_datetrf'] = null;
+			$status['sale_datesuccess'] = null;
+			$this->db->where('sale_id', $ok);
+			$this->db->update('master_sale', $status);
+		}
+
+		$status2['sale_status'] = 'belum_bayar';
+		$status2['sale_date'] = date('Y-m-d H:i:s');
+		$status2['sale_datelimit'] = date('Y-m-d H:i:s', strtotime('-1 Hours'));
+		$status2['sale_datetrf'] = null;
+		$status2['sale_datesuccess'] = null;
+		$this->db->where('sale_id', '40013');
+		$this->db->update('master_sale', $status2);
+		
+		echo 'ok';
 
 	}
 
