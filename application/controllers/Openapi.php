@@ -305,54 +305,54 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								if ($isipost == 'partnerServiceId'){
 									$string = preg_replace('/\s+/','',$post->$isipost);
 									if ((strlen($post->partnerServiceId) < 8) || (strlen($string) == '')){
-										$false[] = 'partnerServiceId Must in 8 String';
+										$false[] = $isipost; 
 									}
 									if (!is_string($post->$isipost)){
-										$false[] = 'partnerServiceId Must Be String';
+										$false[] = $isipost;
 									}
 								}
 								if ($isipost == 'customerNo'){
 									$string = preg_replace('/\s+/','',$post->$isipost);
 									if ((strlen($post->customerNo) > 20) || (strlen($string) == '')){
-										$false[] = 'customerNo less then 20 digit';
+										$false[] = $isipost;
 									}
 									if (!is_string($post->$isipost)){
-										$false[] = 'customerNo Must Be String';
+										$false[] = $isipost;
 									}
 								}
 								if ($isipost == 'virtualAccountNo'){
 									$string = preg_replace('/\s+/','',$post->$isipost);
 									if ((strlen($post->virtualAccountNo) < 10) || (strlen($string) == '')){
-										$false[] = 'virtualAccountNo must more then 10 digit ';
+										$false[] = $isipost;
 									}
 									if ((strlen($post->virtualAccountNo) > 28) || (strlen($string) == '')){
-										$false[] = 'virtualAccountNo less then 28 digit';
+										$false[] = $isipost;
 									}
 									if (!is_string($post->$isipost)){
-										$false[] = 'virtualAccountNo Must Be String';
+										$false[] = $isipost;
 									}
 								}
 								if ($isipost == 'inquiryRequestId'){
 									$string = preg_replace('/\s+/','',$post->$isipost);
 									if ((strlen($post->inquiryRequestId) > 128) || (strlen($string) == '')){
-										$false[] = 'inquiryRequestId less then 128 digit';
+										$false[] = $isipost;
 									}
 									if (!is_string($post->$isipost)){
-										$false[] = 'inquiryRequestId Must Be String';
+										$false[] = $isipost;
 									}
 								}
 							}
 						}
 
 						if (count($isi) > 0){
-							$output["responseCode"] 		= "4002402";
-				  		$output["responseMessage"] 	= "Invalid Field Format [".implode (", ", $isi)."]";
+							$output["responseCode"] 		= "4002401";
+				  		$output["responseMessage"] 	= "Invalid Mandatory Field Format [".implode (", ", $isi)."]";
 				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Missing Mandatory Field";
 				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Masukkan tidak sesuai";
 				  		$lanjut = false;
 				  		$exit = true;
 						}else if (count($false) > 0){
-							$output["responseCode"] 		= "4002401";
+							$output["responseCode"] 		= "4002402";
 				  		$output["responseMessage"] 	= "Invalid Mandatory Field [".implode (", ", $false)."]";
 				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Invalid Field Format";
 				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Masukkan tidak sesuai format";
@@ -673,126 +673,126 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				if (isset($post->paidAmount->value)){
 					$string = preg_replace('/\s+/','',$post->paidAmount->value);
 					if ((strlen($post->paidAmount->value) > 19) || (strlen($string) == '')){
-						$false['value'] = 'value less then 19 digit';
+						$false['value'] = 'value';
 					}
 					if (!is_string($post->paidAmount->value)){
-						$false['value'] = 'value Must Be String with 2 digit decimal places1';
+						$false['value'] = 'value';
 					}
 					$a = explode('.', $post->paidAmount->value);
 					if (!isset($a[1])) {
-						$false['value'] = 'value Must Be String with 2 digit decimal places2';
+						$false['value'] = 'value';
 					}else{
 						if (strlen($a[1]) < 2) {
-							$false['value'] = 'value Must Be String with 2 digit decimal places3';
+							$false['value'] = 'value';
 						}
 					}
 				}
 				if (isset($post->paidAmount->currency)){
 					$string = preg_replace('/\s+/','',$post->paidAmount->currency);
 					if ((strlen($post->paidAmount->currency) > 3) || (strlen($string) == '')){
-						$false['currency'] = 'currency less then 3 digit';
+						$false['currency'] = 'currency';
 					}
 					if (!is_string($post->paidAmount->currency)){
-						$false['currency'] = 'currency Must Be String';
+						$false['currency'] = 'currency';
 					}
 				}
 
 				if ($isipost == 'partnerServiceId'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
 					if ((strlen($post->$isipost) < 8) || (strlen($string) == '')){
-						$false[$isipost] = 'partnerServiceId Must in 8 String';
+						$false[$isipost] = 'partnerServiceId';
 					}
 					if (!is_string($post->$isipost)){
-						$false[$isipost] = 'partnerServiceId Must Be String';
+						$false[$isipost] = 'partnerServiceId';
 					}
 				}
 				if ($isipost == 'customerNo'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
 					if ((strlen($post->$isipost) > 20) || (strlen($string) == '')){
-						$false[$isipost] = 'customerNo less then 20 digit';
+						$false[$isipost] = 'customerNo';
 					}
 					if (!is_string($post->$isipost)){
-						$false[$isipost] = 'customerNo Must Be String';
+						$false[$isipost] = 'customerNo';
 					}
 				}
 				if ($isipost == 'virtualAccountNo'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
 					if ((strlen($post->$isipost) < 10) || (strlen($string) == '')){
-						$false[$isipost] = 'virtualAccountNo must more then 10 digit ';
+						$false[$isipost] = 'virtualAccountNo';
 					}
 					if ((strlen($post->$isipost) > 28) || (strlen($string) == '')){
-						$false[$isipost] = 'virtualAccountNo less then 28 digit';
+						$false[$isipost] = 'virtualAccountNo';
 					}
 					if (!is_string($post->$isipost)){
-						$false[$isipost] = 'virtualAccountNo Must Be String';
+						$false[$isipost] = 'virtualAccountNo';
 					}
 				}
 				if ($isipost == 'virtualAccountName'){
 					if ((strlen($post->$isipost) > 255)){
-						$false[$isipost] = 'virtualAccountName less then 255 digit';
+						$false[$isipost] = 'virtualAccountName';
 					}
 					if (!is_string($post->$isipost)){
-						$false[$isipost] = 'virtualAccountName Must Be String';
+						$false[$isipost] = 'virtualAccountName';
 					}
 				}
 				if ($isipost == 'paymentRequestId'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
 					if ((strlen($post->$isipost) > 128) || (strlen($string) == '')){
-						$false[$isipost] = 'paymentRequestId less then 128 digit';
+						$false[$isipost] = 'paymentRequestId';
 					}
 					if (!is_string($post->$isipost)){
-						$false[$isipost] = 'paymentRequestId Must Be String';
+						$false[$isipost] = 'paymentRequestId';
 					}
 				}
 				if ($isipost == 'channelCode'){
 					if ((strlen($post->$isipost) > 4)){
-						$false[$isipost] = 'channelCode less then 4 digit';
+						$false[$isipost] = 'channelCode';
 					}
 					if (!is_int($post->$isipost)){
-						$false[$isipost] = 'channelCode Must Be Numeric';
+						$false[$isipost] = 'channelCode';
 					}
 				}
 				if ($isipost == 'hashedSourceAccountNo'){
 					if ((strlen($post->$isipost) > 32)){
-						$false[$isipost] = 'hashedSourceAccountNo less then 32 digit';
+						$false[$isipost] = 'hashedSourceAccountNo';
 					}
 					if (!is_string($post->$isipost)){
-						$false[$isipost] = 'hashedSourceAccountNo Must Be String';
+						$false[$isipost] = 'hashedSourceAccountNo';
 					}
 				}
 				if ($isipost == 'sourceBankCode'){
 					if ((strlen($post->$isipost) > 3)){
-						$false[$isipost] = 'sourceBankCode less then 3 digit';
+						$false[$isipost] = 'sourceBankCode';
 					}
 					if (!is_string($post->$isipost)){
-						$false[$isipost] = 'sourceBankCode Must Be String';
+						$false[$isipost] = 'sourceBankCode';
 					}
 				}
 				if ($isipost == 'paidAmount'){
 					if (!is_object($post->$isipost)){ 
-						$false[$isipost] = 'paidAmount Must Be an Object';
+						$false[$isipost] = 'paidAmount';
 					}
 				}
 				if ($isipost == 'flagAdvise'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
 					if ((strlen($post->$isipost) > 1) || (strlen($string) == '')){
-						$false[$isipost] = 'flagAdvise less then 1 digit';
+						$false[$isipost] = 'flagAdvise';
 					}
 					if (!is_string($post->$isipost)){
-						$false[$isipost] = 'flagAdvise Must Be String';
+						$false[$isipost] = 'flagAdvise';
 					}
 				}
 				if ($isipost == 'additionalInfo'){
 					if (!is_object($post->$isipost)){
-						$false[$isipost] = 'additionalInfo Must Be an Object';
+						$false[$isipost] = 'additionalInfo';
 					}
 				}
 			}
 		}
 
 		if (count($isi) > 0){
-			$output["responseCode"] 		= "4002402";
-  		$output["responseMessage"] 	= "Invalid Field Format [".implode (", ", $isi)."]";
+			$output["responseCode"] 		= "4002401";
+  		$output["responseMessage"] 	= "Invalid Mandatory Field Format [".implode (", ", $isi)."]";
   		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Missing Mandatory Field";
   		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Masukkan tidak sesuai";
   		$lanjut = false;
@@ -801,7 +801,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			foreach ($false as $key => $value) {
 				$konten[] = $value;
 			}
-			$output["responseCode"] 		= "4002401";
+			$output["responseCode"] 		= "4002402";
   		$output["responseMessage"] 	= "Invalid Mandatory Field [".implode (", ", $konten)."]";
   		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Invalid Field Format";
   		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Masukkan tidak sesuai format";
