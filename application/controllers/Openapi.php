@@ -305,7 +305,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								if ($isipost == 'partnerServiceId'){
 									$string = preg_replace('/\s+/','',$post->$isipost);
 									if ((strlen($post->partnerServiceId) < 8) || (strlen($string) == '')){
-										$false[] = $isipost; 
+										$isi[] = $isipost;
 									}
 									if (!is_string($post->$isipost)){
 										$false[] = $isipost;
@@ -314,7 +314,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								if ($isipost == 'customerNo'){
 									$string = preg_replace('/\s+/','',$post->$isipost);
 									if ((strlen($post->customerNo) > 20) || (strlen($string) == '')){
-										$false[] = $isipost;
+										$isi[] = $isipost;
 									}
 									if (!is_string($post->$isipost)){
 										$false[] = $isipost;
@@ -323,7 +323,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								if ($isipost == 'virtualAccountNo'){
 									$string = preg_replace('/\s+/','',$post->$isipost);
 									if ((strlen($post->virtualAccountNo) < 10) || (strlen($string) == '')){
-										$false[] = $isipost;
+										$isi[] = $isipost;
 									}
 									if ((strlen($post->virtualAccountNo) > 28) || (strlen($string) == '')){
 										$false[] = $isipost;
@@ -335,7 +335,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 								if ($isipost == 'inquiryRequestId'){
 									$string = preg_replace('/\s+/','',$post->$isipost);
 									if ((strlen($post->inquiryRequestId) > 128) || (strlen($string) == '')){
-										$false[] = $isipost;
+										$isi[] = $isipost;
 									}
 									if (!is_string($post->$isipost)){
 										$false[] = $isipost;
@@ -673,7 +673,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				if (isset($post->paidAmount->value)){
 					$string = preg_replace('/\s+/','',$post->paidAmount->value);
 					if ((strlen($post->paidAmount->value) > 19) || (strlen($string) == '')){
-						$false['value'] = 'value';
+						$isi[] = 'value';
 					}
 					if (!is_string($post->paidAmount->value)){
 						$false['value'] = 'value';
@@ -690,7 +690,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				if (isset($post->paidAmount->currency)){
 					$string = preg_replace('/\s+/','',$post->paidAmount->currency);
 					if ((strlen($post->paidAmount->currency) > 3) || (strlen($string) == '')){
-						$false['currency'] = 'currency';
+						$isi[] = 'currency';
 					}
 					if (!is_string($post->paidAmount->currency)){
 						$false['currency'] = 'currency';
@@ -700,7 +700,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				if ($isipost == 'partnerServiceId'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
 					if ((strlen($post->$isipost) < 8) || (strlen($string) == '')){
-						$false[$isipost] = 'partnerServiceId';
+						$isi[] = $isipost;
 					}
 					if (!is_string($post->$isipost)){
 						$false[$isipost] = 'partnerServiceId';
@@ -709,7 +709,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				if ($isipost == 'customerNo'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
 					if ((strlen($post->$isipost) > 20) || (strlen($string) == '')){
-						$false[$isipost] = 'customerNo';
+						$isi[] = $isipost;
 					}
 					if (!is_string($post->$isipost)){
 						$false[$isipost] = 'customerNo';
@@ -718,7 +718,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				if ($isipost == 'virtualAccountNo'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
 					if ((strlen($post->$isipost) < 10) || (strlen($string) == '')){
-						$false[$isipost] = 'virtualAccountNo';
+						$isi[] = $isipost;
 					}
 					if ((strlen($post->$isipost) > 28) || (strlen($string) == '')){
 						$false[$isipost] = 'virtualAccountNo';
@@ -738,7 +738,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				if ($isipost == 'paymentRequestId'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
 					if ((strlen($post->$isipost) > 128) || (strlen($string) == '')){
-						$false[$isipost] = 'paymentRequestId';
+						$isi[] = $isipost;
 					}
 					if (!is_string($post->$isipost)){
 						$false[$isipost] = 'paymentRequestId';
@@ -776,7 +776,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 				if ($isipost == 'flagAdvise'){
 					$string = preg_replace('/\s+/','',$post->$isipost);
 					if ((strlen($post->$isipost) > 1) || (strlen($string) == '')){
-						$false[$isipost] = 'flagAdvise';
+						$isi[] = $isipost;
 					}
 					if (!is_string($post->$isipost)){
 						$false[$isipost] = 'flagAdvise';
