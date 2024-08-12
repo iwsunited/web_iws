@@ -345,15 +345,15 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						}
 
 						if (count($isi) > 0){
-							$output["responseCode"] 		= "4002401";
-				  		$output["responseMessage"] 	= "Invalid Mandatory Field Format [".implode (", ", $isi)."]";
+							$output["responseCode"] 		= "4002402";
+				  		$output["responseMessage"] 	= "Invalid Mandatory Field {".implode (", ", $isi)."}";
 				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Missing Mandatory Field";
 				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Masukkan tidak sesuai";
 				  		$lanjut = false;
 				  		$exit = true;
 						}else if (count($false) > 0){
-							$output["responseCode"] 		= "4002402";
-				  		$output["responseMessage"] 	= "Invalid Mandatory Field [".implode (", ", $false)."]";
+							$output["responseCode"] 		= "4002401";
+				  		$output["responseMessage"] 	= "Invalid Mandatory Field Format {".implode (", ", $false)."}";
 				  		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Invalid Field Format";
 				  		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Masukkan tidak sesuai format";
 				  		$lanjut = false;
@@ -791,8 +791,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		}
 
 		if (count($isi) > 0){
-			$output["responseCode"] 		= "4002401";
-  		$output["responseMessage"] 	= "Invalid Mandatory Field Format [".implode (", ", $isi)."]";
+			$output["responseCode"] 		= "4002402";
+  		$output["responseMessage"] 	= "Invalid Mandatory Field {".implode (", ", $isi)."}";
   		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Missing Mandatory Field";
   		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Masukkan tidak sesuai";
   		$lanjut = false;
@@ -801,8 +801,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			foreach ($false as $key => $value) {
 				$konten[] = $value;
 			}
-			$output["responseCode"] 		= "4002402";
-  		$output["responseMessage"] 	= "Invalid Mandatory Field [".implode (", ", $konten)."]";
+			$output["responseCode"] 		= "4002401";
+  		$output["responseMessage"] 	= "Invalid Mandatory Field Format {".implode (", ", $konten)."}";
   		$output["virtualAccountData"]["inquiryReason"]["english"]		= "Invalid Field Format";
   		$output["virtualAccountData"]["inquiryReason"]["indonesia"]	= "Masukkan tidak sesuai format";
   		$lanjut = false;
