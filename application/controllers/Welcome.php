@@ -22,7 +22,7 @@ class Welcome extends CI_Controller {
 	public function reset_data_sale()
 	{
 
-		$array = ['40053','40052','40051','40050','40012']
+		$array = ['40053','40052','40051','40050','40012'];
 
 		foreach($array as $ok){
 			$status['sale_status'] = 'belum_bayar';
