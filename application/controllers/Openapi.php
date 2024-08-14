@@ -1130,7 +1130,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 												if ($mbayar != $harga_total){
 											    $output["responseCode"] 																		= "4042513";
 												  $output["responseMessage"] 																	= "Invalid Amount";
-													$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match '.$mbayar.' '.$harga_total;
+													$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match 4 '.$mbayar.' '.$harga_total;
 													$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 												}else{
 													
