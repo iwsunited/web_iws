@@ -918,7 +918,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 												$harga_total = $data_sale->order_total;
 												if ($mbayar != $harga_total){
 													$output["responseCode"] 																		= "4042513";
-												  $output["responseMessage"] 																	= "Invalid Amount";
+												  $output["responseMessage"] 																	= "Invalid Amount 1";
 													$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match 1';
 													$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 												}else{
@@ -984,7 +984,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 											if ($mbayar != $harga_total){
 												$output["responseCode"] 																		= "4042513";
-											  $output["responseMessage"] 																	= "Invalid Amount";
+											  $output["responseMessage"] 																	= "Invalid Amount 2";
 												$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match 2';
 												$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 											}else{
@@ -1050,7 +1050,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 								  			if ($mbayar != $harga_total){
 													$output["responseCode"] 																		= "4042513";
-												  $output["responseMessage"] 																	= "Invalid Amount";
+												  $output["responseMessage"] 																	= "Invalid Amount 3";
 													$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match 3';
 													$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 												}else{
@@ -1129,7 +1129,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 
 												if ($mbayar != $harga_total){
 											    $output["responseCode"] 																		= "4042513";
-												  $output["responseMessage"] 																	= "Invalid Amount";
+												  $output["responseMessage"] 																	= "Invalid Amount 4";
 													$output["virtualAccountData"]["paymentFlagReason"]['english'] = 'Failed, Payment Not Match 4 '.$mbayar.' '.$harga_total;
 													$output["virtualAccountData"]["paymentFlagReason"]['indonesia'] = 'Gagal, Pembayaran Tidak Sesuai';
 												}else{
