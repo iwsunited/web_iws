@@ -79,7 +79,7 @@ class Whatsapp
 		$code = random_int(100000,999999);
 		$payload["token"] = $this->TOKEN;
 		$payload["number"] = '62'.$nomor;
-		$payload["message"] = $pesan."\n\nSemoga Sukses Bersama IWS. \niwsunited.co.id";
+		$payload["message"] = $pesan;
 		$payload["messageid"] = $code;
 
 		$response = $this->CURL('send_express', json_encode($payload));
@@ -93,7 +93,7 @@ class Whatsapp
 		}
 		$object['wa_status'] = $status.' - '.$message;
 		$object['wa_nomer'] = $nomor;
-		$object['wa_text'] = $pesan."\n\nSemoga Sukses Bersama IWS. \niwsunited.co.id";
+		$object['wa_text'] = $pesan;
 		$object['wa_nomorid'] = $id;
 		$object['wa_code'] = $code;
 		$ci->db->insert('master_wa', $object);
@@ -105,7 +105,7 @@ class Whatsapp
 		$code = random_int(100000,999999);
 		$payload["token"] = $this->TOKEN;
 		$payload["number"] = '62'.$nomor;
-		$payload["message"] = $pesan."\n\nSemoga Sukses Bersama IWS. \niwsunited.co.id";
+		$payload["message"] = $pesan;
 		// // $payload["date"] = date('Y-m-d');
 		// // $payload["time"] = date('H:i-d');
 		// $payload["date"] = '';
@@ -122,7 +122,7 @@ class Whatsapp
 		}
 		$object['wa_status'] = $status.' - '.$message;
 		$object['wa_nomer'] = '62'.$nomor;
-		$object['wa_text'] = $pesan."\n\nSemoga Sukses Bersama IWS. \niwsunited.co.id";
+		$object['wa_text'] = $pesan;
 		$object['wa_nomorid'] = $id;
 		$object['wa_code'] = $code;
 		$ci =& get_instance();
