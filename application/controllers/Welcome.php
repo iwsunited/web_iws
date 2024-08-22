@@ -68,6 +68,13 @@ class Welcome extends CI_Controller {
 		echo "</pre>";
 	}
 
+	public function cek_wa($value='85157511818')
+	{
+		$this->load->library('whatsapp');
+		$this->whatsapp->send_message($value,'WA Sukses');
+		echo 'ok';
+	}
+
 	public function cek_koneksi_bca($value='')
 	{
 		echo "<pre>";
