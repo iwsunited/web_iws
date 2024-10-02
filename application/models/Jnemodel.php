@@ -18,7 +18,7 @@ class Jnemodel extends CI_Model {
     $header[] = "Content-Type: application/x-www-form-urlencoded";
     $query = http_build_query($params);
     curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
-    curl_setopt($curl, CURLOPT_URL, "http://apiv2.jne.co.id:10101/tracing/api/" . $endpoint);
+    curl_setopt($curl, CURLOPT_URL, "https://apiv2.jne.co.id:10206/tracing/api/" . $endpoint);
     curl_setopt($curl, CURLOPT_POST, TRUE);
     curl_setopt($curl, CURLOPT_POSTFIELDS, $query);
     curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "POST");
@@ -39,7 +39,7 @@ class Jnemodel extends CI_Model {
     $curl = curl_init();
     $query = http_build_query($params);
     curl_setopt_array($curl, array(
-      CURLOPT_URL => "http://apiv2.jne.co.id:10101/tracing/api/" . $endpoint, 
+      CURLOPT_URL => "https://apiv2.jne.co.id:10206/tracing/api/" . $endpoint, 
       CURLOPT_RETURNTRANSFER => true,
       CURLOPT_ENCODING => '',
       CURLOPT_MAXREDIRS => 10,
