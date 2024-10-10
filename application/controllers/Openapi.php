@@ -386,7 +386,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						if ($inquiryStatus){
 					    $output["virtualAccountData"]["inquiryStatus"] 							= "01";
 							$output["virtualAccountData"]["partnerServiceId"] 					= $post->partnerServiceId;
-							$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
+							$num_padded = sprintf("%08d", $post->customerNo);
+							$output["virtualAccountData"]["customerNo"] 								= $num_padded;
 							$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 							$output["virtualAccountData"]["virtualAccountName"] 				= "";
 							$output["virtualAccountData"]["inquiryRequestId"] 					= $post->inquiryRequestId;
@@ -586,7 +587,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 					}else{
 						$output["virtualAccountData"]["inquiryStatus"] 							= "01";
 						$output["virtualAccountData"]["partnerServiceId"] 					= $post->partnerServiceId;
-						$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
+						$num_padded = sprintf("%08d", $post->customerNo);
+						$output["virtualAccountData"]["customerNo"] 								= $num_padded;
 						$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 						$output["virtualAccountData"]["virtualAccountName"] 				= "";
 						$output["virtualAccountData"]["inquiryRequestId"] 					= $post->inquiryRequestId;
@@ -1190,7 +1192,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 							if ($setOutput){	
 							  $output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s",$header['X-Partner-Id']);
 							  $output["virtualAccountData"]["referenceNo"] 								= $post->referenceNo;
-								$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
+							  $num_padded = sprintf("%08d", $post->customerNo);
+								$output["virtualAccountData"]["customerNo"] 								= $num_padded;
 								$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 								$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
 								$output["virtualAccountData"]["trxDateTime"] 								= $post->trxDateTime;
@@ -1234,7 +1237,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		}else{
 			$output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s",$header['X-Partner-Id']);
 		  $output["virtualAccountData"]["referenceNo"] 								= $post->referenceNo;
-			$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
+		  $num_padded = sprintf("%08d", $post->customerNo);
+			$output["virtualAccountData"]["customerNo"] 								= $num_padded;
 			$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 			$output["virtualAccountData"]["paymentRequestId"] 					= $post->paymentRequestId;
 			$output["virtualAccountData"]["trxDateTime"] 								= $post->trxDateTime;
@@ -1450,7 +1454,8 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 						
 
 						$output["virtualAccountData"]["partnerServiceId"]						= sprintf("%' 8s", $header['X-Partner-Id']);
-						$output["virtualAccountData"]["customerNo"] 								= $post->customerNo;
+						$num_padded = sprintf("%08d", $post->customerNo);
+						$output["virtualAccountData"]["customerNo"] 								= $num_padded;
 						$output["virtualAccountData"]["virtualAccountNo"] 					= $post->virtualAccountNo;
 						$output["virtualAccountData"]["inquiryRequestId"] 					= $reqID;
 						$output["virtualAccountData"]["paymentRequestId"] 					= $payID;
