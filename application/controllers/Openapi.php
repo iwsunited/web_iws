@@ -183,10 +183,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 			header('Content-Type: application/json');
 			$this->output->set_content_type('application/json');
 			
-			if ($client_key != $this->client_id){
+			if ($client_key != $this->client_secret){
 				header("HTTP/1.1 401");
 				$return['responseCode'] = "4017300";
-				$return['responseMessage'] = 'Unauthorized. [Unknown client]';
+				$return['responseMessage'] = 'Unauthorized. [Unknown clients]';
 			}else {
 				if (!$verif){
 					header("HTTP/1.1 401");
