@@ -21,8 +21,7 @@ class Welcome extends CI_Controller {
 
 	public function getBalan($value='')
 	{
-		$a = $this->bni->get_balance();
-
+		$a = $this->bni->cek_mutasi();
 		echo "<pre>";
 		print_r ($a);
 		echo "</pre>";
