@@ -19,6 +19,15 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function getBalan($value='')
+	{
+		$a = $this->bni->get_balance();
+
+		echo "<pre>";
+		print_r ($a);
+		echo "</pre>";
+	}
+
 	public function reset_data_sale()
 	{
 
