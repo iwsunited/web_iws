@@ -344,7 +344,7 @@ class Bni {
 		echo json_encode( $hasil );
 	}
 
-	public function cek_mutasi($tgl1 = '20220101', $tgl2 = '20221231')
+	public function cek_mutasi($tgl1 = '20241025', $tgl2 = '20241030')
 	{
 		$ci =& get_instance();
 		
