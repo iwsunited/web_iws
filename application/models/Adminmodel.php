@@ -1811,6 +1811,41 @@ class Adminmodel extends CI_Model {
 		return $return;
 	}
 
+	public function send_money_bni($value='')
+	{
+		$return['type'] = 'error';
+		$return['status'] = true;
+		$return['message'] = '';
+		$kodebank = '014';
+		
+		if (post('bank') == 'BRI'){
+			$norek = '003301004228306';
+			$kodebank = '002';
+		}else if (post('bank') == 'BCA1'){
+			$norek = '0333044444';
+		}else if (post('bank') == 'BCA2'){
+			$norek = '0331960160';
+		}else if (post('bank') == 'BCA3'){
+			$norek = '2980604830';
+		}else if (post('bank') == 'BCA4'){
+			$norek = '0190546306';
+		}
+
+		if (post('amount') < 9999){
+			$return['status'] = false;
+			$return['message'] = 'Amount harus lebih dari 10.000';
+		}
+	
+		if ($return['status']){
+			$this->load->model('bcamodel');
+			$this->bni->transfer_berbeda($norek,post('amount'),$kodebank,'admin_operating');
+			$return['type'] = 'success';
+			$return['message'] = 'Transfer Sukses';
+		}
+	
+		return $return;
+	}
+
 	public function cek_va_dulu($value='')
 	{
 		$return['status'] = true;

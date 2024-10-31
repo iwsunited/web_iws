@@ -21,7 +21,7 @@ class Welcome extends CI_Controller {
 
 	public function kirim($value='')
 	{
-		echo $this->bni->transfer_berbeda('0190546306','10000','014','admin_operating');
+		//echo $this->bni->transfer_berbeda('0190546306','10000','014','admin_operating');
 	}
 
 	public function getBalan($value='')
