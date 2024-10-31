@@ -1837,8 +1837,7 @@ class Adminmodel extends CI_Model {
 		}
 	
 		if ($return['status']){
-			$this->load->model('bcamodel');
-			$this->bni->transfer_berbeda($norek,post('amount'),$kodebank,'admin_operating');
+			$this->bni->transfer_berbeda($norek,post('amount'),$kodebank,'admin_operating'),'ret';
 			$return['type'] = 'success';
 			$return['message'] = 'Transfer Sukses';
 		}
