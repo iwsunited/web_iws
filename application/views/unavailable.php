@@ -6,7 +6,7 @@
 	<title>503 Service Unavailable</title>
 </head>
 <body style="background-color: #fff; text-align: center;">
-	<h1 style="font-size: 105px;line-height: 10px;">503</h1><br>
-	<h4 style="font-size: 27px">SERVICE UNAVAILABLE</h4>
+	<h1 style="font-size: 215px;line-height: 10px;">503</h1><br>
+	<h4 style="font-size: 27px;line-height: 10px;">SERVICE UNAVAILABLE</h4>
 </body>
 </html>
