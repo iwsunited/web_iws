@@ -19,6 +19,11 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function lodview($value='')
+	{
+		$this->load->view('unavailable', [], true);
+	}
+
 	public function kirim($value='')
 	{
 		//echo $this->bni->transfer_berbeda('0190546306','10000','014','admin_operating');
