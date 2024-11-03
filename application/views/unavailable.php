@@ -5,7 +5,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>503 Service Unavailable</title>
 </head>
-<body style="background-image: src('https://www.exabytes.co.id/blog/wp-content/uploads/2022/04/Downloader.la-6253cf4fba06c.jpg');">
-	<div width="100" height="100%">&nbsp;</div>
+<body style="background-color: #fff; text-align: center;">
+	<h1 style="font-size: 105px;">503</h1><br>
+	<h4>SERVICE UNAVAILABLE</h4>
 </body>
 </html>
