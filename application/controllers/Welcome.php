@@ -21,7 +21,7 @@ class Welcome extends CI_Controller {
 
 	public function lodview($value='')
 	{
-		$this->load->view('unavailable', [], true);
+		$this->load->view('unavailable', [], false);
 	}
 
 	public function kirim($value='')
