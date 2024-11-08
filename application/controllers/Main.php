@@ -8,6 +8,11 @@ class Main extends CI_Controller {
 		// Proses cek posisi pembelian
 		$date = date('Y-m-d');
 		$jam = date('H:i:s');
+
+		$this->mainmodel->checkPengirimanProduk();
+		$this->mainmodel->checkRegisterJaringan();
+		$this->mainmodel->checkFormRegister90Days();
+		$this->mainmodel->cek_expired_user_ro();
 		
 		if (($jam >= date('H:i:s', strtotime('23:45:00'))) || ($jam <= date('H:i:s', strtotime('24:15:00')))){
 			$this->mainmodel->hapus_semua_penjualan_yang_belum_terbayar();
