@@ -48,7 +48,7 @@ if (MIDTRANS_PRODUCTIONS == false){
 define('BCA_PRODUCTIONS' , false);
 
 if (BCA_PRODUCTIONS == false){
-	define('BCA_URL_inquiry', 'https://devapi.klikbca.com:443');
+	define('BCA_URL_inquiry', 'https://devapi.klikbca.com:8443');
 	define('BCA_ClientID_inquiry', '320a67c9-9fe9-4a45-ae48-e1414d27f711');
 	define('BCA_ClientSecret_inquiry', '1749e028-dd0b-4f89-baa9-b6c2ea356821');
 	define('BCA_URL', 'https://devapi.klikbca.com:9443');

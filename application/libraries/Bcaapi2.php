@@ -3,11 +3,11 @@
 class Bcaapi2 {
 
 	public $corp 						= BCA_Corp; 
-	public $url 						= BCA_URL; 
+	public $url 						= BCA_URL_inquiry; 
 	public $nomer_rekening 	= "0611102380"; // 0333044444
 	public $nomer_rekening2 = "1234567890"; // 0333816706
-	public $client_id 			= BCA_ClientID; 
-	public $client_secret 	= BCA_ClientSecret; 
+	public $client_id 			= BCA_ClientID_inquiry; 
+	public $client_secret 	= BCA_ClientSecret_inquiry; 
 	public $channel_id 			= BCA_ChannelId; 
 	public $timestamp 			= '';
 	public $nomer_prefix		= BCA_Prefix;
@@ -61,6 +61,7 @@ class Bcaapi2 {
 
   public function get_token($value='')
 	{
+
 		$signature = $this->make_signature_token();
 		$url = '/openapi/v1.0/access-token/b2b';
 		$post['grantType'] = 'client_credentials';
@@ -68,6 +69,8 @@ class Bcaapi2 {
 		$header = ["Content-Type: application/json","X-CLIENT-KEY: ".$this->client_secret, "X-SIGNATURE: ".$signature,"X-TIMESTAMP: ".$this->timestamp];
 		$rs = $this->bca_curl('POST',$header,$url,$posts,'nohit');
 
+		$return['CREDENTIALS']['CLIENT_ID'] = $this->client_id;
+		$return['CREDENTIALS']['CLIENT_SECRET'] = $this->client_secret;
 		$return['URL'] = $this->url.''.$url;
 		$return['HEADER'] = $header;
 		$return['BODY'] = $post;
