@@ -80,7 +80,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZD
 		
 		$payload = $this->hashbody($body);
 		$data = "POST:".$endpoinurl.':'.$accesstoken.':'.$payload.':'.$timestamp;
-    $str['signature'] = base64_encode(hash_hmac('SHA512', $data, $this->client_secret, true));
+    	$str['signature'] = base64_encode(hash_hmac('SHA512', $data, $this->client_secret, true));
 		echo json_encode($str);
 	}
 
