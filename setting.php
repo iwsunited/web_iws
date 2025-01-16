@@ -59,11 +59,16 @@ if (BCA_PRODUCTIONS == false){
 	define('BCA_Prefix', '13769');
 }else{
 	define('BCA_URL', 'https://devapi.klikbca.com');
-	define('BCA_ClientID', '7ea6bed2-0be2-409e-adfb-f344d60f9017');
-	define('BCA_ClientSecret', 'a8fcb295-7d44-4981-890c-c9c87c4480f7');
+	define('BCA_ClientID', '3ed3a742-b3bc-42f2-969c-fa1b8eb1ba62');
+	define('BCA_ClientSecret', 'c5b93ad6-dd5a-453d-8b4e-a07c0299dbdb');
 	define('BCA_ChannelId', '95231');
 	define('BCA_Corp', 'UATCORP001');
 	define('BCA_Prefix', '13769');
+
+	// API Key       : b77cbfce-6f49-4ee5-a18d-859ce06011ef
+	// API Secret    : edc9d02f-19b1-4425-a852-7abdc37fb643
+	// Client ID     : 3ed3a742-b3bc-42f2-969c-fa1b8eb1ba62
+	// Client Secret : c5b93ad6-dd5a-453d-8b4e-a07c0299dbdb
 }
 
 
