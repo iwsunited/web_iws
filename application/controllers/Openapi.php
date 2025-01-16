@@ -2,13 +2,16 @@
 
 class Openapi extends CI_Controller {
 
+	//PASSWORD BCA KUM2FPHM
+
 	public $timestamp = '';
 	public $client_id = "IWSxBCA24"; 
-	// public $client_id = "IWSxBCA"; 
 	public $client_secret = "6hd829s0-1673-4981-gsd6-a5peh7192h5sn"; 
-	// public $client_secret = "h7349ksi-h38s-j3mb-73js-h3cj3892ido2"; 
+// 	public $public_key = "-----BEGIN PUBLIC KEY-----
+// MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZDcYQ4dgN6q11IDUCr22txaP7gmnyHpFyJHcu4FEbVbnEJp9w8hCisiJTUsqT79aqzySYDK01j650NQUIDQWPBVBcoL4Cv1fGwd0rLoGaGrzQLekoqEUloXX9e0k2P+JeDzNnldX01+0V1gXq3c4wSYtrpovVbdMHqvj1toFUyZjVN2wUUJaUs2fC/IZvqpw5p5Bwak33J8e5soJ+i/ij7rttZoq+brHbgg5KwmGdIL7jUqLUx1uJZUPOVM+GwvKXau/7VZKCU1XWnYo7NCYyhoIdIXSRjotW3WFvXXQdXrsvQHxHFSwIDAQAB
+// -----END PUBLIC KEY-----";
 	public $public_key = "-----BEGIN PUBLIC KEY-----
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LZkMU+yemb14+eKdwuQKUZMM1fK/XKKZAZDcYQ4dgN6q11IDUCr22txaP7gmnyHpFyJHcu4FEbVbnEJp9w8hCisiJTUsqT79aqzySYDK01j650NQUIDQWPBVBcoL4Cv1fGwd0rLoGaGrzQLekoqEUloXX9e0k2P+JeDzNnldX01+0V1gXq3c4wSYtrpovVbdMHqvj1toFUyZjVN2wUUJaUs2fC/IZvqpw5p5Bwak33J8e5soJ+i/ij7rttZoq+brHbgg5KwmGdIL7jUqLUx1uJZUPOVM+GwvKXau/7VZKCU1XWnYo7NCYyhoIdIXSRjotW3WFvXXQdXrsvQHxHFSwIDAQAB
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6pTYBc5uIYmeURnQvhvWeGnzAMERfIOHMncqHvx14981RZH1pcfCi66ESoR/Qr2oL05d92dq7bxkUFHNQ/0+YX8KchbsTCYiT9xwi2ufMRPJu2hmFWqfvCU0qYTb1K2yX7w8lNZYAj+25xGzcgUdOU5ft1w/RKoeu6ifaCtNOwdEnuF7ZaH+aTZwm5Ylws3iqc33WnQqqxOQuIR1uYzsoVnceQSs6rsRL43+ctUGsXtKj5cLzeHjIGp/Qd35qzXryz2akJgDzgdTOXYs1MWegujOD8LnL9zjcbFeU3zm0f0rtbsV3dF8bwvxDbt3LzwwLLskWJODCBE63IKJSf/bzQIDAQAB
 -----END PUBLIC KEY-----";
 	public $chanel_id = '95231';
 	public $partner = '13769';
