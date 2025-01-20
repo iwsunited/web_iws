@@ -64,16 +64,10 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6pTYBc5uIYmeURnQvhvWeGnzAMERfIOHMncq
 
 		$data = $client_id."|".$timestamp;
 		$ok = openssl_verify($data, base64_decode($signature), $pubkeyid, "SHA256");
-		echo "1a<br><pre>";
-		print_r ($ok);
-		echo "</pre>2<br>";
-
-		echo "<pre>";
-		print_r ($post);
-		echo "</pre>";
+		
 		if ($ok == 1) {
 		    return 'true';
-		} elseif ($ok == 0) {
+		} else {
 		    return 'false';
 		}
 	}
