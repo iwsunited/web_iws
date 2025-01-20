@@ -51,6 +51,27 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6pTYBc5uIYmeURnQvhvWeGnzAMERfIOHMncq
 		}
 	}
 
+	public function cek_signatures()
+	{
+		$pubkeyid = openssl_pkey_get_public($this->public_key);
+
+		$json = file_get_contents('php://input');
+  	$post = json_decode($json);
+
+  	$client_id = $post->client_id;
+		$timestamp = $post->timestamp;
+		$signature = $post->signature;
+
+		$data = $client_id."|".$timestamp;
+		$ok = openssl_verify($data, base64_decode($signature), $pubkeyid, "SHA256");
+		
+		if ($ok == 1) {
+		    return 'true';
+		} elseif ($ok == 0) {
+		    return 'false';
+		}
+	}
+
 	public function hashbody($body='')
   {
     $body = json_decode($body);
