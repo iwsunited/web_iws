@@ -66,9 +66,9 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6pTYBc5uIYmeURnQvhvWeGnzAMERfIOHMncq
 		$ok = openssl_verify($data, base64_decode($signature), $pubkeyid, "SHA256");
 		
 		if ($ok == 1) {
-		    return 'true';
+		    echo 'true';
 		} else {
-		    return 'false';
+		    echo 'false';
 		}
 	}
 
