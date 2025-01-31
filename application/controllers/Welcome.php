@@ -21,6 +21,7 @@ class Welcome extends CI_Controller {
 
 	public function test_kirim_bri($value='')
 	{
+		$this->load->model('bcamodel');
 		$this->bcamodel->do('cek_mutasi', ['rek' => '0333044444','start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
 	}
 
