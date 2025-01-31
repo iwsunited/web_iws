@@ -1173,7 +1173,7 @@ class Adminmodel extends CI_Model {
 						$cek_bank = $this->db->get('master_bank');
 						if($cek_bank->num_rows() > 0){
 							$data_bank = $cek_bank->row();
-							$KODE_BANK = $data_bank->bca_bankcode;
+							$KODE_BANK = $data_bank->bank_bcacode;
 							$payload = ['no_rekening' => $data_trf_bca->member_no_rekening, 'amount' => $nominal, 'pesan' => $pesan, 'secureid' => $data_trf_bca->secure_id, 'kode_bank' => $KODE_BANK];
 							$cek = $this->bcamodel->do('transfer_berbeda', $payload);
 
