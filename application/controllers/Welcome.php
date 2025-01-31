@@ -19,6 +19,17 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function test_kirim_bri($value='')
+	{
+		$this->load->model('bcamodel');
+		$payload = ['no_rekening' => '637601027211532', 'amount' => '10000', 'pesan' => 'TRANSFER BONUS TEST', 'secureid' => '700046', 'kode_bank' => 'BRINIDJA'];
+		$cek = $this->bcamodel->do('transfer_berbeda', $payload);
+
+		echo "<pre>";
+		print_r (json_decode($cek));
+		echo "</pre>";
+	}
+
 	public function lodview($value='')
 	{
 		$this->load->view('unavailable', [], false);
