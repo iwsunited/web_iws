@@ -21,13 +21,7 @@ class Welcome extends CI_Controller {
 
 	public function test_kirim_bri($value='')
 	{
-		$this->load->model('bcamodel');
-		$payload = ['no_rekening' => '637601027211532', 'amount' => '10000', 'pesan' => '', 'secureid' => '700046', 'kode_bank' => 'BRI'];
-		$cek = $this->bcamodel->do('transfer_berbeda', $payload);
-
-		echo "<pre>";
-		print_r (json_decode($cek));
-		echo "</pre>";
+		$this->bcamodel->do('cek_mutasi', ['rek' => '0333044444','start_date' => date('Y-m-d'),'end_date' => date('Y-m-d') ]);
 	}
 
 	public function lodview($value='')
