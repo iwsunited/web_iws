@@ -22,7 +22,7 @@ class Welcome extends CI_Controller {
 	public function test_kirim_bri($value='')
 	{
 		$this->load->model('bcamodel');
-		$payload = ['no_rekening' => '637601027211532', 'amount' => '10000', 'pesan' => '', 'secureid' => '700046', 'kode_bank' => 'BRI'];
+		$payload = ['no_rekening' => '637601027211532', 'amount' => '10', 'pesan' => '', 'secureid' => '700046', 'kode_bank' => 'BRIII'];
 		$cek = $this->bcamodel->do('transfer_berbeda', $payload);
 
 		if (isset(json_decode($cek)->transaction_id)){
