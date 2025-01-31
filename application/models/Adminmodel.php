@@ -1169,33 +1169,24 @@ class Adminmodel extends CI_Model {
 						}
 					}else {
 						// TRansfer Dari BCA Ke Bank lain
-						$this->db->where('bank_id', $data_trf_bca->bank_id);
-						$cek_bank = $this->db->get('master_bank');
-						if($cek_bank->num_rows() > 0){
-							$data_bank = $cek_bank->row();
-							$KODE_BANK = $data_bank->bank_bcacode;
-							$payload = ['no_rekening' => $data_trf_bca->member_no_rekening, 'amount' => $nominal, 'pesan' => $pesan, 'secureid' => $data_trf_bca->secure_id, 'kode_bank' => $KODE_BANK];
-							$cek = $this->bcamodel->do('transfer_berbeda', $payload);
+						$KODE_BANK = $data_trf_bca->bank_nama;
+						$payload = ['no_rekening' => $data_trf_bca->member_no_rekening, 'amount' => $nominal, 'pesan' => $pesan, 'secureid' => $data_trf_bca->secure_id, 'kode_bank' => $KODE_BANK];
+						$cek = $this->bcamodel->do('transfer_berbeda', $payload);
 
-							if (json_decode($cek)->Status == 'Success'){
-								$return['type'] = 'success';
-								$return['message'] = 'Bonus Di Transfer Oleh BCA, Mohon Cek Mutasi Rekening!';
-								// Ubah status semua bonus menjadi trf
-								foreach ($get->result() as $ubah_status) {
-									$this->bonusmodel->transfer($ubah_status->bonus_id,$ubah_status->bonus_secureid, $ubah_status->bonus_amount);
-								}
-								$nomer_wa = $data_trf_bca->member_wa;
-								$pinmember = $data_trf_bca->secure_username;
-								$namamember = $data_trf_bca->member_nama;
-								$kirim_wa = true;
-							}else{
-								$return['type'] = 'error';
-								$return['message'] = 'Bonus Gagal Transfer, Mohon Cek Mutasi Rekening!';
-								$kirim_wa = false;
+						if (json_decode($cek)->responseCode == '001'){
+							$return['type'] = 'success';
+							$return['message'] = 'Bonus Di Transfer Oleh BCA, Mohon Cek Mutasi Rekening!';
+							// Ubah status semua bonus menjadi trf
+							foreach ($get->result() as $ubah_status) {
+								$this->bonusmodel->transfer($ubah_status->bonus_id,$ubah_status->bonus_secureid, $ubah_status->bonus_amount);
 							}
+							$nomer_wa = $data_trf_bca->member_wa;
+							$pinmember = $data_trf_bca->secure_username;
+							$namamember = $data_trf_bca->member_nama;
+							$kirim_wa = true;
 						}else{
 							$return['type'] = 'error';
-							$return['message'] = 'Transfer Gagal karena nomer rekening / kode bank tidak valid';
+							$return['message'] = 'Bonus Gagal Transfer, Mohon Cek Mutasi Rekening!';
 							$kirim_wa = false;
 						}
 					}
