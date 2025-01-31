@@ -403,7 +403,7 @@ class Bcaapi {
 			    "beneficiary_cust_type" => '1',
 			    "beneficiary_cust_residence" => '1',
 			    "currency_code" => 'IDR',
-			    "remark1" => $pesan,
+			    "remark1" => 'IWS UNITED',
 			    "remark2" => 'Transfer Bonus',
 			    "beneficiary_email" => "indo.wijaya.adm@gmail.com"
 				];
