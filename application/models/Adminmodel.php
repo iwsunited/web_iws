@@ -1173,7 +1173,7 @@ class Adminmodel extends CI_Model {
 						$payload = ['no_rekening' => $data_trf_bca->member_no_rekening, 'amount' => $nominal, 'pesan' => $pesan, 'secureid' => $data_trf_bca->secure_id, 'kode_bank' => $KODE_BANK];
 						$cek = $this->bcamodel->do('transfer_berbeda', $payload);
 
-						if (json_decode($cek)->responseCode == '001'){
+						if (isset(json_decode($cek)->transaction_id)){
 							$return['type'] = 'success';
 							$return['message'] = 'Bonus Di Transfer Oleh BCA, Mohon Cek Mutasi Rekening!';
 							// Ubah status semua bonus menjadi trf
