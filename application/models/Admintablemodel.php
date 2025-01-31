@@ -3137,6 +3137,71 @@ class Admintablemodel extends CI_Model {
 	    return $query->num_rows();
 	  }
   ////////////////////////////////////////
+  
+  ////////////////////////////////////////
+	// resellerList
+	  function get_resellerList($status = '')
+	  {
+	  	if ($status != ''){
+	  		$this->db->where('reseller_status', $status);
+	  	}
+	  	$this->db->where('reseller_id !=', '1');
+	  	
+	  	switch ($_GET['order'][0]['column']) {
+	  		case '0':
+	  			$ordering = 'reseller_id';
+	  			break;
+	  		case '1':
+	  			$ordering = 'reseller_status';
+	  			break;
+	  		case '2':
+	  			$ordering = 'secure_username';
+	  			break;
+	  		case '3':
+	  			$ordering = 'member_nama';
+	  			break;
+	  		case '4':
+	  			$ordering = 'reseller_created';
+	  			break;
+	  		case '5':
+	  			$ordering = 'reseller_enddate';
+	  			break;
+	  		case '6':
+	  			$ordering = 'sponsor_pin';
+	  			break;
+	  		default:
+	  			$ordering = 'reseller_id';
+	  			break;
+	  	}
+	  	$this->db->join('master_secure as secure_asli', 'secure_asli.secure_id = reseller_user', 'left');
+	  	$this->db->join('master_member as member_asli', 'member_asli.member_id = secure_asli.secure_member_id', 'left');
+	  	$this->db->join('master_secure as sponsor', 'sponsor.secure_id = reseller_sponsor', 'left');
+	  	$this->db->join('master_member as memspon', 'memspon.member_id = sponsor.secure_member_id', 'left');
+	  	$this->db->select('*, sponsor.secure_username as sponsor_pin, memspon.member_nama as sponsor_nama,secure_asli.secure_username as secure_username, member_asli.member_nama as member_nama');
+	  	$this->db->order_by($ordering, $_GET['order'][0]['dir']);
+	    $this->_get_datatables_query(['master_reseller','master_secure','master_member']);
+	    if($_GET['length'] != -1)
+	    $this->db->limit($_GET['length'], $_GET['start']);
+	    $query = $this->db->get();
+	    return $query->result();
+	  }
+
+	  function count_filtered_resellerList($status = '')
+	  {	
+	  	if ($status != ''){
+	  		$this->db->where('reseller_status', $status);
+	  	}
+	  	$this->db->where('reseller_id !=', '1');
+	  	$this->db->join('master_secure as secure_asli', 'secure_asli.secure_id = reseller_user', 'left');
+	  	$this->db->join('master_member as member_asli', 'member_asli.member_id = secure_asli.secure_member_id', 'left');
+	  	$this->db->join('master_secure as sponsor', 'sponsor.secure_id = reseller_sponsor', 'left');
+	  	$this->db->join('master_member as memspon', 'memspon.member_id = sponsor.secure_member_id', 'left');
+	  	$this->db->select('*, sponsor.secure_username as sponsor_pin, memspon.member_nama as sponsor_nama,secure_asli.secure_username as secure_username, member_asli.member_nama as member_nama');
+	  	$this->_get_datatables_query(['master_reseller','master_secure','master_member']);
+	    $query = $this->db->get();
+	    return $query->num_rows();
+	  }
+  ////////////////////////////////////////
 }
 
 

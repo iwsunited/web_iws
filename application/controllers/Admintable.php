@@ -533,14 +533,23 @@ class Admintable extends CI_Controller {
             Kirim Notif
           </button>';
           if ($view->bank_id == 1){
-          $transfer2 = '<button 
-            type="button" 
-            data-mode="transferbca"
-            data-bank="bca"
-            data-nominal="'.$hasil_potongan.'"
-            data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
-            data-user="'.$view->bonus_secureid.'"
-            class="btn btn-sm btn-warning ml-1 transfer'.$no.'">Online Transfer</button>';
+            $transfer2 = '<button 
+              type="button" 
+              data-mode="transferbca"
+              data-bank="bca"
+              data-nominal="'.$hasil_potongan.'"
+              data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+              data-user="'.$view->bonus_secureid.'"
+              class="btn btn-sm btn-warning ml-1 transfer'.$no.'">Online Transfer</button>';
+          }else{
+            $transfer2 = '<button 
+              type="button" 
+              data-mode="transferbca"
+              data-bank="'.$view->bank_nama.'"
+              data-nominal="'.$hasil_potongan.'"
+              data-tgl="'.date('Y-m-d', strtotime($view->bonus_date)).'"
+              data-user="'.$view->bonus_secureid.'"
+              class="btn btn-sm btn-warning ml-1 transfer'.$no.'">Online Transfer Dari BCA</button>';
           }
         }
       }else if ($view->bonus_status == 'arsip'){
@@ -1425,7 +1434,7 @@ class Admintable extends CI_Controller {
       "data" => $data,
     );
     echo json_encode($output);
-  }  
+  } 
 
   function mutasi_bca(){
 
@@ -2590,6 +2599,45 @@ class Admintable extends CI_Controller {
     );
     echo json_encode($output);
   } 
+
+  function resellerList(){
+
+    $list = $this->admintablemodel->get_resellerList(get('status'));
+    $data = array();
+    $no = get('start');
+    foreach ($list as $view) {
+      $no++;
+      $row = array();
+      $row[] = $no;
+      $row[] = humanize($view->reseller_status);
+      $row[] = $view->secure_username;
+      $row[] = $view->member_nama;
+      $row[] = date('d F Y',strtotime($view->reseller_created));
+      $row[] = date('d F Y',strtotime($view->reseller_enddate));
+      $row[] = $view->sponsor_pin.' '.$view->sponsor_nama;
+      $edit = ($this->allow_update)? '<button 
+          type="button" 
+          data-toggle="modal" 
+          data-title="Detail Reseller" 
+          data-href="'.base_url('adminmodal/detail_reseller?id='.$view->reseller_id).'" 
+          class="btn btn-sm btn-info ml-1" 
+          data-target="#ajax-modal">
+          <i class="fa fa-edit"></i>
+        </button>' : '';
+      $row[] = $edit;
+      $data[] = $row;
+    }
+
+    $output = array(
+      "draw" => get('draw'),
+      "recordsTotal" => $this->admintablemodel->count_filtered_resellerList(get('status')),
+      "recordsFiltered" => $this->admintablemodel->count_filtered_resellerList(get('status')),
+      "data" => $data,
+    );
+    echo json_encode($output);
+  } 
+
+
 
 }
 
