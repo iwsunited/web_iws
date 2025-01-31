@@ -25,9 +25,11 @@ class Welcome extends CI_Controller {
 		$payload = ['no_rekening' => '637601027211532', 'amount' => '10000', 'pesan' => '', 'secureid' => '700046', 'kode_bank' => 'BRI'];
 		$cek = $this->bcamodel->do('transfer_berbeda', $payload);
 
-		echo "<pre>";
-		print_r (json_decode($cek));
-		echo "</pre>";
+		if (isset(json_decode($cek)->transaction_id)){
+			echo 'SUkses';
+		}else{
+			echo 'gagal';
+		}
 	}
 
 	public function lodview($value='')
