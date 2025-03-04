@@ -49,6 +49,10 @@ class Main extends CI_Controller {
 		$rs2 = $this->bcamodel->do('cek_mutasi', ['rek' => '0333816706','start_date' => date('Y-m-d', strtotime('-1 day')),'end_date' => date('Y-m-d', strtotime('-1 day')) ]);
 
 		$no = 0;
+
+		echo "<pre>";
+		print_r ($rs1);
+		echo "</pre>";
 		foreach (json_decode($rs1)->Data as $data){
 			$insertt[$no]['mutasi_bank'] = 'BCA444';
 			$insertt[$no]['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
