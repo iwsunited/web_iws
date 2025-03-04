@@ -26,7 +26,7 @@ class Main extends CI_Controller {
 			$this->mainmodel->cek_expired_user_ro();
 			// Proses arsip bonus kemarin
 			if ($_SERVER['HTTP_HOST'] != 'localhost'){
-				$this->cek_mutasi();
+				//$this->cek_mutasi();
 			}
 			$this->bonusmodel->antrikan_bonus_kemarin();
 
