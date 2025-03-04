@@ -51,25 +51,39 @@ class Main extends CI_Controller {
 		$no = 0;
 
 		echo "<pre>";
-		print_r ($rs1);
+		print_r ($rs2);
 		echo "</pre>";
-		foreach (json_decode($rs1)->Data as $data){
-			$insertt[$no]['mutasi_bank'] = 'BCA444';
-			$insertt[$no]['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
-			$insertt[$no]['mutasi_type'] = $data->TransactionType;
-			$insertt[$no]['mutasi_jurnalid'] = '';
-			$insertt[$no]['mutasi_desc'] = $data->Trailer;
-			$insertt[$no]['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
-			$no++;
+		$insert = true;
+		$insert2 = true;
+
+		if (json_decode($rs1)->ErrorCode == 'ESB-07-271'){
+			$insert = false;
 		}
-		foreach (json_decode($rs2)->Data as $data){
-			$insertt[$no]['mutasi_bank'] = 'BCA706';
-			$insertt[$no]['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
-			$insertt[$no]['mutasi_type'] = $data->TransactionType;
-			$insertt[$no]['mutasi_jurnalid'] = '';
-			$insertt[$no]['mutasi_desc'] = $data->Trailer;
-			$insertt[$no]['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
-			$no++;
+		if (json_decode($rs2)->ErrorCode == 'ESB-07-271'){
+			$insert2 = false;
+		}
+
+		if ($insert){
+			foreach (json_decode($rs1)->Data as $data){
+				$insertt[$no]['mutasi_bank'] = 'BCA444';
+				$insertt[$no]['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
+				$insertt[$no]['mutasi_type'] = $data->TransactionType;
+				$insertt[$no]['mutasi_jurnalid'] = '';
+				$insertt[$no]['mutasi_desc'] = $data->Trailer;
+				$insertt[$no]['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
+				$no++;
+			}
+		}
+		if ($insert2){
+			foreach (json_decode($rs2)->Data as $data){
+				$insertt[$no]['mutasi_bank'] = 'BCA706';
+				$insertt[$no]['mutasi_amount'] = number_format($data->TransactionAmount, 0,'','');
+				$insertt[$no]['mutasi_type'] = $data->TransactionType;
+				$insertt[$no]['mutasi_jurnalid'] = '';
+				$insertt[$no]['mutasi_desc'] = $data->Trailer;
+				$insertt[$no]['mutasi_date'] = date('Y-m-d', strtotime('-1 day'));
+				$no++;
+			}
 		}
 		$this->db->insert_batch('master_mutasi', $insertt);
 	}
