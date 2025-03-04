@@ -85,7 +85,9 @@ class Main extends CI_Controller {
 				$no++;
 			}
 		}
-		$this->db->insert_batch('master_mutasi', $insertt);
+		if (count($insertt) > 0){
+			$this->db->insert_batch('master_mutasi', $insertt);
+		}
 	}
 
 	public function JNE($function='', $param1 = '', $param2 = '')
