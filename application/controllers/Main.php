@@ -50,11 +50,9 @@ class Main extends CI_Controller {
 
 		$no = 0;
 
-		echo "<pre>";
-		print_r ($rs2);
-		echo "</pre>";
 		$insert = true;
 		$insert2 = true;
+		$insertt = [];
 
 		if (json_decode($rs1)->ErrorCode == 'ESB-07-271'){
 			$insert = false;
