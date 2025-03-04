@@ -35,7 +35,7 @@ class Bvmodel extends CI_Model {
 		if ($jumlah_bv <= 1999){
 			$nominal_bonus = 0; //5000
 		}else if ($jumlah_bv <= 3999){
-			$nominal_bonus = 10000;
+			$nominal_bonus = $the_paket->paket_titik;
 		}else if ($jumlah_bv >= 4000){
 			$nominal_bonus = 0; //20000
 		}
