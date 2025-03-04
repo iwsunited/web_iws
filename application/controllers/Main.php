@@ -18,7 +18,7 @@ class Main extends CI_Controller {
 			}
 		}
 		if ($date != option('running_modul')){
-			$this->bonusmodel->antrikan_bonus_kemarin();
+			$this->bonusmodel->antrikan_bonus_kemarin(); 
 			$this->mainmodel->checkPengirimanProduk();
 			$this->mainmodel->clearTemporaryEvi();
 			$this->mainmodel->checkRegisterJaringan();
