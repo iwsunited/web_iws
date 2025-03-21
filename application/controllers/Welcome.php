@@ -138,16 +138,16 @@ class Welcome extends CI_Controller {
 	public function tambah_bv_munggahjashkajnxkjashdkahsdjakdjandajhdahn($value='')
 	{
 		// $this->bvmodel->insertBv('10','2000','801167','no');
-		$paket_user = 10;
+		$paket_user = 21;
 		$jumlah_bv = 2000;
-		$member_baru = 5805;
+		$member_baru = 801811;
 		 
 		$pasangan = array();
 
 		$nomer = 0;
 		$bv_history = [];
 
-		$jaringan = $this->jaringanmodel->get_upline_keatas(5805);
+		$jaringan = $this->jaringanmodel->get_upline_keatas(801811);
 		
 		$no = 0;
 		$urutan_grade=1;
@@ -244,7 +244,7 @@ class Welcome extends CI_Controller {
 					$bv_history[$nomer]['bvhistori_left'] 		= ($posisi_sebelumnya == 1)? $jumlah_bv : 0;
 					$bv_history[$nomer]['bvhistori_right'] 		= ($posisi_sebelumnya == 2)? $jumlah_bv : 0;
 					$bv_history[$nomer]['bvhistori_date']	 		= date('Y-m-d H:i:s', strtotime('2024-01-22 15:11:11'));
-					$bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member IWS0075925';
+					$bv_history[$nomer]['bvhistori_detail'] 	= 'Get Dari Member IWS0084105';
 					$nomer++;
 				}
 			}
