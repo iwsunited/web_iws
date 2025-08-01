@@ -21,7 +21,7 @@ class Welcome extends CI_Controller {
 
 	function getOngkir($params) {
       $curl = curl_init();
-      $header[] = "key: $this->api_key";
+      $header[] = "key: ". CNF_APIRAJAONGKIR;
       $query = http_build_query($params);
       curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
       curl_setopt($curl, CURLOPT_URL, "https://api.collaborator.komerce.id/api/v1/destination/province?" . $query);
