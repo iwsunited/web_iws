@@ -19,6 +19,13 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
+	public function okok($value='')
+	{
+		echo "<pre>";
+		print_r ($this->ongkir->province());
+		echo "</pre>";
+	}
+
 	public function test_kirim_bri($value='')
 	{
 		$this->load->model('bcamodel');

@@ -28,6 +28,7 @@ class RESTClient {
     function post($params) {
         $curl = curl_init();
         $header[] = "Content-Type: application/x-www-form-urlencoded";
+        $header[] = "accept: application/json";
         $header[] = "key: $this->api_key";
         $query = http_build_query($params);
         curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
