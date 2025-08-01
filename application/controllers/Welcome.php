@@ -43,7 +43,7 @@ class Welcome extends CI_Controller {
 	public function mb($value='')
 	{
 		echo "<pre>";
-		print_r ($this->getOngkir(''));
+		print_r ($this->getOngkir(['' => '']));
 		echo "</pre>";
 		echo 'ok';
 	}
