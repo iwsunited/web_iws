@@ -14,7 +14,11 @@
 	      </div>
     	</div>
     	<div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
-    		Pengiriman ke rumah masih dalam tahap perbaikan
+    		<div class="custom-control custom-radio">
+	        <input type="radio" disabled  class="custom-control-input pilihan">
+	        <label class="custom-control-label" for="pengiriman2">Pengiriman ke rumah masih dalam tahap perbaikan</label>
+	      </div>
+    		
     	</div>
     	<div class="col-xs-4 col-sm-4 col-md-4 col-lg-4" style="display:none">
     		<?php 
