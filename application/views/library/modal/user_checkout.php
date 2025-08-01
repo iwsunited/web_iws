@@ -13,7 +13,10 @@
 	        <label class="custom-control-label" for="pengiriman1">Diambil Ke Kantor Pusat</label>
 	      </div>
     	</div>
-    	<div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+    	<div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
+    		Pengiriman ke rumah masih dalam tahap perbaikan
+    	</div>
+    	<div class="col-xs-4 col-sm-4 col-md-4 col-lg-4" style="display:none">
     		<?php 
 					$userdata = userdata();
 					$penerima = $userdata->member_nama;
@@ -41,7 +44,7 @@
 	      </div>
 	    <?php } ?>
     	</div>
-    	<div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+    	<div class="col-xs-4 col-sm-4 col-md-4 col-lg-4"  style="display:none">
     		<div class="custom-control custom-radio">
 	        <input type="radio" id="pengiriman3" required="" name="pengiriman" value="3" class="custom-control-input pilihan" data-id='lain'>
 	        <label class="custom-control-label" for="pengiriman3">Dikirim Ke Alamat Lain</label>
