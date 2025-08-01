@@ -24,7 +24,7 @@ class Endpoints {
      */
     function province($province_id = NULL) {
         $params = (is_null($province_id)) ? array() : array('id' => $province_id);
-        $rest_client = new RESTClient($this->api_key, 'province', $this->account_type);
+        $rest_client = new RESTClient($this->api_key, '/api/v1/destination/province', $this->account_type);
         return $rest_client->get($params);
     }
 
@@ -39,7 +39,7 @@ class Endpoints {
         if (!is_null($city_id)) {
             $params['id'] = $city_id;
         }
-        $rest_client = new RESTClient($this->api_key, 'city', $this->account_type);
+        $rest_client = new RESTClient($this->api_key, '/api/v1/destination/city', $this->account_type);
         return $rest_client->get($params);
     }
 
@@ -48,7 +48,7 @@ class Endpoints {
         if (!is_null($subdistrict)) {
             $params['id'] = $subdistrict;
         }
-        $rest_client = new RESTClient($this->api_key, 'subdistrict', $this->account_type);
+        $rest_client = new RESTClient($this->api_key, '/api/v1/destination/sub-district', $this->account_type);
         return $rest_client->get($params);
     }
 
@@ -69,7 +69,7 @@ class Endpoints {
             'courier' => $courier,
             'weight' => $weight
         );
-        $rest_client = new RESTClient($this->api_key, 'cost', $this->account_type);
+        $rest_client = new RESTClient($this->api_key, '/api/v1/calculate/district/domestic-cost', $this->account_type);
         return $rest_client->post($params);
     }
 
