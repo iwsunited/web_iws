@@ -24,6 +24,7 @@ class Welcome extends CI_Controller {
 		echo "<pre>";
 		print_r ($this->ongkir->province());
 		echo "</pre>";
+		echo 'ok';
 	}
 
 	public function test_kirim_bri($value='')
