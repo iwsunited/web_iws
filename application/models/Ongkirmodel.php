@@ -182,6 +182,9 @@ class Ongkirmodel extends CI_Model {
 			$view = '<select name="kecamatan" data-provinsi="'.$provinsi.'" class="form-control text-uppercase" id="kecamatan2">';
 				$view .= '<option value="" selected="" disabled="">PILIH</option>';
 				foreach ($this->ongkir->subdistrict(get('city')) as $subdistrict) {
+					echo "<pre>";
+					print_r ($subdistrict);
+					echo "</pre>";
 					$view .= '<option value="'.$subdistrict->subdistrict_id.'">'.$subdistrict->subdistrict_name.'</option>';
       	}
       	$view .= '</select>';
