@@ -49,7 +49,7 @@ class Kirim extends CI_Controller {
     echo "</pre>"; //https://rajaongkir.komerce.id/api/v1/calculate/domestic-cost
 
 
-    return json_decode($return)->data;
+    return json_decode($return);
     // return json_decode($return)->rajaongkir->results;
 	}
 
