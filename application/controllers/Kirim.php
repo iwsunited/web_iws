@@ -44,11 +44,11 @@ class Kirim extends CI_Controller {
 
 	}
 
-	public function province($ret='echo')
+	public function location($need='province', $data='', $ret='echo')
 	{
 		$method = 'GET';
 		$header = [];
-		$url = '/destination/province/';
+		$url = '/destination/'.$need.'/'.$data;
 		$data = [];
 
 		$ok = $this->_curl($method,$header,$url,$data);
@@ -69,6 +69,26 @@ class Kirim extends CI_Controller {
 		$method = 'GET';
 		$header = [];
 		$url = '/destination/city/'.$provinsi;
+		$data = [];
+
+		$ok = $this->_curl($method,$header,$url,$data);
+		if ($ok->meta->code == 200){
+			if ($ret != 'echo'){
+				return $ok->data;
+			}else{
+				echo "<pre>";
+				print_r ($ok->data);
+				echo "</pre>";
+			}
+		}
+		
+	}
+
+	public function district($city='1', $ret = 'echo')
+	{
+		$method = 'GET';
+		$header = [];
+		$url = '/destination/district/'.$city;
 		$data = [];
 
 		$ok = $this->_curl($method,$header,$url,$data);
