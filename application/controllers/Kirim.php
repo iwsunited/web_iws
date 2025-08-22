@@ -20,11 +20,11 @@ class Kirim extends CI_Controller {
 		echo "</pre>";
 	}
 
-	public function _curl($method ='',$header=[], $url='', $data=[])
+	public function _curl($method ='GET',$header=[], $url='', $data=[])
 	{
 		$curl = curl_init();
     $header[] = "key: 470bea2030759c6b6b9014fa7354fba0";
-    $header[] = "accept': 'application/json";
+    $header[] = "accept: application/json";
 
     curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
     curl_setopt($curl, CURLOPT_URL, "https://rajaongkir.komerce.id/api/v1");
