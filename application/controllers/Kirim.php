@@ -7,19 +7,6 @@ class Kirim extends CI_Controller {
 		parent::__construct();
 	}
 
-	public function province($value='')
-	{
-		$method = 'GET';
-		$header = [];
-		$url = '/destination/province';
-		$data = [];
-
-		$ok = $this->_curl($method,$header,$url,$data);
-		echo "<pre>";
-		print_r ($ok);
-		echo "</pre>";
-	}
-
 	public function _curl($method ='GET',$header=[], $url='', $data=[])
 	{
 		$curl = curl_init();
@@ -55,10 +42,37 @@ class Kirim extends CI_Controller {
 
 		return json_decode($return);
 
-
-    // return json_decode($return);
-    // return json_decode($return)->rajaongkir->results;
 	}
+
+	public function province($value='')
+	{
+		$method = 'GET';
+		$header = [];
+		$url = '/destination/province/';
+		$data = [];
+
+		$ok = $this->_curl($method,$header,$url,$data);
+		if ($ok->meta->code == 200){
+			return $ok->data;
+		}
+		
+	}
+
+	public function city($provinsi='1')
+	{
+		$method = 'GET';
+		$header = [];
+		$url = '/destination/city/'.$provinsi;
+		$data = [];
+
+		$ok = $this->_curl($method,$header,$url,$data);
+		if ($ok->meta->code == 200){
+			return $ok->data;
+		}
+		
+	}
+
+
 
 }
 
