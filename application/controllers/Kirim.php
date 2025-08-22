@@ -60,7 +60,7 @@ class Kirim extends CI_Controller {
 		
 	}
 
-	public function ongkir($where='47142',$kurir='jne:pos:jnt',$weight = '1000' $ret='echo')
+	public function ongkir($where='47142',$kurir='jne:pos:jnt',$weight = '1000', $ret='echo')
 	{
 		$method = 'POST';
 		$header = ["Content-Type: application/x-www-form-urlencoded", "key: 470bea2030759c6b6b9014fa7354fba0"];
