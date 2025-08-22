@@ -74,10 +74,10 @@ class Kirim extends CI_Controller {
 		$ok = $this->_curl($method,$header,$url,$payloads);
 		if ($ok->meta->code == 200){
 			if ($ret != 'echo'){
-				return $ok->data;
+				return $ok;
 			}else{
 				echo "<pre>";
-				print_r ($ok->data);
+				print_r ($ok);
 				echo "</pre>";
 			}
 		}
