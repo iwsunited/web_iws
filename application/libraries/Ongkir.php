@@ -31,3 +31,4 @@ class Ongkir extends Endpoints {
         parent::__construct($this->api_key, $this->account_type);
     }
 }
+
