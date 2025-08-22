@@ -19,13 +19,13 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */ 
 
-	function getOngkir() {
+	function getOngkir($param1 = 'province',$param2 = '') {
 		echo 'asd';
       $curl = curl_init();
       $header[] = "key: 470bea2030759c6b6b9014fa7354fba0";
 
       curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
-      curl_setopt($curl, CURLOPT_URL, "https://rajaongkir.komerce.id/api/v1/destination/city/1");
+      curl_setopt($curl, CURLOPT_URL, "https://rajaongkir.komerce.id/api/v1/destination/".$param1."/".$param2);
       curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
       curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
       curl_setopt($curl, CURLOPT_ENCODING, "");
