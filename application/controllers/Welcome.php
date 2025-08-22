@@ -19,10 +19,11 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */ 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 
 
-	function getOngkir($params='') {
+	function getOngkir() {
+		echo 'asd';
       $curl = curl_init();
       $header[] = "x-api-key: 470bea2030759c6b6b9014fa7354fba0";
-      
+
       curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
       curl_setopt($curl, CURLOPT_URL, "https://api-sandbox.collaborator.komerce.id/tariff/api/v1/calculate?shipper_destination_id=31597&receiver_destination_id=368&weight=490&item_value=50000&cod=no");
       curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
