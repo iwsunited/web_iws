@@ -19,7 +19,7 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */ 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 
 
-	function getOngkir($params) {
+	function getOngkir($params='') {
       $curl = curl_init();
       $header[] = "x-api-key: 470bea2030759c6b6b9014fa7354fba0";
       $query = http_build_query($params);
