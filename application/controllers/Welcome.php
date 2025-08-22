@@ -51,7 +51,7 @@ class Welcome extends CI_Controller {
   public function cek_ongkir($value='')
   {
   	echo "<pre>";
-  	print_r ($this->ongkir->province());
+  	print_r ($this->ongkir->city(1));
   	echo "</pre>";
   }
 
