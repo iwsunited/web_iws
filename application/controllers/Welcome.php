@@ -20,7 +20,7 @@ class Welcome extends CI_Controller {
 	 */ 
 
 	function getOngkir($param1 = 'province',$param2 = '') {
-		echo 'asd';
+		
       $curl = curl_init();
       $header[] = "key: 470bea2030759c6b6b9014fa7354fba0";
 
@@ -39,7 +39,7 @@ class Welcome extends CI_Controller {
       curl_close($curl);
 
       echo "<pre>";
-      print_r ($return);
+      print_r (json_decode($return));
       echo "</pre>";
 
 
