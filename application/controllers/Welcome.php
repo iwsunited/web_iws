@@ -30,6 +30,7 @@ class Welcome extends CI_Controller {
       curl_setopt($curl, CURLOPT_ENCODING, "");
       curl_setopt($curl, CURLOPT_MAXREDIRS,  10);
       curl_setopt($curl, CURLOPT_TIMEOUT,  30);
+      curl_setopt($curl, CURLOPT_HTTPGET, true);
       curl_setopt($curl, CURLOPT_CUSTOMREQUEST,  'GET');
       curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
       $request = curl_exec($curl);
