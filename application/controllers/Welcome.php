@@ -22,7 +22,7 @@ class Welcome extends CI_Controller {
 	function getOngkir() {
 		echo 'asd';
       $curl = curl_init();
-      $header[] = "x-api-key: 470bea2030759c6b6b9014fa7354fba0";
+      $header[] = "key: 470bea2030759c6b6b9014fa7354fba0";
 
       curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
       curl_setopt($curl, CURLOPT_URL, "https://rajaongkir.komerce.id/api/v1/destination/province");
