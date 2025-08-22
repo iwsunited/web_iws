@@ -17,29 +17,31 @@ class Welcome extends CI_Controller {
 	 * So any other public methods not prefixed with an underscore will
 	 * map to /index.php/welcome/<method_name>
 	 * @see https://codeigniter.com/user_guide/general/urls.html
-	 */
+	 */ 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 
 
 	function getOngkir($params) {
       $curl = curl_init();
-      
-      curl_setopt_array($curl, array(
-			  CURLOPT_URL => 'https://api-sandbox.collaborator.komerce.id/tariff/api/v1/calculate?shipper_destination_id=31597&receiver_destination_id=368&weight=490&item_value=50000&cod=no',
-			  CURLOPT_RETURNTRANSFER => true,
-			  CURLOPT_ENCODING => '',
-			  CURLOPT_MAXREDIRS => 10,
-			  CURLOPT_TIMEOUT => 0,
-			  CURLOPT_FOLLOWLOCATION => true,
-			  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-			  CURLOPT_CUSTOMREQUEST => 'GET',
-			  CURLOPT_HTTPHEADER => array(
-			    'x-api-key: 470bea2030759c6b6b9014fa7354fba0'
-			  ),
-			));
+      $header[] = "x-api-key: 470bea2030759c6b6b9014fa7354fba0";
+      $query = http_build_query($params);
+      curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
+      curl_setopt($curl, CURLOPT_URL, "https://api-sandbox.collaborator.komerce.id/tariff/api/v1/calculate?shipper_destination_id=31597&receiver_destination_id=368&weight=490&item_value=50000&cod=no");
+      curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
+      curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
+      curl_setopt($curl, CURLOPT_ENCODING, "");
+      curl_setopt($curl, CURLOPT_MAXREDIRS,  10);
+      curl_setopt($curl, CURLOPT_TIMEOUT,  30);
+      curl_setopt($curl, CURLOPT_CUSTOMREQUEST,  'GET');
+      curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
+      $request = curl_exec($curl);
+      $return = ($request === FALSE) ? curl_error($curl) : $request;
+      curl_close($curl);
 
-			$response = curl_exec($curl);
+      echo "<pre>";
+      print_r ($return);
+      echo "</pre>";
 
-			curl_close($curl);
-			echo $response;
+      // return json_decode($return);
+      // return json_decode($return)->rajaongkir->results;
       
   }
 
