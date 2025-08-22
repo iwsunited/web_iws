@@ -10,10 +10,6 @@ class Kirim extends CI_Controller {
 	public function _curl($method ='GET',$header=[], $url='', $data=[])
 	{
 		$curl = curl_init();
-    // $header[] = "key: ";
-    // $header[] = "Content-Type:	application/json;";
-    $header = ["Content-Type: application/json", "key: 470bea2030759c6b6b9014fa7354fba0"];
-    // $header = ["Content-Type: application/x-www-form-urlencoded", "key: 470bea2030759c6b6b9014fa7354fba0"];
 
     $ch = curl_init();
 		$complete_url = 'https://rajaongkir.komerce.id/api/v1' . $url;
@@ -47,7 +43,7 @@ class Kirim extends CI_Controller {
 	public function location($need='province', $data='', $ret='echo')
 	{
 		$method = 'GET';
-		$header = [];
+		$header = ["Content-Type: application/json", "key: 470bea2030759c6b6b9014fa7354fba0"];
 		$url = '/destination/'.$need.'/'.$data;
 		$data = [];
 
@@ -64,14 +60,18 @@ class Kirim extends CI_Controller {
 		
 	}
 
-	public function city($provinsi='1', $ret = 'echo')
+	public function ongkir($where='47142',$kurir='jne:pos:jnt',$weight = '1000' $ret='echo')
 	{
-		$method = 'GET';
-		$header = [];
-		$url = '/destination/city/'.$provinsi;
-		$data = [];
+		$method = 'POST';
+		$header = ["Content-Type: application/x-www-form-urlencoded", "key: 470bea2030759c6b6b9014fa7354fba0"];
+		$url = '/calculate/domestic-cost/';
+		$payload["origin"] 			= '34166';
+		$payload["destination"] = $where;
+		$payload["courier"] 		= $kurir;
+		$payload["weight"] 			= $weight;
+		$payloads = json_encode($payload);
 
-		$ok = $this->_curl($method,$header,$url,$data);
+		$ok = $this->_curl($method,$header,$url,$payloads);
 		if ($ok->meta->code == 200){
 			if ($ret != 'echo'){
 				return $ok->data;
@@ -84,25 +84,7 @@ class Kirim extends CI_Controller {
 		
 	}
 
-	public function district($city='1', $ret = 'echo')
-	{
-		$method = 'GET';
-		$header = [];
-		$url = '/destination/district/'.$city;
-		$data = [];
-
-		$ok = $this->_curl($method,$header,$url,$data);
-		if ($ok->meta->code == 200){
-			if ($ret != 'echo'){
-				return $ok->data;
-			}else{
-				echo "<pre>";
-				print_r ($ok->data);
-				echo "</pre>";
-			}
-		}
-		
-	}
+	
 
 
 
