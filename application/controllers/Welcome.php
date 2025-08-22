@@ -25,7 +25,7 @@ class Welcome extends CI_Controller {
       $header[] = "key: 470bea2030759c6b6b9014fa7354fba0";
 
       curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
-      curl_setopt($curl, CURLOPT_URL, "https://rajaongkir.komerce.id/api/v1/destination/province");
+      curl_setopt($curl, CURLOPT_URL, "https://rajaongkir.komerce.id/api/v1/destination/city/1");
       curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
       curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
       curl_setopt($curl, CURLOPT_ENCODING, "");
@@ -38,9 +38,7 @@ class Welcome extends CI_Controller {
       $return = ($request === FALSE) ? curl_error($curl) : $request;
       curl_close($curl);
 
-      echo "<pre>";
-      print_r ($return);
-      echo "</pre>";
+
 
       // return json_decode($return);
       // return json_decode($return)->rajaongkir->results;
