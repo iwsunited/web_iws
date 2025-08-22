@@ -20,7 +20,7 @@ class Kirim extends CI_Controller {
 		echo "</pre>";
 	}
 
-	public function _curl($method ='',$header='', $url='', $data='')
+	public function _curl($method ='',$header=[], $url='', $data=[])
 	{
 		$curl = curl_init();
     $header[] = "key: 470bea2030759c6b6b9014fa7354fba0";
