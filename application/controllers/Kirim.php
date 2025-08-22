@@ -10,9 +10,9 @@ class Kirim extends CI_Controller {
 	public function province($value='')
 	{
 		$method = 'GET';
-		$header = '';
+		$header = [];
 		$url = '/destination/province';
-		$data = '';
+		$data = [];
 
 		$ok = $this->_curl($method,$header,$url,$data);
 		echo "<pre>";
