@@ -27,7 +27,7 @@ class Kirim extends CI_Controller {
 		curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2062.120 Safari/537.36");
 		if ($method != 'GET'){
 			curl_setopt($ch, CURLOPT_POST, true);
-			curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+			curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
 		}else{
 			curl_setopt($ch, CURLOPT_HTTPGET, true);
 		}
