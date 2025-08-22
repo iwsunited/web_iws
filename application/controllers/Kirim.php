@@ -28,28 +28,32 @@ class Kirim extends CI_Controller {
     $header = ["Content-Type: application/json", "key: 470bea2030759c6b6b9014fa7354fba0"];
     // $header = ["Content-Type: application/x-www-form-urlencoded", "key: 470bea2030759c6b6b9014fa7354fba0"];
 
-    curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
-    curl_setopt($curl, CURLOPT_URL, "https://rajaongkir.komerce.id/api/v1");
-    curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
-    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
-    curl_setopt($curl, CURLOPT_ENCODING, "");
-    curl_setopt($curl, CURLOPT_MAXREDIRS,  10);
-    curl_setopt($curl, CURLOPT_TIMEOUT,  30);
-    if ($method != 'GET'){
-			curl_setopt($curl, CURLOPT_POST, true);
-			curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
+    $ch = curl_init();
+		$complete_url = 'https://rajaongkir.komerce.id/api/v1' . $url;
+		curl_setopt($ch, CURLOPT_URL, $complete_url);
+		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+		curl_setopt($ch, CURLOPT_HEADER, false);
+		curl_setopt($ch, CURLOPT_VERBOSE, false);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+		curl_setopt($ch, CURLOPT_ENCODING, true);
+		curl_setopt($ch, CURLOPT_AUTOREFERER, true);
+		curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
+		curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2062.120 Safari/537.36");
+		if ($method != 'GET'){
+			curl_setopt($ch, CURLOPT_POST, true);
+			curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
 		}else{
-			curl_setopt($curl, CURLOPT_CUSTOMREQUEST,  'GET');
-			curl_setopt($curl, CURLOPT_HTTPGET, true);
+			curl_setopt($ch, CURLOPT_HTTPGET, true);
 		}
-    curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1); 
-    $request = curl_exec($curl);
-    $return = ($request === FALSE) ? curl_error($curl) : $request;
-    curl_close($curl);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+		$return = curl_exec($ch);
 
-    echo "<pre>";
-    print_r (json_decode($return));
-    echo "</pre>"; //https://rajaongkir.komerce.id/api/v1/calculate/domestic-cost
+		curl_close($ch);
+
+		return json_decode($return);
 
 
     // return json_decode($return);
