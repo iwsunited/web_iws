@@ -24,6 +24,7 @@ class Kirim extends CI_Controller {
 	{
 		$curl = curl_init();
     $header[] = "key: 470bea2030759c6b6b9014fa7354fba0";
+    $header[] = "accept': 'application/json";
 
     curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
     curl_setopt($curl, CURLOPT_URL, "https://rajaongkir.komerce.id/api/v1");
@@ -49,7 +50,7 @@ class Kirim extends CI_Controller {
     echo "</pre>"; //https://rajaongkir.komerce.id/api/v1/calculate/domestic-cost
 
 
-    return json_decode($return);
+    // return json_decode($return);
     // return json_decode($return)->rajaongkir->results;
 	}
 
