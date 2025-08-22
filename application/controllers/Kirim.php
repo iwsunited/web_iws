@@ -12,7 +12,7 @@ class Kirim extends CI_Controller {
 		$method = 'GET';
 		$header = '';
 		$url = '/destination/province';
-		$data = ''
+		$data = '';
 
 		$ok = $this->_curl($method,$header,$url,$data);
 		echo "<pre>";
