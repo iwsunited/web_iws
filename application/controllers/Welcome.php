@@ -38,6 +38,9 @@ class Welcome extends CI_Controller {
       $return = ($request === FALSE) ? curl_error($curl) : $request;
       curl_close($curl);
 
+      echo "<pre>";
+      print_r ($return);
+      echo "</pre>";
 
 
       // return json_decode($return);
