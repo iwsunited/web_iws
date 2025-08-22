@@ -40,12 +40,19 @@ class Welcome extends CI_Controller {
 
       echo "<pre>";
       print_r (json_decode($return));
-      echo "</pre>";
+      echo "</pre>"; //https://rajaongkir.komerce.id/api/v1/calculate/domestic-cost
 
 
       // return json_decode($return);
       // return json_decode($return)->rajaongkir->results;
       
+  }
+
+  public function cek_ongkir($value='')
+  {
+  	echo "<pre>";
+  	print_r ($this->ongkir->province());
+  	echo "</pre>";
   }
 
 	public function mb($value='')

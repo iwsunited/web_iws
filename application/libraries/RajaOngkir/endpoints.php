@@ -24,7 +24,7 @@ class Endpoints {
      */
     function province($province_id = NULL) {
         $params = (is_null($province_id)) ? array() : array('id' => $province_id);
-        $rest_client = new RESTClient($this->api_key, '/api/v1/destination/province', $this->account_type);
+        $rest_client = new RESTClient($this->api_key, 'destination/province', $this->account_type);
         return $rest_client->get($params);
     }
 
@@ -39,7 +39,7 @@ class Endpoints {
         if (!is_null($city_id)) {
             $params['id'] = $city_id;
         }
-        $rest_client = new RESTClient($this->api_key, '/api/v1/destination/city', $this->account_type);
+        $rest_client = new RESTClient($this->api_key, 'destination/city', $this->account_type);
         return $rest_client->get($params);
     }
 
@@ -48,7 +48,7 @@ class Endpoints {
         if (!is_null($subdistrict)) {
             $params['id'] = $subdistrict;
         }
-        $rest_client = new RESTClient($this->api_key, '/api/v1/destination/sub-district', $this->account_type);
+        $rest_client = new RESTClient($this->api_key, 'destination/district', $this->account_type);
         return $rest_client->get($params);
     }
 
@@ -60,16 +60,14 @@ class Endpoints {
      * @param string $courier Kode kurir
      * @return string Response dari cURL, berupa string JSON balasan dari RajaOngkir
      */
-    function cost($destination, $weight, $courier, $destinationType = 'subdistrict', $origin='2509', $originType='subdistrict') {
+    function cost($destination, $weight, $courier, $destinationType = 'district', $origin='2509', $originType='subdistrict') {
         $params = array(
             'origin' => $origin,
-            'originType' => $originType,
             'destination' => $destination,
-            'destinationType' => $destinationType,
             'courier' => $courier,
             'weight' => $weight
         );
-        $rest_client = new RESTClient($this->api_key, '/api/v1/calculate/district/domestic-cost', $this->account_type);
+        $rest_client = new RESTClient($this->api_key, 'calculate/domestic-cost', $this->account_type);
         return $rest_client->post($params);
     }
 

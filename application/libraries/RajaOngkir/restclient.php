@@ -16,7 +16,7 @@ class RESTClient {
         $this->api_key = $api_key;
         $this->endpoint = $endpoint;
         $this->account_type = $account_type;
-        $this->api_url = "https://api.collaborator.komerce.id/";
+        $this->api_url = "https://rajaongkir.komerce.id/api/v1/";
     }
 
     /**
