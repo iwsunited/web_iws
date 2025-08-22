@@ -22,7 +22,7 @@ class Welcome extends CI_Controller {
 	function getOngkir($params='') {
       $curl = curl_init();
       $header[] = "x-api-key: 470bea2030759c6b6b9014fa7354fba0";
-      // $query = http_build_query($params);
+      
       curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
       curl_setopt($curl, CURLOPT_URL, "https://api-sandbox.collaborator.komerce.id/tariff/api/v1/calculate?shipper_destination_id=31597&receiver_destination_id=368&weight=490&item_value=50000&cod=no");
       curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
@@ -32,7 +32,7 @@ class Welcome extends CI_Controller {
       curl_setopt($curl, CURLOPT_TIMEOUT,  30);
       curl_setopt($curl, CURLOPT_HTTPGET, true);
       curl_setopt($curl, CURLOPT_CUSTOMREQUEST,  'GET');
-      curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
+      curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1); 
       $request = curl_exec($curl);
       $return = ($request === FALSE) ? curl_error($curl) : $request;
       curl_close($curl);
