@@ -183,7 +183,6 @@
 
   $('.get_saldo').click(function(e){
     e.preventDefault;
-    var theCard = $(this).data('reload');
     $('#'+theCard).loading();
     $.ajax({
       url: '<?=base_url('bca/getbalance') ?>',
@@ -192,13 +191,9 @@
       data: {},
     })
     .done(function( data ) {
-      $('#'+theCard).load(" #"+theCard+" > *");
+      location.reload();
     })
-    .always(function(){
-      $('#'+theCard).loading('stop');
-    });
   })
-
   var table;
   $(document).ready(function() {
     //datatables
