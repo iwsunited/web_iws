@@ -181,7 +181,7 @@
     setTimeout((e) => {$(this).find('i').removeClass('fa-spin');}, 4000);
   });
 
-  $('#get_saldo').click(function(e){
+  $('.get_saldo').click(function(e){
     e.preventDefault;
     event.preventDefault();
     $('body').loading();
