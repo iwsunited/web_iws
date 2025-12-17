@@ -182,8 +182,6 @@
   });
 
   $('.get_saldo').click(function(e){
-    e.preventDefault;
-    $('#'+theCard).loading();
     $.ajax({
       url: '<?=base_url('bca/getbalance') ?>',
       type: 'post',
