@@ -188,9 +188,12 @@
       dataType: 'json',
       data: {},
     })
-    .done(function( data ) {
-      location.reload();
+    .done(function(  ) {
+
     })
+    .always(function(){
+      location.reload();
+    });
   })
   var table;
   $(document).ready(function() {
