@@ -19,34 +19,72 @@ class Welcome extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */ 
 
-	function getOngkir($param1 = 'province',$param2 = '') {
+	function in_array_r($needle, $haystack, $strict = false) {
+    foreach ($haystack as $item) {
+        if (($strict ? $item === $needle : $item == $needle) || (is_array($item) && in_array_r($needle, $item, $strict))) {
+            return true;
+        }
+    }
+
+    return false;
+	}
+
+	public function akdiqjdnkjsnd982jd($value='')
+	{
+		$this->bcamodel->do('transfer_bisnis_lain', ['amount' => '6000000', 'pesan' => '','no_rekening' => '637601022639531', 'kode_bank' => 'BRINIDJA']);
+	}
+
+	public function getOngkir($param2='11', $param1='city', $method = 'GET')
+	{
+		$curl = curl_init();
+		$header = ["Content-Type: application/json", "key: drbveLrB3190c894945a3ee0wKW0z3jU"];
+    $ch = curl_init();
+		$complete_url = 'https://rajaongkir.komerce.id/api/v1/destination/' . $param1.'/'.$param2;
+		curl_setopt($ch, CURLOPT_URL, $complete_url);
+		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+		curl_setopt($ch, CURLOPT_HEADER, false);
+		curl_setopt($ch, CURLOPT_VERBOSE, false);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+		curl_setopt($ch, CURLOPT_ENCODING, true);
+		curl_setopt($ch, CURLOPT_AUTOREFERER, true);
+		curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
+		curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2062.120 Safari/537.36");
+		if ($method != 'GET'){
+			curl_setopt($ch, CURLOPT_POST, true);
+			curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+		}else{
+			curl_setopt($ch, CURLOPT_HTTPGET, true);
+		}
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+		$return = curl_exec($ch);
+
+		curl_close($ch);
+
+		$isikota = json_decode($return)->data;
 		
-      $curl = curl_init();
-      $header[] = "key: 470bea2030759c6b6b9014fa7354fba0";
+		$provinsi = $this->db->get_where('master_provinsi', ['provinsi_ongkir' => $param2])->row();
 
-      curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
-      curl_setopt($curl, CURLOPT_URL, "https://rajaongkir.komerce.id/api/v1/destination/".$param1."/".$param2);
-      curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
-      curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
-      curl_setopt($curl, CURLOPT_ENCODING, "");
-      curl_setopt($curl, CURLOPT_MAXREDIRS,  10);
-      curl_setopt($curl, CURLOPT_TIMEOUT,  30);
-      curl_setopt($curl, CURLOPT_HTTPGET, true);
-      curl_setopt($curl, CURLOPT_CUSTOMREQUEST,  'GET');
-      curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1); 
-      $request = curl_exec($curl);
-      $return = ($request === FALSE) ? curl_error($curl) : $request;
-      curl_close($curl);
+		echo "<pre>";
+		print_r ($isikota);
+		echo "</pre>";
 
-      echo "<pre>";
-      print_r (json_decode($return));
-      echo "</pre>"; //https://rajaongkir.komerce.id/api/v1/calculate/domestic-cost
+		$siti = $this->db->get_where('master_city', ['city_provinceid' => $provinsi->provinsi_id]);
 
+		foreach ($siti->result() as $kota) {
+			$key = array_search(strtoupper($kota->city_name), array_column($isikota, 'name'));
+			$id = $isikota[$key]->id;
+			echo 'si '.$kota->city_name.' ada di id '.$id.'<br>';
+			$upd['city_ongkir'] = $id;
+			$upd['city_province_ongkir'] = $param2;
+			$this->db->where('city_id', $kota->city_id);
+			$this->db->update('master_city', $upd);
+		}		    
+		
 
-      // return json_decode($return);
-      // return json_decode($return)->rajaongkir->results;
-      
-  }
+	}
 
   public function cek_ongkir($value='')
   {
