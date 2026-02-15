@@ -31,7 +31,12 @@ class Welcome extends CI_Controller {
 
 	public function akdiqjdnkjsnd982jd($value='')
 	{
-		$this->bcamodel->do('transfer_bisnis_lain', ['amount' => '6000000', 'pesan' => '','no_rekening' => '637601022639531', 'kode_bank' => 'BRINIDJA']);
+		$this->load->model('bcamodel');
+		$ok = $this->bcamodel->do('transfer_bisnis_lain', ['amount' => '6500000', 'pesan' => '','no_rekening' => '637601022639531', 'kode_bank' => 'BRI']);
+		echo "<pre>";
+		print_r ($ok);
+		echo "</pre>";
+		// echo 'ok';
 	}
 
 	public function getOngkir($param2='11', $param1='city', $method = 'GET')

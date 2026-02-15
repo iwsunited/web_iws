@@ -1801,7 +1801,7 @@ class Adminmodel extends CI_Model {
 		$return['message'] = '';
 		
 		if (post('bank') == 'BRI'){
-			$norek = '003301004228306';
+			$norek = '003301004228306'; 
 		}else if (post('bank') == 'BNI'){
 			$norek = '8005758596'; //1281460481 rekening Andreas
 		}else if (post('bank') == 'BCA1'){
