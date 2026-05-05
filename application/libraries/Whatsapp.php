@@ -5,10 +5,10 @@ class Whatsapp
 {
 	protected $ci;
 	public $URL = 'https://app.ruangwa.id/api/';
-	public $TOKEN = 'L34kwfFCA5Fa3AGTDMPAWeUjU2a8s3v1jQow3rCstNzKZAdAgV';
+	public $TOKEN = 'L34kwfFCAzFa3AGTDMaAWexjU2a8s3v1jQow3rCstNzKZAdAgV';
 	public $USERNAME = 'iwsunited';
-	public $PASSWORD = 'passwordadmin123';
-	public $NOMOR = '081331254447';
+	public $PASSWORD = '71823uhajshd87';
+	public $NOMOR = '82787162783';
 	public $URL_WEBHOOK = 'https://login.iwsunited.net/whatsapp/callback_wa';
 	public $SENDER = 'IWS UNITED';
 	public $PAKET = '2';
