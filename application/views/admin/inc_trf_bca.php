@@ -81,8 +81,6 @@
                     <option value="BNI">BNI 8005758596</option>
                     <option value="BRI">BRI 003301004228306</option>
                     <option value="BCA2">M. NASIR - 0331960160</option>
-                    <option value="BCA3">F. Sany - 2980604830</option>
-                    <option value="BCA4">Andreas - 0190546306</option>
                   </select>
                 </div>
               </td>
