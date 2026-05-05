@@ -40,69 +40,7 @@ class Paymentapi extends CI_Controller {
 		echo json_encode($return);
 	}
 
-	public function change_method_topup($value='')
-	{
-		$return['status'] = true;
-		$return['type'] = 'error';
-		$return['message'] = '';
-		$return['csrf_data'] = $this->security->get_csrf_hash();
 	
-		$id = (post('topup_id') == '')? post('trx_id') : post('topup_id');
-
-		if ($return['status']){
-			$return['type'] = 'success';
-			$this->db->join('master_secure', 'secure_id = topup_userid', 'left');
-			$this->db->join('master_member', 'member_id = secure_member_id', 'left');
-			$topup = $this->db->get_where('master_topup', ['topup_trxid' => $id])->row();
-			$explod = str_replace('IWS', '98', $topup->secure_username);
-			if ($topup->topup_paymentid == '1'){
-				$this->BNI_UPDATE_VA($id);
-			}
-			$this->db->where('topup_trxid', $id);
-			$this->db->update('master_topup', ['topup_paymentid' => '2']);
-			$return['amount'] = uang($topup->topup_amount+1000);
-		}
-	
-		echo json_encode($return);
-	}
-
-	public function change_method_invite($value='')
-	{
-		$return['status'] = true;
-		$return['type'] = 'error';
-		$return['message'] = '';
-	
-		if ($return['status']){
-			$return['type'] = 'success';
-			$this->db->order_by('undangan_id', 'desc');
-			$this->db->join('master_themeundangan', 'themeundangan_id = undangan_theme', 'left');
-		  $this->db->join('master_payment', 'payment_id = undangan_payment', 'left');
-		  $invite = $this->db->get_where('master_undangan', ['undangan_code' => post('code')])->row();
-
-			if ($invite->undangan_payment == '1'){
-				$this->BNI_UPDATE_VA(post('code'));
-			}
-			$this->db->where('undangan_code', post('code'));
-			$this->db->update('master_undangan', ['undangan_payment' => '', 'undangan_paymentmode' => 'o']);
-		}
-	
-		echo json_encode($return);
-	}
-
-	public function change_method_regis($value='')
-	{
-		$return['status'] = true;
-		$return['type'] = 'error';
-		$return['message'] = '';
-	
-		if ($return['status']){
-			$return['type'] = 'success';
-			$this->db->where('formregis_secureid', post('secureid'));
-			$this->db->delete('master_formregis');
-		}
-	
-		echo json_encode($return);
-	}
 
 	public function choose($value='')
 	{
@@ -209,79 +147,7 @@ class Paymentapi extends CI_Controller {
 		echo json_encode($data);
 	}
 
-	public function choose_regis($value='')
-	{
-		$this->db->join('master_member', 'secure_member_id = member_id', 'left');
-		$user = $this->db->get_where('master_secure', ['secure_id' => post('secureid')])->row();
-		
-		$date_limit = date('d-m-Y H:i:s', strtotime($user->secure_created."+1 Day"));
-		$data['status'] = true;
-		$text_wa = 'Hallo, *'.$user->member_nama.'* ('.$user->secure_username.')';
-		$text_wa .= "\nSilahkan lakukan pembayaran Anda melalui Portal pilihan Anda untuk menyelesaikan proses registrasi.\n";
-
-		// cek limit pembayaran
-		if (strtotime(date('d-m-Y H:i:s')) > strtotime($date_limit)){
-			$data['status'] = false;
-			$data['message'] = 'Anda tidak memproses pembelian ini. Karena waktu pembayaran sudah habis, silahkan lakukan pembelian ulang';
-		}else{
-
-			$this->db->where('payment_id', post('payment'));
-			$payment = $this->db->get('master_payment')->row();
-
-			$harga_total = '100000';
-			$data['price'] = uang($harga_total);
-			$data['date_limit'] = $date_limit;
-			$data['bank'] = base_url('assets/uploads/payment/'.$payment->payment_icon);
-
-			if ($payment->payment_mode == 'o'){
-				$data['mode'] = 'mode_va';
-				if (post('payment') == '1'){
-					$nomer_va_bni = '1'.sprintf("%07d", $user->secure_id);
-					if ($this->BNI_CREATE_VA($nomer_va_bni, $user->member_nama, $harga_total, post('secureid'))){
-						$decode = json_decode($payment->payment_code);
-						$nomer_vaaaa = $decode->no.''.$nomer_va_bni;
-						$data['nomer_va'] = $nomer_vaaaa;
-						$data['status'] = true;
-						$text_wa .= "\nNomer BNI VA : *".$nomer_vaaaa.'*. Segera lakukan pembayaran sebelum jam '.$date_limit. "\nTerima Kasih"; 
-					}else{
-						$cek_inquiry = $this->BNI_CEK_VA(post('secureid'));
-						if ($cek_inquiry['status']){
-							$decode = json_decode($payment->payment_code);
-							$data['nomer_va'] = $cek_inquiry['virtual_account'];
-							$data['date_limit'] = $date_limit;
-							$data['status'] = true;
-						}else{
-							$this->BNI_UPDATE_VA(post('secureid'));
-							$data['status'] = false;
-							$data['message'] = 'Mohon selesaikan pembayaran Anda sebelumnya';
-						}
-					}
-				}if (post('payment') == '2'){
-					$pay = $this->db->get_where('master_payment', ['payment_id' => '2'])->row();
-					$nomer_va = json_decode($pay->payment_code)->no;
-					$num_padded = '1'.sprintf("%07d", $user->secure_id);
-					$data['nomer_va'] = $nomer_va.''.$num_padded;
-					$data['date_limit'] = $date_limit;
-					$data['status'] = true;
-					$text_wa .= "\nNomer BCA VA : *".$nomer_va.''.$num_padded.'*. '."\n".'Segera lakukan pembayaran sebelum jam '.$date_limit. "\n*Terima Kasih*";
-				}
-			}
-
-			if ($data['status']){
-				
-				$object['formregis_secureid'] = post('secureid');
-				$object['formregis_payment'] = post('payment');
-				$object['formregis_datelimit'] = date('Y-m-d H:i:s', strtotime($user->secure_created."+24 Hours"));
-				$this->db->insert('master_formregis', $object);
-				
-				if ($user->member_wa != ''){
-					$this->whatsapp->send($user->member_wa,$text_wa);
-				}
-			}
-		}
-
-		echo json_encode($data);
-	}
+	
 
 	public function skip_pay($value='')
 	{
@@ -382,87 +248,7 @@ class Paymentapi extends CI_Controller {
 		echo json_encode($data);
 	}
 
-	public function choose_invite($value='')
-	{
-		$this->db->order_by('undangan_id', 'desc');
-		$this->db->join('master_themeundangan', 'themeundangan_id = undangan_theme', 'left');
-	  $this->db->join('master_payment', 'payment_id = undangan_payment', 'left');
-	  $invite = $this->db->get_where('master_undangan', ['undangan_code' => post('code')])->row();
-
-		$date_limit = date('H:i:s', strtotime("+3 Hours"));
-		$data['status'] = true;
-		$text_wa = 'Silahkan lakukan pembayaran Anda melalui Portal pilihan Anda.';
-
-		// cek limit pembayaran
-		if (strtotime(date('d-m-Y H:i:s')) > strtotime($invite->themeundangan_limit)) {
-			$data['status'] = false;
-			$data['message'] = 'Anda tidak dapat mengikuti event tersebut karena tenggang waktu pembayaran telah habis';
-			$object_upd['undangan_status'] = 'skip';
-			$this->db->where('undangan_code', post('code'));
-			$this->db->update('master_undangan', $object_upd);
-		}else{
-
-			$this->db->where('payment_id', post('payment'));
-			$payment = $this->db->get('master_payment')->row();
-
-			$harga_total = $invite->themeundangan_price;
-			$data['price'] = uang($harga_total);
-			$data['date_limit'] = date('H:i:s', strtotime($invite->themeundangan_limit));
-			$data['bank'] = base_url('assets/uploads/payment/'.$payment->payment_icon);
-
-			if ($payment->payment_mode == 'o'){
-				$data['mode'] = 'mode_va';
-				if (post('payment') == '1'){
-					$nomer_va_bni = '8'.sprintf("%07d", $invite->invite_id);
-					if ($this->BNI_CREATE_VA($nomer_va_bni, $invite->undangan_name, $harga_total, post('code'))){
-						$decode = json_decode($payment->payment_code);
-						$nomer_vaaaa = $decode->no.'8'.sprintf("%07d", $invite->invite_id);
-						$data['nomer_va'] = $nomer_vaaaa;
-						$data['status'] = true;
-						$text_wa .= "\nNomer BNI VA : *".$nomer_vaaaa.'*. Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($date_limit)). "\nTerima Kasih"; 
-					}else{
-						$cek_inquiry = $this->BNI_CEK_VA(post('code'));
-						if ($cek_inquiry['status']){
-							$decode = json_decode($payment->payment_code);
-							$data['nomer_va'] = $cek_inquiry['virtual_account'];
-							$data['date_limit'] = date('H:i:s', strtotime($invite->themeundangan_limit));
-							$data['status'] = true;
-						}else{
-							$this->BNI_UPDATE_VA(post('code'));
-							$data['status'] = false;
-							$data['message'] = 'Mohon selesaikan pembayaran Anda sebelumnya';
-						}
-					}
-				}if (post('payment') == '2'){
-					$pay = $this->db->get_where('master_payment', ['payment_id' => '2'])->row();
-					$nomer_va = json_decode($pay->payment_code)->no;
-					$num_padded = '8'.sprintf("%07d", $invite->undangan_id);
-					$data['nomer_va'] = $nomer_va.''.$num_padded;
-					$data['date_limit'] = date('H:i:s', strtotime($invite->themeundangan_limit));
-					$data['status'] = true;
-					$text_wa .= "\nNomer BCA VA : *".$nomer_va.''.$num_padded.'*. '."\n".'Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($date_limit)). "\n*Terima Kasih*";
-				}
-			}else{
-				$data['mode'] = 'mode_manual';
-				$decode = json_decode($payment->payment_code);
-				$data['nomer_va'] = '';
-				$data['nomer_rekening'] = $decode->no;
-				$data['atas_nama'] = $decode->nama;
-				$data['status'] = true;
-				$text_wa .= "\nBank : *".$payment->payment_name."* \nNomer Rekening : *".$decode->no.'*.'."\nAtas Nama : *".$decode->nama."*\n".'Segera lakukan pembayaran sebelum jam '.date('H:i:s', strtotime($invite->themeundangan_limit)). "\n*Terima Kasih*";
-			}
-
-			if ($data['status']){
-				$this->db->where('undangan_code', post('code'));
-				$object['undangan_payment'] = post('payment');
-				$object['undangan_paymentmode'] = $payment->payment_mode;
-				$this->db->update('master_undangan', $object);
-			}
-		}
-
-		echo json_encode($data);
-	}
-
+	
 	public function BNI_CEK_VA($trx_id='shop-1838344142', $ope = 'ret')
 	{	
 		include_once APPPATH."/libraries/BniEnc.php";
